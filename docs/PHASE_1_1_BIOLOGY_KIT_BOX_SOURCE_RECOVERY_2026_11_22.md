@@ -62,3 +62,13 @@ After the initial official-host retrieval failure, the current conversation atta
 This is a retrieval-availability result, not evidence that the prior source records were deleted or that the two uploaded files are identical. Keep both historical hashes separate. Do not infer page details from the index, OCR text or a secondary copy. No repeat-upload request is made in this checkpoint.
 
 **Next allowed action:** try a newly accessible official NCERT attachment route or a connector/source location already recorded in the project. On recovery, record exact file size and SHA-256 before rendering PDF page 9 and auditing the Kit Box drawing/labels. If the source remains unavailable, keep this row blocked and do not promote the catalogue fields.
+
+
+## 7. Fresh official-route and Library retry — 2026-11-29
+
+- Re-opened the official NCERT Specification Documents index: https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en. It still lists separate Grade 11–12 entries for Biology Kit with Microscope and Biology Kit without Microscope. This confirms the current official listing and that the two variants must remain separate.
+- Followed the official index's “Secondary Stage Biology Kit with Microscope” link to `https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf`. The fetch returned an HTTP 400 / “OK” transport response without usable PDF bytes. No PDF size, page count, SHA-256, text or page-9 image was obtained.
+- Repeated exact-name/Kit Box searches in the currently accessible Library. The Biology specification binary was not surfaced as a retrievable file; matches were project requirements and unrelated syllabus PDFs. No existing file was materialized, and no repeat-upload request is made.
+- The source registry separately records the Biology kit teaching manual (publication code 13163) as a distinct document: 20,028,910 bytes / 141 pages / uploaded-copy SHA-256 `c6303b94bcb9a94d08a54aabf56f22d94aaf87f296d083917ab8b6fb6a6bc086`. This manual is **not** the 199-page Biology kit specification and cannot replace it for the Kit Box drawing or dimensions. Its official byte identity also remains unverified.
+- Preserve both previous specification-upload fingerprints unchanged (`c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` and `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`). They remain distinct byte streams.
+- **Disposition:** Kit Box PDF page 9 (printed p.4) remains OCR-only and NOT_VISUALLY_CHECKED. No catalogue value, quantity, source hash or asset specification was changed. Continue only when complete bytes become accessible; hash before rendering and page review.
