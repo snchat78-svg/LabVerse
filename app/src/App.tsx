@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent } from "react";
 import inventoryData from "../../dashboard/data/inventory.json";
+import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 
 type SubjectKey = "physics" | "chemistry" | "biology";
+type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
+const stockroomReviewBySubject = stockroomReviewData.subjects as Record<SubjectKey, { category_review_count: number; categories: Record<string, StockroomReviewCategory> }>;
 type ClassFilter = "ALL" | "XI" | "XII";
 type WorkspaceKey = "learning" | "virtual" | "analysis" | "research";
 
@@ -301,14 +304,20 @@ export default function App() {
 
   const stockroomShelves = useMemo(() => {
     if (!activeData || !activeSubject) return [];
-    const counts = new Map<string, number>();
+    const counts = new Map<string, { count: number; reviewCategories: string[] }>();
     [...activeData.inventory, ...activeData.reagents].forEach((item) => {
-      const cabinet = cabinetBySubjectCategory[activeSubject]?.[item.category ?? ""] ?? "Other / Needs review";
-      counts.set(cabinet, (counts.get(cabinet) ?? 0) + 1);
+      const category = item.category ?? "";
+      const cabinet = cabinetBySubjectCategory[activeSubject]?.[category] ?? "Other / Needs review";
+      const existing = counts.get(cabinet) ?? { count: 0, reviewCategories: [] };
+      existing.count += 1;
+      if (stockroomReviewBySubject[activeSubject]?.categories[category]?.status === "CONFLICTING_PROPOSALS_REVIEW_REQUIRED" && !existing.reviewCategories.includes(category)) {
+        existing.reviewCategories.push(category);
+      }
+      counts.set(cabinet, existing);
     });
     return [...counts.entries()]
       .sort(([left], [right]) => left.localeCompare(right))
-      .map(([cabinet, count]) => ({cabinet, count}));
+      .map(([cabinet, details]) => ({cabinet, ...details}));
   }, [activeData, activeSubject]);
 
   const selectedTask = activeData?.tasks.find((task) => task.id === selectedTaskId) ?? null;
@@ -700,16 +709,21 @@ export default function App() {
                     <span><strong>All stock</strong><small>Every catalogue item</small></span>
                     <b>{activeData.inventory.length + activeData.reagents.length}</b>
                   </button>
-                  {stockroomShelves.map(({cabinet, count}) => (
+                  {stockroomShelves.map(({cabinet, count, reviewCategories}) => (
                     <button
                       type="button"
                       key={cabinet}
                       className={cabinetFilter === cabinet ? "stockroom-shelf active" : "stockroom-shelf"}
                       aria-pressed={cabinetFilter === cabinet}
+                      aria-label={reviewCategories.length ? `${cabinet}, review required for ${reviewCategories.join(", ")}` : cabinet}
                       onClick={() => { setCabinetFilter(cabinet); setCategoryFilter("all"); setItemTypeFilter("all"); setSearch(""); }}
                     >
                       <span className="shelf-icon">▤</span>
-                      <span><strong>{cabinet}</strong><small>Browse {cabinet.toLowerCase()}</small></span>
+                      <span className="shelf-description">
+                        <strong>{cabinet}</strong>
+                        <small>{reviewCategories.length ? `${reviewCategories.length} category decision${reviewCategories.length === 1 ? "" : "s"} pending` : `Browse ${cabinet.toLowerCase()}`}</small>
+                        {reviewCategories.length > 0 && <em className="review-required-badge">Review required</em>}
+                      </span>
                       <b>{count}</b>
                     </button>
                   ))}
@@ -737,9 +751,10 @@ export default function App() {
                     <span>CATEGORY</span>
                     <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
                       <option value="all">All categories</option>
-                      {availableCategories.map(category => (
-                        <option key={category} value={category}>{category.replaceAll("_", " ")}</option>
-                      ))}
+                      {availableCategories.map(category => {
+                        const needsReview = stockroomReviewBySubject[activeSubject ?? "physics"]?.categories[category]?.status === "CONFLICTING_PROPOSALS_REVIEW_REQUIRED";
+                        return <option key={category} value={category}>{category.replaceAll("_", " ")}{needsReview ? " — Review required" : ""}</option>;
+                      })}
                     </select>
                   </label>
                 </div>
@@ -759,7 +774,7 @@ export default function App() {
                     >
                       <span>
                         <strong>{item.name}</strong>
-                        <small>{item.category ?? item.type}</small>
+                        <small>{item.category ?? item.type}{stockroomReviewBySubject[activeSubject ?? "physics"]?.categories[item.category ?? ""]?.status === "CONFLICTING_PROPOSALS_REVIEW_REQUIRED" ? " · Review required" : ""}</small>
                         <em>{statusLabel(item)}</em>
                       </span>
                       <b>›</b>
