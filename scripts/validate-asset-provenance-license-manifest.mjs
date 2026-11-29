@@ -59,8 +59,8 @@ for (const {subject, collection, item} of expected) {
   assert.match(row.limitation, /DOES_NOT_CREATE_3D_ASSET/);
   if (item.visualAudit) {
     assert.equal(row.visual_audit_status, item.visualAudit.status);
-    assert.equal(row.visual_source_page, String(item.visualAudit.sourcePdfPage));
-    assert.equal(row.exact_hash_for_this_record, item.visualAudit.sourceSha256);
+    assert.equal(row.visual_source_page, String(item.visualAudit.sourcePdfPage ?? ""));
+    assert.equal(row.exact_hash_for_this_record, item.visualAudit.sourceSha256 ?? "");
   }
 }
 const registryIds = new Set(registry.map(row => row.source_id));
