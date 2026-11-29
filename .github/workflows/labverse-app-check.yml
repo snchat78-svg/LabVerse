@@ -8,6 +8,8 @@ on:
       - "dashboard/index.html"
       - "dashboard/assets/**"
       - "dashboard/data/inventory.json"
+      - "dashboard/data/stockroom-review-status.json"
+      - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
   pull_request:
     paths:
