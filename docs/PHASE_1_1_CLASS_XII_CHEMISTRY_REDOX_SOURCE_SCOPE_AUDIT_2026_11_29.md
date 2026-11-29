@@ -40,3 +40,7 @@ This is official curriculum/method support, not proof that RBSE prescribed every
 Phase 1.1 remains IN PROGRESS. This source-scope and supporting-method readback is DONE at documentary level only. Phase 2 remains BLOCKED; no scientific runtime is authorized. Phase 4.1 remains IN PROGRESS; real 3D assets and experiment runtime remain NOT STARTED.
 
 **Next exact task:** close the remaining Class XII redox evidence gates by obtaining source-authenticated primary procedure authority for the RBSE session, confirming NCERT method-source edition/copyright terms, and recording identity-specific SDS, compatibility/exposure/waste controls plus qualified Chemistry/lab-safety review. Do not implement either titration until these gates pass.
+
+## 6. CI verification
+
+Scientific source-data integrity [run 46244755581](https://github.com/snchat78-svg/LabVerse/actions/runs/46244755581) **PASS** on final validator commit `6224bc54f60d3e4150b1b3c6a7d2103d54beae92`. The workflow completed all steps, including the new Class XII redox source-scope validator. Two prior assertion-only attempts failed before this correction and are retained as CI history.
