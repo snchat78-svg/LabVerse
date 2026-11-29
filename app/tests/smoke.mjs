@@ -34,6 +34,9 @@ async function main() {
     assert.match((await page.locator(".item").allInnerTexts()).join(" "), /Spirit level|Plumb line/);
     await page.getByRole("button", {name:/All stock/}).click();
     assert.equal(await page.locator(".inventory-filters select").nth(1).inputValue(), "all");
+    assert.equal(await page.locator(".review-required-badge").count(), 2, "Physics must flag both disputed cabinets");
+    assert.match(await page.getByRole("button", {name:/Alignment & Levelling, review required for ALIGNMENT/}).innerText(), /Review required/);
+    assert.match(await page.locator(".inventory-filters select").nth(1).locator('option[value="ALIGNMENT"]').innerText(), /Review required/);
     assert.equal(await page.locator(".item").count(), 105, "All stock must expose all Physics catalogue rows");
     results.push("Subject stockroom category cabinets and All stock navigation");
     const inventorySearch = page.locator(".content-grid .search").first();
@@ -116,6 +119,7 @@ async function main() {
     await page.locator(".back-button").click();
     await page.locator(".subject-card.amber").click();
     await page.getByRole("heading", {name:"Chemistry Lab"}).waitFor();
+    assert.equal(await page.locator(".review-required-badge").count(), 0, "Chemistry has no desk-review proposal conflicts");
     await page.getByRole("button", {name:/Glassware & Volumetric Ware/}).click();
     assert.equal(await page.locator(".item").count(), 13, "Chemistry glassware cabinet should expose all 13 mapped rows");
     await page.getByRole("button", {name:/All stock/}).click();
@@ -128,6 +132,8 @@ async function main() {
     await page.locator(".back-button").click();
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading", {name:"Biology Lab"}).waitFor();
+    assert.equal(await page.locator(".review-required-badge").count(), 2, "Biology must flag both disputed cabinets");
+    assert.match(await page.locator(".inventory-filters select").nth(1).locator('option[value="DATA_RECORDING"]').innerText(), /Review required/);
     await page.getByRole("button", {name:/Data & Recording/}).click();
     assert.equal(await page.locator(".item").count(), 1, "Biology data-recording cabinet should expose Graph Paper");
     assert.match((await page.locator(".item").allInnerTexts()).join(" "), /Graph Paper/);
