@@ -81,7 +81,8 @@
     [...$("#category-select").options].forEach(option=>{if(option.value&&reviewCategory(state.subject,option.value))option.textContent+=" — Review required";});
     const reviewEntries=Object.entries(state.reviewStatus?.subjects?.[state.subject]?.categories??{});
     const reviewSummary=reviewEntries.map(([category,entry])=>'<li><strong>'+esc(pretty(category))+'</strong> <span>'+esc(entry.taxonomy_cabinet)+' · candidate: '+esc(entry.desk_review_candidate)+'</span></li>').join("");
-    $("#category-review-summary").innerHTML=reviewEntries.length?'<div class="category-review-summary-title">Review required</div><ul>'+reviewSummary+'</ul>':"";
+    const reviewSummaryNode=$("#category-review-summary");
+    if(reviewSummaryNode)reviewSummaryNode.innerHTML=reviewEntries.length?'<div class="category-review-summary-title">Review required</div><ul>'+reviewSummary+'</ul>':"";
     $("#inventory-total").textContent=filtered.length+" / "+items.length;
     $("#inventory-list").innerHTML=filtered.length?filtered.map(item=>{
       const extra=item.detail?'<div class="item-detail">'+esc(item.detail)+'</div>':"";
