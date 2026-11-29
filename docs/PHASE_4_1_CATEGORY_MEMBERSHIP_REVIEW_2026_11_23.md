@@ -47,3 +47,11 @@ Across all subjects, the desk-review ledger now covers **135/135 categories and 
 The Physics and Biology ledgers each have a dedicated Node validator, both wired into push and pull-request scientific source-data CI. Combined source-data CI [run 46247611129](https://github.com/snchat78-svg/LabVerse/actions/runs/46247611129) **PASS** on workflow commit `9884b5c2995c3e2ba25fd4375faa55e76f2ecbb5`.
 
 Next: implement clear provisional/unapproved shelf-status disclosure in both the static and React dashboards, preserving parity and accessibility. Phase 4.1 remains IN PROGRESS until expert decisions and the other source, rights, procurement and safety exit gates are resolved.
+
+
+## 2026-11-29 addendum — disputed category status surfaced in both dashboards
+
+- Added shared `dashboard/data/stockroom-review-status.json` as the single UI status source, tied to the Physics/Biology desk-review ledgers and the raw taxonomy. It contains exactly four proposal conflicts: Physics `ALIGNMENT` / `LIQUID_TRANSFER` and Biology `DATA_RECORDING` / `SAMPLE_CONTAINER`; Chemistry has no cabinet-proposal conflicts.
+- React and static dashboards show provisional classification and mark the four affected cabinets/categories/items as **Review required**. The existing taxonomy proposal and raw category remain unchanged; no label is promoted to expert approval. Accessibility/keyboard behavior and identical shared state are covered by app smoke/parity tests.
+- Validation: shared status source-data contract [run 46248478152](https://github.com/snchat78-svg/LabVerse/actions/runs/46248478152) **PASS**; dashboard integrity [run 46249469493](https://github.com/snchat78-svg/LabVerse/actions/runs/46249469493) **PASS**; desktop/mobile static browser smoke [run 46249469534](https://github.com/snchat78-svg/LabVerse/actions/runs/46249469534) **PASS**; React app [run 46249469572](https://github.com/snchat78-svg/LabVerse/actions/runs/46249469572) **PASS**, including production build, React browser smoke, static↔React parity and the 515-item exactly-once stockroom coverage check.
+- This closes the **provisional-status UI disclosure sub-unit**, not the four subject-expert decisions. All four remain pending; no 3D asset, safety permission, or physical inventory state was created.
