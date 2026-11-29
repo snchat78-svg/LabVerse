@@ -60,7 +60,7 @@ for (const row of review) {
   assert.equal(row.membership_consistency_check, m.consistency_check);
   assert.equal(row.desk_review_status, "PENDING_QUALIFIED_PHYSICS_SUBJECT_REVIEW");
   assert.match(row.scope_boundary, /NAVIGATION_METADATA_ONLY/);
-  assert.doesNotMatch(row.scope_boundary, /APPROVED|PHYSICAL_STOCK_CONFIRMED/);
+  assert.equal(row.scope_boundary, "NAVIGATION_METADATA_ONLY; NOT_EXPERT_APPROVED; NOT_PHYSICAL_STOCK; NOT_PROCUREMENT; NOT_SAFETY_OR_METHOD_APPROVAL; NOT_3D_ASSET_OR_RUNTIME");
   const ids = split(row.member_ids);
   assert.equal(ids.length, Number(row.item_count), category + ": member ID count mismatch");
   for (const id of ids) {
