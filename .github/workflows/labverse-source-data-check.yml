@@ -52,6 +52,10 @@ on:
       - "data/catalogues/biology_stockroom_cabinet_desk_review_2026_11_29.csv"
       - "dashboard/data/stockroom-review-status.json"
       - "scripts/validate-stockroom-review-status.mjs"
+      - "data/catalogues/asset_provenance_license_manifest_2026_11_29.csv"
+      - "scripts/validate-asset-provenance-license-manifest.mjs"
+      - "data/catalogues/asset_provenance_license_manifest_2026_11_29.csv"
+      - "scripts/validate-asset-provenance-license-manifest.mjs"
       - "dashboard/data/stockroom-review-status.json"
       - "scripts/validate-stockroom-review-status.mjs"
       - "scripts/validate-biology-stockroom-cabinet-desk-review.mjs"
@@ -172,5 +176,7 @@ jobs:
         run: node scripts/validate-physics-stockroom-cabinet-desk-review.mjs
       - name: Validate shared stockroom review-status data contract
         run: node scripts/validate-stockroom-review-status.mjs
+      - name: Validate asset provenance and licence manifest
+        run: node scripts/validate-asset-provenance-license-manifest.mjs
       - name: Validate Biology stockroom cabinet desk review
         run: node scripts/validate-biology-stockroom-cabinet-desk-review.mjs
