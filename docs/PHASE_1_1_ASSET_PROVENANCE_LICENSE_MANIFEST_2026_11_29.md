@@ -52,3 +52,8 @@ The Biology Kit Box remains OCR-only for its detail page (PDF page 9 / printed p
 This bounded Phase 1.1 rights/provenance sub-work unit is complete as a *register*, not a licence clearance. Phase 1.1 remains IN PROGRESS; Phase 2 remains BLOCKED; Phase 4.1 category desk review and UI disclosure sub-units are complete but the overall phase remains IN PROGRESS; real 3D assets and scientific runtime remain NOT STARTED.
 
 **Next exact work unit:** prioritise the unresolved source byte/page and rights evidence, beginning with Biology-with-microscope Kit Box PDF page 9 (printed page 4); separately, any first original LabVerse 3D asset must be created with a fully recorded creator/source/licence/provenance entry before it becomes available in the workbench.
+
+
+## CI verification
+
+Scientific source-data integrity [run 46250051318](https://github.com/snchat78-svg/LabVerse/actions/runs/46250051318) **PASS** on validator commit `7828dad76e0a821cee9159b4d95548e1fb22418e`. The new asset provenance/licence manifest validator passed together with every existing source-data validator.
