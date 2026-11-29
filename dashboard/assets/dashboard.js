@@ -2,7 +2,7 @@
   "use strict";
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-  const state = { data:null, subject:null, view:"overview", mode:"learning", category:"all", type:"all", query:"", taskQuery:"", taskGroupFilter:"all", bench:[], selected:null, classFilter:"ALL" };
+  const state = { data:null, reviewStatus:null, subject:null, view:"overview", mode:"learning", category:"all", type:"all", query:"", taskQuery:"", taskGroupFilter:"all", bench:[], selected:null, classFilter:"ALL" };
   const modeCopy = {
     learning:"Browse mapped practicals, equipment and source evidence. Practical pages open as catalogue records in this starter build.",
     virtual:"Arrange catalogue objects in the workbench. This build uses 2D placeholders; real 3D models and experiment actions are the next implementation layer.",
@@ -20,6 +20,7 @@
   function showToast(message){const node=$("#toast");node.textContent=message;node.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2400);}
   function allItems(subject){const d=state.data.subjects[subject];return [...(d.inventory||[]),...(d.reagents||[])];}
   function pretty(value){return String(value||"").replaceAll("_"," ").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+  function reviewCategory(subject,category){return state.reviewStatus?.subjects?.[subject]?.categories?.[category]??null;}
   function safetyBadge(item){const txt=(item.status||"")+" "+(item.safety||"");if(item.type==="reagent"||/NO_LIVE_USE|NOT_SUPPLIED_WITH_KIT|SAFETY_REVIEW_REQUIRED/i.test(txt))return '<span class="mini-badge safe">Reference only / review</span>';if(/UNAUTHENTICATED|CANDIDATE|OCR_TEXT|INDEX_ONLY|NEEDS_REVIEW/i.test(txt+" "+(item.evidence||"")))return '<span class="mini-badge warn">Candidate source</span>';return '<span class="mini-badge">Source indexed</span>';}
   function sourceLine(item){return item.source||"Source not recorded";}
   function updateOverview(){
@@ -233,9 +234,10 @@
   async function init(){
     bindGlobal();
     try{
-      const response=await fetch("./data/inventory.json",{cache:"no-store"});
-      if(!response.ok)throw new Error("inventory.json could not be loaded ("+response.status+")");
-      state.data=await response.json();
+      const [inventoryResponse,reviewResponse]=await Promise.all([fetch("./data/inventory.json",{cache:"no-store"}),fetch("./data/stockroom-review-status.json",{cache:"no-store"})]);
+      if(!inventoryResponse.ok)throw new Error("inventory.json could not be loaded ("+inventoryResponse.status+")");
+      if(!reviewResponse.ok)throw new Error("stockroom-review-status.json could not be loaded ("+reviewResponse.status+")");
+      [state.data,state.reviewStatus]=await Promise.all([inventoryResponse.json(),reviewResponse.json()]);
       updateOverview();
       showOverview();
     }catch(err){
