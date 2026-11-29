@@ -113,7 +113,8 @@
     if(item.screening)rows.push(["Initial screen",pretty(item.screening)]);
     if(item.safety)rows.push(["Safety note",item.safety]);
     $("#selected-details").innerHTML='<span class="detail-label">SELECTED ITEM</span><strong>'+esc(item.name)+'</strong>'+rows.map(([k,v])=>'<div class="detail-row"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>').join("");
-    state.selected=id;renderInventory();
+    state.selected=id;
+    $(".inventory-item").forEach(card=>card.classList.toggle("selected",card.dataset.itemId===id));
     if(restoreFocus){
       const target=restoreFocus==="inspect"?"data-inspect":"data-add";
       document.querySelector("["+target+"=\""+CSS.escape(id)+"\"]")?.focus();
