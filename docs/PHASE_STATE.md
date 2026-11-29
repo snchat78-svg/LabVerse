@@ -2443,3 +2443,13 @@ See `docs/PHASE_1_1_BIOLOGY_DETAIL_SOURCE_RECOVERY_RECHECK_2026_11_10.md`. The r
 - Browser smoke now verifies Physics Measurement & Metrology, Alignment & Levelling and all 105 Physics rows; Chemistry Glassware & Volumetric Ware (13 rows) and All stock (177 apparatus + reagent-reference rows); Biology Data & Recording (Graph Paper), Samples & Containers (Petri Dish) and All stock (233 catalogue + reagent-reference rows).
 - This verifies these selected cabinet routes and current All stock totals in the UI, not every cabinet row individually or expert approval of all taxonomy proposals. Chemistry reagent references and Biology manual reagent references are not confirmed physical kit stock.
 - Phase 4.1 remains IN PROGRESS. Next gate: add a data-driven automated assertion covering all 515 IDs (exactly once in All stock and one mapped cabinet), review taxonomy proposals across all 135 category rows, then only close Phase 4.1 after that gate passes.
+
+
+## 2026-11-29 — Phase 4.1 Chemistry cabinet review
+
+- Confirmed the previously recorded 515-item reachability gate is already implemented: `app/tests/stockroom-coverage.mjs` checks unique All stock IDs and exact per-cabinet membership; `labverse-app-check.yml` runs it. Historical GitHub Actions run #86 is SUCCESS: https://github.com/snchat78-svg/LabVerse/actions/runs/45371257779 (commit `1383b9ec605f70bea5eab48440e530fe66759bf0`). Do not repeat the completed gate.
+- Added Chemistry desk-review ledger `data/catalogues/chemistry_stockroom_cabinet_desk_review_2026_11_29.csv` and report `docs/PHASE_4_1_CHEMISTRY_STOCKROOM_CABINET_DESK_REVIEW_2026_11_29.md`.
+- Reviewed 30 Chemistry category keys / 177 read-model rows; 30/30 desk recommendations match current proposed cabinets; 0 mismatches. All 30 remain PENDING_SUBJECT_EXPERT_APPROVAL. The 124 reagent entries are historical/manual references, not confirmed stock.
+- This is a data/documentation-only unit; no new CI run is claimed. The earlier full UI coverage result remains the evidence for reachability.
+- Phase 4.1 remains IN PROGRESS pending Physics/Biology subject-level category review and qualified expert approval. Phase 2 remains BLOCKED; real 3D and runtime remain NOT STARTED.
+- Next exact task: review Physics category membership against the existing taxonomy and read-model, create a row-level desk-review ledger/report, and preserve all provisional/expert-review boundaries.
