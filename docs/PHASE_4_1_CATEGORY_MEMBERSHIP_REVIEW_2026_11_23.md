@@ -33,3 +33,17 @@ The four suggestions are navigation candidates based on the member names/details
 2. Domain-review and approve/revise/reject the four provisional cabinet candidates; only then update the authoritative taxonomy and regenerate the item audit.
 3. Continue the 515-record source/page/edition/variant/class/session/rights, safety and task-scope review.
 4. Keep Phase 1/1.1 source authentication and Phase 2 hazard/domain blockers visible. Phase 5 real 3D remains gated by the asset provenance/licence contract.
+
+
+## 2026-11-29 addendum — subject desk-review lanes complete
+
+The follow-on subject desk reviews are now complete at the internal consistency level:
+- Chemistry: 30 categories / 177 catalogue references; 30 recommendations match; 0 conflicts (see `chemistry_stockroom_cabinet_desk_review_2026_11_29.csv`).
+- Physics: 60 categories / 105 apparatus records; 58 match; 2 proposal conflicts (`ALIGNMENT`, `LIQUID_TRANSFER`).
+- Biology: 45 categories / 233 records (175 inventory records plus 58 manual reagent references); 43 match; 2 proposal conflicts (`DATA_RECORDING`, `SAMPLE_CONTAINER`).
+
+Across all subjects, the desk-review ledger now covers **135/135 categories and 515/515 member records**: 131 current recommendations agree with the taxonomy proposal; four conflicts remain for qualified subject-expert decisions. These are not expert approvals. All 135 records retain pending-review status and their original evidence limitations. No raw source category, inventory record, physical stock/procurement claim, safety permission or 3D asset was changed.
+
+The Physics and Biology ledgers each have a dedicated Node validator, both wired into push and pull-request scientific source-data CI. Combined source-data CI [run 46247611129](https://github.com/snchat78-svg/LabVerse/actions/runs/46247611129) **PASS** on workflow commit `9884b5c2995c3e2ba25fd4375faa55e76f2ecbb5`.
+
+Next: implement clear provisional/unapproved shelf-status disclosure in both the static and React dashboards, preserving parity and accessibility. Phase 4.1 remains IN PROGRESS until expert decisions and the other source, rights, procurement and safety exit gates are resolved.
