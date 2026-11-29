@@ -1334,3 +1334,13 @@ Phase 1.1 now has a 147-row Phase 1.2-to-158-row Phase 1.1 candidate reconciliat
 - Browser smoke now verifies Physics Measurement & Metrology, Alignment & Levelling and all 105 Physics rows; Chemistry Glassware & Volumetric Ware (13 rows) and All stock (177 apparatus + reagent-reference rows); Biology Data & Recording (Graph Paper), Samples & Containers (Petri Dish) and All stock (233 catalogue + reagent-reference rows).
 - This verifies these selected cabinet routes and current All stock totals in the UI, not every cabinet row individually or expert approval of all taxonomy proposals. Chemistry reagent references and Biology manual reagent references are not confirmed physical kit stock.
 - Phase 4.1 remains IN PROGRESS. Next gate: add a data-driven automated assertion covering all 515 IDs (exactly once in All stock and one mapped cabinet), review taxonomy proposals across all 135 category rows, then only close Phase 4.1 after that gate passes.
+
+
+## 2026-11-29 — Phase 4.1 Chemistry cabinet desk review
+
+- Reconciled all 30 Chemistry subject/category keys and 177 read-model rows (53 apparatus + 124 historical reagent references) against the taxonomy and category-membership review.
+- Added `data/catalogues/chemistry_stockroom_cabinet_desk_review_2026_11_29.csv` and `docs/PHASE_4_1_CHEMISTRY_STOCKROOM_CABINET_DESK_REVIEW_2026_11_29.md`.
+- Existing desk recommendations match all 30 current proposed cabinets (0 mismatches). This is internal navigation consistency only; all 30 remain pending qualified Chemistry subject-expert approval. Evidence limitations remain visible; reagent references are not physical stock.
+- Complete 515-item UI reachability was already implemented and passed in [run #86](https://github.com/snchat78-svg/LabVerse/actions/runs/45371257779), commit `1383b9ec605f70bea5eab48440e530fe66759bf0`; do not repeat that work.
+- This data/documentation-only unit has no new CI run. Phase 4.1 remains IN PROGRESS; Phase 2 remains BLOCKED; real 3D and scientific runtime remain NOT STARTED.
+- Next: perform the same membership/evidence desk review for Physics category rows, then Biology; retain expert approval as a separate gate.
