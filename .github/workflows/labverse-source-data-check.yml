@@ -45,7 +45,17 @@ on:
       - "data/catalogues/rbse_xi_chemistry_unit7_pra19_official_source_readback_2026_11_28.csv"
       - "scripts/validate-chemistry-unit7-pra19-source-audit.mjs"
       - "data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv"
+      - "data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv"
+      - "data/catalogues/rbse_xii_chemistry_traceability.csv"
+      - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
+      - "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv"
+      - "scripts/validate-chemistry-xii-redox-source-scope.mjs"
       - "scripts/validate-chemistry-unit7-pra19-material-crosswalk.mjs"
+      - "data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv"
+      - "data/catalogues/rbse_xii_chemistry_traceability.csv"
+      - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
+      - "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv"
+      - "scripts/validate-chemistry-xii-redox-source-scope.mjs"
       - "data/catalogues/rbse_chemistry_method_body_evidence_2026_11_12.csv"
       - "data/catalogues/rbse_chemistry_official_unit_endpoint_register_2026_11_12.csv"
       - "data/catalogues/rbse_2027_chemistry_source_recheck_2026_11_12.csv"
@@ -135,3 +145,5 @@ jobs:
         run: node scripts/validate-chemistry-unit7-pra19-source-audit.mjs
       - name: Validate Chemistry Unit 7 PRA-19 material-to-inventory crosswalk
         run: node scripts/validate-chemistry-unit7-pra19-material-crosswalk.mjs
+      - name: Validate Class XII Chemistry redox source scope
+        run: node scripts/validate-chemistry-xii-redox-source-scope.mjs
