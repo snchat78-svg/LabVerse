@@ -82,3 +82,10 @@ The first fixed-bottom dock implementation let the open sheet overlay workbench 
 ## Next exact work
 
 Resume the main active source task: Biology-with-microscope Kit Box, PDF page 9 (printed page 4). Recover an existing uploaded copy internally or retrieve the official NCERT attachment through an accessible route; compare byte count/SHA-256 before inspecting the page. The two historical user-upload hashes remain distinct, the catalogue row remains OCR-only and no repeat upload should be requested.
+
+
+## 2026-11-29 addendum — current Biology Kit Box retrieval retry
+
+The official NCERT specification index remains accessible and still lists separate Biology-with-microscope and Biology-without-microscope specification documents for Grades 11–12. The official with-microscope PDF link was followed again on 2026-11-29 but returned HTTP 400 without usable bytes. Current Library search did not surface the specification PDF. The registered 141-page Biology kit *manual* (publication code 13163) is a different source and is not substituted for the specification.
+
+Both historical 199-page specification-upload hashes remain distinct. Kit Box page 9 / printed page 4 remains OCR-only and not visually checked. No repeat upload was requested and no specification value was promoted. See `docs/PHASE_1_1_BIOLOGY_KIT_BOX_SOURCE_RECOVERY_2026_11_22.md` for the exact retrieval boundary.
