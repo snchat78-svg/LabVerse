@@ -25,6 +25,7 @@ async function main() {
     await page.getByRole("heading", {name:"Physics Lab"}).waitFor();
     assert.ok(await page.locator(".stockroom-shelf").count() > 1, "Physics stockroom must expose cabinet navigation");
     assert.match(await page.locator(".stockroom-heading").innerText(), /Browse the cabinets/);
+    assert.match(await page.locator(".cabinet-review-note").innerText(), /pending subject-expert review/i);
     await page.getByRole("button", {name:/Measurement & Metrology/}).click();
     assert.ok(await page.locator(".item").count() >= 3, "measurement cabinet should show its catalogue contents");
     assert.ok(await page.getByRole("button", {name:/Alignment & Levelling/}).count() === 1, "alignment tools must have a dedicated cabinet");
