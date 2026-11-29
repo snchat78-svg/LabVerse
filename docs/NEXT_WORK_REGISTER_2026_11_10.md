@@ -1131,3 +1131,12 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - Browser smoke now verifies Physics Measurement & Metrology, Alignment & Levelling and all 105 Physics rows; Chemistry Glassware & Volumetric Ware (13 rows) and All stock (177 apparatus + reagent-reference rows); Biology Data & Recording (Graph Paper), Samples & Containers (Petri Dish) and All stock (233 catalogue + reagent-reference rows).
 - This verifies these selected cabinet routes and current All stock totals in the UI, not every cabinet row individually or expert approval of all taxonomy proposals. Chemistry reagent references and Biology manual reagent references are not confirmed physical kit stock.
 - Phase 4.1 remains IN PROGRESS. Next gate: add a data-driven automated assertion covering all 515 IDs (exactly once in All stock and one mapped cabinet), review taxonomy proposals across all 135 category rows, then only close Phase 4.1 after that gate passes.
+
+
+## 2026-11-29 — Phase 4.1 next-work reconciliation and Chemistry review
+
+- Re-read live `main` and reconciled the register against the current implementation. The 515-item exactly-once All stock + cabinet-route Playwright gate already exists in `app/tests/stockroom-coverage.mjs`, is wired to `app/package.json` and `.github/workflows/labverse-app-check.yml`, and passed in run #86: https://github.com/snchat78-svg/LabVerse/actions/runs/45371257779. It is not the next task and must not be repeated.
+- Completed the Chemistry lane desk review: 30 category keys / 177 rows, 0 taxonomy-vs-recommendation mismatches. Deliverables: `data/catalogues/chemistry_stockroom_cabinet_desk_review_2026_11_29.csv` and `docs/PHASE_4_1_CHEMISTRY_STOCKROOM_CABINET_DESK_REVIEW_2026_11_29.md`.
+- All Chemistry cabinet decisions remain provisional; 30/30 require qualified subject-expert approval. 124 reagent rows are historical references, not confirmed physical stock. No safety, rights, procurement or 3D claims were upgraded.
+- **Next exact task:** perform Physics category membership/evidence desk review against `stockroom_category_taxonomy_2026_11_23.csv`, `stockroom_category_membership_review_2026_11_23.csv`, and `dashboard/data/inventory.json`. Compare each current proposed cabinet with its existing desk recommendation; report mismatches and evidence limits. Do not promote any taxonomy to approved without a qualified Physics reviewer. Biology follows.
+- Phase 4.1 remains IN PROGRESS. Phase 2 remains BLOCKED. Phase 5/6 real 3D/runtime remain NOT STARTED.
