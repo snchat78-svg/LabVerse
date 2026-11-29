@@ -45,7 +45,9 @@ Use the official source link and citation only. Do not copy protected wording, t
 - **Phase 2:** BLOCKED pending source provenance/rights, identity-specific SDS, qualified method and safety approval, exposure/compatibility/waste controls and a safer curriculum-aligned alternative.
 - **Phase 4.1:** IN PROGRESS. Real 3D assets and experiment runtime remain NOT STARTED.
 
-**Next exact task:** map each printed p.116 material requirement against the existing Chemistry catalogue and stockroom. Classify each as source-exact, possible role/variant, or no verified equivalent; preserve one-to-many links and explicit gaps. Do not assign reagent IDs, promote candidate stock, reproduce the procedure, or implement fusion/gas/solvent/waste actions.
+**Completed follow-up (2026-11-29):** the p.116 material-to-inventory crosswalk is recorded in [data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv](../data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv). It preserves 11 source requirements, source-label exact candidate references versus possible variants, one-to-many funnel/test-tube links, and explicit no-ID gaps for the organic sample and kerosene oil. Apparatus candidates are linked into the PRA-19 task catalogue as candidate-only; historical distilled-water/sodium-metal labels remain unassigned. No stock, procurement, safe-use or Phase 2 gate was promoted.
+
+**Next exact task:** inspect the Class XII Chemistry redox alternative pair `RBSE-XII-CHEM-REDOX-01` / `RBSE-XII-CHEM-REDOX-02` (RBSE 2026–27 printed pp.137–140). Preserve the oxalic-acid versus ferrous-ammonium-sulphate alternatives as an OR choice; perform source provenance, rights and safety review before any method or reagent assignment.
 
 ## Sources
 

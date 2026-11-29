@@ -5048,15 +5048,23 @@
           "title": "Detect nitrogen, sulphur and halogens in an organic compound",
           "sourcePages": "123-126",
           "sourceItemIds": [
+            "NCERT-MSCL-SPEC-004",
+            "NCERT-MSCL-SPEC-006",
             "NCERT-MSCL-SPEC-011",
+            "NCERT-MSCL-SPEC-013",
+            "NCERT-MSCL-SPEC-014",
+            "NCERT-MSCL-SPEC-015",
             "NCERT-MSCL-SPEC-020",
             "NCERT-MSCL-SPEC-022",
             "NCERT-MSCL-SPEC-024",
             "NCERT-MSCL-SPEC-025",
+            "NCERT-MSCL-SPEC-026",
+            "NCERT-MSCL-SPEC-034",
             "NCERT-MSCL-SPEC-053"
           ],
-          "evidence": "USER_UPLOADED_MSCL_COPY_OCR; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "evidence": "USER_UPLOADED_MSCL_COPY_OCR; NOT_BYTE_AUTHENTICATED; NCERT_UNIT7_P116_CANDIDATE_LINKS_ONLY; EXACT_LABEL_VS_POSSIBLE_RELATIONSHIP_IN_PRA19_CROSSWALK; NO_CURRENT_STOCK_PROOF",
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "sourceItemLinkStatus": "CANDIDATE_LINKS_ONLY; SEE_PRA19_P116_CROSSWALK_FOR_EXACT_VS_POSSIBLE_AND_SAFETY_CLASS"
         },
         {
           "id": "RBSE-XI-CHEM-PRJ-01",
