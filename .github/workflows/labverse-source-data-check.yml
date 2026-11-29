@@ -45,6 +45,14 @@ on:
       - "data/catalogues/rbse_xi_chemistry_unit7_pra19_official_source_readback_2026_11_28.csv"
       - "scripts/validate-chemistry-unit7-pra19-source-audit.mjs"
       - "data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv"
+      - "data/catalogues/stockroom_category_taxonomy_2026_11_23.csv"
+      - "data/catalogues/stockroom_category_membership_review_2026_11_23.csv"
+      - "data/catalogues/physics_stockroom_cabinet_desk_review_2026_11_29.csv"
+      - "scripts/validate-physics-stockroom-cabinet-desk-review.mjs"
+      - "data/catalogues/stockroom_category_taxonomy_2026_11_23.csv"
+      - "data/catalogues/stockroom_category_membership_review_2026_11_23.csv"
+      - "data/catalogues/physics_stockroom_cabinet_desk_review_2026_11_29.csv"
+      - "scripts/validate-physics-stockroom-cabinet-desk-review.mjs"
       - "data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv"
       - "data/catalogues/rbse_xii_chemistry_traceability.csv"
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
@@ -152,3 +160,5 @@ jobs:
         run: node scripts/validate-chemistry-unit7-pra19-material-crosswalk.mjs
       - name: Validate Class XII Chemistry redox source scope
         run: node scripts/validate-chemistry-xii-redox-source-scope.mjs
+      - name: Validate Physics stockroom cabinet desk review
+        run: node scripts/validate-physics-stockroom-cabinet-desk-review.mjs
