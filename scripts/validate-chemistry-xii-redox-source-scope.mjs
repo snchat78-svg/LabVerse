@@ -33,7 +33,7 @@ const [readback, taskRegister, matrix, practical] = await Promise.all([
 const ids = ["RBSE-XII-CHEM-REDOX-01", "RBSE-XII-CHEM-REDOX-02"];
 assert.equal(readback.length, 2);
 assert.deepEqual(readback.map(x => x.rbse_task_id).sort(), ids);
-assert.ok(readback.every(x => x.selection_rule === "NOT_SPECIFIED_BY_RBSE_SOURCE"));
+assert.ok(readback.every(x => x.rbse_selection_rule === "NOT_SPECIFIED_BY_RBSE_SOURCE"));
 assert.ok(readback.every(x => x.rbse_source_sha256 === "2249c6233817ba625460a97b1fab829d57d5ce6842a19bb12be80794c40e7e34"));
 assert.ok(readback.every(x => x.method_support_boundary.includes("SUPPORTING_SOURCE_ONLY_NOT_RBSE_AUTHORIZATION")));
 assert.ok(readback.every(x => x.rights_boundary.includes("NO_LABVERSE_REUSE_PERMISSION_RECORDED")));
