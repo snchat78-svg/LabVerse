@@ -73,7 +73,7 @@ for (const row of review) {
   }
   countSum += ids.length;
   const aligned = row.desk_review_recommendation === row.taxonomy_proposed_cabinet;
-  assert.equal(row.alignment_status, aligned ? "DESK_REVIEW_RECOMMENDATION_MATCHES_TAXONOMY" : "CONFLICTING_PROPOSALS_REVIEW_REQUIRED");
+  assert.equal(row.alignment_status, aligned ? "DESK_RECOMMENDATION_MATCHES_TAXONOMY" : "CONFLICTING_PROPOSALS_REVIEW_REQUIRED");
 }
 assert.equal(countSum, 105);
 assert.equal(allIds.length, 105);
