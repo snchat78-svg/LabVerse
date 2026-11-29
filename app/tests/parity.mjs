@@ -59,6 +59,11 @@ async function main() {
 
     await react.locator(".subject-card.violet").click();
     await legacy.locator('.subject-card[data-subject="physics"]').click();
+    const reactReviewNote = await react.locator(".cabinet-review-note").innerText();
+    const staticReviewNote = await legacy.locator(".cabinet-review-note").innerText();
+    assert.equal(reactReviewNote, staticReviewNote, "React and static dashboard must disclose the same provisional category-review status");
+    assert.match(reactReviewNote, /pending subject-expert review/i);
+    results.push("Provisional category/cabinet classification disclosure parity");
     await react.locator(".class-select select").selectOption("XI");
     await legacy.locator("#class-select").selectOption("XI");
     assert.equal(await react.locator(".task-list .task").count(), 41);
