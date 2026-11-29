@@ -90,7 +90,7 @@
       return '<article class="inventory-item '+(state.selected===item.id?"selected":"")+'" draggable="true" data-item-id="'+esc(item.id)+'"><button class="item-inspect" type="button" data-inspect="'+esc(item.id)+'" aria-label="Inspect '+esc(item.name)+'" aria-pressed="'+(state.selected===item.id?'true':'false')+'"><span class="item-name">'+esc(item.name)+'</span><span class="item-category">'+esc(pretty(item.category||item.type))+'</span>'+extra+'<span class="item-meta">'+safetyBadge(item)+quantity+'</span></button><button class="add-item" type="button" data-add="'+esc(item.id)+'" aria-label="Add '+esc(item.name)+' to workbench">+</button></article>';
     }).join(""):'<div class="empty-bench"><strong>No matching records</strong><p>Change the search text or category filter.</p></div>';
     const filteredById=new Map(filtered.map(item=>[item.id,item]));
-    $(".inventory-item").forEach(card=>{const item=filteredById.get(card.dataset.itemId);if(item&&reviewCategory(state.subject,item.category)){const badge=document.createElement("span");badge.className="mini-badge warn";badge.textContent="Cabinet review required";card.querySelector(".item-meta")?.append(badge);}});
+    $$(".inventory-item").forEach(card=>{const item=filteredById.get(card.dataset.itemId);if(item&&reviewCategory(state.subject,item.category)){const badge=document.createElement("span");badge.className="mini-badge warn";badge.textContent="Cabinet review required";card.querySelector(".item-meta")?.append(badge);}});
     $(".item-inspect").forEach(b=>b.addEventListener("click",()=>inspectItem(b.dataset.inspect)));
     $(".add-item").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();addToBench(b.dataset.add);}));
     $("#category-select").addEventListener("change",e=>{state.category=e.target.value;renderInventory();});
@@ -116,7 +116,7 @@
     if(item.safety)rows.push(["Safety note",item.safety]);
     $("#selected-details").innerHTML='<span class="detail-label">SELECTED ITEM</span><strong>'+esc(item.name)+'</strong>'+rows.map(([k,v])=>'<div class="detail-row"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>').join("");
     state.selected=id;
-    $(".inventory-item").forEach(card=>card.classList.toggle("selected",card.dataset.itemId===id));
+    $$(".inventory-item").forEach(card=>card.classList.toggle("selected",card.dataset.itemId===id));
     if(restoreFocus){
       const target=restoreFocus==="inspect"?"data-inspect":"data-add";
       document.querySelector("["+target+"=\""+CSS.escape(id)+"\"]")?.focus();
