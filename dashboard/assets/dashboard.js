@@ -91,8 +91,8 @@
     }).join(""):'<div class="empty-bench"><strong>No matching records</strong><p>Change the search text or category filter.</p></div>';
     const filteredById=new Map(filtered.map(item=>[item.id,item]));
     $$(".inventory-item").forEach(card=>{const item=filteredById.get(card.dataset.itemId);if(item&&reviewCategory(state.subject,item.category)){const badge=document.createElement("span");badge.className="mini-badge warn";badge.textContent="Cabinet review required";card.querySelector(".item-meta")?.append(badge);}});
-    $(".item-inspect").forEach(b=>b.addEventListener("click",()=>inspectItem(b.dataset.inspect)));
-    $(".add-item").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();addToBench(b.dataset.add);}));
+    $$(".item-inspect").forEach(b=>b.addEventListener("click",()=>inspectItem(b.dataset.inspect)));
+    $$(".add-item").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();addToBench(b.dataset.add);}));
     $("#category-select").addEventListener("change",e=>{state.category=e.target.value;renderInventory();});
     $$(".inventory-item").forEach(card=>{
       card.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",card.dataset.itemId);e.dataTransfer.effectAllowed="copy";});
