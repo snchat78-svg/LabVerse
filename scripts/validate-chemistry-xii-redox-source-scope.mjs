@@ -51,7 +51,7 @@ for (const id of ids) {
 const row = practical.find(x => x.class === "XII" && x.subject === "Chemistry" && x.practical_kind === "REDOX_TITRATION");
 assert.ok(row, "RBSE XII Chemistry redox practical row is missing");
 assert.equal(row.source_alternatives, "", "RBSE did not print OR between the redox sub-items");
-assert.match(row.source_title, /oxalic acid/i);
+assert.match(row.source_title, /oxalic[- ]acid/i);
 assert.match(row.source_title, /ferrous ammonium sulphate/i);
 assert.match(row.notes, /NOT_SPECIFIED_BY_RBSE_SOURCE/);
 const options = taskRegister.filter(x => ["RBSE-XII-CHEM-OPT-01","RBSE-XII-CHEM-OPT-02","RBSE-XII-CHEM-OPT-03","RBSE-XII-CHEM-OPT-04"].includes(x.rbse_task_id));
