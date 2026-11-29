@@ -7,12 +7,24 @@ Status: DESIGN_ONLY / CANDIDATE_APPARATUS_CROSSWALK — not verified for learner
 ## 1. Source-task structure
 
 The RBSE Class XII Chemistry practical section (master register pages 137–140) is represented by 14 traceability records:
-- Redox titration alternatives: REDOX-01 and REDOX-02; one source-listed alternative is selected, not both as separate mandatory exam tasks.
+- Redox titrimetric analysis: REDOX-01 and REDOX-02 are two numbered sub-items (i) and (ii) under one 10-mark heading. The RBSE page does not print “OR” between them; the assessment selection/requirement rule is NOT_SPECIFIED_BY_RBSE_SOURCE. Do not encode them as alternatives or assume both are compulsory.
 - Systematic qualitative analysis: QUAL-01.
 - Four-mark OR block: OPT-01 through OPT-04; these are mutually exclusive branches in the source option group.
 - Five-mark content-based practical block: KIN-01 through KIN-03, THERMO-01 through THERMO-03 and ELECTRO-01. These are source-listed alternatives/groups; do not interpret all seven as simultaneous requirements for one assessment attempt.
 
-The CSV preserves these 14 source task IDs and their choice_group values.
+The CSV preserves these 14 source task IDs and their choice_group values. Redox records use `REDOX_10_MARK_BLOCK`; the distinct four-mark option branches retain `FOUR_MARK_OR_BLOCK`.
+
+
+
+## 1A. Redox source structure correction — 2026-11-29
+
+The RBSE page 137–140 visual readback shows two separately numbered sub-items under one 10-mark Redox titrimetric-analysis heading: (i) KMnO4 against standard oxalic acid and (ii) KMnO4 against standard ferrous ammonium sulphate. No “OR” is printed between them. The assessment rule (whether both are required or one may be selected) is NOT_SPECIFIED_BY_RBSE_SOURCE. Earlier labels describing them as “alternatives” or “one selected” have therefore been corrected; do not infer either obligation.
+
+The uploaded RBSE PDF byte size and SHA-256 match the existing repository source-registry record; official-server byte identity remains unverified. The official NCERT-hosted Class XII Chemistry Hindi Unit 6 manual has separate Experiments 6.1 and 6.2 corresponding to these two pairs. It is supporting method reference only, not proof of RBSE-exact methodology or permission to run the experiments. The text was reviewed; page-image screenshot requests returned HTTP 502.
+
+No NCERT procedure, table, image or text has been copied. The official source remains link/citation only; written LabVerse reuse permission is not recorded. Exact current reagent grade/purity/hydration, stock, SDS, exposure/compatibility/waste controls and qualified expert acceptance remain unresolved. No method, calculation engine, concentration, observation, result or learner action has been implemented.
+
+Machine-readable readback: `data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv`. Audit report: `docs/PHASE_1_1_CLASS_XII_CHEMISTRY_REDOX_SOURCE_SCOPE_AUDIT_2026_11_29.md`.
 
 ## 2. Apparatus crosswalk totals
 
@@ -32,7 +44,7 @@ The RBSE task register lists 13 cation and 12 anion candidates for the qualitati
 
 ## 4. Scientific, safety and rights controls
 
-- Titration: balanced stoichiometry, standard solution identity/purity/hydration state, endpoint vs equivalence point, burette calibration and uncertainty are separate validated fields.
+- Redox titration: separate source sub-items are listed, but the assessment selection rule is unspecified. Balanced stoichiometry, standard solution identity/purity/hydration state, endpoint vs equivalence point, burette calibration and uncertainty are separate validated fields.
 - Kinetics: reaction identity, concentrations, temperature, timing endpoint and calibrated observation method are required; no kinetic law inferred from the title alone.
 - Thermochemistry: calorimeter constant, heat capacity, sample mass, temperature change and heat-loss correction must be declared.
 - Electrochemistry: electrode/source identity, cell polarity, concentration/activity, temperature and voltage calibration are required.
@@ -42,7 +54,7 @@ The RBSE task register lists 13 cation and 12 anion candidates for the qualitati
 
 ## 5. Source and verification status
 
-- All 14 task/choice IDs were checked against the RBSE master register.
+- All 14 task IDs were checked against the RBSE master register. Redox structure was rechecked against the RBSE page image on 2026-11-29; the previous “one selected” claim was removed.
 - All 38 candidate MSCL catalogue item IDs were checked against the OCR catalogue before crosswalk creation.
 - The CSV contains 14 rows and 18 columns, including choice_group, source-evidence status, candidate status, assets, model/test IDs, safety/rights/review fields and unresolved gaps.
 - Repository/document checks are not scientific or software tests. No Chemistry model, solver, reaction engine, 3D asset or executable test has been implemented or run.
@@ -53,7 +65,7 @@ Detailed crosswalk: docs/PHASE_1_1_RBSE_XII_CHEMISTRY_TRACEABILITY.md.
 
 ## 6. Next work unit
 
-After read-back verification, inspect the task-family IDs and count against the master RBSE register, then continue to Class XII Biology. Keep reagent and analytical-source requirements explicit, especially where RBSE names chemicals but the available kit catalogue only lists apparatus. Phase 1.1 and Phase 1 remain IN PROGRESS; Phase 2 remains BLOCKED.
+Complete the remaining Class XII redox primary-procedure provenance, NCERT edition/rights, identity-specific SDS, exposure/compatibility/waste and qualified Chemistry/lab-safety gates before any scientific implementation. Then continue to the next open Class XII Biology source/traceability task. Phase 1.1 and Phase 1 remain IN PROGRESS; Phase 2 remains BLOCKED.
 
 
 ## Task-level reagent evidence matrix — 2026-11-09
