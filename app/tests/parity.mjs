@@ -63,6 +63,12 @@ async function main() {
     const staticReviewNote = await legacy.locator(".cabinet-review-note").innerText();
     assert.equal(reactReviewNote, staticReviewNote, "React and static dashboard must disclose the same provisional category-review status");
     assert.match(reactReviewNote, /pending subject-expert review/i);
+    assert.equal(await react.locator(".review-required-badge").count(), 2);
+    assert.equal(await legacy.locator("#category-review-summary li").count(), 2);
+    assert.match(await react.locator(".inventory-filters select").nth(1).locator('option[value="ALIGNMENT"]').innerText(), /Review required/);
+    assert.match(await legacy.locator('#category-select option[value="ALIGNMENT"]').innerText(), /Review required/);
+    assert.match(await legacy.locator("#category-review-summary").innerText(), /Mechanics, Oscillations & Waves/);
+    results.push("Physics category conflict disclosure parity (ALIGNMENT and LIQUID_TRANSFER)");
     results.push("Provisional category/cabinet classification disclosure parity");
     await react.locator(".class-select select").selectOption("XI");
     await legacy.locator("#class-select").selectOption("XI");
@@ -117,6 +123,8 @@ async function main() {
     await legacy.locator("#back-home").click();
     await react.locator(".subject-card.amber").click();
     await legacy.locator('.subject-card[data-subject="chemistry"]').click();
+    assert.equal(await react.locator(".review-required-badge").count(), 0);
+    assert.equal(await legacy.locator("#category-review-summary li").count(), 0);
     await react.locator(".inventory-filters select").nth(0).selectOption("reagent");
     await react.locator(".content-grid .search").first().fill("Acetic acid");
     await legacy.locator("#inventory-type").selectOption("reagent");
@@ -135,6 +143,12 @@ async function main() {
     await legacy.locator("#back-home").click();
     await react.locator(".subject-card.teal").click();
     await legacy.locator('.subject-card[data-subject="biology"]').click();
+    assert.equal(await react.locator(".review-required-badge").count(), 2);
+    assert.equal(await legacy.locator("#category-review-summary li").count(), 2);
+    assert.match(await react.locator(".inventory-filters select").nth(1).locator('option[value="DATA_RECORDING"]').innerText(), /Review required/);
+    assert.match(await legacy.locator('#category-select option[value="DATA_RECORDING"]').innerText(), /Review required/);
+    assert.match(await legacy.locator("#category-review-summary").innerText(), /Visual Aids/);
+    results.push("Biology category conflict disclosure parity (DATA_RECORDING and SAMPLE_CONTAINER)");
     await react.locator(".inventory-filters select").nth(0).selectOption("reagent");
     await react.locator(".content-grid .search").first().fill("Mercury");
     await legacy.locator("#inventory-type").selectOption("reagent");
