@@ -7,19 +7,31 @@ RBSE source range: user-supplied Class XII 2026–2027 PDF, pages 137–140.
 
 ## 1. Task and choice coverage
 
-- Redox titration alternatives: 2/2 (one alternative selected in the assessment, not two mandatory experiments).
+- Redox titrimetric analysis: two separately numbered sub-items (i) and (ii) under one 10-mark heading. The RBSE page does not print “OR” between them; the assessment selection/requirement rule is NOT_SPECIFIED_BY_RBSE_SOURCE. Do not mark them as alternatives or assume both are compulsory.
 - Qualitative analysis: 1/1 group; source lists 13 cation and 12 anion candidates.
 - Four-mark OR block: 4/4 alternatives recorded as mutually exclusive branches.
 - Content-based five-mark experiment block: 7/7 source-listed alternatives/tasks recorded; do not assume all seven are required in a single sitting.
 - Total traceability records: 14.
 - Source task IDs and candidate item IDs were checked against the RBSE master register and uploaded MSCL OCR catalogue before creation.
 
+
+
+## 1A. Redox source structure correction — 2026-11-29
+
+The RBSE page 137–140 visual readback shows two separately numbered sub-items under one 10-mark Redox titrimetric-analysis heading: (i) KMnO4 against standard oxalic acid and (ii) KMnO4 against standard ferrous ammonium sulphate. No “OR” is printed between them. The assessment rule (whether both are required or one may be selected) is NOT_SPECIFIED_BY_RBSE_SOURCE. Earlier labels describing them as “alternatives” or “one selected” have therefore been corrected; do not infer either obligation.
+
+The uploaded RBSE PDF byte size and SHA-256 match the existing repository source-registry record; official-server byte identity remains unverified. The official NCERT-hosted Class XII Chemistry Hindi Unit 6 manual has separate Experiments 6.1 and 6.2 corresponding to these two pairs. It is supporting method reference only, not proof of RBSE-exact methodology or permission to run the experiments. The text was reviewed; page-image screenshot requests returned HTTP 502.
+
+No NCERT procedure, table, image or text has been copied. The official source remains link/citation only; written LabVerse reuse permission is not recorded. Exact current reagent grade/purity/hydration, stock, SDS, exposure/compatibility/waste controls and qualified expert acceptance remain unresolved. No method, calculation engine, concentration, observation, result or learner action has been implemented.
+
+Machine-readable readback: `data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv`. Audit report: `docs/PHASE_1_1_CLASS_XII_CHEMISTRY_REDOX_SOURCE_SCOPE_AUDIT_2026_11_29.md`.
+
 ## 2. RBSE task-to-apparatus candidate crosswalk
 
 | RBSE task / choice | Candidate MSCL apparatus IDs | Proposed original assets | Proposed model/rule | Evidence gap |
 |---|---|---|---|---|
-| RBSE-XII-CHEM-REDOX-01 — Determine KMnO4 concentration/molarity against standard oxalic acid | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-007, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-016, NCERT-MSCL-SPEC-017, NCERT-MSCL-SPEC-028, NCERT-MSCL-SPEC-040, NCERT-MSCL-SPEC-042, NCERT-MSCL-SPEC-045, NCERT-MSCL-SPEC-054 | LV-ASSET-CHEM-BURETTE-001, LV-ASSET-CHEM-BURETTE-STAND-001, LV-ASSET-CHEM-CONICAL-FLASK-001, LV-ASSET-CHEM-VOLUMETRIC-FLASK-001, LV-ASSET-CHEM-BALANCE-001, LV-ASSET-CHEM-PIPETTE-001 | CHEM-REDOX-TITRATION-PERMANGANATE-OXALATE | Oxalic acid and KMnO4 concentrations/purity/hydration state, endpoint calibration and complete reagent supply are not in apparatus register. |
-| RBSE-XII-CHEM-REDOX-02 — Determine KMnO4 concentration/molarity against standard ferrous ammonium sulphate | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-007, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-016, NCERT-MSCL-SPEC-017, NCERT-MSCL-SPEC-028, NCERT-MSCL-SPEC-040, NCERT-MSCL-SPEC-042, NCERT-MSCL-SPEC-045, NCERT-MSCL-SPEC-054 | LV-ASSET-CHEM-BURETTE-001, LV-ASSET-CHEM-BURETTE-STAND-001, LV-ASSET-CHEM-CONICAL-FLASK-001, LV-ASSET-CHEM-VOLUMETRIC-FLASK-001, LV-ASSET-CHEM-BALANCE-001, LV-ASSET-CHEM-PIPETTE-001 | CHEM-REDOX-TITRATION-PERMANGANATE-FAS | FAS/KMnO4 identity, hydrate/purity, solution concentration, acid medium and endpoint method are not verified kit items. |
+| RBSE-XII-CHEM-REDOX-01 — listed redox sub-item (i): KMnO4 against standard oxalic acid | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-007, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-016, NCERT-MSCL-SPEC-017, NCERT-MSCL-SPEC-028, NCERT-MSCL-SPEC-040, NCERT-MSCL-SPEC-042, NCERT-MSCL-SPEC-045, NCERT-MSCL-SPEC-054 | LV-ASSET-CHEM-BURETTE-001, LV-ASSET-CHEM-BURETTE-STAND-001, LV-ASSET-CHEM-CONICAL-FLASK-001, LV-ASSET-CHEM-VOLUMETRIC-FLASK-001, LV-ASSET-CHEM-BALANCE-001, LV-ASSET-CHEM-PIPETTE-001 | CHEM-REDOX-TITRATION-PERMANGANATE-OXALATE | Oxalic acid and KMnO4 concentrations/purity/hydration state, endpoint calibration and complete reagent supply are not in apparatus register. |
+| RBSE-XII-CHEM-REDOX-02 — listed redox sub-item (ii): KMnO4 against standard ferrous ammonium sulphate | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-007, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-016, NCERT-MSCL-SPEC-017, NCERT-MSCL-SPEC-028, NCERT-MSCL-SPEC-040, NCERT-MSCL-SPEC-042, NCERT-MSCL-SPEC-045, NCERT-MSCL-SPEC-054 | LV-ASSET-CHEM-BURETTE-001, LV-ASSET-CHEM-BURETTE-STAND-001, LV-ASSET-CHEM-CONICAL-FLASK-001, LV-ASSET-CHEM-VOLUMETRIC-FLASK-001, LV-ASSET-CHEM-BALANCE-001, LV-ASSET-CHEM-PIPETTE-001 | CHEM-REDOX-TITRATION-PERMANGANATE-FAS | FAS/KMnO4 identity, hydrate/purity, solution concentration, acid medium and endpoint method are not verified kit items. |
 | RBSE-XII-CHEM-QUAL-01 — Systematic qualitative analysis of one cation and one anion from the source-listed soluble salts | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-010, NCERT-MSCL-SPEC-011, NCERT-MSCL-SPEC-012, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-020, NCERT-MSCL-SPEC-021, NCERT-MSCL-SPEC-023, NCERT-MSCL-SPEC-027, NCERT-MSCL-SPEC-029, NCERT-MSCL-SPEC-032, NCERT-MSCL-SPEC-033, NCERT-MSCL-SPEC-035, NCERT-MSCL-SPEC-048, NCERT-MSCL-SPEC-051, NCERT-MSCL-SPEC-052, NCERT-MSCL-SPEC-053 | LV-ASSET-CHEM-MICRO-TEST-TUBE-001, LV-ASSET-CHEM-DROPPER-001, LV-ASSET-CHEM-GLASS-ROD-001, LV-ASSET-CHEM-PLATINUM-WIRE-001, LV-ASSET-CHEM-MICRO-SPATULA-001, LV-ASSET-CHEM-WELL-PLATE-001, LV-ASSET-CHEM-FILTER-PAPER-001, LV-ASSET-CHEM-FORCEPS-001, LV-ASSET-CHEM-GAS-TEST-APPARATUS-001 | CHEM-QUALITATIVE-CATION-ANION-DECISION-GRAPH | The RBSE task lists 13 cations and 12 anions; complete group reagents, concentrations, confirmatory methods and sample composition are not supplied by MSCL apparatus catalogue. Gas generator is not permission for arbitrary gas tests. |
 | RBSE-XII-CHEM-OPT-01 — Functional-group tests: unsaturation, alcoholic, phenolic, aldehydic, ketonic, carboxyl and primary amino groups | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-009, NCERT-MSCL-SPEC-010, NCERT-MSCL-SPEC-011, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-020, NCERT-MSCL-SPEC-021, NCERT-MSCL-SPEC-032, NCERT-MSCL-SPEC-035, NCERT-MSCL-SPEC-048 | LV-ASSET-CHEM-MICRO-TEST-TUBE-001, LV-ASSET-CHEM-DROPPER-001, LV-ASSET-CHEM-PLATINUM-WIRE-001, LV-ASSET-CHEM-SPATULA-001, LV-ASSET-CHEM-WELL-PLATE-001, LV-ASSET-CHEM-FORCEPS-001 | CHEM-ORGANIC-FUNCTIONAL-GROUP-QUALITATIVE-TESTS | Organic samples, reagents, concentrations, test sequence and observation references are not provided by the apparatus list. |
 | RBSE-XII-CHEM-OPT-02 — Inorganic preparations: ferrous ammonium sulphate, potash alum and potassium trioxalatoferrate | NCERT-MSCL-SPEC-003, NCERT-MSCL-SPEC-006, NCERT-MSCL-SPEC-007, NCERT-MSCL-SPEC-012, NCERT-MSCL-SPEC-015, NCERT-MSCL-SPEC-022, NCERT-MSCL-SPEC-025, NCERT-MSCL-SPEC-026, NCERT-MSCL-SPEC-031, NCERT-MSCL-SPEC-034, NCERT-MSCL-SPEC-035, NCERT-MSCL-SPEC-040, NCERT-MSCL-SPEC-042, NCERT-MSCL-SPEC-045, NCERT-MSCL-SPEC-053 | LV-ASSET-CHEM-BEAKER-001, LV-ASSET-CHEM-PORCELAIN-DISH-001, LV-ASSET-CHEM-FLASK-001, LV-ASSET-CHEM-STIRRER-001, LV-ASSET-CHEM-HEATING-STATION-001, LV-ASSET-CHEM-THERMOMETER-001, LV-ASSET-CHEM-SUPPORT-001, LV-ASSET-CHEM-BALANCE-001, LV-ASSET-CHEM-TONGS-001 | CHEM-INORGANIC-CRYSTALLISATION-PREPARATION | Chemical reagents, concentrations, heating setup, yield method and safe apparatus substitution are not established. Spirit lamp, mercury thermometer and asbestos wire gauze are not learner-usable assets. |
@@ -177,7 +189,7 @@ RBSE source range: user-supplied Class XII 2026–2027 PDF, pages 137–140.
 
 ## 4. Preserved option structure and evidence boundaries
 
-- Redox titration: KMnO4 against oxalic acid OR KMnO4 against ferrous ammonium sulphate.
+- Redox block: two numbered sub-items, oxalic-acid pair (i) and ferrous-ammonium-sulphate pair (ii); RBSE does not state an OR/selection rule between them. Keep both task IDs separate and selection semantics unresolved.
 - Four-mark option block: functional-group tests OR inorganic preparations OR organic preparations OR biomolecule tests.
 - Five-mark content-based block contains seven source-listed alternatives/groups: three kinetics, three thermochemistry and one electrochemistry. They are not interpreted as seven simultaneous required activities.
 - Qualitative analysis includes 13 source-listed cations and 12 source-listed anions; the full reagent/confirmatory matrix is NOT supplied by the MSCL apparatus register.
@@ -200,7 +212,7 @@ RBSE source range: user-supplied Class XII 2026–2027 PDF, pages 137–140.
 
 - All 14 task/choice IDs exist in RBSE master.
 - All 38 distinct candidate MSCL item IDs exist in the OCR catalogue.
-- OR/choice boundaries are preserved.
+- The separate four-mark OR block is preserved; the two redox sub-items are not encoded as an OR pair.
 - Reagent identities and hazardous operations are not promoted to kit-verified instructions.
 - All model rules and tests remain proposed/planned, not implemented/run.
 - Software/scientific engine tests: NOT RUN; Chemistry expert, safety and licensing review: NOT DONE.
