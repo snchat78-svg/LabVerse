@@ -688,6 +688,7 @@ export default function App() {
                   <div><span>SUBJECT STOCKROOM</span><strong>Browse the cabinets</strong></div>
                   <small>{stockroomShelves.length} cabinets · {activeData.inventory.length + activeData.reagents.length} records</small>
                 </div>
+                <div className="cabinet-review-note" role="note"><strong>Provisional classification</strong><span>Category/cabinet labels are navigation metadata pending subject-expert review. Original source categories, record IDs and evidence states remain unchanged.</span></div>
                 <div className="stockroom-shelves" aria-label={`${activeData.name} stockroom cabinets`}>
                   <button
                     type="button"
