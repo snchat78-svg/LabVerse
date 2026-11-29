@@ -50,6 +50,10 @@ on:
       - "data/catalogues/physics_stockroom_cabinet_desk_review_2026_11_29.csv"
       - "scripts/validate-physics-stockroom-cabinet-desk-review.mjs"
       - "data/catalogues/biology_stockroom_cabinet_desk_review_2026_11_29.csv"
+      - "dashboard/data/stockroom-review-status.json"
+      - "scripts/validate-stockroom-review-status.mjs"
+      - "dashboard/data/stockroom-review-status.json"
+      - "scripts/validate-stockroom-review-status.mjs"
       - "scripts/validate-biology-stockroom-cabinet-desk-review.mjs"
       - "data/catalogues/biology_stockroom_cabinet_desk_review_2026_11_29.csv"
       - "scripts/validate-biology-stockroom-cabinet-desk-review.mjs"
@@ -166,5 +170,7 @@ jobs:
         run: node scripts/validate-chemistry-xii-redox-source-scope.mjs
       - name: Validate Physics stockroom cabinet desk review
         run: node scripts/validate-physics-stockroom-cabinet-desk-review.mjs
+      - name: Validate shared stockroom review-status data contract
+        run: node scripts/validate-stockroom-review-status.mjs
       - name: Validate Biology stockroom cabinet desk review
         run: node scripts/validate-biology-stockroom-cabinet-desk-review.mjs
