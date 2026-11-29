@@ -45,3 +45,8 @@ The focused subject desk-review lanes now cover **90/135** category keys: Chemis
 ## Verification
 
 A dedicated Node validator checks the 60 category rows against taxonomy and the live Physics inventory read-model, unique/missing item IDs, names, raw categories, item counts, the two unresolved proposal conflicts, and the no-approval boundary. It is wired into push and pull-request scientific source-data CI.
+
+
+## CI verification
+
+Scientific source-data integrity [run 46247611129](https://github.com/snchat78-svg/LabVerse/actions/runs/46247611129) **PASS** on workflow commit `9884b5c2995c3e2ba25fd4375faa55e76f2ecbb5`. The combined run completed both the Physics and Biology stockroom desk-review validators and all existing source-data checks.
