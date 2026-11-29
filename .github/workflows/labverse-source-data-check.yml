@@ -108,6 +108,11 @@ on:
       - "scripts/validate-chemistry-unit7-pra18-crosswalk.mjs"
       - "data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv"
       - "scripts/validate-chemistry-unit7-pra19-material-crosswalk.mjs"
+      - "data/catalogues/rbse_xii_chemistry_redox_method_source_readback_2026_11_29.csv"
+      - "data/catalogues/rbse_xii_chemistry_traceability.csv"
+      - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
+      - "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv"
+      - "scripts/validate-chemistry-xii-redox-source-scope.mjs"
       - "data/catalogues/rbse_xi_chemistry_practical_traceability.csv"
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
   workflow_dispatch:
