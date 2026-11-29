@@ -208,6 +208,7 @@
 .stockroom-heading span{font-size:8px;letter-spacing:.14em;font-weight:850;color:#65819a}
 .stockroom-heading strong{font-size:13px;color:#203b55}
 .stockroom-heading>small{font-size:8px;color:#8494a5;text-align:right}
+.stockroom-shelf .shelf-description{display:flex;flex-direction:column;gap:4px;min-width:0}.review-required-badge{display:inline-flex;align-self:flex-start;padding:3px 6px;border:1px solid #f0dfbd;border-radius:12px;background:#fff7e9;color:#94621d;font-size:7px;font-style:normal;font-weight:800;letter-spacing:.15px}.stockroom-shelf[aria-label*="review required"]{border-color:#ead9ba}
 .stockroom-shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .stockroom-shelf{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;min-height:58px;padding:9px;border:1px solid #dce5ec;border-radius:9px;background:linear-gradient(180deg,#fff 0%,#f7fafc 100%);text-align:left;cursor:pointer;box-shadow:inset 0 -3px 0 #e8eef3}
 .stockroom-shelf:hover,.stockroom-shelf.active{border-color:#83a9bd;background:#eef6f8;box-shadow:inset 0 -3px 0 #a9c6d2,0 0 0 2px #d8e9ef}
