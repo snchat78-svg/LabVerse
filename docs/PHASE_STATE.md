@@ -1,6 +1,6 @@
 ## 2026-11-30 — Verified Phase 1.1 Biology task crosswalk checkpoint
 
-- **Implementation/data commit:** [d198870 — RBSE Biology practical-register to canonical task crosswalk](`https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef`).
+- **Implementation/data commit:** [d198870 — RBSE Biology practical-register to canonical task crosswalk](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef).
 - Added `data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv`: 51 RBSE Biology practical-register rows linked to all 50 existing canonical Biology task IDs, represented by 52 relationship records because Class XI `RBSE-XI-BIO-SP-06` correctly retains three source-row references to one existing canonical task and Class XII `RBSE-XII-BIO-PRJ-01` is a separate project-source entry rather than an experiment/spotting register row.
 - Added dashboard back-references to all 50 existing Biology task records in `dashboard/data/inventory.json`; existing candidate `sourceItemIds`, task IDs, Chemistry alternative groups and non-Biology data were not rewritten.
 - Candidate item links remain candidate-only: 382 task-scoped candidate references resolve to Biology inventory records; `exact_catalogue_item_ids` is blank for every new crosswalk record. Class XII retains 3 Botany and 3 Zoology spotting choices and the source wording “one from each”. Project topic remains teacher-assigned with no topic-specific item IDs.
