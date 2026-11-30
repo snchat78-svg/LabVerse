@@ -1,5 +1,39 @@
 ## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
 
+**Last completed implementation:** Class XI Biology spotting SP-07–SP-09 candidate adjudication. [Candidate ledger commit 52e1031](https://github.com/snchat78-svg/LabVerse/commit/52e1031439375a4a04ff640273bdbd26f21ee866); [dashboard summaries f66c358](https://github.com/snchat78-svg/LabVerse/commit/f66c35881cfc6ed347bcccd002c58f3fa4811c72); [validator 1eead94](https://github.com/snchat78-svg/LabVerse/commit/1eead9445e0e6e6e3e790d3ac9e1ca4216528237); [report 9fcd9cd](https://github.com/snchat78-svg/LabVerse/commit/9fcd9cdccac446993ffa6d30c462a53fb9eb61e9). All four relevant GitHub Actions checks passed.
+
+### Next exact work unit — Class XI Biology Botany Major BM-01 through BM-04
+
+| Canonical task | Existing candidate IDs |
+|---|---:|
+| RBSE-XI-BIO-BM-01 — flowering plant families | 4 |
+| RBSE-XI-BIO-BM-02 — dicot/monocot root and stem T.S. | 8 |
+| RBSE-XI-BIO-BM-03 — plasmolysis / epidermal peels | 8 |
+| RBSE-XI-BIO-BM-04 — respiration in flower buds and germinating seeds | 5 |
+
+Use the existing task gap register, Biology practical crosswalk, 177-row Biology-with-microscope item catalogue and per-item index/detail audit. Preserve candidate IDs, source pages, hashes and evidence status. Separate direct labels, possible role/variant matches and explicit no-verified-equivalent gaps. Do not infer missing plant identity, sample, reagent, method, concentration, measurement, hazard clearance, permissions, stock or results. Keep every item unapproved/unpromoted.
+
+### Previous unit closed — do not repeat
+
+SP-01–SP-09: 82 candidate decisions across 70 unique catalogue IDs; 49 direct labels, 25 possible variants, 8 no-verified-equivalent candidate decisions; 17 requirement gaps. Full report: docs/PHASE_1_1_CLASS_XI_BIOLOGY_SPOTTING_CANDIDATE_ADJUDICATION_SP07_SP09_2026_11_30.md.
+
+### Phase gates
+
+- Phase 1.1: IN PROGRESS; Class XI Biology spotting label-level adjudication SP-01–SP-09 done; next BM-01–BM-04.
+- Phase 2: BLOCKED pending method provenance, official source identity, rights, hazard/SDS and qualified subject/lab-safety evidence.
+- Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: NOT STARTED.
+
+### Verification for last implementation
+
+- [Scientific source-data integrity — run 46370835268](https://github.com/snchat78-svg/LabVerse/actions/runs/46370835268): PASS, including the extended SP-01–SP-09 validator.
+- [Dashboard checks — run 46370830419](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830419): PASS.
+- [Desktop/mobile browser smoke — run 46370830508](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830508): PASS.
+- [React app checks — run 46370830465](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830465): PASS; typecheck, production build, browser smoke, static-dashboard parity and complete item-level stockroom coverage all passed.
+
+---
+## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+
 **Last completed implementation:** [067fd69 — Class XI Biology spotting candidate-to-catalogue adjudication](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38). The new validator passed, and all four GitHub Actions checks passed.
 
 ### Next exact work unit — Class XI Biology spotting SP-07 through SP-09
