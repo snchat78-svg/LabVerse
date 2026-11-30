@@ -13,7 +13,7 @@
 - [React app checks — run 46368070644](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644): **PASS**; typecheck, production build, React browser smoke, static-to-React parity and complete item-level stockroom coverage passed.
 - **Evidence/rights boundary:** index label/page confirmation does not visually confirm all card/slide content. The index audit and source registry preserve distinct historical upload hashes; official NCERT byte equality remains unverified. Reuse rights, physical stock and qualified Biology approval remain open. No methods, safety approvals, 3D assets or runtime features were added.
 - **Phase status:** Phase 1.1 IN PROGRESS; SP-01–SP-06 candidate adjudication done at label level only. Phase 2 BLOCKED. Phase 4.1 IN PROGRESS with four expert decisions outstanding. Real 3D assets and scientific runtime NOT STARTED.
-- **Next exact task:** adjudicate existing Class XI Biology spotting candidates SP-07 (10 IDs), SP-08 (2 IDs) and SP-09 (1 ID) against the same catalogue and audit. Do not repeat SP-01–SP-06.
+- **Next exact task:** adjudicate existing Class XI Biology spotting candidates `RBSE-XI-BIO-SP-07` (10 IDs), `RBSE-XI-BIO-SP-08` (2 IDs) and `RBSE-XI-BIO-SP-09` (1 ID) against the same catalogue and audit. Do not repeat SP-01–SP-06.
 
 ---
 ## 2026-11-30 — RBSE Biology practical-register to canonical task crosswalk
