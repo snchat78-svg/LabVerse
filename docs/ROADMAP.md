@@ -1,6 +1,6 @@
 ## 2026-11-30 — Current execution checkpoint (Phase 1.1)
 
-**Completed work unit:** RBSE Biology 2026–27 practical-register → canonical task-catalogue crosswalk. [Implementation commit d198870]( https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef ).
+**Completed work unit:** RBSE Biology 2026–27 practical-register → canonical task-catalogue crosswalk. [Implementation commit d198870](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef).
 
 - 51 Biology practical source rows now resolve to the existing 50 canonical Biology task records through 52 explicit relationship records (51 practical-row links plus the separately sourced Class XII Investigatory Project).
 - Class XI spotting rows for modifications / inflorescences / root-and-leaf forms remain a 3-to-1 relationship under existing `RBSE-XI-BIO-SP-06`; no duplicate task ID was created.
