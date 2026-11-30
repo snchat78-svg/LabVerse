@@ -8409,7 +8409,18 @@
             "NCERT-BIO-WM-SPEC-072"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 1,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study locally available flowering plants from Fabaceae/Leguminosae, Solanaceae and Liliaceae families",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BM-02",
@@ -8429,7 +8440,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; INDEX_ONLY; individual slide page not inspected; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 2,
+              "pdfPages": "132–133",
+              "sourceTitle": "Prepare slide and study T.S. anatomy of dicot and monocot roots and stems",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BM-03",
@@ -8449,7 +8471,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 3,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study plasmolysis in epidermal peels (e.g. Rhoeo leaves)",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BM-04",
@@ -8466,7 +8499,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 4,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study respiration rate in flower buds and germinating seeds",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-ZM-01",
@@ -8484,7 +8528,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 5,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study effect of salivary amylase on starch",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-ZM-02",
@@ -8501,7 +8556,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 6,
+              "pdfPages": "132–133",
+              "sourceTitle": "Test urine for urea and bile salts",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BN-01",
@@ -8519,7 +8585,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 7,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study stomatal distribution on upper and lower leaf surfaces",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BN-02",
@@ -8539,7 +8616,18 @@
             "NCERT-BIO-WM-SPEC-062"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 8,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study osmosis using potato osmometer",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BN-03",
@@ -8557,7 +8645,18 @@
             "NCERT-BIO-WM-SPEC-061"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 9,
+              "pdfPages": "132–133",
+              "sourceTitle": "Separate plant pigments by paper chromatography",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BN-04",
@@ -8575,7 +8674,18 @@
             "NCERT-BIO-WM-SPEC-072"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 10,
+              "pdfPages": "132–133",
+              "sourceTitle": "Compare transpiration rates from upper and lower leaf surfaces",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-BN-05",
@@ -8592,7 +8702,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 11,
+              "pdfPages": "132–133",
+              "sourceTitle": "Study imbibition in seeds/raisins",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-ZN-01",
@@ -8609,7 +8730,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 12,
+              "pdfPages": "132–133",
+              "sourceTitle": "Test suitable plant/animal materials for sugar, starch, protein and fat",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-ZN-02",
@@ -8625,7 +8757,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 13,
+              "pdfPages": "132–133",
+              "sourceTitle": "Test urine for sugar and albumin",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-01",
@@ -8641,7 +8784,18 @@
             "NCERT-BIO-WM-SPEC-060"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT + VISUAL_CHECK; VISUAL_CHECK; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 35,
+              "pdfPages": "133–134",
+              "sourceTitle": "Compound microscope parts",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-02",
@@ -8669,7 +8823,18 @@
             "NCERT-BIO-WM-SPEC-145"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_ONLY; individual specification page not OCR-verified; INDEX_ONLY; individual page not inspected; INDEX_ONLY; individual slide page not inspected; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 36,
+              "pdfPages": "133–134",
+              "sourceTitle": "Specimen identification: bacteria, Oscillatoria, Spirogyra, Rhizopus, mushroom, yeast, liverwort, moss, fern, pine, monocot, dicot and lichen",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-03",
@@ -8698,7 +8863,18 @@
             "NCERT-BIO-WM-SPEC-102"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_CONFIRMED; item 84 visual sample inspected; INDEX_ONLY; individual specification page not OCR-verified; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 37,
+              "pdfPages": "133–134",
+              "sourceTitle": "Specimen identification: Amoeba, Hydra, liver fluke, Ascaris, leech, earthworm, prawn, silkworm, honeybee, snail, starfish, shark, Rohu, frog, lizard, pigeon and rabbit",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-04",
@@ -8721,7 +8897,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; INDEX_ONLY; individual slide page not inspected; INDEX_ONLY; individual specification page not OCR-verified; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 38,
+              "pdfPages": "133–134",
+              "sourceTitle": "Plant/animal cells and tissues via temporary/permanent slides (examples listed in source)",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-05",
@@ -8739,7 +8926,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_ONLY; individual slide page not inspected; OCR_TEXT; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 39,
+              "pdfPages": "133–134",
+              "sourceTitle": "Mitosis in onion root tip and grasshopper cells using permanent slides",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-06",
@@ -8766,7 +8964,32 @@
             "NCERT-BIO-WM-SPEC-038"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_ONLY; individual specification page not OCR-verified; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 40,
+              "pdfPages": "133–134",
+              "sourceTitle": "Root, stem and leaf modifications",
+              "relationshipType": "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"
+            },
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 41,
+              "pdfPages": "133–134",
+              "sourceTitle": "Identify types of inflorescence",
+              "relationshipType": "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"
+            },
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 42,
+              "pdfPages": "133–134",
+              "sourceTitle": "Identify root, stem and leaf types and features",
+              "relationshipType": "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"
+            }
+          ],
+          "practicalRegisterMappingStatus": "ONE_CANONICAL_TASK_TO_MULTIPLE_SOURCE_REGISTER_ROWS"
         },
         {
           "id": "RBSE-XI-BIO-SP-07",
@@ -8788,7 +9011,18 @@
             "NCERT-BIO-WM-SPEC-065"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 43,
+              "pdfPages": "133–134",
+              "sourceTitle": "Observe setups: anaerobic respiration, phototropism, apical bud removal, transpiration suction",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-08",
@@ -8802,7 +9036,18 @@
             "NCERT-BIO-WM-SPEC-126"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; INDEX_ONLY; individual specification page not OCR-verified; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 44,
+              "pdfPages": "133–134",
+              "sourceTitle": "Human skeleton and joint types",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XI-BIO-SP-09",
@@ -8815,7 +9060,18 @@
             "NCERT-BIO-WM-SPEC-099"
           ],
           "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_ONLY; individual specification page not OCR-verified; NOT_BYTE_AUTHENTICATED",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 45,
+              "pdfPages": "133–134",
+              "sourceTitle": "Frog morphology using models/preserved specimens",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-01",
@@ -8837,7 +9093,18 @@
             "NCERT-BIO-WM-SPEC-073"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 14,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study reproductive parts of any one common flower",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-02",
@@ -8859,7 +9126,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 15,
+              "pdfPages": "144–147",
+              "sourceTitle": "Prepare temporary stained onion root-tip slide to study mitosis stages",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-03",
@@ -8881,7 +9159,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 16,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study plant population density by quadrat method",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-04",
@@ -8903,7 +9192,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 17,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study plant population frequency by quadrat method",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-05",
@@ -8921,7 +9221,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual slide page not inspected | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 18,
+              "pdfPages": "144–147",
+              "sourceTitle": "Identify and study stages of female gametophyte development in a flower",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BM-06",
@@ -8943,7 +9254,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 19,
+              "pdfPages": "144–147",
+              "sourceTitle": "Stain nucleic acid using acetocarmine",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-01",
@@ -8965,7 +9287,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 20,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study texture of different soil samples",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-02",
@@ -8986,7 +9319,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 21,
+              "pdfPages": "144–147",
+              "sourceTitle": "Determine water-holding capacity of different soil samples",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-03",
@@ -9007,7 +9351,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 22,
+              "pdfPages": "144–147",
+              "sourceTitle": "Determine pH of different water/soil samples",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-04",
@@ -9029,7 +9384,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 23,
+              "pdfPages": "144–147",
+              "sourceTitle": "Analyse living organisms in water samples",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-05",
@@ -9047,7 +9413,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 24,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study turbidity of water samples",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZM-06",
@@ -9063,7 +9440,18 @@
             "NCERT-BIO-WM-SPEC-078"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 25,
+              "pdfPages": "144–147",
+              "sourceTitle": "Determine suspended particulate matter in air at different city sites",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BN-01",
@@ -9085,7 +9473,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 26,
+              "pdfPages": "144–147",
+              "sourceTitle": "Determine percentage of pollen grain germination",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BN-02",
@@ -9107,7 +9506,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 27,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study pollen-tube development on flower stigma",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BN-03",
@@ -9132,7 +9542,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual slide page not inspected | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 28,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study meiosis stages using permanent slide",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BN-04",
@@ -9149,7 +9570,18 @@
             "NCERT-BIO-WM-SPEC-040"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 29,
+              "pdfPages": "144–147",
+              "sourceTitle": "Verify Mendel's law of independent assortment",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-BN-05",
@@ -9166,7 +9598,18 @@
             "NCERT-BIO-WM-SPEC-133"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 30,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study homologous and analogous organs in plants",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZN-01",
@@ -9183,7 +9626,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 31,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study mammalian embryonic development at blastula stage",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZN-02",
@@ -9200,7 +9654,18 @@
             "NCERT-BIO-WM-SPEC-040"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 32,
+              "pdfPages": "144–147",
+              "sourceTitle": "Verify Mendel's law of segregation",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZN-03",
@@ -9226,7 +9691,18 @@
             "NCERT-BIO-WM-SPEC-133"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 33,
+              "pdfPages": "144–147",
+              "sourceTitle": "Study homologous and analogous organs in animals",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-ZN-04",
@@ -9244,7 +9720,18 @@
             "NCERT-BIO-WM-SPEC-040"
           ],
           "evidence": "OCR_TEXT | OCR_TEXT + VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 34,
+              "pdfPages": "144–147",
+              "sourceTitle": "Prepare and analyse pedigree charts",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-B01",
@@ -9266,7 +9753,18 @@
             "NCERT-BIO-WM-SPEC-072"
           ],
           "evidence": "OCR_TEXT",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 46,
+              "pdfPages": "145–147",
+              "sourceTitle": "Botany spot: controlled pollination operations (emasculation, bagging, tagging)",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-B02",
@@ -9283,7 +9781,18 @@
             "NCERT-BIO-WM-SPEC-129"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 47,
+              "pdfPages": "145–147",
+              "sourceTitle": "Botany spot: xeric plant (Euphorbia, cactus or other xeric plant)",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-B03",
@@ -9301,7 +9810,18 @@
             "NCERT-BIO-WM-SPEC-137"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified | INDEX_CONFIRMED; item 134 visual sample inspected | INDEX_ONLY; individual page not inspected",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 48,
+              "pdfPages": "145–147",
+              "sourceTitle": "Botany spot: hydric plant (Hydrilla, Vallisneria or other hydric plant)",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-Z01",
@@ -9319,7 +9839,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 49,
+              "pdfPages": "145–147",
+              "sourceTitle": "Zoology spot: permanent slide of T.S. testis/ovary",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-Z02",
@@ -9337,7 +9868,18 @@
             "NCERT-BIO-WM-SPEC-176"
           ],
           "evidence": "INDEX_ONLY; individual specification page not OCR-verified | INDEX_CONFIRMED; item 141 visual sample inspected | INDEX_ONLY; individual slide page not inspected | VISUAL_CHECK",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 50,
+              "pdfPages": "145–147",
+              "sourceTitle": "Zoology spot: permanent slide/diagram of Entamoeba, Plasmodium vivax, Ascaris or Trichophyton",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-SP-Z03",
@@ -9363,7 +9905,18 @@
             "NCERT-BIO-WM-SPEC-130"
           ],
           "evidence": "OCR_TEXT | INDEX_ONLY; individual specification page not OCR-verified",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [
+            {
+              "sourcePath": "data/curriculum/rbse_2026_27_practical_register_xi_xii.csv",
+              "biologyRowOrdinal": 51,
+              "pdfPages": "145–147",
+              "sourceTitle": "Zoology spot: xeric or hydric animal",
+              "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
+            }
+          ],
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
         },
         {
           "id": "RBSE-XII-BIO-PRJ-01",
@@ -9375,7 +9928,10 @@
           "sourceItemIds": [],
           "evidence": "NO_TOPIC_SPECIFIC_ITEM_MATCH; RBSE_PROJECT_TOPIC_OPEN",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
-          "mappingGap": "RBSE requires a teacher-assigned investigatory project but specifies no fixed title or apparatus list. No topic-specific item IDs can be assigned until the teacher-approved topic and method are known."
+          "mappingGap": "RBSE requires a teacher-assigned investigatory project but specifies no fixed title or apparatus list. No topic-specific item IDs can be assigned until the teacher-approved topic and method are known.",
+          "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
+          "practicalRegisterRowRefs": [],
+          "practicalRegisterMappingStatus": "RBSE_PROJECT_LISTED_SEPARATELY_NOT_A_PRACTICAL_REGISTER_ROW"
         }
       ],
       "manualMetadata": {

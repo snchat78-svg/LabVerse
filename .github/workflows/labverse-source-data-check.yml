@@ -91,6 +91,8 @@ on:
       - "data/catalogues/rbse_xi_chemistry_practical_traceability.csv"
       - "data/catalogues/rbse_xi_chemistry_practical_traceability.csv"
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
+      - "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"
+      - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -135,6 +137,8 @@ on:
       - "scripts/validate-chemistry-xii-redox-source-scope.mjs"
       - "data/catalogues/rbse_xi_chemistry_practical_traceability.csv"
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
+      - "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"
+      - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
   workflow_dispatch:
 
 permissions:
@@ -180,3 +184,5 @@ jobs:
         run: node scripts/validate-asset-provenance-license-manifest.mjs
       - name: Validate Biology stockroom cabinet desk review
         run: node scripts/validate-biology-stockroom-cabinet-desk-review.mjs
+      - name: Validate Biology practical-register to task-catalogue crosswalk
+        run: node scripts/validate-rbse-biology-practical-register-crosswalk.mjs
