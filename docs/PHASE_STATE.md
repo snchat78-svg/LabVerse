@@ -12,7 +12,7 @@
 - [Dashboard browser smoke — run 46368070715](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070715): **PASS**; desktop and mobile smoke tests passed.
 - [React app checks — run 46368070644](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644): **PASS**; typecheck, production build, React browser smoke, static-to-React parity and complete item-level stockroom coverage passed.
 - **Phase status:** Phase 1.1 remains **IN PROGRESS**; SP-01–SP-06 candidate adjudication is complete at label level only. Detail-content validation, byte authentication, rights and expert review remain open. Phase 2 remains **BLOCKED**. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific experiment runtime remain **NOT STARTED**.
-- **Next exact task:** continue with Class XI Biology spotting tasks `RBSE-XI-BIO-SP-07`, `SP-08` and `SP-09`. Their current candidate sets contain 10, 2 and 1 IDs respectively. Reconcile these against the same catalogue/audit, then add only new candidate decisions and gaps. Do not repeat SP-01–SP-06.
+- **Next exact task:** continue with Class XI Biology spotting tasks `RBSE-XI-BIO-SP-07`, `RBSE-XI-BIO-SP-08` and `RBSE-XI-BIO-SP-09`. Their current candidate sets contain 10, 2 and 1 IDs respectively. Reconcile these against the same catalogue/audit, then add only new candidate decisions and gaps. Do not repeat SP-01–SP-06.
 
 ---
 
