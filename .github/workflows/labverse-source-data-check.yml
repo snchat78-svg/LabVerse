@@ -93,6 +93,8 @@ on:
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
       - "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"
       - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
+      - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
+      - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -139,6 +141,8 @@ on:
       - "data/catalogues/rbse_chemistry_task_reagent_evidence_matrix.csv"
       - "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"
       - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
+      - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
+      - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
   workflow_dispatch:
 
 permissions:
@@ -186,3 +190,5 @@ jobs:
         run: node scripts/validate-biology-stockroom-cabinet-desk-review.mjs
       - name: Validate Biology practical-register to task-catalogue crosswalk
         run: node scripts/validate-rbse-biology-practical-register-crosswalk.mjs
+      - name: Validate Class XI Biology spotting catalogue candidate adjudication
+        run: node scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs

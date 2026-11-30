@@ -8795,7 +8795,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 1,
+            "possibleRoleOrVariantCandidates": 3,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 1
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-02",
@@ -8834,7 +8842,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 15,
+            "possibleRoleOrVariantCandidates": 1,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 2
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-03",
@@ -8874,7 +8890,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 14,
+            "possibleRoleOrVariantCandidates": 3,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 1
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-04",
@@ -8908,7 +8932,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 5,
+            "possibleRoleOrVariantCandidates": 6,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 2
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-05",
@@ -8937,7 +8969,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 4,
+            "possibleRoleOrVariantCandidates": 2,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 1
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-06",
@@ -8989,7 +9029,15 @@
               "relationshipType": "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"
             }
           ],
-          "practicalRegisterMappingStatus": "ONE_CANONICAL_TASK_TO_MULTIPLE_SOURCE_REGISTER_ROWS"
+          "practicalRegisterMappingStatus": "ONE_CANONICAL_TASK_TO_MULTIPLE_SOURCE_REGISTER_ROWS",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 8,
+            "possibleRoleOrVariantCandidates": 1,
+            "noVerifiedCatalogueEquivalentCandidates": 6,
+            "requirementGapRecords": 2
+          }
         },
         {
           "id": "RBSE-XI-BIO-SP-07",
