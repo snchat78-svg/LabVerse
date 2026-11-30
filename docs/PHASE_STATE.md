@@ -1,3 +1,21 @@
+## 2026-11-30 — Verified Phase 1.1 Biology task crosswalk checkpoint
+
+- **Implementation/data commit:** [d198870 — RBSE Biology practical-register to canonical task crosswalk](`https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef`).
+- Added `data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv`: 51 RBSE Biology practical-register rows linked to all 50 existing canonical Biology task IDs, represented by 52 relationship records because Class XI `RBSE-XI-BIO-SP-06` correctly retains three source-row references to one existing canonical task and Class XII `RBSE-XII-BIO-PRJ-01` is a separate project-source entry rather than an experiment/spotting register row.
+- Added dashboard back-references to all 50 existing Biology task records in `dashboard/data/inventory.json`; existing candidate `sourceItemIds`, task IDs, Chemistry alternative groups and non-Biology data were not rewritten.
+- Candidate item links remain candidate-only: 382 task-scoped candidate references resolve to Biology inventory records; `exact_catalogue_item_ids` is blank for every new crosswalk record. Class XII retains 3 Botany and 3 Zoology spotting choices and the source wording “one from each”. Project topic remains teacher-assigned with no topic-specific item IDs.
+- User-uploaded RBSE XI PDF pages 132–134 and RBSE XII PDF pages 144–147 were page-image reviewed for the section/task relationships. Registered SHA-256/byte-count fields are carried through, but official RBSE endpoint byte identity remains **NOT VERIFIED**; page review is not a rights determination.
+- Added `scripts/validate-rbse-biology-practical-register-crosswalk.mjs` and wired it into push/PR source-data CI. All 5 changed files were fetched back from GitHub after the commit and their content/blob SHA read back.
+- [Scientific source-data integrity — run 46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698): **PASS** (including the new Biology practical-register validator).
+- [Dashboard checks — run 46365489773](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489773): **PASS**.
+- [Dashboard browser smoke — run 46365489708](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489708): **PASS**.
+- [React app checks — run 46365489823](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489823): **PASS**.
+- **Phase status:** Phase 1.1 remains **IN PROGRESS**; task-row crosswalk is complete, but item-level adjudication, source-byte authentication, rights and qualified Biology/safety review remain open. Phase 2 remains **BLOCKED**. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific experiment runtime remain **NOT STARTED**.
+- **Separate blocked source lane:** `NCERT-BIO-WM-SPEC-002` (Biology Kit Box, PDF page 9 / printed page 4) is still OCR-only and byte-unauthenticated. The two known upload hashes remain separate; no drawing, dimensional spec or 3D asset is approved.
+- **Next exact task:** adjudicate existing candidate IDs for Class XI Biology spotting tasks `RBSE-XI-BIO-SP-01` through `RBSE-XI-BIO-SP-06` against `data/catalogues/ncert_biology_with_microscope_spec_items.csv` and `data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv`. Separate direct source-label candidates, possible role/variant matches and no verified equivalent gaps; keep every candidate unpromoted pending byte/page/rights/qualified-review gates.
+
+---
+
 ## 2026-11-30 — Phase 1.1 Biology Kit Box source-recovery recheck (BLOCKED)
 
 - Started from the live `main` branch after re-reading the current roadmap, phase state, next-work register, work log and canonical `PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`. The exact pointer remains the Biology-with-microscope specification recovery and visual audit of `NCERT-BIO-WM-SPEC-002` (Kit Box), PDF page 9 / printed page 4. No unrelated task or previously completed audit was repeated.
