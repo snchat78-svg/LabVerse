@@ -1,5 +1,46 @@
 ## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
 
+**Last completed implementation:** [067fd69 — Class XI Biology spotting candidate-to-catalogue adjudication](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38). The new validator passed, and all four GitHub Actions checks passed.
+
+### Next exact work unit — Class XI Biology spotting SP-07 through SP-09
+
+Continue only with these existing canonical tasks and candidate sets:
+
+| Task | Existing candidate IDs |
+|---|---:|
+| `RBSE-XI-BIO-SP-07` — experimental setups | 10 |
+| `RBSE-XI-BIO-SP-08` — human skeleton and joints | 2 |
+| `RBSE-XI-BIO-SP-09` — frog external morphology | 1 |
+
+Use the same source records:
+- `data/catalogues/biology_task_level_gap_register.csv`
+- `data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv`
+- `data/catalogues/ncert_biology_with_microscope_spec_items.csv` (177 entries)
+- `data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv` (index/detail evidence per item)
+
+Classify only **direct source-label candidate**, **possible role/variant**, and **no verified catalogue equivalent**. Add requirement-level gap records for missing apparatus/diagram/specimen identity or format. Keep each index/detail page field, source hash and evidence status linked. Do not promote a candidate to exact/approved or physical stock. Preserve existing IDs.
+
+### Previous unit is closed at label-level only
+
+SP-01–SP-06: 69 candidate relationships / 59 unique IDs; 47 direct labels, 16 possible variants, 6 task-mismatched candidate IDs, 9 requirement gaps. Full report: `docs/PHASE_1_1_CLASS_XI_BIOLOGY_SPOTTING_CANDIDATE_ADJUDICATION_2026_11_30.md`. Do not repeat this unit.
+
+### Phase gates
+
+- Phase 1.1: **IN PROGRESS**; task-row Biology crosswalk completed; SP-01–SP-06 candidate adjudication completed at label level; SP-07–SP-09 next.
+- Phase 2: **BLOCKED** pending method provenance, official source identity, rights, hazard/SDS and qualified subject/lab-safety evidence.
+- Phase 4.1: **IN PROGRESS**; retain all four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: **NOT STARTED**.
+
+### CI evidence for last implementation
+
+- [Scientific source-data integrity — run 46368070738](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070738): **PASS**; new Class XI Biology candidate-adjudication validator completed successfully.
+- [Dashboard checks — run 46368070724](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070724): **PASS**.
+- [Dashboard browser smoke — run 46368070715](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070715): **PASS**; desktop and mobile smoke tests passed.
+- [React app checks — run 46368070644](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644): **PASS**; typecheck, production build, React browser smoke, static-to-React parity and complete item-level stockroom coverage passed.
+
+---
+## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+
 **Last completed implementation:** [d198870 — RBSE Biology practical-register to task-catalogue crosswalk](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef). Four GitHub Actions checks passed; the new validator ran successfully in scientific source-data integrity run [46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698).
 
 ### Next exact work unit — Class XI Biology spotting item-candidate adjudication
