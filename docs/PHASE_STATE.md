@@ -1,3 +1,21 @@
+## 2026-11-30 — Verified Phase 1.1 Class XI Biology spotting adjudication checkpoint
+
+- **Implementation commit:** [067fd69 — Class XI Biology spotting catalogue-candidate adjudication](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38).
+- Reconciled the existing candidate IDs for `RBSE-XI-BIO-SP-01` through `SP-06` against the 177-row Biology-with-microscope catalogue and its 177-row index/detail evidence audit.
+- Added 69 task-to-catalogue candidate decisions across 59 unique catalogue item IDs: **47 direct source-label candidates**, **16 possible role/variant candidates**, and **6 non-matching candidate IDs** for the SP-06 task. Added 9 separate requirement-gap records.
+- Direct-label decisions remain label-level only. Cards, embedded specimens, permanent slides and instruments retain their format distinctions. Variant examples include Dissecting Microscope vs compound/student microscope, Silkmoth vs silkworm, Apple Snail vs snail, and Dogfish vs shark.
+- SP-06's three RBSE practical source rows remain intact under its existing canonical task ID. All six dashboard task records now point to the new candidate-decision crosswalk and contain decision-count metadata. Existing `sourceItemIds` were preserved.
+- Every item remains `NOT_PROMOTED`, `NOT_APPROVED`; `exact_catalogue_item_ids` remains blank; current physical stock is not established; NCERT reuse rights, official source-byte authentication and qualified Biology review remain open. The two historical Biology-kit upload hashes remain separate.
+- Added `scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs` and wired the new data/script into push and pull-request source-data CI. Post-commit readback confirmed all five changed files.
+- [Scientific source-data integrity — run 46368070738](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070738): **PASS**; new Class XI Biology candidate-adjudication validator completed successfully.
+- [Dashboard checks — run 46368070724](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070724): **PASS**.
+- [Dashboard browser smoke — run 46368070715](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070715): **PASS**; desktop and mobile smoke tests passed.
+- [React app checks — run 46368070644](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644): **PASS**; typecheck, production build, React browser smoke, static-to-React parity and complete item-level stockroom coverage passed.
+- **Phase status:** Phase 1.1 remains **IN PROGRESS**; SP-01–SP-06 candidate adjudication is complete at label level only. Detail-content validation, byte authentication, rights and expert review remain open. Phase 2 remains **BLOCKED**. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific experiment runtime remain **NOT STARTED**.
+- **Next exact task:** continue with Class XI Biology spotting tasks `RBSE-XI-BIO-SP-07`, `SP-08` and `SP-09`. Their current candidate sets contain 10, 2 and 1 IDs respectively. Reconcile these against the same catalogue/audit, then add only new candidate decisions and gaps. Do not repeat SP-01–SP-06.
+
+---
+
 ## 2026-11-30 — Verified Phase 1.1 Biology task crosswalk checkpoint
 
 - **Implementation/data commit:** [d198870 — RBSE Biology practical-register to canonical task crosswalk](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef).
