@@ -11,7 +11,7 @@
 
 **Current phase gates:** Phase 1.1 remains IN PROGRESS; only the label-level SP-01–SP-06 adjudication sub-unit is complete. Candidate detail validation, source authentication, rights and qualified Biology review remain open. Phase 2 remains BLOCKED. Phase 4.1 remains IN PROGRESS; 3D assets and scientific runtime remain NOT STARTED.
 
-**Next execution unit:** Class XI Biology spotting `SP-07`–`SP-09` (10, 2 and 1 candidate IDs in the current task-gap register). Adjudicate existing candidate sets against the already indexed 177-row catalogue/audit and preserve candidate-only status. Do not revisit SP-01–SP-06.
+**Next execution unit:** Class XI Biology spotting `RBSE-XI-BIO-SP-07` through `RBSE-XI-BIO-SP-09` (10, 2 and 1 candidate IDs in the current task-gap register). Adjudicate existing candidate sets against the already indexed 177-row catalogue/audit and preserve candidate-only status. Do not revisit SP-01–SP-06.
 
 ---
 
