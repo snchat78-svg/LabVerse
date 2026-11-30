@@ -1,3 +1,20 @@
+## 2026-11-30 — Current execution checkpoint (Phase 1.1)
+
+**Completed work unit:** RBSE Biology 2026–27 practical-register → canonical task-catalogue crosswalk. [Implementation commit d198870]( https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef ).
+
+- 51 Biology practical source rows now resolve to the existing 50 canonical Biology task records through 52 explicit relationship records (51 practical-row links plus the separately sourced Class XII Investigatory Project).
+- Class XI spotting rows for modifications / inflorescences / root-and-leaf forms remain a 3-to-1 relationship under existing `RBSE-XI-BIO-SP-06`; no duplicate task ID was created.
+- Class XII preserves the three Botany and three Zoology spotting options and their separate one-from-each choice groups. The Investigatory Project remains its own teacher-assigned task without invented item IDs.
+- All existing Biology candidate item references remain candidates only; exact catalogue-item IDs are not promoted. Chemistry alternatives and other subject data remain unchanged.
+
+**Verification:** post-commit readback of all five changed files succeeded. The scientific source-data workflow (including the new validator), dashboard checks, browser smoke and React app checks all passed: [run 46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698), [run 46365489773](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489773), [run 46365489708](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489708), [run 46365489823](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489823).
+
+**Current phase gates:** Phase 1.1 remains IN PROGRESS. Next is Class XI Biology spotting item-candidate adjudication using the already indexed 177-row Biology-with-microscope catalogue and its index/detail audit fields. Phase 2 remains BLOCKED until method provenance, source identity, reuse rights, hazard evidence and qualified subject/safety review are satisfied. The Biology Kit Box page-9 source remains a separate byte-authentication blocker. Phase 4.1 remains IN PROGRESS; real 3D assets and scientific runtime remain NOT STARTED.
+
+**Next execution unit:** inspect candidates for `RBSE-XI-BIO-SP-01`–`SP-06` against the 177-row catalogue and per-item evidence; distinguish direct label candidates, possible variants and no-equivalent gaps; preserve one-to-many links and do not convert OCR/index-only candidates into approved physical equipment.
+
+---
+
 ## 2026-11-30 — Phase 1.1 Biology Kit Box source-recovery recheck (BLOCKED)
 
 - Started from the live `main` branch after re-reading the current roadmap, phase state, next-work register, work log and canonical `PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`. The exact pointer remains the Biology-with-microscope specification recovery and visual audit of `NCERT-BIO-WM-SPEC-002` (Kit Box), PDF page 9 / printed page 4. No unrelated task or previously completed audit was repeated.
