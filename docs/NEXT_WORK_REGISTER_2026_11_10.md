@@ -1,3 +1,40 @@
+## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+
+**Last completed implementation:** [d198870 — RBSE Biology practical-register to task-catalogue crosswalk](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef). Four GitHub Actions checks passed; the new validator ran successfully in scientific source-data integrity run [46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698).
+
+### Next exact work unit — Class XI Biology spotting item-candidate adjudication
+
+Scope only the existing canonical tasks:
+`RBSE-XI-BIO-SP-01`, `SP-02`, `SP-03`, `SP-04`, `SP-05`, `SP-06`.
+
+Read and reconcile:
+- `data/catalogues/biology_task_level_gap_register.csv` (existing task-level candidate IDs and unresolved gaps).
+- `data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv` (RBSE source row / task relation; preserve SP-06's three source rows).
+- `data/catalogues/ncert_biology_with_microscope_spec_items.csv` (177 indexed catalogue rows; inspect source labels and existing evidence fields).
+- `data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv` (distinguish index-page confirmation from detail-page visual inspection).
+
+Create one bounded source-backed candidate-decision crosswalk with separate classifications for **direct source-label candidate**, **possible role/variant**, and **no verified catalogue equivalent**. Preserve every current candidate ID, one-to-many relationships, and item-specific index/detail page evidence. “Direct label” is not the same as authenticated exact physical specification, current stock or permission to use; do not fill `exact_catalogue_item_ids` or promote a candidate. Add a validator and push/PR CI hook.
+
+### Parallel source gate that stays blocked
+
+`NCERT-BIO-WM-SPEC-002` (Kit Box, PDF page 9 / printed page 4) remains `OCR_TEXT / NOT_BYTE_AUTHENTICATED`. Continue only through an already recorded source route; keep the two historical Biology-with-microscope upload hashes separate. Do not infer or approve Kit Box dimensions, material, quantity, edge safety or 3D geometry from OCR. Do not ask the user to upload the same files again.
+
+### Non-negotiable phase gates
+
+- Phase 1.1: **IN PROGRESS**; RBSE Biology task-row crosswalk complete, candidate-to-catalogue adjudication next, source/rights/expert gates open.
+- Phase 2: **BLOCKED** until method-source provenance, rights, identity-specific hazard/SDS and qualified subject/lab-safety evidence gates pass.
+- Phase 4.1: **IN PROGRESS**; retain all four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: **NOT STARTED**; do not claim implementation.
+
+### Completed work unit and CI evidence
+
+- [Scientific source-data integrity — run 46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698): **PASS** (including the new Biology practical-register validator).
+- [Dashboard checks — run 46365489773](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489773): **PASS**.
+- [Dashboard browser smoke — run 46365489708](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489708): **PASS**.
+- [React app checks — run 46365489823](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489823): **PASS**.
+
+---
+
 ## 2026-11-30 — Phase 1.1 Biology Kit Box source-recovery recheck (BLOCKED)
 
 - Started from the live `main` branch after re-reading the current roadmap, phase state, next-work register, work log and canonical `PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`. The exact pointer remains the Biology-with-microscope specification recovery and visual audit of `NCERT-BIO-WM-SPEC-002` (Kit Box), PDF page 9 / printed page 4. No unrelated task or previously completed audit was repeated.
