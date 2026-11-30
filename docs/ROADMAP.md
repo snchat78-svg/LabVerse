@@ -1,5 +1,22 @@
 ## 2026-11-30 — Current execution checkpoint (Phase 1.1)
 
+**Completed work unit:** Class XI Biology spotting candidate-to-catalogue adjudication for `RBSE-XI-BIO-SP-01` through `SP-06`. [Implementation commit 067fd69](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38).
+
+- 69 candidate relationships were reconciled against the existing 177-row Biology-with-microscope specification catalogue and 177-row index audit.
+- Results: 47 direct source-label candidates, 16 possible role/variant candidates, 6 candidates not relevant as verified equivalents for SP-06, and 9 requirement-level gaps.
+- Six existing dashboard task records now carry candidate decision summary metadata. Existing candidate IDs and SP-06's three RBSE source rows remain unchanged.
+- Every candidate remains unpromoted and unapproved; catalogue label match is not exact physical specification, current school stock, official NCERT byte authentication or reuse permission.
+
+**Verification:** all four GitHub Actions checks passed: [scientific source-data integrity](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070738), [dashboard checks](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070724), [desktop/mobile browser smoke](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070715), and [React app checks](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644).
+
+**Current phase gates:** Phase 1.1 remains IN PROGRESS; only the label-level SP-01–SP-06 adjudication sub-unit is complete. Candidate detail validation, source authentication, rights and qualified Biology review remain open. Phase 2 remains BLOCKED. Phase 4.1 remains IN PROGRESS; 3D assets and scientific runtime remain NOT STARTED.
+
+**Next execution unit:** Class XI Biology spotting `SP-07`–`SP-09` (10, 2 and 1 candidate IDs in the current task-gap register). Adjudicate existing candidate sets against the already indexed 177-row catalogue/audit and preserve candidate-only status. Do not revisit SP-01–SP-06.
+
+---
+
+## 2026-11-30 — Current execution checkpoint (Phase 1.1)
+
 **Completed work unit:** RBSE Biology 2026–27 practical-register → canonical task-catalogue crosswalk. [Implementation commit d198870](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef).
 
 - 51 Biology practical source rows now resolve to the existing 50 canonical Biology task records through 52 explicit relationship records (51 practical-row links plus the separately sourced Class XII Investigatory Project).
