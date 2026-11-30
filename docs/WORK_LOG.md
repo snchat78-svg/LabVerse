@@ -1,3 +1,20 @@
+## 2026-11-30 — Class XI Biology spotting candidate adjudication SP-07–SP-09
+
+- Followed the live main pointer and the exact prior next-work register. SP-01–SP-06 were not repeated. Reviewed only the existing 13 candidate IDs for canonical tasks SP-07 (10), SP-08 (2) and SP-09 (1) against the mapped 177-row catalogue, 177-row index/detail audit and RBSE practical crosswalk rows 43–45.
+- Added 13 candidate decisions and 8 explicit requirement-gap records to the existing ledger. SP-07: 8 possible role/variant, 2 no verified equivalent and 4 setup-level gaps; SP-08: one direct skeleton-label candidate, one possible muscles-card variant and 2 gaps; SP-09: one direct frog taxon-label candidate and 2 format/content gaps.
+- Preserved distinctions: generic apparatus parts are not complete experimental setups; synthetic skeleton is not a joint-model set; frog visual card is not a preserved specimen/model. Spirit lamp and scalpel remain virtual-only / no learner-handled workflow. No method, quantities, concentration, specimen identity, permissions, hazard approval or experimental results were invented.
+- Combined SP-01–SP-09 ledger: 82 candidate decisions, 70 unique catalogue IDs, 49 direct labels, 25 possible variants, 8 no-verified-equivalent decisions and 17 requirement gaps. Existing task sourceItemIds and RBSE source-row references were preserved. Exact IDs remain blank; no promotion/approval/current-stock claims.
+- Updated the three existing dashboard task rows with candidate-adjudication counts and the existing crosswalk path. Extended the validator to all nine spotting tasks, including evidence/page/hash/source-row and no-promotion checks.
+- Commits: [candidate ledger 52e1031](https://github.com/snchat78-svg/LabVerse/commit/52e1031439375a4a04ff640273bdbd26f21ee866); [dashboard summaries f66c358](https://github.com/snchat78-svg/LabVerse/commit/f66c35881cfc6ed347bcccd002c58f3fa4811c72); [validator 1eead94](https://github.com/snchat78-svg/LabVerse/commit/1eead9445e0e6e6e3e790d3ac9e1ca4216528237); [detailed report 9fcd9cd](https://github.com/snchat78-svg/LabVerse/commit/9fcd9cdccac446993ffa6d30c462a53fb9eb61e9).
+- [Scientific source-data integrity — run 46370835268](https://github.com/snchat78-svg/LabVerse/actions/runs/46370835268): PASS, including the extended SP-01–SP-09 validator.
+- [Dashboard checks — run 46370830419](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830419): PASS.
+- [Desktop/mobile browser smoke — run 46370830508](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830508): PASS.
+- [React app checks — run 46370830465](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830465): PASS; typecheck, production build, browser smoke, static-dashboard parity and complete item-level stockroom coverage all passed.
+- Earlier CI runs 46370822886 and 46370830518 were triggered between the ledger and validator commits and therefore ran the previous validator expectations (78 records); the final validator commit updated expectations and run 46370835268 passed. Do not treat those pre-validator runs as final failures of the completed work.
+- Phase status: Phase 1.1 IN PROGRESS; SP-01–SP-09 candidate adjudication complete at label level only. Phase 2 BLOCKED. Phase 4.1 IN PROGRESS with four expert decisions outstanding. Real 3D assets and scientific runtime NOT STARTED.
+- Next exact task: adjudicate existing Class XI Biology Botany Major candidates BM-01 (4), BM-02 (8), BM-03 (8), BM-04 (5) against the same catalogue/audit. Do not repeat SP-01–SP-09.
+
+---
 ## 2026-11-30 — Class XI Biology spotting candidate-to-catalogue adjudication (SP-01–SP-06)
 
 - Followed the live `main` pointer from the completed RBSE Biology practical-task crosswalk. No row-link work from SP-01–SP-06 was repeated; this unit adjudicated only the existing candidate IDs against item labels and their existing per-item index/detail audit.
