@@ -37,25 +37,28 @@ const tasks = new Map(inventory.subjects.biology.tasks.map(task => [task.id, tas
 const gapMap = new Map(gaps.map(row => [row.rbse_task_id, row]));
 const specMap = new Map(spec.map(row => [row.source_row_id, row]));
 const auditMap = new Map(audit.map(row => [row.source_id, row]));
-const taskIds = ["RBSE-XI-BIO-SP-01","RBSE-XI-BIO-SP-02","RBSE-XI-BIO-SP-03","RBSE-XI-BIO-SP-04","RBSE-XI-BIO-SP-05","RBSE-XI-BIO-SP-06"];
+const taskIds = ["RBSE-XI-BIO-SP-01","RBSE-XI-BIO-SP-02","RBSE-XI-BIO-SP-03","RBSE-XI-BIO-SP-04","RBSE-XI-BIO-SP-05","RBSE-XI-BIO-SP-06","RBSE-XI-BIO-SP-07","RBSE-XI-BIO-SP-08","RBSE-XI-BIO-SP-09"];
 const expected = {
   "RBSE-XI-BIO-SP-01": { direct:1, possible:3, no:0, gaps:1 },
   "RBSE-XI-BIO-SP-02": { direct:15, possible:1, no:0, gaps:2 },
   "RBSE-XI-BIO-SP-03": { direct:14, possible:3, no:0, gaps:1 },
   "RBSE-XI-BIO-SP-04": { direct:5, possible:6, no:0, gaps:2 },
   "RBSE-XI-BIO-SP-05": { direct:4, possible:2, no:0, gaps:1 },
-  "RBSE-XI-BIO-SP-06": { direct:8, possible:1, no:6, gaps:2 }
+  "RBSE-XI-BIO-SP-06": { direct:8, possible:1, no:6, gaps:2 },
+  "RBSE-XI-BIO-SP-07": { direct:0, possible:8, no:2, gaps:4 },
+  "RBSE-XI-BIO-SP-08": { direct:1, possible:1, no:0, gaps:2 },
+  "RBSE-XI-BIO-SP-09": { direct:1, possible:0, no:0, gaps:2 }
 };
 assert.equal(spec.length,177,"Biology-with-microscope source catalogue row count changed");
 assert.equal(audit.length,177,"Biology index-audit row count changed");
-assert.equal(decisions.length,78);
+assert.equal(decisions.length,99);
 const candidateRows = decisions.filter(row => row.record_type === "CANDIDATE_DECISION");
 const gapRows = decisions.filter(row => row.record_type === "REQUIREMENT_GAP");
-assert.equal(candidateRows.length,69);
-assert.equal(gapRows.length,9);
+assert.equal(candidateRows.length,82);
+assert.equal(gapRows.length,17);
 assert.equal(new Set(decisions.map(row => row.record_id)).size,decisions.length);
 assert.deepEqual([...new Set(decisions.map(row=>row.rbse_task_id))].sort(),taskIds.slice().sort());
-assert.equal(new Set(candidateRows.map(row=>row.catalogue_candidate_item_id)).size,59);
+assert.equal(new Set(candidateRows.map(row=>row.catalogue_candidate_item_id)).size,70);
 const sourceRowsByTask = id => practicalCross.filter(row=>row.canonical_task_id===id);
 for(const taskId of taskIds){
   const task=tasks.get(taskId), taskGap=gapMap.get(taskId);
@@ -120,8 +123,8 @@ const total={
  possible:candidateRows.filter(row=>row.decision_class==="POSSIBLE_ROLE_OR_VARIANT").length,
  no:candidateRows.filter(row=>row.decision_class==="NO_VERIFIED_CATALOGUE_EQUIVALENT").length
 };
-assert.deepEqual(total,{direct:47,possible:16,no:6});
+assert.deepEqual(total,{direct:49,possible:25,no:8});
 console.log("LabVerse Class XI Biology spotting catalogue-candidate adjudication: PASS");
-console.log("69/69 candidate relationships reconciled against the 177-row catalogue and 177-row index audit; 59 unique source IDs retained.");
-console.log("47 direct-label candidates; 16 possible role/variant candidates; 6 non-matching candidate decisions; 9 explicit requirement gaps.");
+console.log("82/82 candidate relationships reconciled against the 177-row catalogue and 177-row index audit; 70 unique source IDs retained.");
+console.log("49 direct-label candidates; 25 possible role/variant candidates; 8 non-matching candidate decisions; 17 explicit requirement gaps.");
 console.log("SP-06 retains its three RBSE source rows; all candidates remain unpromoted and review-gated.");
