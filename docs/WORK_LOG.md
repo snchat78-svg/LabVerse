@@ -12,7 +12,7 @@
 - [React app checks — run 46370830465](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830465): PASS; typecheck, production build, browser smoke, static-dashboard parity and complete item-level stockroom coverage all passed.
 - Earlier CI runs 46370822886 and 46370830518 were triggered between the ledger and validator commits and therefore ran the previous validator expectations (78 records); the final validator commit updated expectations and run 46370835268 passed. Do not treat those pre-validator runs as final failures of the completed work.
 - Phase status: Phase 1.1 IN PROGRESS; SP-01–SP-09 candidate adjudication complete at label level only. Phase 2 BLOCKED. Phase 4.1 IN PROGRESS with four expert decisions outstanding. Real 3D assets and scientific runtime NOT STARTED.
-- Next exact task: adjudicate existing Class XI Biology Botany Major candidates BM-01 (4), BM-02 (8), BM-03 (8), BM-04 (5) against the same catalogue/audit. Do not repeat SP-01–SP-09.
+- Next exact task: adjudicate existing Class XI Biology Botany Major candidates RBSE-XI-BIO-BM-01 (4), RBSE-XI-BIO-BM-02 (8), RBSE-XI-BIO-BM-03 (8), RBSE-XI-BIO-BM-04 (5) against the same catalogue/audit. Do not repeat SP-01–SP-09.
 
 ---
 ## 2026-11-30 — Class XI Biology spotting candidate-to-catalogue adjudication (SP-01–SP-06)
