@@ -1,3 +1,18 @@
+## 2026-11-30 — Verified Phase 1.1 Class XI Biology spotting SP-07–SP-09 checkpoint
+
+- Implementation: [52e1031 — adjudicate 13 existing candidate IDs and add 8 requirement gaps](https://github.com/snchat78-svg/LabVerse/commit/52e1031439375a4a04ff640273bdbd26f21ee866); [f66c358 — dashboard summaries for the three existing tasks](https://github.com/snchat78-svg/LabVerse/commit/f66c35881cfc6ed347bcccd002c58f3fa4811c72); [1eead94 — validator extended through SP-09](https://github.com/snchat78-svg/LabVerse/commit/1eead9445e0e6e6e3e790d3ac9e1ca4216528237).
+- Audit report: [SP-07–SP-09 adjudication report](https://github.com/snchat78-svg/LabVerse/commit/9fcd9cdccac446993ffa6d30c462a53fb9eb61e9).
+- Added 13 candidate decisions for the existing 10 + 2 + 1 candidate IDs and 8 explicit task-level requirement gaps. SP-07: 0 direct, 8 possible, 2 no verified equivalent, 4 gaps. SP-08: 1 direct skeleton-label candidate, 1 possible muscle-card variant, 2 gaps. SP-09: 1 direct frog taxon-label candidate (visual card only), 2 format/content gaps.
+- Combined SP-01–SP-09 ledger now contains 82 candidate decisions / 70 unique catalogue item IDs / 17 requirement gaps: 49 direct-label candidates, 25 possible role/variant candidates, 8 no-verified-equivalent candidate decisions. All existing task source IDs and RBSE row references are preserved.
+- All candidates remain NOT_PROMOTED / NOT_APPROVED; exact item IDs remain blank; physical stock is NOT_ESTABLISHED. Catalogue label matching is not detail-content verification, model/preserved specimen availability, official NCERT byte authentication or rights clearance.
+- [Scientific source-data integrity — run 46370835268](https://github.com/snchat78-svg/LabVerse/actions/runs/46370835268): PASS, including the extended SP-01–SP-09 validator.
+- [Dashboard checks — run 46370830419](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830419): PASS.
+- [Desktop/mobile browser smoke — run 46370830508](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830508): PASS.
+- [React app checks — run 46370830465](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830465): PASS; typecheck, production build, browser smoke, static-dashboard parity and complete item-level stockroom coverage all passed.
+- Phase status: Phase 1.1 remains IN PROGRESS. Class XI Biology spotting SP-01–SP-09 candidate adjudication is complete at label level only; detailed source authentication, rights and qualified Biology review remain open. Phase 2 remains BLOCKED. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific runtime remain NOT STARTED.
+- Next exact task: continue with existing Class XI Biology practical tasks RBSE-XI-BIO-BM-01 through RBSE-XI-BIO-BM-04 (4, 8, 8 and 5 existing candidate IDs). Reconcile against the mapped source catalogue/audit without inventing or promoting item IDs; do not repeat SP-01–SP-09.
+
+---
 ## 2026-11-30 — Verified Phase 1.1 Class XI Biology spotting adjudication checkpoint
 
 - **Implementation commit:** [067fd69 — Class XI Biology spotting catalogue-candidate adjudication](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38).
