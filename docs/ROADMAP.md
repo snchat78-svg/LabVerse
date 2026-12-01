@@ -1,3 +1,18 @@
+## 2026-12-01 — Phase 1.1 Class XI Biology Zoology Major ZM-01–ZM-02 checkpoint
+
+**Completed work unit:** candidate-to-catalogue adjudication for 11 existing candidate relationships across two canonical tasks. [Candidate ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard summaries 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [detailed report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
+
+- ZM-01: 6 existing candidates; 0 direct, 4 possible generic apparatus roles, 2 no verified equivalent; 4 requirement gaps.
+- ZM-02: 5 existing candidates; 0 direct, 4 possible generic apparatus roles, 1 no verified equivalent; 4 requirement gaps.
+- Combined: 11 candidate relationships, 6 unique catalogue IDs, 8 possible role/variant decisions, 3 no-verified-equivalent decisions and 8 requirement gaps. Existing task IDs, candidate IDs and dashboard sourceItemIds remain unchanged.
+- No human saliva or urine collection is introduced. Any future demonstration requires safe, approved synthetic/traceable data. All candidates remain unapproved/unpromoted and not established as stock.
+- The new source-data validator is in push/PR workflow; CI PASS is not claimed until the Actions result is confirmed.
+
+**Phase gates:** Phase 1.1 remains IN PROGRESS; this label-level ZM unit is complete but method, sample/reagent, source-authentication, rights and expert-review gates remain open. Phase 2 BLOCKED. Phase 4.1 IN PROGRESS with four qualified subject-review conflicts. Real 3D assets and scientific runtime NOT STARTED.
+
+**Next exact execution unit:** Class XI Biology Botany Minor tasks RBSE-XI-BIO-BN-01 through BN-05 (6, 8, 6, 6 and 5 existing candidate IDs). Reconcile those records against the same 177-row catalogue/audit without promoting candidate IDs or repeating SP, BM or ZM work.
+
+---
 ## 2026-12-01 — Phase 1.1 Class XI Biology Botany Major BM-01–BM-04 checkpoint
 
 **Completed work unit:** candidate-to-catalogue adjudication for the 25 existing candidate relationships across four canonical tasks. [Candidate ledger commit b8e2c00](https://github.com/snchat78-svg/LabVerse/commit/b8e2c000775a4a9de6bfb9e9f8a5df7d9c0e94cc); [dashboard summaries d4b054a](https://github.com/snchat78-svg/LabVerse/commit/d4b054af111757a30dafe27b899ea102d246e3c1); [validator 640c81a](https://github.com/snchat78-svg/LabVerse/commit/640c81a018531dbad91c3936b2a744ff9642ef55); [CI wiring 4d722b0](https://github.com/snchat78-svg/LabVerse/commit/4d722b0833b43a15c99906abad5cc82a0ae2b48c); [detailed report 1b67f5d](https://github.com/snchat78-svg/LabVerse/commit/1b67f5d9b7445c1d3e2e4e17a0df2036df1e4b15).
