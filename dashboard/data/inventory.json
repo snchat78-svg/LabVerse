@@ -8571,7 +8571,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_zoology_major_candidate_adjudication_2026_12_01.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 4,
+            "noVerifiedCatalogueEquivalentCandidates": 2,
+            "requirementGapRecords": 4
+          }
         },
         {
           "id": "RBSE-XI-BIO-ZM-02",
@@ -8599,7 +8607,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_zoology_major_candidate_adjudication_2026_12_01.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 4,
+            "noVerifiedCatalogueEquivalentCandidates": 1,
+            "requirementGapRecords": 4
+          }
         },
         {
           "id": "RBSE-XI-BIO-BN-01",
