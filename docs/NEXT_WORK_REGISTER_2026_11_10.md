@@ -1,27 +1,30 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-01 (main)
 
-**Last completed implementation:** Class XI Biology Botany Major BM-01–BM-04 candidate adjudication. [Ledger b8e2c00](https://github.com/snchat78-svg/LabVerse/commit/b8e2c000775a4a9de6bfb9e9f8a5df7d9c0e94cc); [dashboard d4b054a](https://github.com/snchat78-svg/LabVerse/commit/d4b054af111757a30dafe27b899ea102d246e3c1); [validator 640c81a](https://github.com/snchat78-svg/LabVerse/commit/640c81a018531dbad91c3936b2a744ff9642ef55); [CI wiring 4d722b0](https://github.com/snchat78-svg/LabVerse/commit/4d722b0833b43a15c99906abad5cc82a0ae2b48c); [report 1b67f5d](https://github.com/snchat78-svg/LabVerse/commit/1b67f5d9b7445c1d3e2e4e17a0df2036df1e4b15).
+**Last completed implementation:** Class XI Biology Zoology Major ZM-01–ZM-02 candidate adjudication. [Ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
 
-### Next exact work unit — Class XI Biology Zoology Major ZM-01 and ZM-02
+### Next exact work unit — Class XI Biology Botany Minor BN-01 through BN-05
 
 | Canonical task | Existing candidate IDs |
 |---|---:|
-| RBSE-XI-BIO-ZM-01 — effect of salivary amylase on starch | 6 |
-| RBSE-XI-BIO-ZM-02 — urine tests for urea and bile salts | 5 |
+| RBSE-XI-BIO-BN-01 — distribution of stomata on upper/lower leaf surfaces | 6 |
+| RBSE-XI-BIO-BN-02 — osmosis using a potato osmometer | 8 |
+| RBSE-XI-BIO-BN-03 — separate plant pigments by paper chromatography | 6 |
+| RBSE-XI-BIO-BN-04 — compare transpiration rates from upper/lower leaf surfaces | 6 |
+| RBSE-XI-BIO-BN-05 — study imbibition in seeds/raisins | 5 |
 
-Use the existing `biology_task_level_gap_register.csv`, `rbse_biology_practical_register_task_crosswalk_2026_11_30.csv`, the 177-row Biology-with-microscope item catalogue and the 177-row per-item index/detail audit. Preserve all existing candidate IDs, source pages, hashes and evidence states. Distinguish direct source-label candidates, possible role/variant candidates and no-verified-equivalent gaps. Do not infer reagents, concentrations, procedures, quantities, hazards, permissions, results or physical stock.
+Use the existing task-gap register, RBSE Biology practical crosswalk, the 177-row Biology-with-microscope catalogue and its 177-row index/detail audit. Preserve candidate IDs, source rows, hashes and evidence. Separate direct labels, possible role/variant candidates and no-verified-equivalent gaps. Do not infer missing samples, reagents, concentrations, procedures, quantities, hazards, permissions, results or physical stock.
 
 ### Previous unit closed — do not repeat
 
-BM-01–BM-04: 25 candidate decisions across 22 unique item IDs; 8 direct labels, 14 possible role/variant candidates, 3 no-verified-equivalent candidate decisions and 10 requirement gaps. Full report: `docs/PHASE_1_1_CLASS_XI_BIOLOGY_BOTANY_MAJOR_CANDIDATE_ADJUDICATION_2026_12_01.md`.
+ZM-01–ZM-02: 11 task-scoped candidate decisions across 6 unique catalogue IDs; 8 possible role/variant, 3 no-verified-equivalent decisions and 8 requirement gaps. Full report: `docs/PHASE_1_1_CLASS_XI_BIOLOGY_ZOOLOGY_MAJOR_CANDIDATE_ADJUDICATION_2026_12_01.md`.
 
 ### Phase gates and verification
 
-- Phase 1.1: IN PROGRESS; BM-01–BM-04 label-level adjudication complete only. Detail/specimen validation, source authentication, rights and qualified Biology review remain open.
+- Phase 1.1: IN PROGRESS; ZM-01–ZM-02 label-level adjudication complete only. Sample/reagent/method verification, source authentication, rights and qualified Biology review remain open.
 - Phase 2: BLOCKED pending method provenance, official source identity, rights, identity-specific hazard/SDS evidence and qualified subject/lab-safety review.
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
-- Independent post-commit data-contract validation: PASS. The validator is wired to push/PR source-data CI, but no main-branch run status was returned by the connected status interface in this session; do not claim CI PASS until the Actions run is checked.
+- Validator is wired into push/PR scientific source-data CI. Do not claim CI PASS until the main-branch Actions result is confirmed.
 
 ---
 
