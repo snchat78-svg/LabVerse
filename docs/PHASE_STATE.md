@@ -1,3 +1,22 @@
+## 2026-12-01 — Phase 1.1 Class XI Biology Botany Major BM-01–BM-04 checkpoint
+
+**Completed work unit:** candidate-to-catalogue adjudication for the 25 existing candidate relationships across four canonical tasks. [Candidate ledger commit b8e2c00](https://github.com/snchat78-svg/LabVerse/commit/b8e2c000775a4a9de6bfb9e9f8a5df7d9c0e94cc); [dashboard summaries d4b054a](https://github.com/snchat78-svg/LabVerse/commit/d4b054af111757a30dafe27b899ea102d246e3c1); [validator 640c81a](https://github.com/snchat78-svg/LabVerse/commit/640c81a018531dbad91c3936b2a744ff9642ef55); [CI wiring 4d722b0](https://github.com/snchat78-svg/LabVerse/commit/4d722b0833b43a15c99906abad5cc82a0ae2b48c); [detailed report 1b67f5d](https://github.com/snchat78-svg/LabVerse/commit/1b67f5d9b7445c1d3e2e4e17a0df2036df1e4b15).
+
+- BM-01: 0 direct, 4 possible, 0 no-equivalent; 2 gaps. Named flowering-plant specimens and family-diagnostic content are not identified.
+- BM-02: 6 direct label candidates, 2 possible, 0 no-equivalent; 2 gaps. Four T.S. slide labels are index-only; their individual detail pages remain uninspected.
+- BM-03: 2 direct, 5 possible, 1 no-equivalent; 3 gaps. Rhoeo/epidermal sample, osmotic solution identity/concentration and validated method remain open.
+- BM-04: 0 direct, 3 possible, 2 no-equivalent; 3 gaps. No dedicated respiration-rate measurement apparatus or verified sample/method is established.
+- Combined: 25 candidate decisions, 22 unique catalogue item IDs, 8 direct-label, 14 possible role/variant, 3 no-verified-equivalent decisions and 10 explicit requirement gaps. Original task IDs and candidate IDs remain unchanged.
+- All candidates remain NOT_PROMOTED / NOT_APPROVED; exact item IDs blank; physical stock NOT_ESTABLISHED. RBSE upload official-byte identity remains NOT_VERIFIED; NCERT official-byte identity and reuse rights remain open. No method, concentration, hazard permission, results, 3D asset or runtime was inferred.
+
+**Verification:** post-commit readback succeeded for the 35-row ledger, dashboard, validator and workflow. Independent data-contract validation passed all 25 candidate ID/source/evidence joins, per-task counts, 10 gap records and no-promotion assertions. The validator is wired into push/PR scientific source-data CI. The connected GitHub status interface returned no main-branch run record in this session; CI PASS is not claimed and the Actions result remains to be confirmed.
+
+**Phase gates:** Phase 1.1 remains IN PROGRESS; this four-task label-level adjudication unit is complete, but detail/specimen validation, source authentication, rights and qualified Biology review remain open. Phase 2 remains BLOCKED. Phase 4.1 remains IN PROGRESS with four qualified subject-review conflicts. Real 3D assets and scientific runtime remain NOT STARTED.
+
+**Next exact execution unit:** Class XI Biology Zoology Major tasks RBSE-XI-BIO-ZM-01 (6 existing candidate IDs) and RBSE-XI-BIO-ZM-02 (5 existing candidate IDs). Adjudicate only their existing IDs against the same 177-row catalogue and item-level index/detail audit. Preserve evidence status and candidate-only boundaries; do not repeat BM-01–BM-04 or SP-01–SP-09.
+
+---
+
 ## 2026-11-30 — Verified Phase 1.1 Class XI Biology spotting SP-07–SP-09 checkpoint
 
 - Implementation: [52e1031 — adjudicate 13 existing candidate IDs and add 8 requirement gaps](https://github.com/snchat78-svg/LabVerse/commit/52e1031439375a4a04ff640273bdbd26f21ee866); [f66c358 — dashboard summaries for the three existing tasks](https://github.com/snchat78-svg/LabVerse/commit/f66c35881cfc6ed347bcccd002c58f3fa4811c72); [1eead94 — validator extended through SP-09](https://github.com/snchat78-svg/LabVerse/commit/1eead9445e0e6e6e3e790d3ac9e1ca4216528237).
