@@ -95,6 +95,8 @@ on:
       - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
       - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
       - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xi_biology_botany_major_candidate_adjudication_2026_12_01.csv"
+      - "scripts/validate-rbse-xi-biology-botany-major-candidate-adjudication.mjs"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -143,6 +145,8 @@ on:
       - "scripts/validate-rbse-biology-practical-register-crosswalk.mjs"
       - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
       - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xi_biology_botany_major_candidate_adjudication_2026_12_01.csv"
+      - "scripts/validate-rbse-xi-biology-botany-major-candidate-adjudication.mjs"
   workflow_dispatch:
 
 permissions:
@@ -192,3 +196,5 @@ jobs:
         run: node scripts/validate-rbse-biology-practical-register-crosswalk.mjs
       - name: Validate Class XI Biology spotting catalogue candidate adjudication
         run: node scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs
+      - name: Validate Class XI Biology Botany Major candidate adjudication
+        run: node scripts/validate-rbse-xi-biology-botany-major-candidate-adjudication.mjs
