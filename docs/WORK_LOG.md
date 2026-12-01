@@ -1,3 +1,18 @@
+## 2026-12-01 — Class XI Biology Zoology Major candidate adjudication ZM-01–ZM-02
+
+- Followed the live `main` pointer after BM-01–BM-04. Reviewed only the 6 + 5 candidate IDs already recorded for ZM-01 and ZM-02 in the task-gap register. RBSE practical-register rows 5–6/pages 132–133 were read from the existing crosswalk; the 177-row Biology-with-microscope catalogue and its 177-row item-level index/detail audit were joined for all candidates.
+- Added `data/catalogues/rbse_xi_biology_zoology_major_candidate_adjudication_2026_12_01.csv`: 11 task-scoped candidate decisions across 6 unique catalogue IDs plus 8 explicit requirement-gap records.
+- Results: ZM-01 0 direct / 4 possible / 2 no verified equivalent / 4 gaps; ZM-02 0 direct / 4 possible / 1 no verified equivalent / 4 gaps. Combined: 8 possible role/variant decisions, 3 no-verified-equivalent decisions and 8 requirement gaps.
+- The generic beaker, dropper, cavity tile and test tube remain possible roles only, not a verified assay kit. Thermometer and balance were not treated as task matches where the RBSE task does not establish temperature or weighing requirements.
+- Human saliva and urine are not collected or requested as learner uploads. Synthetic/approved traceable data and qualified safety review are required before any future simulation.
+- Added candidate summary metadata to the two existing Biology task rows in `dashboard/data/inventory.json`; original `sourceItemIds`, canonical task IDs and RBSE source-row links were preserved.
+- Every candidate remains NOT_PROMOTED / NOT_APPROVED, exact IDs blank and physical stock NOT_ESTABLISHED. RBSE official-byte identity remains NOT_VERIFIED; NCERT official-byte identity and reuse rights remain open.
+- Commits: [ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
+- Post-commit validation will be read back from GitHub for the ledger, dashboard, validator and workflow. The CI run must be checked separately; no CI PASS is claimed without its result.
+- Phase status: Phase 1.1 IN PROGRESS; ZM-01/ZM-02 label-level adjudication complete only. Phase 2 BLOCKED. Phase 4.1 IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific runtime NOT STARTED.
+- Next exact task: adjudicate existing Class XI Biology Botany Minor tasks `RBSE-XI-BIO-BN-01` (6), `BN-02` (8), `BN-03` (6), `BN-04` (6) and `BN-05` (5) against the same catalogue/audit. Do not repeat SP, BM or ZM tasks.
+
+---
 ## 2026-12-01 — Class XI Biology Botany Major candidate adjudication BM-01–BM-04
 
 - Followed the live `main` pointer after SP-07–SP-09. Reviewed only the 4 + 8 + 8 + 5 candidate IDs already recorded for BM-01 through BM-04 in the task-gap register. RBSE source rows 1–4/pages 132–133 were read from the existing practical crosswalk; the 177-row Biology-with-microscope catalogue and its 177-row index/detail audit were joined item by item.
