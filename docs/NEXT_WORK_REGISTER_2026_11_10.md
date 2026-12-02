@@ -1,6 +1,6 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
-**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/351610a7ed6cef96c2eb0f4dff903994b21d14a4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/181b17fb670818ae3a82ae3e3d4353ca21ebebd6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/accb05e8921d541755625f2cdd28b0ab81293569).
+**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/351610a7ed6cef96c2eb0f4dff903994b21d14a4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/181b17fb670818ae3a82ae3e3d4353ca21ebebd6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/35659dde491b65eac0441df35b6cdb413b08852f).
 
 ### Next exact work unit — Class XI Biology Zoology Minor ZN-01 through ZN-02
 
@@ -19,7 +19,7 @@ BN-01–BN-05: 31 task-to-candidate relationships / 25 unique catalogue IDs; 3 d
 - Phase 2: BLOCKED pending method provenance, official source identity, rights, identity-specific hazard/SDS evidence and qualified subject/lab-safety review.
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
-- Validator is wired into push/PR scientific source-data CI. Do not claim CI PASS until the GitHub Actions run is confirmed.
+- Source-data CI PASS: runs [46808396442](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396442) and [46808445517](https://github.com/snchat78-svg/LabVerse/actions/runs/46808445517) succeeded; Botany Major, Zoology Major and Botany Minor validators passed. [Dashboard checks 46808396316](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396316), [React app checks 46807875358](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875358) and [dashboard browser smoke 46807875495](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875495) also succeeded. The first failed runs exposed and led to repair of the pre-existing Botany Major technical-details field mapping/data gap: [validator fix](https://github.com/snchat78-svg/LabVerse/commit/fbfb4693cc2f4f1cba382ff38882ad4e10241719), [25-row ledger repair](https://github.com/snchat78-svg/LabVerse/commit/dbeb809270068712b16af2437f7734790ef0e976).
 - Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/0363c22c4584f129715333e7f5e4a5e6195df5ae); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/9bf06f381f01110a46e833d8f7216a7aeb197a0d).
 
 ---
