@@ -1,6 +1,6 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
-**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/d46ffff510a7d7b9fa1269bcf134d05cdc8625f4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/0827a9e357f38501ed2b3fbbbb2cc90efb2f9af6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/accb05e8921d541755625f2cdd28b0ab81293569).
+**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/351610a7ed6cef96c2eb0f4dff903994b21d14a4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/181b17fb670818ae3a82ae3e3d4353ca21ebebd6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/accb05e8921d541755625f2cdd28b0ab81293569).
 
 ### Next exact work unit — Class XI Biology Zoology Minor ZN-01 through ZN-02
 
