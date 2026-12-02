@@ -1,3 +1,24 @@
+## 2026-12-02 — Phase 1.1 Class XI Biology Botany Minor BN-01–BN-05 checkpoint
+
+**Completed work unit:** candidate-to-catalogue adjudication for 31 existing task-to-item relationships across five canonical tasks. [Candidate ledger](https://github.com/snchat78-svg/LabVerse/commit/d46ffff510a7d7b9fa1269bcf134d05cdc8625f4); [dashboard task links](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/0827a9e357f38501ed2b3fbbbb2cc90efb2f9af6); [push/PR CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [detailed report](https://github.com/snchat78-svg/LabVerse/commit/accb05e8921d541755625f2cdd28b0ab81293569).
+
+- BN-01: 2 direct-label, 3 possible-role/variant, 1 no-verified-equivalent candidate; 3 requirement gaps.
+- BN-02: 0 direct-label, 8 possible-role/variant, 0 no-verified-equivalent; 3 requirement gaps. No candidate is a verified potato osmometer.
+- BN-03: 1 direct-label, 5 possible-role/variant, 0 no-verified-equivalent; 3 requirement gaps.
+- BN-04: 0 direct-label, 5 possible-role/variant, 1 no-verified-equivalent; 3 requirement gaps. No complete potometer assembly is established.
+- BN-05: 0 direct-label, 5 possible-role/variant, 0 no-verified-equivalent; 3 requirement gaps.
+- Combined: 31 candidate relationships, 25 unique existing catalogue IDs, 3 direct-label, 26 possible role/variant, 2 no-verified-equivalent decisions and 15 explicit requirement gaps. Existing task IDs, candidate IDs, RBSE row links and dashboard sourceItemIds remain unchanged.
+- RBSE source row ordinals 7–11/pages 132–133, upload SHA-256 a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5 and 23,343,499-byte fingerprint are carried into every ledger record. Official endpoint byte identity remains NOT_VERIFIED. Candidate index/detail evidence and the historical NCERT index hash remain linked.
+- All candidates remain NOT_PROMOTED / NOT_APPROVED; exact IDs blank; physical stock NOT_ESTABLISHED. No sample, solvent, solution concentration, method, quantity, hazard permission, result, asset or runtime was inferred.
+
+**Verification:** source/data contract checks passed for 31 candidate relationships, 15 gaps, 25 unique catalogue IDs, catalogue/index/detail joins, RBSE source fingerprints and dashboard sourceItemId preservation. The validator is wired into push/PR scientific source-data CI. GitHub Actions completion must be confirmed separately; CI PASS is not claimed.
+
+**Phase gates:** Phase 1.1 remains IN PROGRESS; this five-task BN label-level adjudication unit is complete only. Phase 2 remains BLOCKED. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D assets and scientific runtime remain NOT STARTED.
+
+**Next exact execution unit:** Class XI Biology Zoology Minor tasks RBSE-XI-BIO-ZN-01 (5 existing candidate IDs) and RBSE-XI-BIO-ZN-02 (4 existing candidate IDs). Read their live candidate sets and crosswalk links before adjudication. Do not repeat SP, BM, ZM or BN work.
+
+---
+
 ## 2026-12-01 — Phase 1.1 Class XI Biology Zoology Major ZM-01–ZM-02 checkpoint
 
 **Completed work unit:** candidate-to-catalogue adjudication for 11 existing candidate relationships across two canonical tasks. [Candidate ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard summaries 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [detailed report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
