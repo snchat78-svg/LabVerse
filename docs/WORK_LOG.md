@@ -1,3 +1,7 @@
+## 2026-12-02 — BM-04 completed and CI verified
+
+Completed the separate candidate-to-catalogue adjudication for RBSE-XII-BIO-BM-04 (plant population frequency by quadrat method): 10 existing IDs, 0 direct, 7 possible role/variant, 3 no-verified-equivalent, five requirement gaps. Added the ledger, dedicated validator, dashboard task link, CI wiring and evidence report. First CI attempts exposed validator assertion mismatches; corrected the assertions and confirmed final source-data CI PASS in run 46818430599. Dashboard, browser smoke and React app checks also PASS. All candidates remain unapproved/unpromoted and physical stock is not established.
+
 ## 2026-12-02 — BM-04 candidate adjudication implementation
 
 Prepared a separate Class XII Biology Botany Major BM-04 evidence ledger for the ten existing candidate IDs, linked it to the existing dashboard task record, added a dedicated source-data validator and push/PR CI wiring, and documented five task-specific gaps. This is label-level candidate adjudication only; no physical stock, exact match, scientific method or experiment result is approved. CI verification is pending.
