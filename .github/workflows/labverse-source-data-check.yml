@@ -105,7 +105,7 @@ on:
       - "scripts/validate-rbse-xi-biology-zoology-minor-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major-candidate-adjudication.mjs"
-      - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm02_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major2-candidate-adjudication.mjs"
   pull_request:
     paths:
@@ -163,7 +163,7 @@ on:
       - "scripts/validate-rbse-xi-biology-zoology-minor-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major-candidate-adjudication.mjs"
-      - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm02_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major2-candidate-adjudication.mjs"
   workflow_dispatch:
 

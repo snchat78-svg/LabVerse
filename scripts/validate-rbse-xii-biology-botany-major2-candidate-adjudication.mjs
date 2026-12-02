@@ -26,7 +26,7 @@ async function readCsv(path) {
     .map(record => Object.fromEntries(headers.map((header, index) => [header, record[index] ?? ""])));
 }
 const split = value => (value || "").split(";").map(value => value.trim()).filter(Boolean);
-const candidatePath = "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv";
+const candidatePath = "data/catalogues/rbse_xii_biology_botany_major_bm02_candidate_adjudication_2026_12_02.csv";
 const [gaps, spec, audit, practicalCross, decisions] = await Promise.all([
   readCsv("data/catalogues/biology_task_level_gap_register.csv"),
   readCsv("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),
