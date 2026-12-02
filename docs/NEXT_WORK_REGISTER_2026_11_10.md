@@ -20,7 +20,7 @@ BN-01–BN-05: 31 task-to-candidate relationships / 25 unique catalogue IDs; 3 d
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
 - Validator is wired into push/PR scientific source-data CI. Do not claim CI PASS until the GitHub Actions run is confirmed.
-- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/cefc8eaad7b4e599384887bed9714594c20d50e5); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/440450dd708152656854be074a4c5b73037a0bfa).
+- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/0363c22c4584f129715333e7f5e4a5e6195df5ae); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/9bf06f381f01110a46e833d8f7216a7aeb197a0d).
 
 ---
 
