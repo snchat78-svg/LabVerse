@@ -103,6 +103,8 @@ on:
       - "scripts/validate-rbse-xi-biology-botany-minor-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xi_biology_zoology_minor_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xi-biology-zoology-minor-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major-candidate-adjudication.mjs"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -157,6 +159,8 @@ on:
       - "scripts/validate-rbse-xi-biology-botany-minor-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xi_biology_zoology_minor_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xi-biology-zoology-minor-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major-candidate-adjudication.mjs"
   workflow_dispatch:
 
 permissions:
@@ -215,3 +219,5 @@ jobs:
         run: node scripts/validate-rbse-xi-biology-botany-minor-candidate-adjudication.mjs
       - name: Validate Class XI Biology Zoology Minor candidate adjudication
         run: node scripts/validate-rbse-xi-biology-zoology-minor-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Botany Major candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-botany-major-candidate-adjudication.mjs
