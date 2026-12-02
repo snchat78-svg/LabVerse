@@ -109,6 +109,8 @@ on:
       - "data/catalogues/rbse_xii_biology_botany_major_bm03_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major2-candidate-adjudication.mjs"
       - "scripts/validate-rbse-xii-biology-botany-major3-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -233,3 +235,5 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-botany-major2-candidate-adjudication.mjs
       - name: Validate Class XII Biology Botany Major BM-03 candidate adjudication
         run: node scripts/validate-rbse-xii-biology-botany-major3-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Botany Major BM-04 candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs
