@@ -80,7 +80,7 @@ for (const taskId of taskIds) {
     assert.equal(row.specification_pdf_page, item.pdf_page);
     assert.equal(row.labverse_category, item.labverse_category);
     assert.equal(row.source_material, item.source_material);
-    assert.equal(row.source_technical_details, item.source_technical_details);
+    assert.equal(row.source_technical_details, item.source_dimensions_technical_details);
     assert.equal(row.source_quantity, item.source_quantity);
     assert.equal(row.catalogue_evidence_status, item.evidence_status);
     assert.equal(row.index_pdf_page, auditRow.index_pdf_page);
