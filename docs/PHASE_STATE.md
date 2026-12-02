@@ -1,3 +1,17 @@
+## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-04 checkpoint
+
+**Work unit prepared:** task-scoped adjudication of 10 existing BM-04 candidate relationships. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md).
+
+- RBSE practical-register row 17 / pages 144–147; task: Plant population frequency by quadrat method. Existing task identity, row mapping, `BOTANY_MAJOR_ANY_ONE` group and all ten `sourceItemIds` are preserved.
+- Adjudication: 0 direct source-label, 7 possible role/variant, 3 no-verified-equivalent; five independent requirement gaps. All remain unapproved/unpromoted, exact item IDs blank and physical stock not established.
+- All-Pins/Nails sharp-point cautions retained. No quadrat geometry, sampling layout, species, occurrence data, calculation or result invented.
+- Source-data validator and CI wiring added; awaiting GitHub Actions result before calling the unit verified.
+- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS with four qualified subject-review conflicts; real 3D assets/runtime NOT STARTED.
+
+**Next:** after CI verification, continue with the next incomplete canonical task in the existing Biology task order; do not reopen BM-01–BM-04 or infer the next task ID without checking the live crosswalk.
+
+---
+
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-03 checkpoint
 
 **Completed work unit:** candidate-to-catalogue adjudication of all 10 existing BM-03 candidate relationships. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [sharp-point evidence correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [task evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
