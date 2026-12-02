@@ -1,5 +1,9 @@
 ## 2026-12-02 — Phase 1.1 incremental checkpoint
 
+Class XII Biology Botany Major BM-04 candidate adjudication is complete and CI-verified. Ten existing IDs: 0 direct, 7 possible role/variant, 3 no verified equivalent; five explicit gaps. All candidates remain unapproved/unpromoted and physical stock is not established. Next ordered task is BM-05 (female gametophyte stages), row 18, six existing candidate IDs. Phase 1.1 remains open; Phase 2 remains blocked; real 3D assets/runtime remain not started.
+
+## 2026-12-02 — Phase 1.1 incremental checkpoint
+
 Class XII Biology Botany Major BM-01 through BM-04 have task-scoped candidate adjudication records. BM-04 is newly prepared with 10 existing candidate IDs (0 direct, 7 possible role/variant, 3 no verified equivalent) and five requirement gaps; its source-data CI is pending. This is not method approval, physical stock confirmation, or Phase 2 exit. Continue the existing canonical task order without reopening completed units.
 
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-03 checkpoint
