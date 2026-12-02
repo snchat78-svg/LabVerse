@@ -21,7 +21,7 @@ BM-01: 10 candidate relationships / 10 unique catalogue IDs; 0 direct, 8 possibl
 - Real 3D assets and scientific runtime: NOT STARTED.
 - Source-data CI [46812156662](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156662): PASS, including BM-01 validator.
 - Dashboard checks [46812156741](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156741): PASS.
-- Browser smoke [46812156938](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156938) and React app checks [46812156672](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156672): in progress at last read; verify final status before claiming PASS.
+- Browser smoke [46812156938](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156938): **PASS**. React app checks [46812156672](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156672): **PASS**.
 
 ---
 
