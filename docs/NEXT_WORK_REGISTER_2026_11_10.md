@@ -1,30 +1,30 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
-**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/351610a7ed6cef96c2eb0f4dff903994b21d14a4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/181b17fb670818ae3a82ae3e3d4353ca21ebebd6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/35659dde491b65eac0441df35b6cdb413b08852f).
+**Last completed implementation:** Class XI Biology Zoology Minor ZN-01–ZN-02 candidate adjudication. [Implementation commit 088da8e](https://github.com/snchat78-svg/LabVerse/commit/088da8ed7a56ab49bc99ec9ed2e515458fa9199e); [detailed report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XI_BIOLOGY_ZOOLOGY_MINOR_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
-### Next exact work unit — Class XI Biology Zoology Minor ZN-01 through ZN-02
+### Next exact work unit — Class XII Biology Botany Major, start with BM-01
 
-- RBSE-XI-BIO-ZN-01 — Test suitable plant/animal materials for sugar, starch, protein and fats (5 existing candidate IDs).
-- RBSE-XI-BIO-ZN-02 — Test urine for sugar and albumin (4 existing candidate IDs).
-
-Read the current task-gap register and RBSE practical crosswalk first. Reconcile only these existing IDs against the same 177-row Biology-with-microscope catalogue and its 177-row index/detail audit. Preserve source rows, hashes and per-item evidence. Keep plant/animal sample sets and assay reagents unresolved unless source-backed. Do not request or collect human urine; any future demonstration requires approved synthetic/traceable data. Do not infer methods, reagent identities/formulations/concentrations, quantities, hazards, permissions, results or physical stock.
+- `RBSE-XII-BIO-BM-01` — Reproductive parts of a commonly available flower (pea, China rose or mustard): 10 existing candidate IDs.
+- Existing source crosswalk: RBSE Biology practical-register row ordinal 14, `12_2027_copy.pdf`, PDF pages 144–147. Task source link is already present; inspect exact live mapping and candidate set before implementation.
+- Reconcile the existing candidates against the 177-row Biology-with-microscope catalogue and index/detail audit. Keep specimen identity/species and slide/card format distinctions explicit. No duplicate task IDs, item IDs or specimen identities.
+- Do not infer dissection/preparation methods, sample quantities, stains/reagents, hazards, permissions, results or physical stock. Preserve choice groups and all unrelated Chemistry alternatives.
 
 ### Previous unit closed — do not repeat
 
-BN-01–BN-05: 31 task-to-candidate relationships / 25 unique catalogue IDs; 3 direct-label candidates, 26 possible role/variant candidates, 2 no-verified-equivalent candidate decisions and 15 requirement gaps. Full report: docs/PHASE_1_1_CLASS_XI_BIOLOGY_BOTANY_MINOR_CANDIDATE_ADJUDICATION_2026_12_02.md.
+ZN-01–ZN-02: 9 candidate relationships / 5 unique catalogue IDs; 0 direct, 7 possible role/variant, 2 no-verified-equivalent decisions and 8 requirement gaps. All candidates remain unapproved/unpromoted and not established as physical stock.
 
 ### Phase gates and verification
 
-- Phase 1.1: IN PROGRESS; BN-01–BN-05 label-level adjudication complete only. Source authentication, rights and qualified Biology review remain open.
+- Phase 1.1: IN PROGRESS; ZN-01–ZN-02 label-level adjudication complete only.
 - Phase 2: BLOCKED pending method provenance, official source identity, rights, identity-specific hazard/SDS evidence and qualified subject/lab-safety review.
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
-- Source-data CI PASS: runs [46808396442](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396442) and [46808445517](https://github.com/snchat78-svg/LabVerse/actions/runs/46808445517) succeeded; Botany Major, Zoology Major and Botany Minor validators passed. [Dashboard checks 46808396316](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396316), [React app checks 46807875358](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875358) and [dashboard browser smoke 46807875495](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875495) also succeeded. The first failed runs exposed and led to repair of the pre-existing Botany Major technical-details field mapping/data gap: [validator fix](https://github.com/snchat78-svg/LabVerse/commit/fbfb4693cc2f4f1cba382ff38882ad4e10241719), [25-row ledger repair](https://github.com/snchat78-svg/LabVerse/commit/dbeb809270068712b16af2437f7734790ef0e976).
-- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/5afbe295554cc07c14c06320da737cc9e60eee40); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/a97f3e805dd713da51f6537b3092af3695cf46b4).
+- Source-data workflow [46810017385](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017385): the new ZN validator step succeeded; overall run was completing cleanup at last read.
+- Dashboard checks [46810017370](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017370): PASS. Browser smoke [46810017389](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017389) and React app checks [46810017459](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017459): in progress at last read.
 
 ---
 
-## CURRENT EXECUTION POINTER — updated 2026-12-01 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-12-01 (main)
 
 **Last completed implementation:** Class XI Biology Zoology Major ZM-01–ZM-02 candidate adjudication. [Ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
 
