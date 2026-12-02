@@ -40,7 +40,7 @@ The source-data validator checks:
 - exact preservation of dashboard sourceItemIds, task IDs and candidate counts;
 - no exact-item promotion, approval or physical-stock claim.
 
-The validator is wired to the push and pull-request scientific source-data workflow. GitHub Actions status must be checked independently; a PASS is not claimed until the run completes successfully.
+The validator is wired to the push and pull-request scientific source-data workflow. At report creation time, CI was still unverified; the completed follow-up and corrected CI result are recorded below.
 
 ## Phase gates
 
@@ -48,3 +48,16 @@ The validator is wired to the push and pull-request scientific source-data workf
 - **Phase 2:** BLOCKED. Method provenance, official source-byte identity, reuse rights, identity-specific hazard/SDS evidence and qualified Biology/lab-safety review remain open.
 - **Phase 4.1:** IN PROGRESS; four qualified subject-review conflicts remain open.
 - **3D assets / scientific runtime:** NOT STARTED. No 3D model, experiment method, simulated result or executable action is claimed.
+
+
+## CI follow-up — 2026-12-02
+
+The first source-data runs exposed a pre-existing Botany Major validation/data-contract defect before reaching the new Botany Minor validator: the validator referenced a non-existent catalogue property for technical details, while the actual catalogue column is source_dimensions_technical_details; the existing Botany Major ledger also had blank technical-detail values. The validator was corrected and all 25 existing Botany Major candidate rows were repopulated from that exact catalogue field. [Validator correction](https://github.com/snchat78-svg/LabVerse/commit/fbfb4693cc2f4f1cba382ff38882ad4e10241719) · [Ledger correction](https://github.com/snchat78-svg/LabVerse/commit/dbeb809270068712b16af2437f7734790ef0e976) · [CI field-mapping note](https://github.com/snchat78-svg/LabVerse/commit/867318a3d3563688b5d7c4924c11c616f4033b08).
+
+- [Source-data CI run 46808396442](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396442): SUCCESS; Botany Major, Zoology Major and Botany Minor validators all passed.
+- [Latest source-data CI run 46808445517](https://github.com/snchat78-svg/LabVerse/actions/runs/46808445517): SUCCESS; all six Biology-related validation steps passed, including Botany Minor.
+- [Dashboard checks 46808396316](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396316): SUCCESS.
+- [React app checks 46807875358](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875358): SUCCESS; TypeScript, production build, browser smoke, static/React parity and full item-level stockroom coverage passed.
+- [Dashboard browser smoke 46807875495](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875495): SUCCESS.
+
+The failed earlier attempts remain visible in Actions history; the corrected source-data and dashboard runs above are the final verified results for this work unit.
