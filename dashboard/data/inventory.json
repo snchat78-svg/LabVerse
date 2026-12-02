@@ -8644,7 +8644,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 2,
+            "possibleRoleOrVariantCandidates": 3,
+            "noVerifiedCatalogueEquivalentCandidates": 1,
+            "requirementGapRecords": 3
+          }
         },
         {
           "id": "RBSE-XI-BIO-BN-02",
@@ -8675,7 +8683,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 8,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 3
+          }
         },
         {
           "id": "RBSE-XI-BIO-BN-03",
@@ -8704,7 +8720,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 1,
+            "possibleRoleOrVariantCandidates": 5,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 3
+          }
         },
         {
           "id": "RBSE-XI-BIO-BN-04",
@@ -8733,7 +8757,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 5,
+            "noVerifiedCatalogueEquivalentCandidates": 1,
+            "requirementGapRecords": 3
+          }
         },
         {
           "id": "RBSE-XI-BIO-BN-05",
@@ -8761,7 +8793,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 5,
+            "noVerifiedCatalogueEquivalentCandidates": 0,
+            "requirementGapRecords": 3
+          }
         },
         {
           "id": "RBSE-XI-BIO-ZN-01",
