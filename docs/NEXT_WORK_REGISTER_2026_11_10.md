@@ -13,7 +13,7 @@
 
 - 10 existing candidate relationships / 10 unique catalogue IDs; 0 direct source-label, 6 possible role/variant, 4 no-verified-equivalent; 5 requirement gaps.
 - Two detail pages have historical visual checks (All-Pins and Nails); eight remain not visually checked. All candidates remain unapproved/unpromoted and physical stock not established. Sharp-point warnings preserved.
-- Corrected source-data CI [46815010286](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010286) PASS; dashboard integrity [46815010303](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010303) PASS; implementation dashboard check [46814912972](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912972) PASS. React app checks [46814912977](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912977) and browser smoke [46814913029](https://github.com/snchat78-svg/LabVerse/actions/runs/46814913029) were IN_PROGRESS at the last status read.
+- Corrected source-data CI [46815010286](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010286) PASS; dashboard integrity [46815010303](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010303) PASS; implementation dashboard check [46814912972](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912972) PASS. React app checks [46814912977](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912977) **PASS** (TypeScript, production build, browser smoke, static-to-React parity and complete 515-item stockroom coverage); dashboard browser smoke [46814913029](https://github.com/snchat78-svg/LabVerse/actions/runs/46814913029) **PASS**.
 
 ### Phase gates
 
