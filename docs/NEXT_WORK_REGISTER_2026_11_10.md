@@ -1,5 +1,15 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
+**Latest work unit:** BM-04 candidate adjudication prepared; CI verification pending. See [BM-04 evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md).
+
+- Task: RBSE-XII-BIO-BM-04 — Plant population frequency by quadrat method; row 17, pages 144–147.
+- Existing candidates: 10 unique IDs; 0 direct, 7 possible role/variant, 3 no verified equivalent; 5 requirement gaps.
+- No promotion, exact item mapping, physical stock or learner handling is authorized. Sharp-point cautions remain.
+- Dedicated validator is wired into source-data push/PR CI. Do not claim PASS until Actions completes.
+- After CI, inspect the live Biology task order and select the next incomplete canonical task. Preserve all earlier completed task decisions.
+
+## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+
 **Last completed work unit:** Class XII Biology Botany Major BM-03 candidate adjudication. [Implementation](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [safety-note correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [BM-03 evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
 ### Next exact work unit — Class XII Biology Botany Major BM-04
