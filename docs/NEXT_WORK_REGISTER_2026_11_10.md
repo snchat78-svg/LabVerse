@@ -20,7 +20,7 @@ BN-01–BN-05: 31 task-to-candidate relationships / 25 unique catalogue IDs; 3 d
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
 - Source-data CI PASS: runs [46808396442](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396442) and [46808445517](https://github.com/snchat78-svg/LabVerse/actions/runs/46808445517) succeeded; Botany Major, Zoology Major and Botany Minor validators passed. [Dashboard checks 46808396316](https://github.com/snchat78-svg/LabVerse/actions/runs/46808396316), [React app checks 46807875358](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875358) and [dashboard browser smoke 46807875495](https://github.com/snchat78-svg/LabVerse/actions/runs/46807875495) also succeeded. The first failed runs exposed and led to repair of the pre-existing Botany Major technical-details field mapping/data gap: [validator fix](https://github.com/snchat78-svg/LabVerse/commit/fbfb4693cc2f4f1cba382ff38882ad4e10241719), [25-row ledger repair](https://github.com/snchat78-svg/LabVerse/commit/dbeb809270068712b16af2437f7734790ef0e976).
-- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/0363c22c4584f129715333e7f5e4a5e6195df5ae); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/9bf06f381f01110a46e833d8f7216a7aeb197a0d).
+- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/5afbe295554cc07c14c06320da737cc9e60eee40); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/a97f3e805dd713da51f6537b3092af3695cf46b4).
 
 ---
 
