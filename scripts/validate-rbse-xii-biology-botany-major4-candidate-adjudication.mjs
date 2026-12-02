@@ -134,8 +134,8 @@ assert.equal(task.candidateAdjudicationCrosswalkPath, candidatePath);
 assert.equal(task.candidateAdjudicationStatus, "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH");
 assert.deepEqual(task.candidateAdjudicationCounts, {
   directSourceLabelCandidates: 0,
-  possibleRoleOrVariantCandidates: 6,
-  noVerifiedCatalogueEquivalentCandidates: 4,
+  possibleRoleOrVariantCandidates: 7,
+  noVerifiedCatalogueEquivalentCandidates: 3,
   requirementGapRecords: 5
 });
 assert.equal(task.practicalRegisterRowRefs.length, 1);
