@@ -1,26 +1,27 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
-**Last completed implementation:** Class XI Biology Zoology Minor ZN-01–ZN-02 candidate adjudication. [Implementation commit 088da8e](https://github.com/snchat78-svg/LabVerse/commit/088da8ed7a56ab49bc99ec9ed2e515458fa9199e); [detailed report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XI_BIOLOGY_ZOOLOGY_MINOR_CANDIDATE_ADJUDICATION_2026_12_02.md).
+**Last completed implementation:** Class XII Biology Botany Major BM-01 candidate adjudication. [Implementation commit 6b60105](https://github.com/snchat78-svg/LabVerse/commit/6b60105cc58c35a552d64d15a29488949ca46c91); [detailed report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM01_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
-### Next exact work unit — Class XII Biology Botany Major, start with BM-01
+### Next exact work unit — Class XII Biology Botany Major BM-02
 
-- `RBSE-XII-BIO-BM-01` — Reproductive parts of a commonly available flower (pea, China rose or mustard): 10 existing candidate IDs.
-- Existing source crosswalk: RBSE Biology practical-register row ordinal 14, `12_2027_copy.pdf`, PDF pages 144–147. Task source link is already present; inspect exact live mapping and candidate set before implementation.
-- Reconcile the existing candidates against the 177-row Biology-with-microscope catalogue and index/detail audit. Keep specimen identity/species and slide/card format distinctions explicit. No duplicate task IDs, item IDs or specimen identities.
-- Do not infer dissection/preparation methods, sample quantities, stains/reagents, hazards, permissions, results or physical stock. Preserve choice groups and all unrelated Chemistry alternatives.
+- `RBSE-XII-BIO-BM-02` — Temporary stained onion root-tip slide for mitosis: 10 existing candidate IDs.
+- Existing source crosswalk: RBSE Biology practical-register row ordinal 15, `12_2027_copy.pdf`, PDF pages 144–147. Canonical task link exists and is one source row to one task.
+- Current recorded gap: onion root-tip sample, temporary-slide stain/fixative and preparation method are not catalogue items. Permanent mitosis slides 156–159 remain index-only and are not the same modality as the requested temporary stained slide.
+- Read the live candidate set, item-level index/detail audit and all previous crosswalks first. Preserve existing candidate IDs, temporary/permanent distinction and any existing subject choices. No methods, stain/fixative identities, formulations, concentrations, quantities, hazards, permissions, results or stock may be inferred.
 
 ### Previous unit closed — do not repeat
 
-ZN-01–ZN-02: 9 candidate relationships / 5 unique catalogue IDs; 0 direct, 7 possible role/variant, 2 no-verified-equivalent decisions and 8 requirement gaps. All candidates remain unapproved/unpromoted and not established as physical stock.
+BM-01: 10 candidate relationships / 10 unique catalogue IDs; 0 direct, 8 possible role/variant, 2 no-verified-equivalent decisions and 4 requirement gaps. Six historical detail pages are visually checked; four remain not visually checked. All candidates unapproved/unpromoted and physical stock not established.
 
 ### Phase gates and verification
 
-- Phase 1.1: IN PROGRESS; ZN-01–ZN-02 label-level adjudication complete only.
-- Phase 2: BLOCKED pending method provenance, official source identity, rights, identity-specific hazard/SDS evidence and qualified subject/lab-safety review.
+- Phase 1.1: IN PROGRESS; BM-01 label-level adjudication complete only.
+- Phase 2: BLOCKED pending method provenance, official source identity, rights, hazard/SDS evidence and qualified Biology/lab-safety review.
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
-- Source-data workflow [46810017385](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017385): the new ZN validator step succeeded; overall run was completing cleanup at last read.
-- Dashboard checks [46810017370](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017370): PASS. Browser smoke [46810017389](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017389) and React app checks [46810017459](https://github.com/snchat78-svg/LabVerse/actions/runs/46810017459): in progress at last read.
+- Source-data CI [46812156662](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156662): PASS, including BM-01 validator.
+- Dashboard checks [46812156741](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156741): PASS.
+- Browser smoke [46812156938](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156938) and React app checks [46812156672](https://github.com/snchat78-svg/LabVerse/actions/runs/46812156672): in progress at last read; verify final status before claiming PASS.
 
 ---
 
