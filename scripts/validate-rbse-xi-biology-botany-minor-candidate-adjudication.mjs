@@ -103,7 +103,7 @@ for (const taskId of taskIds) {
     assert.equal(row.detail_pdf_page_checked, auditRow.detail_pdf_page_checked);
     assert.equal(row.detail_visual_audit_status, auditRow.detail_visual_audit_status);
     assert.equal(row.detail_audit_note, auditRow.detail_audit_note);
-    assert.equal(row.detail_audit_source_sha256, auditRow.detail_audit_source_sha256);
+    assert.equal(row.detail_audit_source_sha256, item.detail_audit_source_sha256);
     assert.equal(row.index_audit_status, "VISUALLY_CONFIRMED_IN_CURRENT_UPLOAD");
     assert.equal(row.index_audit_source_sha256, "9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb");
     assert.equal(row.exact_catalogue_item_ids, "");
