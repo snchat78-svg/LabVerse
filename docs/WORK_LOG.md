@@ -1,3 +1,7 @@
+## 2026-12-02 — BM-04 candidate adjudication implementation
+
+Prepared a separate Class XII Biology Botany Major BM-04 evidence ledger for the ten existing candidate IDs, linked it to the existing dashboard task record, added a dedicated source-data validator and push/PR CI wiring, and documented five task-specific gaps. This is label-level candidate adjudication only; no physical stock, exact match, scientific method or experiment result is approved. CI verification is pending.
+
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-03 checkpoint
 
 **Completed work unit:** candidate-to-catalogue adjudication of all 10 existing BM-03 candidate relationships. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [sharp-point evidence correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [task evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
