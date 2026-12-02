@@ -61,6 +61,8 @@ assert.equal(source.rbse_source_pdf_page_range, "144–147");
 assert.equal(source.rbse_source_bytes, "18279805");
 assert.equal(source.rbse_source_sha256, "2249c6233817ba625460a97b1fab829d57d5ce6842a19bb12be80794c40e7e34");
 assert.equal(source.rbse_source_official_byte_identity_status, "NOT_VERIFIED");
+assert.equal(source.canonical_choice_group, "BOTANY_MAJOR_ANY_ONE");
+assert.equal(source.rbse_source_alternatives, "");
 assert.equal(source.relationship_type, "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK");
 for (const row of candidates) {
   const item = specMap.get(row.catalogue_candidate_item_id);
