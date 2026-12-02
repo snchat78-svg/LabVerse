@@ -1,3 +1,29 @@
+## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+
+**Last completed implementation:** Class XI Biology Botany Minor BN-01–BN-05 candidate adjudication. [Ledger](https://github.com/snchat78-svg/LabVerse/commit/d46ffff510a7d7b9fa1269bcf134d05cdc8625f4); [dashboard](https://github.com/snchat78-svg/LabVerse/commit/da6da42c2a4e58d499d385592700efc4f182539b); [validator](https://github.com/snchat78-svg/LabVerse/commit/0827a9e357f38501ed2b3fbbbb2cc90efb2f9af6); [CI wiring](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f); [report](https://github.com/snchat78-svg/LabVerse/commit/accb05e8921d541755625f2cdd28b0ab81293569).
+
+### Next exact work unit — Class XI Biology Zoology Minor ZN-01 through ZN-02
+
+- RBSE-XI-BIO-ZN-01 — Test suitable plant/animal materials for sugar, starch, protein and fats (5 existing candidate IDs).
+- RBSE-XI-BIO-ZN-02 — Test urine for sugar and albumin (4 existing candidate IDs).
+
+Read the current task-gap register and RBSE practical crosswalk first. Reconcile only these existing IDs against the same 177-row Biology-with-microscope catalogue and its 177-row index/detail audit. Preserve source rows, hashes and per-item evidence. Keep plant/animal sample sets and assay reagents unresolved unless source-backed. Do not request or collect human urine; any future demonstration requires approved synthetic/traceable data. Do not infer methods, reagent identities/formulations/concentrations, quantities, hazards, permissions, results or physical stock.
+
+### Previous unit closed — do not repeat
+
+BN-01–BN-05: 31 task-to-candidate relationships / 25 unique catalogue IDs; 3 direct-label candidates, 26 possible role/variant candidates, 2 no-verified-equivalent candidate decisions and 15 requirement gaps. Full report: docs/PHASE_1_1_CLASS_XI_BIOLOGY_BOTANY_MINOR_CANDIDATE_ADJUDICATION_2026_12_02.md.
+
+### Phase gates and verification
+
+- Phase 1.1: IN PROGRESS; BN-01–BN-05 label-level adjudication complete only. Source authentication, rights and qualified Biology review remain open.
+- Phase 2: BLOCKED pending method provenance, official source identity, rights, identity-specific hazard/SDS evidence and qualified subject/lab-safety review.
+- Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: NOT STARTED.
+- Validator is wired into push/PR scientific source-data CI. Do not claim CI PASS until the GitHub Actions run is confirmed.
+- Documentation synchronization: [ROADMAP](https://github.com/snchat78-svg/LabVerse/commit/d46ffff510a7d7b9fa1269bcf134d05cdc8625f4); [PHASE_STATE](https://github.com/snchat78-svg/LabVerse/commit/undefined); [NEXT_WORK_REGISTER](https://github.com/snchat78-svg/LabVerse/commit/e370d13272cb0cd0121064c3176d9c3854e1b67f).
+
+---
+
 ## CURRENT EXECUTION POINTER — updated 2026-12-01 (main)
 
 **Last completed implementation:** Class XI Biology Zoology Major ZM-01–ZM-02 candidate adjudication. [Ledger 1e7916b](https://github.com/snchat78-svg/LabVerse/commit/1e7916b1824ad805e8c897b2eb6e5e3da81f1c01); [dashboard 241c8c0](https://github.com/snchat78-svg/LabVerse/commit/241c8c0b2511f018391b4b71f4bb8eccd222995c); [validator db8d578](https://github.com/snchat78-svg/LabVerse/commit/db8d578c033686f150e3e9cdb77a919f2bb96c54); [CI wiring 96b0019](https://github.com/snchat78-svg/LabVerse/commit/96b0019c347d33ef0fc9ed471d108a5318561477); [report afdaeff](https://github.com/snchat78-svg/LabVerse/commit/afdaeff7fd04d3218106650da0ba252191ea36af).
