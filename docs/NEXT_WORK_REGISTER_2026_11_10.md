@@ -1,5 +1,28 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
+**Last completed and verified work unit:** Class XII Biology Botany Major BM-04 candidate adjudication. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md). Source-data CI [46818430599](https://github.com/snchat78-svg/LabVerse/actions/runs/46818430599) PASS; dashboard [46818282300](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282300) PASS; browser smoke [46818282391](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282391) PASS; React app [46818282451](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282451) PASS.
+
+### Next exact work unit — Class XII Biology Botany Major BM-05
+
+- RBSE-XII-BIO-BM-05 — Identify stages of female gametophyte development in a flower.
+- Practical-register row ordinal 18; six existing candidate IDs.
+- Read the live gap register and RBSE crosswalk first; then reconcile all six IDs with the 177-row Biology-with-microscope catalogue, index/detail audit, stockroom links and asset provenance.
+- Keep BM-05 separate from BM-01–BM-04. Preserve task ID, sourceItemIds, row reference and choice-group metadata. Do not infer flower species, ovule/embryo-sac slide identity, specimen, preparation/stain, method, results, rights, physical stock or safety permission.
+- Add a task-specific ledger, validator, CI wiring and report; update dashboard, phase state, work log and next pointer after verification.
+
+### BM-04 closed — do not repeat
+
+10 existing IDs; 0 direct, 7 possible role/variant, 3 no verified equivalent; five requirement gaps. All candidates remain NOT_APPROVED / NOT_PROMOTED, exact item IDs blank and physical stock NOT_ESTABLISHED. All-Pins/Nails sharp-point cautions retained. No quadrat dimensions, species, field data or frequency values invented.
+
+### Phase gates
+
+- Phase 1.1: IN PROGRESS; BM-04 label adjudication closed.
+- Phase 2: BLOCKED pending authenticated source identity, rights, source-backed method/data and qualified Biology/ecology/lab-safety review.
+- Phase 4.1: IN PROGRESS; retain four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: NOT STARTED.
+
+## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+
 **Latest work unit:** BM-04 candidate adjudication prepared; CI verification pending. See [BM-04 evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
 - Task: RBSE-XII-BIO-BM-04 — Plant population frequency by quadrat method; row 17, pages 144–147.
