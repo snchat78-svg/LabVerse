@@ -9362,7 +9362,15 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "candidateAdjudicationCrosswalkPath": "data/catalogues/rbse_xii_biology_botany_major_bm03_candidate_adjudication_2026_12_02.csv",
+          "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
+          "candidateAdjudicationCounts": {
+            "directSourceLabelCandidates": 0,
+            "possibleRoleOrVariantCandidates": 6,
+            "noVerifiedCatalogueEquivalentCandidates": 4,
+            "requirementGapRecords": 5
+          }
         },
         {
           "id": "RBSE-XII-BIO-BM-04",
