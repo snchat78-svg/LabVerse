@@ -44,4 +44,9 @@ No quadrat dimensions, field species, sampling coordinates/layout, replicate cou
 - All records remain candidate-only; source authentication, rights, expert review, procurement and task-specific safety are separate unresolved gates. No 3D asset or scientific runtime is implemented by this work unit.
 - Phase 1.1 remains IN PROGRESS. Phase 2 remains BLOCKED pending authoritative procedure/source provenance, rights, identity-specific hazard evidence and qualified review. Phase 4.1 remains IN PROGRESS with four qualified subject-review conflicts. Real 3D assets and scientific runtime remain NOT STARTED.
 
-Next work pointer: proceed to the next uncompleted task recorded in the live practical register/task-gap ordering after BM-03; inspect the live register, crosswalk, gap register and dashboard before selecting a task. Do not assume candidate IDs or repeat BM-01/BM-02/BM-03.
+Implementation commit: https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309
+Safety-note correction commit: https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec
+
+Verification: corrected source-data CI [46815010286](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010286) PASS, including the BM-03 validator; corrected dashboard integrity [46815010303](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010303) PASS. Implementation dashboard integrity [46814912972](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912972) PASS. React app checks [46814912977](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912977) and browser smoke [46814913029](https://github.com/snchat78-svg/LabVerse/actions/runs/46814913029) were IN_PROGRESS at last read.
+
+Next work pointer: Class XII Biology Botany Major BM-04 — plant population frequency by quadrat method; ten pre-existing candidate IDs; RBSE practical-register row ordinal 17/pages 144–147. Treat it as a separate task from BM-03. Inspect and adjudicate the exact candidates and task gaps; do not invent quadrat dimensions, species, sampling layout, raw field data or result values.

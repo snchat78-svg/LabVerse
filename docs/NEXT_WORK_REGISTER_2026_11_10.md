@@ -1,28 +1,26 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
 
-**Last completed implementation:** Class XII Biology Botany Major BM-02 candidate adjudication. [Implementation](https://github.com/snchat78-svg/LabVerse/commit/ff62062d9265f3bbc9c34c40edf04efda4e8848d); [source-choice validator assertion](https://github.com/snchat78-svg/LabVerse/commit/0085818e031730543309ebff7b2edb3d5abb682e); [BM-01/BM-02 ledger separation repair](https://github.com/snchat78-svg/LabVerse/commit/4c2b6be3647724d011970acb0e19194fcd6f17c7); [evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM02_CANDIDATE_ADJUDICATION_2026_12_02.md).
+**Last completed work unit:** Class XII Biology Botany Major BM-03 candidate adjudication. [Implementation](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [safety-note correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [BM-03 evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
-### Next exact work unit — Class XII Biology Botany Major BM-03
+### Next exact work unit — Class XII Biology Botany Major BM-04
 
-- `RBSE-XII-BIO-BM-03` — Plant population density by quadrat method: **10 existing candidate IDs**.
-- Existing source crosswalk: Biology practical-register row ordinal **16**, `12_2027_copy.pdf`, pages **144–147**; one register row to one canonical task.
-- The task-gap register records generic rope/tags/graph paper/tape but no dimensioned quadrat frame, field dataset or sampling design. Read the complete candidate set, catalogue, index/detail audit, stockroom links and all relevant task crosswalks before adjudication.
-- Do not infer quadrat dimensions, species/sample identity, sampling positions/layout, measurements, dataset, method, quantities, permissions, hazards or results. Preserve existing item IDs and source evidence; no candidate promotion without evidence gates.
+- RBSE-XII-BIO-BM-04 — Plant population frequency by quadrat method: **10 existing candidate IDs** (the same ten catalogue IDs are referenced by BM-03, but this is a separate task-specific review).
+- Existing source crosswalk: Biology practical-register row ordinal **17**, 12_2027_copy.pdf, pages **144–147**; one register row to one canonical task.
+- Gap register: quadrat dimensions, species identification and raw field sampling data are absent. Review all ten existing IDs, catalogue and index/detail audit, stockroom links and provenance independently for the frequency task.
+- Preserve the task boundary and BOTANY_MAJOR_ANY_ONE group. Do not reuse BM-03 decision classes without task-specific reasoning. Do not infer quadrat size, species, sampling layout/replicates, field measurements, frequency values, method, quantities, permissions or results. No candidate promotion without evidence gates.
 
-### Previous unit closed — do not repeat
+### Previous unit closed — BM-03
 
-BM-02: 10 task-to-candidate relationships / 10 unique catalogue IDs; 1 direct source-label candidate (Glass Slide label only), 7 possible role/variant, 2 no-verified-equivalent decisions and 4 requirement gaps. Six detail pages visually checked; four not visually checked. Permanent mitosis slides 156–159 remain index-only and are not interchangeable with temporary slides. All candidates remain unapproved/unpromoted and physical stock not established. BM-01's separate ledger was restored after CI detected the shared-path collision.
+- 10 existing candidate relationships / 10 unique catalogue IDs; 0 direct source-label, 6 possible role/variant, 4 no-verified-equivalent; 5 requirement gaps.
+- Two detail pages have historical visual checks (All-Pins and Nails); eight remain not visually checked. All candidates remain unapproved/unpromoted and physical stock not established. Sharp-point warnings preserved.
+- Corrected source-data CI [46815010286](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010286) PASS; dashboard integrity [46815010303](https://github.com/snchat78-svg/LabVerse/actions/runs/46815010303) PASS; implementation dashboard check [46814912972](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912972) PASS. React app checks [46814912977](https://github.com/snchat78-svg/LabVerse/actions/runs/46814912977) and browser smoke [46814913029](https://github.com/snchat78-svg/LabVerse/actions/runs/46814913029) were IN_PROGRESS at the last status read.
 
-### Phase gates and verification
+### Phase gates
 
-- Phase 1.1: IN PROGRESS; BM-02 label-level adjudication complete only.
-- Phase 2: BLOCKED pending official source identity, rights, source-backed method, identity-specific hazard/SDS evidence and qualified Biology/lab-safety review.
+- Phase 1.1: IN PROGRESS; BM-03 candidate-label adjudication complete only.
+- Phase 2: BLOCKED pending official source identity, rights, source-backed methods/datasets, identity-specific hazard evidence and qualified Biology/lab-safety review.
 - Phase 4.1: IN PROGRESS; retain all four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
-- Source-data CI [46813267510](https://github.com/snchat78-svg/LabVerse/actions/runs/46813267510): **PASS**; BM-01 and BM-02 validators passed.
-- Dashboard checks [46813267484](https://github.com/snchat78-svg/LabVerse/actions/runs/46813267484): **PASS**.
-- Browser smoke [46813267491](https://github.com/snchat78-svg/LabVerse/actions/runs/46813267491): **PASS**.
-- React app checks [46813267508](https://github.com/snchat78-svg/LabVerse/actions/runs/46813267508): **IN PROGRESS** at last check; verify completion before claiming PASS.
 
 ---
 
