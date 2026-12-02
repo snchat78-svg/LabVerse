@@ -116,7 +116,7 @@ assert.deepEqual(counts, { direct: 0, possible: 7, no: 3 });
 assert.equal(candidates.filter(row => row.detail_visual_audit_status === "VISUALLY_CHECKED_CURRENT_UPLOAD").length, 2);
 assert.equal(candidates.filter(row => row.detail_visual_audit_status === "NOT_VISUALLY_CHECKED_THIS_PASS").length, 8);
 assert.ok(candidates.find(row => row.catalogue_candidate_item_id === "NCERT-BIO-WM-SPEC-013").decision_notes.includes("sharp-point"));
-assert.ok(candidates.find(row => row.catalogue_candidate_item_id === "NCERT-BIO-WM-SPEC-052").decision_notes.includes("Sharp points"));
+assert.ok(candidates.find(row => row.catalogue_candidate_item_id === "NCERT-BIO-WM-SPEC-052").decision_notes.toLowerCase().includes("sharp-point"));
 assert.equal(requirementGaps.length, 5);
 for (const row of requirementGaps) {
   assert.equal(row.catalogue_candidate_item_id, "");
