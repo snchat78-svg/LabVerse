@@ -1,3 +1,17 @@
+## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-04 verified
+
+**Completed work unit:** task-scoped candidate adjudication for all 10 existing BM-04 candidate relationships. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md); [ledger](data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv).
+
+- RBSE-XII-BIO-BM-04 — Plant population frequency by quadrat method; practical-register row ordinal 17, 12_2027_copy.pdf pages 144–147. Existing one-row-to-one-task crosswalk, BOTANY_MAJOR_ANY_ONE group and ten sourceItemIds preserved.
+- Results: 0 direct source-label candidates; 7 possible role/variant candidates; 3 no-verified-equivalent decisions; 5 requirement gaps. All remain NOT_APPROVED / NOT_PROMOTED, exact item IDs blank and physical stock NOT_ESTABLISHED.
+- All-Pins and Nails sharp-point cautions retained. No quadrat dimensions, sampling layout, species identities, raw occurrence observations, frequency values or results invented.
+- Dedicated validator and source-data CI passed: [GitHub Actions run 46818430599](https://github.com/snchat78-svg/LabVerse/actions/runs/46818430599). Dashboard checks [46818282300](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282300) PASS; browser smoke [46818282391](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282391) PASS; React app checks [46818282451](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282451) PASS.
+- Phase 1.1 remains IN PROGRESS; this closes BM-04 label adjudication only. Phase 2 remains BLOCKED pending authenticated sources, rights, validated field method/data and qualified Biology/ecology/lab-safety review. Phase 4.1 remains IN PROGRESS with four qualified subject-review conflicts. Real 3D assets and scientific runtime remain NOT STARTED.
+
+**Next exact execution unit:** Class XII Biology Botany Major BM-05 — identify stages of female gametophyte development in a flower; RBSE practical-register row ordinal 18, six existing candidate IDs. Independently adjudicate the six IDs against the source catalogue, index/detail audit, stockroom/provenance and task gap register. Preserve source IDs and do not infer species, slide identity, specimen, preparation/stain, method or results.
+
+---
+
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-04 checkpoint
 
 **Work unit prepared:** task-scoped adjudication of 10 existing BM-04 candidate relationships. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md).
