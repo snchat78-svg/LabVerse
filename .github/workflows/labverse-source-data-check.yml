@@ -202,6 +202,7 @@ jobs:
         run: node scripts/validate-rbse-biology-practical-register-crosswalk.mjs
       - name: Validate Class XI Biology spotting catalogue candidate adjudication
         run: node scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs
+      # Cross-check the ledger technical-details column against the catalogue source_dimensions_technical_details field.
       - name: Validate Class XI Biology Botany Major candidate adjudication
         run: node scripts/validate-rbse-xi-biology-botany-major-candidate-adjudication.mjs
       - name: Validate Class XI Biology Zoology Major candidate adjudication
