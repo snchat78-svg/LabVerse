@@ -1,3 +1,7 @@
+## 2026-12-02 — Phase 1.1 incremental checkpoint
+
+Class XII Biology Botany Major BM-01 through BM-04 have task-scoped candidate adjudication records. BM-04 is newly prepared with 10 existing candidate IDs (0 direct, 7 possible role/variant, 3 no verified equivalent) and five requirement gaps; its source-data CI is pending. This is not method approval, physical stock confirmation, or Phase 2 exit. Continue the existing canonical task order without reopening completed units.
+
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-03 checkpoint
 
 **Completed work unit:** candidate-to-catalogue adjudication of all 10 existing BM-03 candidate relationships. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [sharp-point evidence correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [task evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
