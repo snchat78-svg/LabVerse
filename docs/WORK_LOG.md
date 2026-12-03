@@ -1,3 +1,17 @@
+## 2026-12-03 — BM-06 completed and all CI suites verified
+
+Completed the separate Class XII Biology Botany Major RBSE-XII-BIO-BM-06 candidate adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/0a5938a34631434e40b572cd23185a23459a416); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM06_CANDIDATE_ADJUDICATION_2026_12_03.md). Preserved ten existing candidate IDs, practical-register row 19, one-row-to-one-task relationship and BOTANY_MAJOR_ANY_ONE. Added a 17-record ledger (10 candidate decisions, six requirement gaps, one separate Acetocarmine reference), validator, dashboard pointers and push/PR source-data CI wiring.
+
+Results: 0 direct source-label, 7 possible role/variant and 3 no-verified-equivalent; six requirement gaps. Acetocarmine reference NCERT-BIO-MANUAL-REAG-001 is marked NOT_SUPPLIED_WITH_KIT, REFERENCE_ONLY, NO_LIVE_USE_APPROVAL; identity-specific SDS and expert review are required. Three item detail pages remain uninspected; official kit-manual bytes not retrieved. All candidate stock NOT_ESTABLISHED; assets NOT_CREATED; rights pending.
+
+Verification: [scientific source-data integrity 47035024700](https://github.com/snchat78-svg/LabVerse/actions/runs/47035024700) PASS (BM-06 validator); [dashboard checks 47035025106](https://github.com/snchat78-svg/LabVerse/actions/runs/47035025106) PASS; [React app checks 47035024889](https://github.com/snchat78-svg/LabVerse/actions/runs/47035024889) PASS (TypeScript, production build, browser smoke, parity and stockroom coverage).
+
+Phase 1.1 remains IN PROGRESS; BM-06 label adjudication only is complete. Phase 2 BLOCKED pending source identity, rights, source-backed method/specimen/reagent evidence, identity-specific SDS and qualified expert/safety review. Phase 4.1 IN PROGRESS with four subject-review conflicts. Real 3D/runtime NOT STARTED.
+
+**Next exact task:** RBSE-XII-BIO-ZM-01 — Texture of different soil samples; practical-register row 20, pages 144–147; ten existing candidate IDs 003, 008, 020, 024, 045, 049, 057, 063, 068, 078. Soil samples, sieve set, hydrometer and particle-size calibration are not source-listed. Do not invent samples, method, dimensions, calibration, quantities or results.
+
+---
+
 ## 2026-12-02 — BM-04 completed and CI verified
 
 Completed the separate candidate-to-catalogue adjudication for RBSE-XII-BIO-BM-04 (plant population frequency by quadrat method): 10 existing IDs, 0 direct, 7 possible role/variant, 3 no-verified-equivalent, five requirement gaps. Added the ledger, dedicated validator, dashboard task link, CI wiring and evidence report. First CI attempts exposed validator assertion mismatches; corrected the assertions and confirmed final source-data CI PASS in run 46818430599. Dashboard, browser smoke and React app checks also PASS. All candidates remain unapproved/unpromoted and physical stock is not established.

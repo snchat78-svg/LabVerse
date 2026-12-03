@@ -55,4 +55,4 @@ The dedicated Node validator checks the one-row task join, ten preserved candida
 - Phase 4.1: IN PROGRESS; four qualified subject-review conflicts remain.
 - Real 3D assets/scientific runtime: NOT STARTED.
 
-Next exact work: BM-07 only after BM-06 implementation and CI verification. This record is not permission to run the stain.
+Next exact task by canonical practical-register order is Class XII Biology Zoology Major RBSE-XII-BIO-ZM-01 — Texture of different soil samples; practical-register row 20, pages 144–147, choice group ZOOLOGY_MAJOR_ANY_ONE, ten existing IDs NCERT-BIO-WM-SPEC-003; 008; 020; 024; 045; 049; 057; 063; 068; 078. Its gap register says soil samples, sieve set, hydrometer and particle-size calibration are not source-listed. This record is not permission to run the stain.

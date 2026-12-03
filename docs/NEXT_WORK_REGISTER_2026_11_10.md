@@ -1,16 +1,22 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-03 (main)
 
-**Last completed and verified work unit:** Class XII Biology Botany Major BM-05 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/7e7ef3d815b29e2b830b89793e5e98f001212ab4); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_CANDIDATE_ADJUDICATION_2026_12_03.md).
+**Last completed and fully verified work unit:** Class XII Biology Botany Major BM-06 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/0a5938a34631434e40b572cd23185a23459a416); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM06_CANDIDATE_ADJUDICATION_2026_12_03.md).
 
-- Task BM-05; RBSE practical-register row 18 / pages 144–147; six existing IDs preserved. Results: 0 direct, 3 possible role/variant, 3 no verified equivalent, four requirement gaps. SPEC-164 remains INDEX_ONLY. No item promoted; no stock or assets claimed.
-- CI: [source-data integrity 47032839968](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839968); [dashboard checks 47032839934](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839934); [dashboard browser smoke 47032840029](https://github.com/snchat78-svg/LabVerse/actions/runs/47032840029); [React app checks 47032839954](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839954) — all PASS.
+- Task BM-06; practical-register row 19 / pages 144–147; ten existing IDs and BOTANY_MAJOR_ANY_ONE group preserved. Results: 0 direct, 7 possible role/variant, 3 no verified equivalent, six requirement gaps. No exact item promoted.
+- A separate Acetocarmine manual-reagent reference was recorded: NCERT-BIO-MANUAL-REAG-001; NOT_SUPPLIED_WITH_KIT; REFERENCE_ONLY; NO_LIVE_USE_APPROVAL; identity-specific SDS and qualified expert review required. Official kit-manual bytes remain unretrieved.
+- All ten item candidates remain NOT_APPROVED / NOT_PROMOTED, exact IDs blank, physical stock NOT_ESTABLISHED, assets NOT_CREATED and reuse rights pending. Three candidate detail pages (007, 009, 050) remain uninspected; historical upload is not officially byte-authenticated.
+- CI: [scientific source-data integrity 47035024700](https://github.com/snchat78-svg/LabVerse/actions/runs/47035024700) PASS including BM-06 validator; [dashboard checks 47035025106](https://github.com/snchat78-svg/LabVerse/actions/runs/47035025106) PASS; [React app checks 47035024889](https://github.com/snchat78-svg/LabVerse/actions/runs/47035024889) PASS (typecheck, production build, browser smoke, dashboard parity and complete stockroom coverage).
 
-### Next exact work unit — Class XII Biology Botany Major BM-06
+### Next exact work unit — Class XII Biology Zoology Major ZM-01
 
-- RBSE-XII-BIO-BM-06 — Stain nucleic acid with acetocarmine; practical-register row ordinal **19**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group BOTANY_MAJOR_ANY_ONE.
-- Preserve these ten existing candidate IDs, in order: NCERT-BIO-WM-SPEC-006; NCERT-BIO-WM-SPEC-007; NCERT-BIO-WM-SPEC-009; NCERT-BIO-WM-SPEC-031; NCERT-BIO-WM-SPEC-043; NCERT-BIO-WM-SPEC-050; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-060; NCERT-BIO-WM-SPEC-073; NCERT-BIO-WM-SPEC-176.
-- Gap register: acetocarmine identity/concentration, fixation method, sample type and stain validation are not in the kit catalogue. Preserve source-authentication, Biology expert, method/result, sample/specimen and reagent/media gaps. Do not infer chemical identity/formulation, concentration, fixation, sample, method, hazard clearance, permissions, result or physical stock.
-- Reconcile all ten existing IDs against item catalogue, index/detail audit, stockroom/provenance and task crosswalk. Separate direct labels, possible roles/variants and no-verified-equivalent gaps. Add a BM-06-specific ledger, validator, source-data CI wiring and report; then update its dashboard pointer and the four phase documents after verification.
+- RBSE-XII-BIO-ZM-01 — Texture of different soil samples; practical-register row ordinal **20**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group **ZOOLOGY_MAJOR_ANY_ONE**.
+- Preserve these ten existing candidate IDs, in order: NCERT-BIO-WM-SPEC-003; NCERT-BIO-WM-SPEC-008; NCERT-BIO-WM-SPEC-020; NCERT-BIO-WM-SPEC-024; NCERT-BIO-WM-SPEC-045; NCERT-BIO-WM-SPEC-049; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-063; NCERT-BIO-WM-SPEC-068; NCERT-BIO-WM-SPEC-078.
+- Gap register: soil samples, sieve set, hydrometer and particle-size calibration are not source-listed; glassware and balance are generic support items only. Preserve source-authentication, Biology expert, method/result validation, item/content verification, sample/specimen and measurement/apparatus gaps.
+- Reconcile these ten IDs against the item catalogue, index/detail audit, stockroom/provenance and task crosswalk. Do not infer soil source/type, sampling, sieve sizes, hydrometer calibration, particle-size method, measurements, result, safety clearance or permissions.
+
+### BM-06 closed — do not repeat
+
+Ten existing IDs; 0 direct, 7 possible role/variant, 3 no-verified-equivalent; six gaps. Separate manual-reagent reference only; no live-use, stock, item, method or asset approval. All three CI suites PASS.
 
 ### BM-05 closed — do not repeat
 
