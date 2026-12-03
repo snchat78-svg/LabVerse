@@ -1,3 +1,18 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-04 evidence boundary recorded
+
+**Work unit:** canonical task and source-item traceability review, no-inference/safety boundary, evidence report and dedicated Node validator. [Report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md); [validator](scripts/validate-zm04-evidence-boundary.js).
+
+- RBSE-XII-BIO-ZM-04 — “Living microorganisms in water samples”; practical-register row ordinal **23**, pages 144–147, choice group ZOOLOGY_MAJOR_ANY_ONE.
+- Preserved all ten existing sourceItemIds in exact order across the RBSE Biology crosswalk and Biology task-gap register. Existing task-level asset/model/test IDs remain proposed design identifiers only.
+- No apparatus is promoted to an exact approved match. No water source, organism/species, pathogen status, taxonomy, microscopy method, micrograph, result, physical stock or learner handling/culture permission is invented.
+- Source authentication/rights, water-sample provenance, rights-cleared micrograph dataset, taxonomy key/ground truth, microscopy scale/method, biosafety and qualified Biology/microbiology review remain open.
+- Phase 1.1 remains **IN PROGRESS**; this is documentary traceability only, not candidate-level scientific adjudication or phase exit. Phase 2 remains **BLOCKED**. Phase 4.1 remains IN PROGRESS; real 3D assets/scientific runtime remain NOT STARTED.
+- Validator command: `node scripts/validate-zm04-evidence-boundary.js`. A pass confirms documentary joins and guardrails only.
+
+**Next exact work:** inspect the source-detail evidence for the ten preserved IDs and record candidate-by-candidate evidence states without promoting OCR/index-only labels to verified specimens.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-03 verified
 
 **Completed work unit:** nine-ID ZM-03 candidate adjudication, dedicated validator, dashboard traceability and push/PR source-data CI. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/f899e2b8fe8c941867a202a43e19b010b077cf6d); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM03_CANDIDATE_ADJUDICATION_2026_12_03.md).
