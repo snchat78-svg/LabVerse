@@ -1583,3 +1583,8 @@ Phase 1.1 now has a 147-row Phase 1.2-to-158-row Phase 1.1 candidate reconciliat
 - Complete 515-item UI reachability was already implemented and passed in [run #86](https://github.com/snchat78-svg/LabVerse/actions/runs/45371257779), commit `1383b9ec605f70bea5eab48440e530fe66759bf0`; do not repeat that work.
 - This data/documentation-only unit has no new CI run. Phase 4.1 remains IN PROGRESS; Phase 2 remains BLOCKED; real 3D and scientific runtime remain NOT STARTED.
 - Next: perform the same membership/evidence desk review for Physics category rows, then Biology; retain expert approval as a separate gate.
+
+
+## 2026-12-03 — BM-05 evidence blocker audit
+
+BM-05 remains the exact next Phase 1.1 task (row 18; six existing candidate IDs), but candidate adjudication was not performed because this run could not locate the authoritative six-ID crosswalk/task-gap/provenance join. The RBSE task wording and general Biology index/stockroom audits were inspected; no IDs or slide/specimen/method details were inferred. [Audit report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_EXECUTION_AUDIT_2026_12_03.md). Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 retains four qualified conflicts; real 3D/runtime NOT STARTED. Next: recover the canonical six-ID task crosswalk, then adjudicate only those IDs.
