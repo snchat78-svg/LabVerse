@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-06 candidate evidence adjudication recorded
+
+**Completed work unit:** four ZM-06 source IDs reconciled candidate-by-candidate, with row-level evidence ledger, dedicated validator and source-data CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM06_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-ZM-06 — Suspended particulate matter (SPM) in city air at different sites**, practical-register row **25**, pages **144–147**, group **ZOOLOGY_MAJOR_ANY_ONE**.
+- All four candidates are classified **ROLE_SUPPORT_ONLY_NOT_SPM_MEASUREMENT_EQUIVALENT**. Generic filter paper, storage boxes, a measuring tape and a pocket mass balance do not make a calibrated air-sampling system.
+- All four index entries are visually confirmed, but **all four detail pages remain uninspected** and stay in the detail-audit queue.
+- Air sampler, flow meter, PM monitor and filter-conditioning protocol remain absent from the source catalogue. No sample sites, air volumes, durations or SPM results are invented.
+- Official source-byte identity and resource-specific reuse rights remain open; assets are NOT_CREATED / NOT_APPROVED; physical stock is NOT_ESTABLISHED; qualified Biology review remains required.
+- Validator: `node scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs`. CI is wired; PASS must await the actual GitHub Actions run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 remains **BLOCKED**; Phase 4.1 remains **IN PROGRESS**; real 3D assets/scientific runtime remain **NOT STARTED**.
+
+**Next register task:** **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, row **26**, Botany Minor. Preserve its ten mapped source IDs from the practical-register crosswalk and begin the next candidate-level evidence audit; no promotion from OCR/index-only evidence.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-05 candidate evidence adjudication recorded
 
 **Completed work unit:** six ZM-05 source IDs reconciled candidate-by-candidate, with a row-level ledger, dedicated validator and source-data CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM05_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs).
