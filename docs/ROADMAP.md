@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-01 candidate evidence adjudication recorded
+
+**Completed work unit:** ten existing BN-01 source IDs reconciled candidate-by-candidate, with a row-level evidence ledger, dedicated validator and source-data CI wiring. Existing canonical task and gap rows were reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN01_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, Botany Minor, practical-register row **26**, pages **144–147**, group **BOTANY_MINOR_ANY_ONE**.
+- All ten items are **ROLE_SUPPORT_ONLY_NOT_TASK_EQUIVALENT**. Eight detail pages were already visually checked (**005, 006, 031, 043, 057, 060, 073, 176**); two remain uninspected (**007, 009**) and stay in the detail queue.
+- Existing task gap remains: no pollen sample, germination medium/sucrose, incubation conditions or verified reference micrographs. No species, recipe, time, temperature, image or result is invented.
+- Forceps sharp-point hazard and fragile glass status are retained. SPEC-176 remains a microscope, not a permanent slide.
+- Source byte identity and resource rights remain open; assets NOT_CREATED / NOT_APPROVED; physical stock NOT_ESTABLISHED; qualified subject review required.
+- Validator: node scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs; CI PASS must be confirmed by the actual run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; real assets/runtime **NOT STARTED**.
+
+**Next canonical task:** **RBSE-XII-BIO-BN-02 — Pollen-tube development on flower stigma**, practical-register row **27**; same ten source IDs, with flower/stigma sample, pollen source, medium and validated pollen-tube images still absent.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-06 candidate evidence adjudication recorded
 
 **Completed work unit:** four ZM-06 source IDs reconciled candidate-by-candidate, with row-level evidence ledger, dedicated validator and source-data CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM06_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs).
