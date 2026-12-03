@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-05 candidate evidence adjudication recorded
+
+**Completed work unit:** six ZM-05 source IDs reconciled candidate-by-candidate, with a row-level ledger, dedicated validator and source-data CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM05_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-ZM-05 — Turbidity of water samples**, practical-register row **24**, pages **144–147**, choice group **ZOOLOGY_MAJOR_ANY_ONE**.
+- All six candidates are classified **ROLE_SUPPORT_ONLY_NOT_MEASUREMENT_EQUIVALENT**. Catalogue entries provide containers, volume measurement, storage and mass measurement; no turbidimeter/nephelometer or certified standards are listed.
+- Two detail pages were already visually checked (**057, 063**); four remain uninspected and in the source-detail queue (**003, 008, 068, 078**).
+- SPEC-063 Watch Glass remains **FRAGILE** and its source-audit **NEVER HEAT** warning is preserved.
+- All six retain official byte identity unverified, resource-specific reuse rights pending, assets NOT_CREATED / NOT_APPROVED and physical stock NOT_ESTABLISHED. No sample origin, turbidity method, calibration, NTU result or permission is invented.
+- Validator: `node scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs`. Source-data CI invokes this validator; PASS must be established from the actual run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 remains **BLOCKED**; Phase 4.1 remains **IN PROGRESS**; real 3D assets/scientific runtime remain **NOT STARTED**.
+
+**Next canonical task:** **RBSE-XII-BIO-ZM-06 — Suspended particulate matter (SPM) in city air at different sites**, practical-register row **25**, pages **144–147**. Preserve four IDs: NCERT-BIO-WM-SPEC-049; NCERT-BIO-WM-SPEC-068; NCERT-BIO-WM-SPEC-072; NCERT-BIO-WM-SPEC-078. No calibrated air sampler, flow meter, PM monitor or conditioning protocol appears; filter paper and balance are generic only.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-04 candidate-level evidence adjudication recorded
 
 **Completed work unit:** all ten ZM-04 source IDs reconciled candidate-by-candidate, with a row-level adjudication ledger, dedicated source-joining validator and CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs).

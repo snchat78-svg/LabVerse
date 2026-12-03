@@ -123,6 +123,8 @@ on:
       - "scripts/validate-rbse-xii-biology-zoology-major3-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs"
       - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
@@ -202,6 +204,8 @@ on:
       - "scripts/validate-rbse-xii-biology-zoology-major3-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs"
       - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
@@ -285,3 +289,5 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-zoology-major3-candidate-adjudication.mjs
       - name: Validate Class XII Biology Zoology Major ZM-04 source-item candidate adjudication
         run: node scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Zoology Major ZM-05 turbidity candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs
