@@ -47,4 +47,4 @@ The dedicated Node validator checks the one-row task join, ten preserved IDs, ca
 - Phase 4.1: IN PROGRESS; four qualified subject-review conflicts remain.
 - Real 3D assets/scientific runtime: NOT STARTED.
 
-Next exact work in the existing task order must be selected from the live crosswalk after CI verification; do not invent method or results.
+Next exact task by canonical practical-register order is RBSE-XII-BIO-ZM-02 — Water-holding capacity of different soil samples; row 21, pages 144–147, choice group ZOOLOGY_MAJOR_ANY_ONE; preserve existing IDs NCERT-BIO-WM-SPEC-003; 008; 020; 024; 049; 057; 063; 068; 078. Gap register: soil types, drainage geometry, drying method and controlled saturation protocol are not established by the item list. Do not invent sample types, drainage geometry, drying or saturation conditions, results or permissions.
