@@ -17,6 +17,8 @@ All six source IDs were reconciled against the OCR catalogue, index visual audit
 | NCERT-BIO-WM-SPEC-068 | Plastic Boxes | Storage support only | — | NOT_VISUALLY_CHECKED_THIS_PASS |
 | NCERT-BIO-WM-SPEC-078 | Digital Balance (Pocket) | Mass-measurement support only | — | NOT_VISUALLY_CHECKED_THIS_PASS |
 
+**Row-level evidence ledger:** [Open the six candidate adjudication rows](data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv).
+
 Four detail pages remain explicitly uninspected (003, 008, 068 and 078) and stay in the existing detail-audit queue. Pages for 057 and 063 were already visually checked in the uploaded source copy. Index verification alone is not treated as detail-page verification.
 
 ## Measurement and safety boundary

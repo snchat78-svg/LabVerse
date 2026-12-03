@@ -11,11 +11,13 @@ The four source IDs are reconciled against the OCR catalogue, index visual-audit
 | Source item ID | Catalogue label | Role boundary | Specification PDF page | Detail-page status |
 |---|---|---|---:|---|
 | NCERT-BIO-WM-SPEC-049 | Filter Paper | Filter-paper consumable only | 61 | NOT_VISUALLY_CHECKED_THIS_PASS |
-| NCERT-BIO-WM-SPEC-068 | Plastic Boxes | 82 | 82 | NOT_VISUALLY_CHECKED_THIS_PASS |
-| NCERT-BIO-WM-SPEC-072 | Measuring Tape | 86 | 86 | NOT_VISUALLY_CHECKED_THIS_PASS |
-| NCERT-BIO-WM-SPEC-078 | Digital Balance (Pocket) | 92 | 92 | NOT_VISUALLY_CHECKED_THIS_PASS |
+| NCERT-BIO-WM-SPEC-068 | Plastic Boxes | Storage support only | 82 | NOT_VISUALLY_CHECKED_THIS_PASS |
+| NCERT-BIO-WM-SPEC-072 | Measuring Tape | Linear-distance support only | 86 | NOT_VISUALLY_CHECKED_THIS_PASS |
+| NCERT-BIO-WM-SPEC-078 | Digital Balance (Pocket) | Mass-measurement support only | 92 | NOT_VISUALLY_CHECKED_THIS_PASS |
 
-The four index entries are visually confirmed in the current uploaded copy, but **all four individual detail pages remain uninspected** and remain in the existing detail-audit queue. Index confirmation is not detail-page verification.
+**Row-level evidence ledger:** [Open the four candidate adjudication rows](data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv).
+
+All four detail pages remain uninspected (049, 068, 072 and 078) and remain in the existing detail-audit queue; index confirmation is not detail-page verification.
 
 ## Measurement-method gap
 The canonical task gap states that no calibrated air sampler, flow meter, PM monitor or filter-conditioning protocol appears in the catalogue. The ordinary handmade filter paper is not source-verified as an approved SPM collection medium; the plastic boxes are generic storage; the measuring tape measures linear length; and the pocket balance is a mass-reading device with a listed least count of 0.1 g. These records do not establish air-flow rate, sampled air volume, calibrated particulate mass difference, blank-filter treatment, conditioning, concentration units or PM-monitor readings.

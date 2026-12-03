@@ -6,6 +6,7 @@ function parse(s){const a=[];let v="",q=false;for(let i=0;i<s.length;i++){const 
 function csv(s){const l=s.replace(/\r/g,"").trimEnd().split("\n"),h=parse(l[0]);return l.slice(1).filter(Boolean).map(x=>{const v=parse(x);return Object.fromEntries(h.map((k,i)=>[k,v[i]??""]));});}
 let pass=0,fail=0;const check=(x,m)=>{if(x){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
 const ids=["NCERT-BIO-WM-SPEC-049","NCERT-BIO-WM-SPEC-068","NCERT-BIO-WM-SPEC-072","NCERT-BIO-WM-SPEC-078"];
+const expectedRoles={"NCERT-BIO-WM-SPEC-049":"Filter-paper consumable only","NCERT-BIO-WM-SPEC-068":"Storage support only","NCERT-BIO-WM-SPEC-072":"Linear-distance support only","NCERT-BIO-WM-SPEC-078":"Mass-measurement support only"};
 const ledger=csv(read("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")),spec=csv(read("data/catalogues/ncert_biology_with_microscope_spec_items.csv")),
  index=csv(read("data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv")),
  queue=csv(read("data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv")),
@@ -26,6 +27,7 @@ for(const id of ids){
  check(l.source_label===s.source_item_label&&l.printed_manual_page===s.printed_manual_page&&l.specification_pdf_page===s.pdf_page,id+" source label and pages match catalogue");
  check(l.index_record_class===i.record_class&&l.index_audit_status===i.index_audit_status&&l.detail_visual_audit_status===s.detail_visual_audit_status,id+" index/detail evidence state reconciles");
  check(l.candidate_decision==="ROLE_SUPPORT_ONLY_NOT_SPM_MEASUREMENT_EQUIVALENT",id+" remains support-only, not an SPM measurement system");
+ check(l.candidate_role_assessment===expectedRoles[id],id+" has the correct item-specific descriptive role");
  check(l.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS"&&queue.some(x=>x.source_id===id),id+" detail-page inspection remains open");
  check(l.source_identity_status.includes("OFFICIAL_BYTE_IDENTITY_NOT_VERIFIED")&&l.rights_review_status==="PENDING_RESOURCE_SPECIFIC_RIGHTS_REVIEW",id+" source authentication and rights remain open");
  check(l.asset_status==="NOT_CREATED"&&l.asset_approval_status==="NOT_APPROVED"&&l.physical_stock_status==="NOT_ESTABLISHED",id+" does not imply assets or stock");
