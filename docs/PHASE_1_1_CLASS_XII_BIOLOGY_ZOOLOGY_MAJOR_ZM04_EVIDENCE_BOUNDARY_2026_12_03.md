@@ -36,7 +36,7 @@ These are identifiers for planned design work, not existing approved assets, val
 
 ## Candidate decisions and explicit non-inferences
 
-No candidate is promoted to an exact approved task match in this work unit. The source-item detail evidence has not been re-adjudicated here; the ten IDs remain **CANDIDATE_MATCH_NOT_EXPERT_VERIFIED** at the task level.
+Physical stock: **NOT_ESTABLISHED** for all ten candidates; asset records remain NOT_CREATED / NOT_APPROVED. No candidate is promoted to an exact approved task match in this work unit. The source-item detail evidence has not been re-adjudicated here; the ten IDs remain **CANDIDATE_MATCH_NOT_EXPERT_VERIFIED** at the task level.
 
 The apparatus catalogue does not supply a source-verified water sample, microorganism reference image set or taxonomy key. Accordingly, this review does not invent or assert:
 
