@@ -1863,3 +1863,8 @@ Top-level Phase 2 is not starting because the Phase 1 exit gate remains open ind
 - Verification: parsed and joined all 30 Chemistry membership-review rows against 30 taxonomy keys; total item_count = 177; 30 cabinet comparisons matched, 0 mismatches. This is a data/documentation-only change; no new CI run is claimed. Prior full reachability CI remains run #86 SUCCESS.
 - **Phase status:** Phase 4.1 IN PROGRESS; Chemistry desk review completed at provisional navigation-consistency level only. Qualified Chemistry subject review remains pending. Phase 2 BLOCKED; real 3D and scientific runtime NOT STARTED.
 - **Next exact task:** Physics category membership/evidence desk review against the canonical taxonomy, membership-review ledger and current inventory read-model; report any proposed-cabinet mismatches while retaining provisional status. Biology follows.
+
+
+## 2026-12-03 — BM-05 evidence audit; candidate work safely deferred
+
+Inspected the live BM-05 pointer, RBSE official audit, Biology 177-row index audit and 515-row stockroom audit. The authoritative six-ID BM-05 task crosswalk and task-specific gap/provenance join could not be located, so no candidate classifications or item IDs were invented. Added [BM-05 execution audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_EXECUTION_AUDIT_2026_12_03.md). Documentation commit: https://github.com/snchat78-svg/LabVerse/commit/7e495df65baaa0f6998f0212233d2ba339ab346d. No app code/validator/CI changed; no CI result claimed. Next: recover the canonical six IDs, then continue BM-05 task-scoped adjudication. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS with four qualified conflicts; real 3D/runtime NOT STARTED.
