@@ -1398,3 +1398,8 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - All Chemistry cabinet decisions remain provisional; 30/30 require qualified subject-expert approval. 124 reagent rows are historical references, not confirmed physical stock. No safety, rights, procurement or 3D claims were upgraded.
 - **Next exact task:** perform Physics category membership/evidence desk review against `stockroom_category_taxonomy_2026_11_23.csv`, `stockroom_category_membership_review_2026_11_23.csv`, and `dashboard/data/inventory.json`. Compare each current proposed cabinet with its existing desk recommendation; report mismatches and evidence limits. Do not promote any taxonomy to approved without a qualified Physics reviewer. Biology follows.
 - Phase 4.1 remains IN PROGRESS. Phase 2 remains BLOCKED. Phase 5/6 real 3D/runtime remain NOT STARTED.
+
+
+## CURRENT EXECUTION POINTER — 2026-12-03 (main)
+
+**Next exact unit remains BM-05; no repeat/skip.** RBSE-XII-BIO-BM-05, row 18, female gametophyte development. This run performed a safe evidence audit but could not locate the authoritative six candidate IDs and their task-specific gap/provenance join. Do not guess IDs or build a substitute ledger. [BM-05 execution audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_EXECUTION_AUDIT_2026_12_03.md); audit commit https://github.com/snchat78-svg/LabVerse/commit/7e495df65baaa0f6998f0212233d2ba339ab346d. **Next action:** recover the canonical task-candidate crosswalk row and its six IDs, then join unchanged IDs to catalogue, index/detail, stockroom and asset provenance. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified conflicts); real 3D/runtime NOT STARTED.
