@@ -46,4 +46,4 @@ The dedicated Node validator checks the one-row task join, nine preserved IDs, c
 - Phase 4.1: IN PROGRESS; four qualified subject-review conflicts remain.
 - Real 3D assets/scientific runtime: NOT STARTED.
 
-Next exact task by canonical practical-register order must be selected from the live task crosswalk after this unit's CI verification. Do not infer or simulate an unvalidated protocol or results.
+Next exact task by canonical practical-register order is RBSE-XII-BIO-ZM-03 — pH of water/soil samples; row 22, pages 144–147, choice group ZOOLOGY_MAJOR_ANY_ONE; preserve IDs NCERT-BIO-WM-SPEC-003; 007; 008; 009; 057; 066; 067; 069; 078. Gap register: pH papers are OCR-listed with ranges, but soil-extract protocol, calibration buffers, calibrated pH meter and sample provenance are missing. Do not treat indicator paper as a calibrated pH meter or invent extraction, calibration, readings or results.
