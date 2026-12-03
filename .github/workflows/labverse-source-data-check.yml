@@ -113,6 +113,9 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_bm05_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm06_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major6-candidate-adjudication.mjs"
+      - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
       - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
@@ -181,6 +184,9 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_bm05_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm06_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major6-candidate-adjudication.mjs"
+      - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
       - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
@@ -253,3 +259,5 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs
       - name: Validate Class XII Biology Botany Major BM-05 candidate adjudication
         run: node scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Botany Major BM-06 acetocarmine candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-botany-major6-candidate-adjudication.mjs
