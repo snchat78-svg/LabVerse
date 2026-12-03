@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-04 candidate-level evidence adjudication recorded
+
+**Completed work unit:** all ten ZM-04 source IDs reconciled candidate-by-candidate, with a row-level adjudication ledger, dedicated source-joining validator and CI wiring. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-ZM-04 — Living microorganisms in water samples**, practical-register row ordinal **23**, pages **144–147**, choice group **ZOOLOGY_MAJOR_ANY_ONE**.
+- All ten entries are classified **ROLE_SUPPORT_ONLY_NOT_TASK_EQUIVALENT**. Catalogue labels identify support equipment (slides, dropper, gloves, cavity tile, stand, slide box, tubes, cover slips and microscope), not a verified living microorganism, prepared specimen, micrograph or taxonomy key.
+- Five existing detail pages are visually checked: **006, 057, 060, 073, 176**. Five remain uninspected and in the source-detail audit queue: **009, 012, 014, 023, 047**.
+- SPEC-176 is identified as a **Student Laboratory Microscope**; its source index heading incorrectly prefixes “Permanent Slide”.
+- Official byte identity and reuse rights remain unverified/pending; assets remain NOT_CREATED / NOT_APPROVED; physical stock remains NOT_ESTABLISHED. No organism, sample, method, result or learner handling/culture permission is invented.
+- Validator: `node scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs`. CI is wired but PASS must await a real GitHub Actions run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 remains **BLOCKED**; Phase 4.1 remains **IN PROGRESS** with four subject-review conflicts; real 3D assets/runtime remain **NOT STARTED**.
+
+**Next canonical task:** **RBSE-XII-BIO-ZM-05 — Turbidity of water samples**, practical-register row ordinal **24**, pages **144–147**. Preserve six IDs: NCERT-BIO-WM-SPEC-003; NCERT-BIO-WM-SPEC-008; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-063; NCERT-BIO-WM-SPEC-068; NCERT-BIO-WM-SPEC-078. No turbidimeter/nephelometer or certified standards are listed; beakers are not measurement instruments.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Zoology Major ZM-04 evidence boundary recorded
 
 **Work unit:** canonical task and source-item traceability review, no-inference/safety boundary, evidence report and dedicated Node validator. [Report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md); [validator](scripts/validate-zm04-evidence-boundary.js).
