@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-05 candidate evidence adjudication recorded
+
+**Completed work unit:** five BN-05 candidates reconciled against source catalogue, index/detail audit and provenance manifest, with row ledger and validator. Existing canonical task/gap records are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN05_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn05_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-BN-05 — Homologous and analogous organs in plants**, Botany Minor, practical-register row **30**, pages **144–147**.
+- Five item records are candidates only. Herbarium sheet material and specimen taxa are unspecified; magnifying glass supports viewing only; cards 107/132/133 are index-only and their visual content/examples are uninspected.
+- All five individual detail pages remain uninspected and queued. Source-card reuse instruction is preserved: do not copy NCERT artwork; create original visual aids or obtain permission.
+- No plant/animal example pair, organ identity, anatomical structure or evolutionary conclusion is invented.
+- Official source-byte identity and reuse rights remain open; assets NOT_CREATED / NOT_APPROVED; physical stock NOT_ESTABLISHED; qualified Botany/Biology review required.
+- Validator: `node scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs`; CI PASS must be confirmed from actual run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; real assets/runtime **NOT STARTED**.
+
+**Next step:** inspect the next canonical practical-register task after row 30 before any new model or content mapping.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-04 candidate evidence adjudication recorded
 
 **Completed work unit:** five BN-04 candidate IDs reconciled against catalogue, index/detail audit and provenance manifest, with row ledger and dedicated validator. Existing canonical task and gap records are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN04_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs).
