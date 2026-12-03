@@ -111,6 +111,12 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-major3-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm05_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs"
+      - "data/catalogues/biology_task_level_gap_register.csv"
+      - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
+      - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
+      - "data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -173,6 +179,12 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-major3-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv"
       - "scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_major_bm05_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs"
+      - "data/catalogues/biology_task_level_gap_register.csv"
+      - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
+      - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
+      - "data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv"
   workflow_dispatch:
 
 permissions:
@@ -239,3 +251,5 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-botany-major3-candidate-adjudication.mjs
       - name: Validate Class XII Biology Botany Major BM-04 candidate adjudication
         run: node scripts/validate-rbse-xii-biology-botany-major4-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Botany Major BM-05 candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-botany-major5-candidate-adjudication.mjs
