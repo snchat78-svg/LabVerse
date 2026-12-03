@@ -41,7 +41,7 @@ check(c?.includes("DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"), "model r
 check(c?.includes("NEEDS_BIOLOGY_SUBJECT_EXPERT_REVIEW"), "qualified Biology review remains required");
 check(c?.includes("CREATE_ORIGINAL_ASSETS; NCERT/uploaded source rights review pending"), "asset originality and source-rights gate remains open");
 check(g?.includes("SOURCE_AUTHENTICATION_OPEN") && g?.includes("METHOD_AND_RESULT_VALIDATION_OPEN") && g?.includes("SAMPLE_OR_SPECIMEN_GAP"), "source, method and specimen gaps remain open");
-check(report.includes("does **not** invent or assert") && report.includes("Physical stock: NOT_ESTABLISHED"), "report preserves no-inference and stock-status boundary");
+check(report.includes("does not invent or assert") && report.includes("Physical stock: NOT_ESTABLISHED"), "report preserves no-inference and stock-status boundary");
 check(roadmap.includes("ZM-04") && roadmap.includes(reportPath), "phase state links the ZM-04 evidence report");
 if (process.exitCode) process.exit(process.exitCode);
 console.log("ZM-04 documentary integrity passed. No scientific or safety approval is implied.");
