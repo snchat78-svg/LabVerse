@@ -133,6 +133,8 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs"
       - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
@@ -222,6 +224,8 @@ on:
       - "scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv"
       - "scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs"
+      - "data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv"
+      - "scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs"
       - "data/catalogues/ncert_biology_manual_reagents_58.csv"
       - "data/catalogues/biology_task_level_gap_register.csv"
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
@@ -315,3 +319,5 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs
       - name: Validate Class XII Biology Botany Minor BN-03 meiosis slide candidate adjudication
         run: node scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs
+      - name: Validate Class XII Biology Botany Minor BN-04 Mendel candidate adjudication
+        run: node scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs

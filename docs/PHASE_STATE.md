@@ -1,3 +1,19 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-04 candidate evidence adjudication recorded
+
+**Completed work unit:** five BN-04 candidate IDs reconciled against catalogue, index/detail audit and provenance manifest, with row ledger and dedicated validator. Existing canonical task and gap records are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN04_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-BN-04 — Mendel’s law of independent assortment**, Botany Minor, practical-register row **29**, pages **144–147**.
+- Four coloured cubes (yellow/green/red/white), each 1 cm³ and one packet of 72, are recorded as model candidates only; graph paper is record-keeping only.
+- All five index entries are visually confirmed, but **all five item detail pages remain uninspected** and queued. Index confirmation is not detail-page verification.
+- No colour-to-allele, dominance, phenotype, parent or gamete mapping is invented. Existing genetics model/test vectors remain DESIGN_ONLY; tests are not run.
+- Official source-byte identity and rights remain open; assets NOT_CREATED / NOT_APPROVED; stock NOT_ESTABLISHED; qualified Biology curriculum review is required.
+- Validator: `node scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs`; CI PASS must be confirmed from actual run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; real assets/runtime **NOT STARTED**.
+
+**Next step:** continue with the next canonical practical-register task after row 29, verifying its existing crosswalk and source IDs first.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-03 candidate evidence adjudication recorded
 
 **Completed work unit:** 13 BN-03 source IDs reconciled, with row-level ledger, index-only slide safeguards, dedicated validator and source-data CI wiring. Existing canonical crosswalk/gap rows are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN03_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs).
