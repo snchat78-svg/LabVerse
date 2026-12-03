@@ -1,3 +1,17 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Botany Major BM-05 verified
+
+**Completed work unit:** six-ID BM-05 candidate-label adjudication, dedicated validator, dashboard cross-reference and CI wiring. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/7e7ef3d815b29e2b830b89793e5e98f001212ab4); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_CANDIDATE_ADJUDICATION_2026_12_03.md).
+
+- Task: RBSE-XII-BIO-BM-05 — female gametophyte stages; practical-register row 18 / pages 144–147. Existing IDs, row link, one-to-one relationship and BOTANY_MAJOR_ANY_ONE choice group preserved.
+- Decisions: 0 direct, 3 possible role/variant, 3 no-verified-equivalent; four separate gaps. Four historical candidate detail-page checks; SPEC-047 and SPEC-164 remain uninspected. SPEC-164 remains INDEX_ONLY.
+- The dashboard points to the dedicated ledger. Candidate decisions remain label-level only: NOT_APPROVED, NOT_PROMOTED, exact item IDs blank, physical stock NOT_ESTABLISHED and assets NOT_CREATED. Source identity and NCERT reuse rights remain open.
+- Source-data integrity / BM-05 validator [47032839968](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839968) PASS; dashboard integrity [47032839934](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839934) PASS; desktop/mobile browser smoke [47032840029](https://github.com/snchat78-svg/LabVerse/actions/runs/47032840029) PASS; React app checks [47032839954](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839954) PASS (TypeScript, production build, browser smoke, parity and stockroom coverage).
+- Phase 1.1 remains IN PROGRESS; BM-05 label adjudication alone is closed. Phase 2 remains BLOCKED pending official byte identity, rights, source-backed slide identity/method/stage and qualified Biology/lab-safety review. Phase 4.1 remains IN PROGRESS with four subject-review conflicts. Real 3D and scientific runtime remain NOT STARTED.
+
+**Next exact execution unit:** Class XII Biology Botany Major BM-06 — stain nucleic acid with acetocarmine; practical-register row 19 / pages 144–147; 10 existing candidate IDs: 006, 007, 009, 031, 043, 050, 057, 060, 073, 176. The full IDs and gap constraints are in the current next-work register.
+
+---
+
 ## 2026-12-02 — Phase 1.1 Class XII Biology Botany Major BM-04 verified
 
 **Completed work unit:** task-scoped candidate adjudication for all 10 existing BM-04 candidate relationships. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md); [ledger](data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv).

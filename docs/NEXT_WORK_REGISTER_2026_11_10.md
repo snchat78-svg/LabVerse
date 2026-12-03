@@ -1,4 +1,30 @@
-## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+## CURRENT EXECUTION POINTER — updated 2026-12-03 (main)
+
+**Last completed and verified work unit:** Class XII Biology Botany Major BM-05 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/7e7ef3d815b29e2b830b89793e5e98f001212ab4); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_CANDIDATE_ADJUDICATION_2026_12_03.md).
+
+- Task BM-05; RBSE practical-register row 18 / pages 144–147; six existing IDs preserved. Results: 0 direct, 3 possible role/variant, 3 no verified equivalent, four requirement gaps. SPEC-164 remains INDEX_ONLY. No item promoted; no stock or assets claimed.
+- CI: [source-data integrity 47032839968](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839968); [dashboard checks 47032839934](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839934); [dashboard browser smoke 47032840029](https://github.com/snchat78-svg/LabVerse/actions/runs/47032840029); [React app checks 47032839954](https://github.com/snchat78-svg/LabVerse/actions/runs/47032839954) — all PASS.
+
+### Next exact work unit — Class XII Biology Botany Major BM-06
+
+- RBSE-XII-BIO-BM-06 — Stain nucleic acid with acetocarmine; practical-register row ordinal **19**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group BOTANY_MAJOR_ANY_ONE.
+- Preserve these ten existing candidate IDs, in order: NCERT-BIO-WM-SPEC-006; NCERT-BIO-WM-SPEC-007; NCERT-BIO-WM-SPEC-009; NCERT-BIO-WM-SPEC-031; NCERT-BIO-WM-SPEC-043; NCERT-BIO-WM-SPEC-050; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-060; NCERT-BIO-WM-SPEC-073; NCERT-BIO-WM-SPEC-176.
+- Gap register: acetocarmine identity/concentration, fixation method, sample type and stain validation are not in the kit catalogue. Preserve source-authentication, Biology expert, method/result, sample/specimen and reagent/media gaps. Do not infer chemical identity/formulation, concentration, fixation, sample, method, hazard clearance, permissions, result or physical stock.
+- Reconcile all ten existing IDs against item catalogue, index/detail audit, stockroom/provenance and task crosswalk. Separate direct labels, possible roles/variants and no-verified-equivalent gaps. Add a BM-06-specific ledger, validator, source-data CI wiring and report; then update its dashboard pointer and the four phase documents after verification.
+
+### BM-05 closed — do not repeat
+
+Six existing IDs; 0 direct, 3 possible role/variant, 3 no-verified-equivalent; four requirement gaps. Four historical detail-page checks; two open detail pages. BM-05 validator and all four workflow suites PASS. Candidate IDs and choice-group mapping preserved; no exact item, physical stock, method or 3D asset approved.
+
+### Phase gates
+
+- Phase 1.1: IN PROGRESS; BM-05 label-level adjudication closed.
+- Phase 2: BLOCKED pending authenticated source identity, reuse rights, source-backed method/specimen evidence and qualified Biology/lab-safety review.
+- Phase 4.1: IN PROGRESS; preserve four qualified subject-review conflicts.
+- Real 3D assets and scientific runtime: NOT STARTED.
+
+---
+## PREVIOUS EXECUTION POINTER — updated 2026-12-02 (main)
 
 **Last completed and verified work unit:** Class XII Biology Botany Major BM-04 candidate adjudication. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md). Source-data CI [46818430599](https://github.com/snchat78-svg/LabVerse/actions/runs/46818430599) PASS; dashboard [46818282300](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282300) PASS; browser smoke [46818282391](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282391) PASS; React app [46818282451](https://github.com/snchat78-svg/LabVerse/actions/runs/46818282451) PASS.
 
@@ -21,7 +47,7 @@
 - Phase 4.1: IN PROGRESS; retain four qualified subject-review conflicts.
 - Real 3D assets and scientific runtime: NOT STARTED.
 
-## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-12-02 (main)
 
 **Latest work unit:** BM-04 candidate adjudication prepared; CI verification pending. See [BM-04 evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM04_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
@@ -31,7 +57,7 @@
 - Dedicated validator is wired into source-data push/PR CI. Do not claim PASS until Actions completes.
 - After CI, inspect the live Biology task order and select the next incomplete canonical task. Preserve all earlier completed task decisions.
 
-## CURRENT EXECUTION POINTER — updated 2026-12-02 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-12-02 (main)
 
 **Last completed work unit:** Class XII Biology Botany Major BM-03 candidate adjudication. [Implementation](https://github.com/snchat78-svg/LabVerse/commit/320ee51681fbb972c74252a941311a04cb228309); [safety-note correction](https://github.com/snchat78-svg/LabVerse/commit/03f9bc35202ab1cb5a7ea49f9de1f3d99943bfec); [BM-03 evidence report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM03_CANDIDATE_ADJUDICATION_2026_12_02.md).
 
@@ -87,7 +113,7 @@ ZM-01–ZM-02: 11 task-scoped candidate decisions across 6 unique catalogue IDs;
 
 ---
 
-## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-11-30 (main)
 
 **Last completed implementation:** Class XI Biology spotting SP-07–SP-09 candidate adjudication. [Candidate ledger commit 52e1031](https://github.com/snchat78-svg/LabVerse/commit/52e1031439375a4a04ff640273bdbd26f21ee866); [dashboard summaries f66c358](https://github.com/snchat78-svg/LabVerse/commit/f66c35881cfc6ed347bcccd002c58f3fa4811c72); [validator 1eead94](https://github.com/snchat78-svg/LabVerse/commit/1eead9445e0e6e6e3e790d3ac9e1ca4216528237); [report 9fcd9cd](https://github.com/snchat78-svg/LabVerse/commit/9fcd9cdccac446993ffa6d30c462a53fb9eb61e9). All four relevant GitHub Actions checks passed.
 
@@ -121,7 +147,7 @@ SP-01–SP-09: 82 candidate decisions across 70 unique catalogue IDs; 49 direct 
 - [React app checks — run 46370830465](https://github.com/snchat78-svg/LabVerse/actions/runs/46370830465): PASS; typecheck, production build, browser smoke, static-dashboard parity and complete item-level stockroom coverage all passed.
 
 ---
-## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-11-30 (main)
 
 **Last completed implementation:** [067fd69 — Class XI Biology spotting candidate-to-catalogue adjudication](https://github.com/snchat78-svg/LabVerse/commit/067fd69ca4eff277d70c82c49d8448ea8388ce38). The new validator passed, and all four GitHub Actions checks passed.
 
@@ -162,7 +188,7 @@ SP-01–SP-06: 69 candidate relationships / 59 unique IDs; 47 direct labels, 16 
 - [React app checks — run 46368070644](https://github.com/snchat78-svg/LabVerse/actions/runs/46368070644): **PASS**; typecheck, production build, React browser smoke, static-to-React parity and complete item-level stockroom coverage passed.
 
 ---
-## CURRENT EXECUTION POINTER — updated 2026-11-30 (main)
+## PREVIOUS EXECUTION POINTER — updated 2026-11-30 (main)
 
 **Last completed implementation:** [d198870 — RBSE Biology practical-register to task-catalogue crosswalk](https://github.com/snchat78-svg/LabVerse/commit/d19887013c4350a969b30005a9d02c8133ba9bef). Four GitHub Actions checks passed; the new validator ran successfully in scientific source-data integrity run [46365489698](https://github.com/snchat78-svg/LabVerse/actions/runs/46365489698).
 
@@ -1400,6 +1426,6 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - Phase 4.1 remains IN PROGRESS. Phase 2 remains BLOCKED. Phase 5/6 real 3D/runtime remain NOT STARTED.
 
 
-## CURRENT EXECUTION POINTER — 2026-12-03 (main)
+## PREVIOUS EXECUTION POINTER — 2026-12-03 (main)
 
 **Next exact unit remains BM-05; no repeat/skip.** RBSE-XII-BIO-BM-05, row 18, female gametophyte development. This run performed a safe evidence audit but could not locate the authoritative six candidate IDs and their task-specific gap/provenance join. Do not guess IDs or build a substitute ledger. [BM-05 execution audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MAJOR_BM05_EXECUTION_AUDIT_2026_12_03.md); audit commit https://github.com/snchat78-svg/LabVerse/commit/7e495df65baaa0f6998f0212233d2ba339ab346d. **Next action:** recover the canonical task-candidate crosswalk row and its six IDs, then join unchanged IDs to catalogue, index/detail, stockroom and asset provenance. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified conflicts); real 3D/runtime NOT STARTED.
