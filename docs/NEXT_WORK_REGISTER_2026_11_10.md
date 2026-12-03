@@ -1,18 +1,21 @@
 ## CURRENT EXECUTION POINTER — updated 2026-12-03 (main)
 
-**Last completed and fully verified work unit:** Class XII Biology Zoology Major ZM-02 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/ab00579f36f774bc20b150bff16a45a96347bf09); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM02_CANDIDATE_ADJUDICATION_2026_12_03.md).
+**Last completed and fully verified work unit:** Class XII Biology Zoology Major ZM-03 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/f899e2b8fe8c941867a202a43e19b010b077cf6d); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM03_CANDIDATE_ADJUDICATION_2026_12_03.md).
 
-- Task ZM-02; practical-register row 21 / pages 144–147; nine existing IDs and ZOOLOGY_MAJOR_ANY_ONE group preserved. Results: 0 direct, 7 possible role/variant, 2 no-verified-equivalent and six requirement gaps. No exact item promoted.
-- Two candidate detail pages (057, 063) have historical visual checks; seven remain uninspected. Uploaded NCERT item source is not officially byte-authenticated. All nine candidates remain NOT_APPROVED / NOT_PROMOTED, physical stock NOT_ESTABLISHED, assets NOT_CREATED and reuse rights pending.
-- Warnings retained: fragile glass for SPEC-057; fragile glass and NEVER HEAT for SPEC-063.
-- CI: [scientific source-data integrity 47036243196](https://github.com/snchat78-svg/LabVerse/actions/runs/47036243196) PASS including ZM-02 validator; [dashboard checks 47036243221](https://github.com/snchat78-svg/LabVerse/actions/runs/47036243221) PASS; [desktop/mobile browser smoke 47036243180](https://github.com/snchat78-svg/LabVerse/actions/runs/47036243180) PASS; [React app checks 47036243274](https://github.com/snchat78-svg/LabVerse/actions/runs/47036243274) PASS (TypeScript, production build, browser smoke, parity and complete stockroom coverage).
+- Task ZM-03; practical-register row 22 / pages 144–147; nine IDs and ZOOLOGY_MAJOR_ANY_ONE group preserved. Results: 2 direct source-label candidates (pH papers only, not approved instruments), 7 possible roles and 6 requirement gaps. No exact item promoted.
+- Two candidate details (057, 069) have historical visual checks; seven remain uninspected. Uploaded NCERT copy is not officially byte-authenticated. All nine candidates remain NOT_APPROVED / NOT_PROMOTED, physical stock NOT_ESTABLISHED, assets NOT_CREATED and reuse rights pending.
+- CI: [scientific source-data integrity 47036712887](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712887) PASS including ZM-03 validator; [dashboard checks 47036712922](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712922) PASS; [desktop/mobile browser smoke 47036712936](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712936) PASS; [React app checks 47036712955](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712955) PASS.
 
-### Next exact work unit — Class XII Biology Zoology Major ZM-03
+### Next exact work unit — Class XII Biology Zoology Major ZM-04
 
-- RBSE-XII-BIO-ZM-03 — pH of water/soil samples; practical-register row ordinal **22**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group **ZOOLOGY_MAJOR_ANY_ONE**.
-- Preserve these nine existing candidate IDs, in order: NCERT-BIO-WM-SPEC-003; NCERT-BIO-WM-SPEC-007; NCERT-BIO-WM-SPEC-008; NCERT-BIO-WM-SPEC-009; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-066; NCERT-BIO-WM-SPEC-067; NCERT-BIO-WM-SPEC-069; NCERT-BIO-WM-SPEC-078.
-- Gap register: pH indicator papers are OCR-listed with ranges, but soil-extract protocol, calibration buffers, calibrated pH meter and sample provenance are missing. Review each of the nine candidates independently; preserve source-authentication, Biology expert, method/result validation, sample/specimen and measurement/apparatus gaps.
-- Do not treat indicator paper as a calibrated pH meter. Do not invent soil extraction, sample source, buffer standards, calibration steps, pH readings, acceptance bands, safety clearance or permissions.
+- RBSE-XII-BIO-ZM-04 — Living microorganisms in water samples; practical-register row ordinal **23**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group **ZOOLOGY_MAJOR_ANY_ONE**.
+- Preserve these ten existing candidate IDs, in order: NCERT-BIO-WM-SPEC-006; NCERT-BIO-WM-SPEC-009; NCERT-BIO-WM-SPEC-012; NCERT-BIO-WM-SPEC-014; NCERT-BIO-WM-SPEC-023; NCERT-BIO-WM-SPEC-047; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-060; NCERT-BIO-WM-SPEC-073; NCERT-BIO-WM-SPEC-176.
+- Gap register: no source-verified water sample, microbe reference image set or taxonomy key is supplied by the apparatus catalogue. Reconcile all ten IDs independently; preserve source authentication, Biology expert, method/result validation and sample/specimen gaps.
+- Do not invent water source, organism/species, pathogen status, sample preparation, microscopy procedure, taxonomy key, reference image, observations, result or learner-handling permission.
+
+### ZM-03 closed — do not repeat
+
+Nine IDs preserved; two direct pH-paper label candidates (not calibrated/approved instruments), seven possible support roles and six requirement gaps. Two historical detail checks; seven uninspected. ZM-03 validator and all four CI suites PASS. No sample, extraction protocol, calibration, pH reading, exact physical item or 3D asset approved.
 
 ### ZM-02 closed — do not repeat
 

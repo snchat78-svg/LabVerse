@@ -46,4 +46,4 @@ The dedicated Node validator checks the one-row crosswalk, nine preserved IDs, c
 - Phase 4.1: IN PROGRESS; four qualified subject-review conflicts remain.
 - Real 3D assets/scientific runtime: NOT STARTED.
 
-Next exact task by canonical practical-register order must be selected from the live task crosswalk after this unit's CI verification. Do not invent extraction, calibration or pH results.
+Next exact task by canonical practical-register order is RBSE-XII-BIO-ZM-04 — Living microorganisms in water samples; row 23, pages 144–147, choice group ZOOLOGY_MAJOR_ANY_ONE; preserve existing IDs NCERT-BIO-WM-SPEC-006; 009; 012; 014; 023; 047; 057; 060; 073; 176. The apparatus catalogue does not supply a source-verified water sample, microbe reference image set or taxonomy key. Do not invent water source, organisms, pathogen status, methods, taxonomy, results or permissions.

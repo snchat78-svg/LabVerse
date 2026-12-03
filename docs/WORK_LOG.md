@@ -1,3 +1,17 @@
+## 2026-12-03 — ZM-03 completed and all CI suites verified
+
+Completed the separate Class XII Biology Zoology Major RBSE-XII-BIO-ZM-03 candidate adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/f899e2b8fe8c941867a202a43e19b010b077cf6d); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM03_CANDIDATE_ADJUDICATION_2026_12_03.md). Preserved nine existing candidate IDs, practical-register row 22, one-row-to-one-task relationship and ZOOLOGY_MAJOR_ANY_ONE. Added a 15-record ledger (nine candidate decisions, six requirement gaps), dedicated validator, dashboard task pointer and push/PR source-data CI wiring.
+
+Results: two direct source-label candidates (narrow-range pH 1–11 and broad-range pH 1–14 indicator papers; unapproved and not calibrated instruments), seven possible role/variant candidates and six requirement gaps. Two candidate detail pages have historical visual checks; seven remain uninspected. All nine items are user-uploaded/not-byte-authenticated; physical stock NOT_ESTABLISHED, assets NOT_CREATED / NOT_APPROVED and reuse rights pending. Fragile-glass warnings retained. No pH meter calibration, soil extraction, samples, readings or results inferred.
+
+Verification: [scientific source-data integrity 47036712887](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712887) PASS (ZM-03 validator); [dashboard checks 47036712922](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712922) PASS; [desktop/mobile browser smoke 47036712936](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712936) PASS; [React app checks 47036712955](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712955) PASS (TypeScript, production build, browser smoke, dashboard parity and full stockroom coverage).
+
+Phase 1.1 remains IN PROGRESS; ZM-03 label adjudication only is complete. Phase 2 BLOCKED pending source authentication/rights, sample provenance, soil extraction protocol, calibration buffers, calibrated pH meter/verification, reading validation and qualified Biology/soil-science/lab-safety review. Phase 4.1 IN PROGRESS with four subject-review conflicts. Real 3D assets/scientific runtime NOT STARTED.
+
+**Next exact task:** RBSE-XII-BIO-ZM-04 — Living microorganisms in water samples; practical-register row 23, pages 144–147; ten existing IDs 006, 009, 012, 014, 023, 047, 057, 060, 073, 176. The apparatus catalogue does not provide a source-verified water sample, microbe reference image set or taxonomy key. Do not invent organisms, pathogen status, microscopy procedure, taxonomy, results or learner permission.
+
+---
+
 ## 2026-12-03 — ZM-02 completed and all CI suites verified
 
 Completed the separate Class XII Biology Zoology Major RBSE-XII-BIO-ZM-02 candidate adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/ab00579f36f774bc20b150bff16a45a96347bf09); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM02_CANDIDATE_ADJUDICATION_2026_12_03.md). Preserved nine existing candidate IDs, practical-register row 21, one-row-to-one-task relationship and ZOOLOGY_MAJOR_ANY_ONE. Added a 15-record ledger (nine candidate decisions and six requirement gaps), dedicated validator, dashboard task pointer and push/PR source-data CI wiring.
