@@ -1,3 +1,18 @@
+## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-03 candidate evidence adjudication recorded
+
+**Completed work unit:** 13 BN-03 source IDs reconciled, with row-level ledger, index-only slide safeguards, dedicated validator and source-data CI wiring. Existing canonical crosswalk/gap rows are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN03_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs).
+
+- Task: **RBSE-XII-BIO-BN-03 — Meiosis stages using permanent slides**, Botany Minor, practical-register row **28**, pages **144–147**, group **BOTANY_MINOR_ANY_ONE**.
+- Nine stage slides (SPEC-167–175) are **INDEX_ONLY_NOT_CONTENT_VERIFIED**. Index labels/pages are confirmed; individual slide pages, tissue/species, stain and visible structures are not verified.
+- Three other detail pages were previously checked (SPEC-060, 073, 176); ten of thirteen remain uninspected, including slide-box SPEC-047 and all nine index-only slides.
+- Do not copy source slide photos or infer meiotic-stage correctness from index labels. Source rights and official byte identity remain open; assets NOT_CREATED / NOT_APPROVED; stock NOT_ESTABLISHED; qualified subject review required.
+- Validator: `node scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs`; record PASS only after an actual CI run.
+- Phase 1.1 remains **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; real assets/runtime **NOT STARTED**.
+
+**Next step:** inspect the next canonical practical-register task after row 28; do not guess or create duplicate mappings.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-02 candidate evidence adjudication recorded
 
 **Completed work unit:** ten BN-02 source IDs reconciled candidate-by-candidate, with a row-level ledger, dedicated validator and source-data CI wiring. Existing canonical crosswalk/task-gap rows are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN02_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs).
