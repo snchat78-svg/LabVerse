@@ -440,10 +440,20 @@ async function main() {
       await touchPage.getByRole("button", {name:"Open inventory tray"}).tap();
       assert.equal(await touchPage.getByRole("button", {name:"Close tray"}).getAttribute("aria-expanded"), "true");
       assert.equal(await touchPage.locator("#inventory-sheet-content").isVisible(), true);
+      await touchPage.getByRole("button", {name:"Close tray"}).tap();
+      assert.equal(await touchPage.getByRole("button", {name:"Open inventory tray"}).getAttribute("aria-expanded"), "false");
+      assert.equal(await touchPage.locator("#inventory-sheet-content").isVisible(), false,
+        "closing the inventory tray must hide its scrollable contents");
+      await touchPage.getByRole("button", {name:"Open inventory tray"}).tap();
       await touchPage.getByRole("button", {name:"Open analysis panel"}).tap();
       assert.equal(await touchPage.getByRole("button", {name:"Open inventory tray"}).getAttribute("aria-expanded"), "false");
       assert.equal(await touchPage.getByRole("button", {name:"Close analysis"}).getAttribute("aria-expanded"), "true");
       assert.equal(await touchPage.locator("#analysis-sheet-content").isVisible(), true);
+      await touchPage.getByRole("button", {name:"Close analysis"}).tap();
+      assert.equal(await touchPage.getByRole("button", {name:"Open analysis panel"}).getAttribute("aria-expanded"), "false");
+      assert.equal(await touchPage.locator("#analysis-sheet-content").isVisible(), false,
+        "closing the analysis sheet must hide its content");
+      await touchPage.getByRole("button", {name:"Open analysis panel"}).tap();
       await touchPage.getByRole("button", {name:"Open inventory tray"}).tap();
       assert.equal(await touchPage.getByRole("button", {name:"Open analysis panel"}).getAttribute("aria-expanded"), "false");
       assert.equal(await touchPage.locator("#inventory-sheet-content").isVisible(), true);
@@ -472,6 +482,19 @@ async function main() {
       );
       assert.equal(await touchPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
       results.push("Android-sized touch select-and-add fallback without drag gestures");
+
+      // Switching workspace through the desktop/tablet sidebar and returning to
+      // a phone-sized viewport must not resurrect a stale open bottom sheet.
+      await touchPage.getByRole("button", {name:"Open inventory tray"}).tap();
+      await touchPage.setViewportSize({width:1024,height:900});
+      await touchPage.locator(".sidebar .nav-link").filter({hasText:"Scientific Analysis"}).click();
+      await touchPage.locator(".sidebar .nav-link").filter({hasText:"Virtual Experiment Lab"}).click();
+      await touchPage.setViewportSize({width:390,height:844});
+      assert.equal(await touchPage.getByRole("button", {name:"Open inventory tray"}).getAttribute("aria-expanded"), "false",
+        "navigation must reset the inventory sheet before returning to mobile workbench");
+      assert.equal(await touchPage.locator("#inventory-sheet-content").isVisible(), false);
+      assert.equal(await touchPage.getByRole("button", {name:"Open analysis panel"}).getAttribute("aria-expanded"), "false");
+      results.push("Mobile workbench sheet state resets across workspace navigation and responsive viewport changes");
     } finally {
       await touchContext.close();
     }
