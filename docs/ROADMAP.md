@@ -1,3 +1,17 @@
+## 2026-12-04 — Phase 1.1 ZN-01 detail-source recovery blocked
+
+**Work unit:** live-source diagnosis and precise-pointer repair, not a completed candidate adjudication. [Recovery report](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md); [report commit](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2).
+
+- Active task: **RBSE-XII-BIO-ZN-01**, Biology register row **31**, pages **144–147**, group `ZOOLOGY_MINOR_ANY_ONE`; five existing candidate IDs are preserved in the earlier ZN-01 audit.
+- Exact pending checks: SPEC-047 detail PDF page **54** / printed page **59**; SPEC-125 detail PDF page **140** / printed page **145**. Their index labels are confirmed, but neither detail page has been visually inspected.
+- The registered Biology-with-microscope source exists only as two historical upload fingerprints (59,620,970 bytes / 199 pages; hashes `c88112e...` and `9df41c...`). Hashes differ; neither is official-byte authenticated. The binaries are not committed to GitHub and were absent from the accessible Library listing in this run; the recorded official NCERT attachment route was inaccessible.
+- No candidate was promoted; no species, embryo slide, method, stain, quantity, observation, result, reuse right, stock or learner permission was inferred. SPEC-176 remains a microscope, not a permanent slide; SPEC-060 fragile-glass caution remains.
+- Keep Phase 1.1 **IN PROGRESS**, Phase 2 **BLOCKED**, Phase 4.1 **IN PROGRESS**, and real 3D/scientific runtime **NOT STARTED**. No CI PASS is claimed for this documentation-only diagnosis.
+
+**Next exact action:** recover the complete already-registered PDF through an existing route; compute and record its SHA-256 before visually inspecting pages 54 and 140. Then reconcile candidate details and only afterwards adjudicate ZN-01 with a ledger/validator. Do not request a repeat upload or copy NCERT card artwork.
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-05 candidate evidence adjudication recorded
 
 **Completed work unit:** five BN-05 candidates reconciled against source catalogue, index/detail audit and provenance manifest, with row ledger and validator. Existing canonical task/gap records are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN05_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn05_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs).
