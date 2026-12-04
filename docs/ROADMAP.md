@@ -1,3 +1,13 @@
+## 2026-12-04 — Phase 4 mobile workbench sheet navigation regression fixed
+
+**Completed parallel work unit:** repaired a transient mobile UI state gap without repeating the existing bottom-sheet implementation. Navigation to Dashboard, another workspace or another subject now closes any open mobile inventory/analysis sheet. Extended the 390×844 touch-emulated smoke test for explicit close/hide behaviour and a 1024px → 390px viewport transition after workspace navigation. [Technical report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899) · [regression tests](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877) · [README correction](https://github.com/snchat78-svg/LabVerse/commit/24b7bcf78959b502ced4e020a2933eec098dc75a).
+
+The collapsible-sheet feature itself pre-existed and was not rebuilt. The navigation reset is now implemented; smoke tests were extended but CI status is **unconfirmed** because this session's latest-commit status and push-run lookups returned no records. Physical Android-device testing is not claimed. No 3D asset, science solver or practical-result behaviour was added.
+
+**Phase gates unchanged:** Phase 1.1 IN PROGRESS (ZN-01 source recovery remains the exact pointer); Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified subject-review conflicts remain); Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+
+---
+
 ## 2026-12-04 — Phase 1.1 NCERT Biology manual source-variant discovery recorded
 
 **Work unit:** added a machine-readable NDLI source-catalogue discovery record for the separately listed NCERT Class XI–XII Biology kit manual. [Evidence report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md); [report commit](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90); [variant CSV](data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv); [data commit](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8).
