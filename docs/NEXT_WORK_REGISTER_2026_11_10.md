@@ -6,7 +6,7 @@ A navigation-state defect in the existing mobile bottom-sheet UI was fixed: Dash
 
 **CURRENT EXECUTION POINTER IS UNCHANGED:** recover the already-registered Biology-with-microscope specification PDF, record byte count/SHA-256, then inspect SPEC-047 PDF page 54 and SPEC-125 PDF page 140 before ZN-01 candidate adjudication. No duplicate upload request. The two historical source fingerprints remain separate/unverified.
 
-Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (mobile navigation fix only; four qualified subject decisions remain); Phase 5 real 3D NOT STARTED; Phase 6 runtime NOT STARTED. CI for the mobile regression changes is pending/unconfirmed.
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (mobile navigation fix only; four qualified subject decisions remain); Phase 5 real 3D NOT STARTED; Phase 6 runtime NOT STARTED. GitHub Actions [run #126](https://github.com/snchat78-svg/LabVerse/actions/runs/47265859688) and [run #127](https://github.com/snchat78-svg/LabVerse/actions/runs/47265866302) both passed TypeScript, production build, browser smoke, dashboard parity and all-515-item coverage. Physical Android certification remains unperformed.
 
 ---
 
