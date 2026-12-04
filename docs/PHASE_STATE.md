@@ -1,3 +1,18 @@
+## 2026-12-04 — Parallel Phase 4 mobile navigation subtask completed
+
+[Technical report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37) · [code](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899) · [smoke-test additions](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877) · [README](https://github.com/snchat78-svg/LabVerse/commit/24b7bcf78959b502ced4e020a2933eec098dc75a).
+
+The React workbench already had collapsible mobile inventory and analysis sheets. Fixed the missing transient-state reset on Dashboard/workspace/subject navigation and extended the existing 390×844 touch smoke test for close/hide and responsive viewport transitions. This closes **one mobile navigation regression subtask only**.
+
+- Phase 1.1: **IN PROGRESS** — unchanged ZN-01 source-recovery pointer; SPEC-047 page 54 and SPEC-125 page 140 not yet visually inspected.
+- Phase 2: **BLOCKED** — science-source, method, rights, hazard and expert-review gates remain.
+- Phase 4.1: **IN PROGRESS** — mobile navigation subtask done; four qualified subject-review conflicts remain.
+- Phase 5: real 3D assets **NOT STARTED**.
+- Phase 6: scientific runtime **NOT STARTED**.
+- Verification: GitHub status / push-run lookups returned no entries for the latest commit in this session; CI is not reported as PASS. Browser emulation is not physical Android certification.
+
+---
+
 ## 2026-12-04 — Phase 1.1 NDLI Biology manual source variant recorded
 
 [Evidence report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90) · [CSV](data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv) · [commit](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8)
