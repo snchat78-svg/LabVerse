@@ -22,7 +22,7 @@ A navigation-state gap remained: `goHome`, `selectWorkspace` and `openSubject` d
 ## Verification and limitations
 
 - The source, regression test and README writes were committed on `main`.
-- The repository's React app workflow is configured to run on pushes touching `app/**`. The available commit-status and push-run lookups returned empty result arrays for the latest commit in this session. Therefore **CI is pending/unconfirmed**; no local browser test or physical Android-device test is claimed.
+- GitHub Actions completed successfully for both the code commit and regression-test commit: [React app checks run #126](https://github.com/snchat78-svg/LabVerse/actions/runs/47265859688) and [run #127](https://github.com/snchat78-svg/LabVerse/actions/runs/47265866302). Both runs passed TypeScript typecheck, production build, React browser smoke tests, static-dashboard parity tests and complete 515-item stockroom coverage. The job-step records show all steps successful. These are CI browser checks, not physical Android-device certification; no physical-device test is claimed.
 - The test path is Chromium touch emulation at 390×844 and a responsive-width transition, not physical-device certification.
 - The bottom-sheet feature and this navigation reset do not create a 3D scene, scientific solver, practical execution or measured result. The workbench remains a 2D catalogue-candidate placeholder; Scientific Analysis remains `NOT_MODELLED`.
 
