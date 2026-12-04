@@ -1,3 +1,15 @@
+## 2026-12-04 — Phase 1.1 NCERT Biology manual source-variant discovery recorded
+
+**Work unit:** added a machine-readable NDLI source-catalogue discovery record for the separately listed NCERT Class XI–XII Biology kit manual. [Evidence report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md); [report commit](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90); [variant CSV](data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv); [data commit](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8).
+
+- NDLI lists NCERT as content provider and rights holder; copyright year 2018, publisher date 2020-03-01, 141-page PDF, file size 17,917,055 bytes, access restriction Open.
+- Existing registered user upload `BIO-MANUAL-13163` remains 20,028,910 bytes / 141 pages, SHA-256 `c6303b94bcb9a94d08a54aabf56f22d94aaf87f296d083917ab8b6fb6a6bc086`. NDLI page exposes no SHA-256. The 2,111,855-byte size difference is not byte identity; records are kept separate.
+- This is a **manual**, not the Biology kit specification. It does not inspect or replace SPEC-047 page 54 or SPEC-125 page 140. No task/item ID, method, specimen, rights, stock, hazard, result or asset status was promoted.
+- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D assets/scientific runtime NOT STARTED.
+- **Current exact pointer remains unchanged:** recover and hash the already-registered Biology-with-microscope specification PDF, then inspect PDF pages 54 and 140. The NDLI manual bytes are a separate future source reconciliation.
+
+---
+
 ## 2026-12-04 — Phase 1.1 ZN-01 detail-source recovery blocked
 
 **Work unit:** live-source diagnosis and precise-pointer repair, not a completed candidate adjudication. [Recovery report](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md); [report commit](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2).
