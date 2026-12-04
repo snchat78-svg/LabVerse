@@ -9,7 +9,7 @@ The React workbench already had collapsible mobile inventory and analysis sheets
 - Phase 4.1: **IN PROGRESS** — mobile navigation subtask done; four qualified subject-review conflicts remain.
 - Phase 5: real 3D assets **NOT STARTED**.
 - Phase 6: scientific runtime **NOT STARTED**.
-- Verification: GitHub status / push-run lookups returned no entries for the latest commit in this session; CI is not reported as PASS. Browser emulation is not physical Android certification.
+- Verification: GitHub Actions [run #126](https://github.com/snchat78-svg/LabVerse/actions/runs/47265859688) and [run #127](https://github.com/snchat78-svg/LabVerse/actions/runs/47265866302) both completed SUCCESS, including TypeScript, production build, React browser smoke, static-dashboard parity and all-515-item stockroom coverage. Browser emulation is not physical Android certification.
 
 ---
 
