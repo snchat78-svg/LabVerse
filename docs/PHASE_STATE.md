@@ -1,3 +1,19 @@
+## 2026-12-04 — Parallel Phase 1.1 Class XI Chemistry Unit 2 retrieval recheck
+
+[Report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02) · [source-variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d).
+
+Official NCERT index navigation confirms a Class XI Chemistry Unit-2 Basic Laboratory Techniques link to `kelm202.pdf`, but neither official-host retrieval attempt supplied PDF bytes. NDLI separately lists a Hindi 22-page / 7,403,922-byte Chemistry Unit 2 manual; no NDLI bytes/hash were acquired. Both remain separate, un-reconciled leads. Existing PRA-02/PRA-03 26-row crosswalk and no-candidate status are unchanged; no methods, reagent/product IDs or scientific permissions were promoted.
+
+- Phase 1.1: **IN PROGRESS**; current primary pointer remains Biology ZN-01 PDF recovery / visual pages 54 and 140.
+- Chemistry Unit 2: **BLOCKED** pending official English PDF bytes, SHA-256, page inspection and comparison with the historical third-party copy.
+- Phase 2: **BLOCKED**.
+- Phase 4.1: **IN PROGRESS**.
+- Phase 5 real 3D assets: **NOT STARTED**.
+- Phase 6 scientific runtime: **NOT STARTED**.
+- No app code, validator or CI was changed in this source-retrieval unit.
+
+---
+
 ## 2026-12-04 — Parallel Phase 4 mobile navigation subtask completed
 
 [Technical report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37) · [code](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899) · [smoke-test additions](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877) · [README](https://github.com/snchat78-svg/LabVerse/commit/24b7bcf78959b502ced4e020a2933eec098dc75a).
