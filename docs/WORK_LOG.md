@@ -1,3 +1,14 @@
+## 2026-12-04 — Chemistry Unit 2 official-source retrieval recheck
+
+Recorded official NCERT's Unit-2 Basic Laboratory Techniques index link to `kelm202.pdf`; the PDF body could not be acquired from the official endpoint or alternate NCERT host in this session. NDLI lists a separate Hindi Class XI Chemistry laboratory manual variant (22 pages / 7,403,922 bytes), but no bytes/hash were obtained. Added a separate source-variant CSV and retrieval report; left the existing PRA-02/PRA-03 crosswalk untouched.
+
+- [Retrieval report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02)
+- [Source-variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d)
+
+No method, task/item ID, reagent, product, hazard status, right, stock, model or result was promoted. No app code/validator/CI changed. Primary active pointer remains ZN-01 Biology source recovery; Phase 1.1 IN PROGRESS, Phase 2 BLOCKED, Phase 4.1 IN PROGRESS, real 3D/runtime NOT STARTED.
+
+---
+
 ## 2026-12-04 — Mobile workbench navigation regression fixed
 
 Updated `app/src/App.tsx` so Dashboard/workspace/subject navigation resets the transient mobile sheet state. Extended `app/tests/smoke.mjs` with explicit inventory/analysis close assertions and a responsive 1024px → 390px navigation transition. Corrected the stale bottom-sheet status statement in `app/README.md`.
