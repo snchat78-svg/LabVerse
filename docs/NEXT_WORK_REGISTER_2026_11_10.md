@@ -1,3 +1,15 @@
+## 2026-12-04 — Parallel mobile UX subtask logged; Phase 1.1 pointer retained
+
+[Phase 4 mobile navigation report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899) · [test commit](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877).
+
+A navigation-state defect in the existing mobile bottom-sheet UI was fixed: Dashboard/workspace/subject navigation now clears an open inventory or analysis sheet. Existing touch smoke coverage now checks explicit close/hide and viewport-width changes during navigation. This parallel UI maintenance item does **not** replace, skip or reorder the current Phase 1.1 work unit.
+
+**CURRENT EXECUTION POINTER IS UNCHANGED:** recover the already-registered Biology-with-microscope specification PDF, record byte count/SHA-256, then inspect SPEC-047 PDF page 54 and SPEC-125 PDF page 140 before ZN-01 candidate adjudication. No duplicate upload request. The two historical source fingerprints remain separate/unverified.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (mobile navigation fix only; four qualified subject decisions remain); Phase 5 real 3D NOT STARTED; Phase 6 runtime NOT STARTED. CI for the mobile regression changes is pending/unconfirmed.
+
+---
+
 ## 2026-12-04 — Supplementary Biology manual source discovery (not a pointer change)
 
 [Evidence report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90) · [NDLI variant CSV](data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8)
