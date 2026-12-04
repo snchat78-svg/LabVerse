@@ -1,3 +1,17 @@
+## 2026-12-04 — NDLI NCERT Biology manual source-variant lead recorded
+
+Added `data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv` and [source discovery report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md). Commits: [CSV 8ea4090](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8); [report 2881505](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90).
+
+NDLI catalogues a separately accessible NCERT Biology Laboratory Kit Manual (Grades 11–12), 141 pages, 17,917,055 bytes, NCERT content provider/rights holder, copyright year 2018 and publisher date 2020-03-01. The existing registered `BIO-MANUAL-13163` user upload remains 20,028,910 bytes / 141 pages with SHA-256 `c6303b94bcb9a94d08a54aabf56f22d94aaf87f296d083917ab8b6fb6a6bc086`. NDLI exposes no SHA-256; the size difference is 2,111,855 bytes. The new CSV records the NDLI entry as a separate, un-reconciled source variant. No source bytes or hash are claimed for NDLI.
+
+The manual is not the separate Biology kit specification. It does not replace or inspect ZN-01 SPEC-047 detail PDF page 54 / printed 59 or SPEC-125 detail PDF page 140 / printed 145. No content reuse, task/item promotion, method, result, specimen or asset approval is claimed.
+
+**Verification:** GitHub source registry and NDLI catalogue metadata were read; new CSV and report were committed. The NDLI viewer did not expose PDF bytes or page rendering. This is metadata/provenance work only, not a CI-backed method audit.
+
+**Next exact task:** recover and hash the already-registered Biology-with-microscope specification PDF; visually inspect pages 54 and 140; then perform ZN-01 candidate-level adjudication. Reconcile the distinct NDLI manual copy separately before referencing manual-specific methods.
+
+---
+
 ## 2026-12-04 — ZN-01 detail-source recovery diagnosis; source gate remains blocked
 
 Recorded an evidence-based source acquisition diagnosis and repaired the current execution pointer. [Recovery report](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md); report commit: [efc9d34](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2).
