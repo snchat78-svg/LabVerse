@@ -356,6 +356,7 @@ export default function App() {
   }, [activeData, classFilter, taskGroupFilter, taskSearch]);
 
   const goHome = () => {
+    setMobileOpenSheet(null);
     setActiveSubject(null);
     setActiveWorkspace("learning");
     setRequestedWorkspace(null);
@@ -371,11 +372,13 @@ export default function App() {
   };
 
   const selectWorkspace = (workspace: WorkspaceKey) => {
+    setMobileOpenSheet(null);
     setActiveWorkspace(workspace);
     if (!activeSubject) setRequestedWorkspace(workspace);
   };
 
   const openSubject = (subject: SubjectKey) => {
+    setMobileOpenSheet(null);
     setActiveSubject(subject);
     setActiveWorkspace(requestedWorkspace ?? "learning");
     setRequestedWorkspace(null);
