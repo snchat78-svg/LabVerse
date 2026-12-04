@@ -1,3 +1,18 @@
+## 2026-12-04 — Phase 1.1 ZN-01 source recovery blocker recorded
+
+[Evidence report](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2)
+
+- Last completed diagnostic: confirmed ZN-01 row 31 and five existing source-item relationships; no task or item IDs changed.
+- Source blocker: Biology-with-microscope original bytes are not present in the current repository or accessible Library listing; the official attachment route is inaccessible. Historical variants have different hashes and are not authenticated official bytes.
+- SPEC-047 detail page 54 / printed 59 and SPEC-125 detail page 140 / printed 145 remain uninspected. Do not promote OCR/index-only labels.
+- No ZN-01 candidate adjudication, verified specimen, method, result, asset or rights approval is claimed.
+
+**Current phase gates:** Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS** (four qualified subject-review conflicts remain as previously recorded); real 3D assets and scientific runtime **NOT STARTED**.
+
+**Next exact task:** recover and hash the already-registered Biology-with-microscope PDF, then visually inspect PDF pages 54 and 140 before candidate-level ZN-01 adjudication. [Details](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md).
+
+---
+
 ## 2026-12-03 — Phase 1.1 Class XII Biology Botany Minor BN-05 candidate evidence adjudication recorded
 
 **Completed work unit:** five BN-05 candidates reconciled against source catalogue, index/detail audit and provenance manifest, with row ledger and validator. Existing canonical task/gap records are reused. [Evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_BOTANY_MINOR_BN05_CANDIDATE_ADJUDICATION_2026_12_03.md); [candidate ledger](data/catalogues/rbse_xii_biology_botany_minor_bn05_candidate_adjudication_2026_12_03.csv); [validator](scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs).
