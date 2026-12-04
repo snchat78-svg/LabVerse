@@ -1,3 +1,18 @@
+## 2026-12-04 — Mobile workbench navigation regression fixed
+
+Updated `app/src/App.tsx` so Dashboard/workspace/subject navigation resets the transient mobile sheet state. Extended `app/tests/smoke.mjs` with explicit inventory/analysis close assertions and a responsive 1024px → 390px navigation transition. Corrected the stale bottom-sheet status statement in `app/README.md`.
+
+- [Code commit 4652cb0](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899)
+- [Smoke-test commit 580eec3](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877)
+- [README commit 24b7bcf](https://github.com/snchat78-svg/LabVerse/commit/24b7bcf78959b502ced4e020a2933eec098dc75a)
+- [Detailed report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37)
+
+The collapsible bottom-sheet feature was already present; this work fixes its navigation lifecycle rather than duplicating it. CI status lookup returned no run/status records, so no PASS is claimed. No physical Android test, 3D asset, scientific solver, executed practical or measured result was produced.
+
+**Gates:** Phase 1.1 IN PROGRESS (ZN-01 PDF/page recovery remains current pointer); Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+
+---
+
 ## 2026-12-04 — NDLI NCERT Biology manual source-variant lead recorded
 
 Added `data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv` and [source discovery report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md). Commits: [CSV 8ea4090](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8); [report 2881505](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90).
