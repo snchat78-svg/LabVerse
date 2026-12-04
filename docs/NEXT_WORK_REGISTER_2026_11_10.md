@@ -1,44 +1,19 @@
-## CURRENT EXECUTION POINTER — updated 2026-12-03 (main)
+## CURRENT EXECUTION POINTER — updated 2026-12-04 (main)
 
-**Last completed and fully verified work unit:** Class XII Biology Zoology Major ZM-03 candidate-label adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/f899e2b8fe8c941867a202a43e19b010b077cf6d); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM03_CANDIDATE_ADJUDICATION_2026_12_03.md).
+**Last completed crosswalk-recovery audit:** Class XII Biology Zoology Minor **ZN-01**, RBSE practical-register row 31, task `RBSE-XII-BIO-ZN-01`. [Existing task audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MINOR_ZN01_NEXT_TASK_EVIDENCE_AUDIT_2026_12_04.md). This did not complete candidate-level adjudication.
 
-- Task ZM-03; practical-register row 22 / pages 144–147; nine IDs and ZOOLOGY_MAJOR_ANY_ONE group preserved. Results: 2 direct source-label candidates (pH papers only, not approved instruments), 7 possible roles and 6 requirement gaps. No exact item promoted.
-- Two candidate details (057, 069) have historical visual checks; seven remain uninspected. Uploaded NCERT copy is not officially byte-authenticated. All nine candidates remain NOT_APPROVED / NOT_PROMOTED, physical stock NOT_ESTABLISHED, assets NOT_CREATED and reuse rights pending.
-- CI: [scientific source-data integrity 47036712887](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712887) PASS including ZM-03 validator; [dashboard checks 47036712922](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712922) PASS; [desktop/mobile browser smoke 47036712936](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712936) PASS; [React app checks 47036712955](https://github.com/snchat78-svg/LabVerse/actions/runs/47036712955) PASS.
+**Current exact work unit: recover the registered Biology-with-microscope source bytes before inspecting the two pending item detail pages.** [Source recovery diagnosis](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2).
 
-### Next exact work unit — Class XII Biology Zoology Major ZM-04
+- Preserve the one-row-to-one-task mapping, choice group `ZOOLOGY_MINOR_ANY_ONE`, and five existing IDs in order: SPEC-047 Slide Box; SPEC-073 Glass Slide; SPEC-060 Cover Slips; SPEC-125 Mammalian Blastocyst Visual Card; SPEC-176 Student Laboratory Microscope.
+- Pending visual checks: SPEC-047 detail PDF page **54** / printed **59**; SPEC-125 detail PDF page **140** / printed **145**. Index label confirmation is not detail verification.
+- Source registry has two historical 59,620,970-byte / 199-page upload variants with different SHA-256 hashes. Neither is official-byte authenticated; binary is not committed to GitHub and was absent from the accessible Library PDF listing in this run. The recorded official attachment route was inaccessible.
+- Do not infer a blastula slide/specimen from storage, generic glass slides, cover slips or microscope. Do not copy SPEC-125 artwork. No species, method, stain, quantity, hazard/handling permission, result, rights approval, physical stock or 3D asset is established.
+- **Phase 1.1: IN PROGRESS. Phase 2: BLOCKED. Phase 4.1: IN PROGRESS. Real 3D assets/scientific runtime: NOT STARTED.**
 
-- RBSE-XII-BIO-ZM-04 — Living microorganisms in water samples; practical-register row ordinal **23**, 12_2027_copy.pdf pages **144–147**; one register row to one canonical task; choice group **ZOOLOGY_MAJOR_ANY_ONE**.
-- Preserve these ten existing candidate IDs, in order: NCERT-BIO-WM-SPEC-006; NCERT-BIO-WM-SPEC-009; NCERT-BIO-WM-SPEC-012; NCERT-BIO-WM-SPEC-014; NCERT-BIO-WM-SPEC-023; NCERT-BIO-WM-SPEC-047; NCERT-BIO-WM-SPEC-057; NCERT-BIO-WM-SPEC-060; NCERT-BIO-WM-SPEC-073; NCERT-BIO-WM-SPEC-176.
-- Gap register: no source-verified water sample, microbe reference image set or taxonomy key is supplied by the apparatus catalogue. Reconcile all ten IDs independently; preserve source authentication, Biology expert, method/result validation and sample/specimen gaps.
-- Do not invent water source, organism/species, pathogen status, sample preparation, microscopy procedure, taxonomy key, reference image, observations, result or learner-handling permission.
+**Next exact execution steps:** (1) recover the complete already-registered Biology-with-microscope PDF via an accessible existing source route; (2) compute and record byte count/SHA-256 while keeping both historical fingerprints separate; (3) visually inspect PDF pages 54 and 140; (4) update item detail audit/provenance only from visible evidence; (5) reconcile the five candidates and then create a dedicated ZN-01 adjudication ledger/validator. No repeated upload request.
 
-### ZM-03 closed — do not repeat
+**Pointer correction:** the previous top entry still named ZM-04, which was already covered in the later Phase 1.1 work history. It is superseded by the row-31 ZN-01 task recorded after BN-05. The historical section below is retained for audit trail.
 
-Nine IDs preserved; two direct pH-paper label candidates (not calibrated/approved instruments), seven possible support roles and six requirement gaps. Two historical detail checks; seven uninspected. ZM-03 validator and all four CI suites PASS. No sample, extraction protocol, calibration, pH reading, exact physical item or 3D asset approved.
-
-### ZM-02 closed — do not repeat
-
-Nine existing IDs; 0 direct, 7 possible role/variant, 2 no-verified-equivalent; six requirement gaps. Two historical detail checks; seven detail pages remain open. ZM-02 validator and all four workflow suites PASS. No exact item, physical stock, soil sample, validated method or 3D asset approved.
-
-### ZM-01 closed — do not repeat
-
-Ten existing IDs; 0 direct, 6 possible role/variant, 4 no-verified-equivalent; six requirement gaps. Three historical detail checks; seven detail pages remain open. ZM-01 validator and all four workflow suites PASS. No exact item, physical stock, method, soil sample or 3D asset approved.
-
-### BM-06 closed — do not repeat
-
-Ten existing IDs; 0 direct, 7 possible role/variant, 3 no-verified-equivalent; six gaps. Separate manual-reagent reference only; no live-use, stock, item, method or asset approval. All three CI suites PASS.
-
-### BM-05 closed — do not repeat
-
-Six existing IDs; 0 direct, 3 possible role/variant, 3 no-verified-equivalent; four requirement gaps. Four historical detail-page checks; two open detail pages. BM-05 validator and all four workflow suites PASS. Candidate IDs and choice-group mapping preserved; no exact item, physical stock, method or 3D asset approved.
-
-### Phase gates
-
-- Phase 1.1: IN PROGRESS; BM-05 label-level adjudication closed.
-- Phase 2: BLOCKED pending authenticated source identity, reuse rights, source-backed method/specimen evidence and qualified Biology/lab-safety review.
-- Phase 4.1: IN PROGRESS; preserve four qualified subject-review conflicts.
-- Real 3D assets and scientific runtime: NOT STARTED.
 
 ---
 ## PREVIOUS EXECUTION POINTER — updated 2026-12-02 (main)
