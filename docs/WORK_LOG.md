@@ -1,3 +1,17 @@
+## 2026-12-04 — ZN-01 detail-source recovery diagnosis; source gate remains blocked
+
+Recorded an evidence-based source acquisition diagnosis and repaired the current execution pointer. [Recovery report](docs/PHASE_1_1_ZN01_DETAIL_SOURCE_RECOVERY_BLOCKER_2026_12_04.md); report commit: [efc9d34](https://github.com/snchat78-svg/LabVerse/commit/efc9d34dcfb96a7284cb0b2bad971e205eeb37f2).
+
+Live crosswalk confirms RBSE-XII-BIO-ZN-01 (Class XII Biology Zoology Minor, Biology-row 31, pages 144–147, ZOOLOGY_MINOR_ANY_ONE) and the five already-existing candidate IDs 047, 073, 060, 125, 176. The two detail-page checks still outstanding are SPEC-047 (PDF p.54 / printed p.59) and SPEC-125 (PDF p.140 / printed p.145). Their index records alone are not detail verification.
+
+The source register retains two 59,620,970-byte / 199-page historical Biology-with-microscope uploads with different SHA-256 values; neither is officially byte-authenticated and the binary is not in GitHub. The accessible Library PDF inventory/search in this run did not expose either source filename; the recorded official NCERT attachment URL was inaccessible. No candidate status was promoted, no NCERT artwork reused, and no specimen, method, result, safety permission or asset was invented.
+
+**Verification:** GitHub content readback/source crosswalk/catalogue/provenance reads completed. No PDF pages could be inspected and no candidate validator/CI PASS is claimed. This is documentation-only blocker evidence.
+
+**Next exact task:** recover and hash the existing registered PDF through an accessible source route, then inspect pages 54 and 140 and continue ZN-01 candidate adjudication. No repeat upload requested.
+
+---
+
 ## 2026-12-03 — ZM-03 completed and all CI suites verified
 
 Completed the separate Class XII Biology Zoology Major RBSE-XII-BIO-ZM-03 candidate adjudication. [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/f899e2b8fe8c941867a202a43e19b010b077cf6d); [evidence report](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM03_CANDIDATE_ADJUDICATION_2026_12_03.md). Preserved nine existing candidate IDs, practical-register row 22, one-row-to-one-task relationship and ZOOLOGY_MAJOR_ANY_ONE. Added a 15-record ledger (nine candidate decisions, six requirement gaps), dedicated validator, dashboard task pointer and push/PR source-data CI wiring.
