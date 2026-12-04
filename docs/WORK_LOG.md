@@ -7,7 +7,7 @@ Updated `app/src/App.tsx` so Dashboard/workspace/subject navigation resets the t
 - [README commit 24b7bcf](https://github.com/snchat78-svg/LabVerse/commit/24b7bcf78959b502ced4e020a2933eec098dc75a)
 - [Detailed report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37)
 
-The collapsible bottom-sheet feature was already present; this work fixes its navigation lifecycle rather than duplicating it. CI status lookup returned no run/status records, so no PASS is claimed. No physical Android test, 3D asset, scientific solver, executed practical or measured result was produced.
+The collapsible bottom-sheet feature was already present; this work fixes its navigation lifecycle rather than duplicating it. GitHub Actions [run #126](https://github.com/snchat78-svg/LabVerse/actions/runs/47265859688) and [run #127](https://github.com/snchat78-svg/LabVerse/actions/runs/47265866302) both completed SUCCESS: TypeScript, production build, React browser smoke, static-dashboard parity and complete 515-item stockroom coverage all passed. No physical Android test, 3D asset, scientific solver, executed practical or measured result was produced.
 
 **Gates:** Phase 1.1 IN PROGRESS (ZN-01 PDF/page recovery remains current pointer); Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
 
