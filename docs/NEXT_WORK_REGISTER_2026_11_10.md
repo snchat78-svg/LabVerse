@@ -1,3 +1,15 @@
+## 2026-12-04 — Parallel Phase 1.1 Chemistry Unit 2 source retrieval result (pointer retained)
+
+[Retrieval report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02) · [separate source-variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d).
+
+The NCERT Class XI Chemistry index lists Unit-2 Basic Laboratory Techniques and links the official `kelm202.pdf` route, but the PDF body was not retrievable in this session from either official host. NDLI separately lists a Hindi Chemistry Unit 2 manual (22 pages / 7,403,922 bytes); the bytes/hash were not obtained. Do not merge it with English `kelm202.pdf` or the previously inspected third-party copy. The existing PRA-02/PRA-03 26-row crosswalk remains unchanged; no candidates/reagents/products are added.
+
+**CURRENT PRIMARY EXECUTION POINTER IS STILL ZN-01:** recover the registered Biology-with-microscope source bytes, hash the actual binary, then inspect SPEC-047 PDF page 54 and SPEC-125 PDF page 140 before candidate adjudication. No repeated upload request. This Chemistry retrieval is a parallel source-closure attempt only and does not reorder the Biology pointer.
+
+Phase 1.1 IN PROGRESS; Chemistry Unit 2 source body BLOCKED; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5 real 3D NOT STARTED; Phase 6 runtime NOT STARTED. No app runtime or CI result claimed.
+
+---
+
 ## 2026-12-04 — Parallel mobile UX subtask logged; Phase 1.1 pointer retained
 
 [Phase 4 mobile navigation report](docs/PHASE_4_MOBILE_WORKBENCH_SHEET_NAVIGATION_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/bea47405885f98ea874f543342d802dee9644a37) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/4652cb083f084379ef283306744b3ad3e6af4899) · [test commit](https://github.com/snchat78-svg/LabVerse/commit/580eec37eb4dbc9d74550cf113f415f6256ab877).
