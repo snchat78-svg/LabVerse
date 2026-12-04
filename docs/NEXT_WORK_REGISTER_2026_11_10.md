@@ -1,3 +1,14 @@
+## 2026-12-04 — Supplementary Biology manual source discovery (not a pointer change)
+
+[Evidence report](docs/PHASE_1_1_BIOLOGY_MANUAL_NDLI_VARIANT_DISCOVERY_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/288150533dca8375484dc90c7ddc9f8cf1132e90) · [NDLI variant CSV](data/catalogues/ncert_biology_manual_ndli_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/8ea4090fa9396009a7bc67f8d816f05770a4c4a8)
+
+- NDLI catalogue lists the NCERT Class XI–XII Biology kit manual as 141-page PDF, 17,917,055 bytes, NCERT content provider/rights holder, copyright 2018, publisher date 2020-03-01, access restriction Open.
+- Existing registered manual upload `BIO-MANUAL-13163` is 20,028,910 bytes / 141 pages, SHA-256 `c6303b94bcb9a94d08a54aabf56f22d94aaf87f296d083917ab8b6fb6a6bc086`. No NDLI hash is exposed; do not merge.
+- This is a manual, not the Biology with-microscope specification. It does not unblock ZN-01 detail pages 54 and 140. No method/content reuse rights or candidate match was promoted.
+- **Current pointer remains the specification source recovery described above.** Recover the complete specification PDF, hash it and inspect pages 54 and 140 first. Reconcile the NDLI manual bytes separately before using any manual-specific content.
+
+---
+
 ## CURRENT EXECUTION POINTER — updated 2026-12-04 (main)
 
 **Last completed crosswalk-recovery audit:** Class XII Biology Zoology Minor **ZN-01**, RBSE practical-register row 31, task `RBSE-XII-BIO-ZN-01`. [Existing task audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MINOR_ZN01_NEXT_TASK_EVIDENCE_AUDIT_2026_12_04.md). This did not complete candidate-level adjudication.
