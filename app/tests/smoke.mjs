@@ -110,6 +110,49 @@ async function main() {
     assert.equal(await stopwatchRows.count(), 0);
     results.push("Virtual workbench removes one repeated instance without deleting its sibling");
 
+    // Candidate workbench drafts autosave by subject and rebuild items from current catalogue IDs.
+    await page.locator(".bench-panel .clear-bench").click();
+    await page.locator(".content-grid .search").first().fill("Vernier caliper");
+    const savedVernier = page.locator(".item").filter({has:page.locator("strong", {hasText:/^Vernier caliper$/})});
+    await savedVernier.click();
+    await page.locator(".detail-panel").getByRole("button", {name:"Add selected item as candidate placeholder"}).click();
+    await page.getByText("Setup saved on this device").waitFor();
+    const savedBenchEnvelope = await page.evaluate(() => JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null"));
+    assert.equal(savedBenchEnvelope.schemaVersion, 1);
+    assert.equal(savedBenchEnvelope.subject, "physics");
+    assert.equal(savedBenchEnvelope.entries.length, 1);
+    assert.equal(savedBenchEnvelope.entries[0].sourceItemId, "NCERT-PHY-KIT-003");
+    assert.deepEqual(Object.keys(savedBenchEnvelope.entries[0]).sort(), ["instanceId", "sourceItemId"]);
+    await page.reload();
+    await page.locator(".subject-card.violet").click();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    assert.equal(await page.locator(".bench-item").count(), 1, "Physics candidate setup must restore after reload");
+    assert.equal(await page.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]').count(), 1);
+    assert.match(await page.locator(".bench-save-status").innerText(), /Setup saved on this device/);
+    await page.locator(".back-button").click();
+    await page.locator(".subject-card.amber").click();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    assert.equal(await page.locator(".bench-item").count(), 0, "Chemistry must not inherit the Physics candidate setup");
+    assert.match(await page.locator(".bench-save-status").innerText(), /No saved setup for this subject/);
+    await page.locator(".back-button").click();
+    await page.locator(".subject-card.violet").click();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    assert.equal(await page.locator(".bench-item").count(), 1, "Returning to Physics must restore only its own setup");
+    await page.locator(".bench-panel .clear-bench").click();
+    await page.getByText("No saved setup for this subject").waitFor();
+    assert.equal(await page.evaluate(() => window.localStorage.getItem("labverse.virtual-workbench.v1.physics")), null,
+      "Clear workbench must remove the persisted subject draft");
+
+    await page.evaluate(() => window.localStorage.setItem("labverse.virtual-workbench.v1.physics", "{invalid json"));
+    await page.locator(".back-button").click();
+    await page.locator(".subject-card.violet").click();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    assert.equal(await page.locator(".bench-item").count(), 0, "Corrupted saved setups must never create catalogue items");
+    assert.match(await page.locator(".bench-save-status").innerText(), /Saved setup was ignored because its data was invalid/);
+    assert.equal(await page.evaluate(() => window.localStorage.getItem("labverse.virtual-workbench.v1.physics")), null,
+      "Invalid saved setup must be removed after rejection");
+    results.push("Subject-wise candidate workbench autosave, reload restore, isolation, clear and invalid-draft rejection");
+
     // An unmatched project stays visible with the reason; no false source match.
     await page.locator('.workspace-tabs button', {hasText:"Learning Lab"}).click();
     await page.locator(".practical-panel .search").fill("Fortin barometer");
