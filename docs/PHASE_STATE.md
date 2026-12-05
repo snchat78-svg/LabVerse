@@ -1,13 +1,13 @@
 ## 2026-12-05 — Phase 4.1 React stockroom conflict disclosure subtask
 
-[Work report](https://github.com/snchat78-svg/LabVerse/commit/be302c4a67f6c7d7a0bf1a3bbb933d98b8083d9f).
+[Work report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).
 
 React and static dashboard stockrooms now expose the four existing current-vs-alternative cabinet proposals in the same format. Accessible status summary, styling, Physics/Biology smoke assertions and React/static summary-parity assertions were added. The raw taxonomy and all four pending expert decisions remain unchanged.
 
 - Dashboard Actions run #231 and dashboard browser run #108: **SUCCESS**.
 - React run #131 at the static-asset commit: **SUCCESS**.
 - Expanded React run #133: TypeScript, production build and 39 browser-smoke groups passed; parity detected title-case mismatch. Fixed in [commit 1327cfd](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
-- Corrected React run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428): in progress at this update; verify final outcome before marking this subtask CI-complete.
+- Corrected React run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428): **SUCCESS** — TypeScript, production build, 39 browser-smoke groups, 16 parity groups, and item-level stockroom coverage passed.
 
 **Phase gates:** Phase 1.1 **IN PROGRESS** (ZN-01 remains primary); Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS** (four qualified subject decisions remain); real 3D assets and scientific runtime **NOT STARTED**.
 
