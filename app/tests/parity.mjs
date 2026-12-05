@@ -65,6 +65,12 @@ async function main() {
     assert.match(reactReviewNote, /pending subject-expert review/i);
     assert.equal(await react.locator(".review-required-badge").count(), 2);
     assert.equal(await legacy.locator("#category-review-summary li").count(), 2);
+    assert.equal(await react.locator("#category-review-summary li").count(), 2);
+    assert.equal(
+      await react.locator("#category-review-summary").innerText(),
+      await legacy.locator("#category-review-summary").innerText(),
+      "React and static dashboards must show the same Physics proposal alternatives"
+    );
     assert.match(await react.locator(".inventory-filters select").nth(1).locator('option[value="ALIGNMENT"]').innerText(), /Review required/);
     assert.match(await legacy.locator('#category-select option[value="ALIGNMENT"]').innerText(), /Review required/);
     assert.match(await legacy.locator("#category-review-summary").innerText(), /Mechanics, Oscillations & Waves/);
@@ -145,6 +151,12 @@ async function main() {
     await legacy.locator('.subject-card[data-subject="biology"]').click();
     assert.equal(await react.locator(".review-required-badge").count(), 2);
     assert.equal(await legacy.locator("#category-review-summary li").count(), 2);
+    assert.equal(await react.locator("#category-review-summary li").count(), 2);
+    assert.equal(
+      await react.locator("#category-review-summary").innerText(),
+      await legacy.locator("#category-review-summary").innerText(),
+      "React and static dashboards must show the same Biology proposal alternatives"
+    );
     assert.match(await react.locator(".inventory-filters select").nth(1).locator('option[value="DATA_RECORDING"]').innerText(), /Review required/);
     assert.match(await legacy.locator('#category-select option[value="DATA_RECORDING"]').innerText(), /Review required/);
     assert.match(await legacy.locator("#category-review-summary").innerText(), /Visual Aids/);
