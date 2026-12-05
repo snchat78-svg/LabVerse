@@ -1,3 +1,13 @@
+## 2026-12-05 — BN-04 report-evidence assertion aligned with its five-row detail table
+
+Exact source-data run [#147](https://github.com/snchat78-svg/LabVerse/actions/runs/47520596453) exposed a missing closing quote in the BN-04 gap-register row prefix; [commit 73a38b3](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8) repaired that delimiter. Follow-up run [#148](https://github.com/snchat78-svg/LabVerse/actions/runs/47520810826) parsed the validator and reported 57/58 checks passing. Its only remaining failure was a literal wording mismatch: the report says “all five individual specification/detail pages remain uninspected” and contains five NOT_VISUALLY_CHECKED_THIS_PASS table cells, while the assertion expected a shortened phrase. The assertion now checks the actual wording and confirms five pending rows; no candidate or scientific/safety check was removed.
+
+The source-data workflow must now pass the BN-04 report check and reach the new ZN-01 ledger guard plus focused regression tests. The first two runs ended before the new tests: #147 at BN-04 parse error, #148 at one mismatched report phrase after 57/58 checks passed. The newest assertion checks the current wording and all five outstanding detail rows; no domain decision is changed.
+
+**Primary Phase 1.1 task remains ZN-01 source recovery:** obtain the already-registered source through an authorized route, verify complete byte count/SHA-256, inspect pages 54 and 140, then adjudicate only the five existing IDs.
+
+---
+
 ## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
 
 [Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).

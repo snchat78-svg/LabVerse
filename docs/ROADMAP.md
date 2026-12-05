@@ -1,3 +1,13 @@
+## 2026-12-05 — BN-04 report-evidence assertion aligned with its five-row detail table
+
+Exact source-data run [#147](https://github.com/snchat78-svg/LabVerse/actions/runs/47520596453) exposed a missing closing quote in the BN-04 gap-register row prefix; [commit 73a38b3](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8) repaired that delimiter. Follow-up run [#148](https://github.com/snchat78-svg/LabVerse/actions/runs/47520810826) parsed the validator and reported 57/58 checks passing. Its only remaining failure was a literal wording mismatch: the report says “all five individual specification/detail pages remain uninspected” and contains five NOT_VISUALLY_CHECKED_THIS_PASS table cells, while the assertion expected a shortened phrase. The assertion now checks the actual wording and confirms five pending rows; no candidate or scientific/safety check was removed.
+
+The BN-04 validator now parses; its single failing report assertion was aligned with the current evidence report wording and the five detail-page status rows. No scientific assertions were weakened. The follow-up exact-SHA CI must execute the ZN-01 evidence guard and 10 regression tests before acceptance.
+
+**Primary pointer unchanged:** recover/authenticate the registered Biology-with-microscope specification, inspect SPEC-047 p.54 and SPEC-125 p.140, and only then adjudicate the five existing ZN-01 candidates. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+---
+
 ## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
 
 [Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).

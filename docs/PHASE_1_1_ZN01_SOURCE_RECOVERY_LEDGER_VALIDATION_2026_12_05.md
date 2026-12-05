@@ -30,3 +30,10 @@ The focused tests and the ledger validator are first-class steps in the source-d
 ## Next exact action
 
 Recover the already-registered BIO-KIT-WITH-MICROSCOPE binary through an existing authorized source route, verify its complete byte count and SHA-256, and only then visually inspect SPEC-047 PDF page 54 and SPEC-125 PDF page 140. Do not request a repeat upload or substitute another Biology document.
+
+
+## Follow-up CI diagnostics (2026-12-05)
+
+The first exact-HEAD source-data run [#147](https://github.com/snchat78-svg/LabVerse/actions/runs/47520596453) failed before the ZN-01 ledger steps because the existing BN-04 validator had a missing quote in its gap-register row-prefix literal. That syntax defect was corrected in [commit 73a38b3](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8). The next exact-HEAD run [#148](https://github.com/snchat78-svg/LabVerse/actions/runs/47520810826) then parsed and executed 58 BN-04 checks: 57 passed, and one report-wording assertion failed because the validator expected a shortened phrase while the existing report explicitly says “all five individual specification/detail pages remain uninspected”. The report itself lists five NOT_VISUALLY_CHECKED_THIS_PASS rows. The follow-up change updates the assertion to the exact existing report wording and counts those five pending rows. It changes no scientific candidate decision, source provenance, rights, safety or subject-review gate.
+
+The ZN-01 validator and its 10 focused tests remain unexecuted in these two runs because BN-04 failed first. A later exact-SHA source-data run is required before claiming validation.
