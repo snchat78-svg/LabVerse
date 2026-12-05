@@ -1,3 +1,20 @@
+## 2026-12-05 — Phase 4 subject-wise candidate workbench persistence verified
+
+[Implementation report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_4_VIRTUAL_WORKBENCH_AUTOSAVE_2026_12_05.md).
+
+The React Virtual Experiment Lab now auto-saves candidate source IDs/instance IDs in versioned browser-local drafts keyed by Physics/Chemistry/Biology. It restores from the current canonical inventory, isolates each subject, preserves unique copies, clears its local draft on Clear, and rejects malformed/stale IDs. This adds workflow continuity only; it does not make the bench a real physical setup or science runtime.
+
+- [GitHub Actions run #139](https://github.com/snchat78-svg/LabVerse/actions/runs/47521922570): **SUCCESS**.
+- React browser smoke: **40 groups PASS**; static↔React parity: **16 groups PASS**.
+- TypeScript and production build: **PASS**.
+- Stockroom: **515/515** unique source IDs and **515/515** cabinet memberships passed.
+
+**Phase gates:** Phase 1.1 **IN PROGRESS** (ZN-01 remains primary); Phase 2 **BLOCKED**; Phase 4/4.1 **IN PROGRESS** (four subject-expert decisions remain); Phase 5 3D assets **NOT STARTED**; Phase 6 scientific runtime **NOT STARTED**.
+
+**Next parallel app task:** student-friendly continue/recent-practical state and guided-mode readiness disclosures, without inventing procedures or results.
+
+---
+
 ## 2026-12-05 — Phase 1.1 ZN-01 evidence guard exact-HEAD CI accepted
 
 [Exact-HEAD source-data Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) — **SUCCESS**, `head_sha=678788137e8be0d461a549a0dd1956a305e03d6b`.
