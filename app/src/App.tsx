@@ -180,11 +180,78 @@ type CatalogueItem = {
 };
 
 type BenchEntry = { instanceId: string; item: CatalogueItem };
+type BenchDraftStatus = "empty" | "saved" | "invalid" | "unavailable";
+type BenchDraftEnvelope = {
+  schemaVersion: 1;
+  subject: SubjectKey;
+  savedAt: string;
+  entries: { instanceId: string; sourceItemId: string }[];
+};
+const BENCH_DRAFT_STORAGE_PREFIX = "labverse.virtual-workbench.v1.";
+const BENCH_DRAFT_MAX_ENTRIES = 250;
 
 let benchInstanceCounter = 0;
 function createBenchEntry(item: CatalogueItem): BenchEntry {
   benchInstanceCounter += 1;
   return {instanceId: `${item.id}::${benchInstanceCounter}`, item};
+}
+
+function loadBenchDraft(subject: SubjectKey): { entries: BenchEntry[]; status: BenchDraftStatus } {
+  let raw: string | null;
+  try {
+    raw = window.localStorage.getItem(BENCH_DRAFT_STORAGE_PREFIX + subject);
+  } catch {
+    return {entries: [], status: "unavailable"};
+  }
+  if (!raw) return {entries: [], status: "empty"};
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return {entries: [], status: "invalid"};
+  }
+  if (
+    !isRecord(parsed) ||
+    parsed.schemaVersion !== 1 ||
+    parsed.subject !== subject ||
+    typeof parsed.savedAt !== "string" ||
+    !Number.isFinite(Date.parse(parsed.savedAt)) ||
+    !Array.isArray(parsed.entries) ||
+    parsed.entries.length > BENCH_DRAFT_MAX_ENTRIES
+  ) {
+    return {entries: [], status: "invalid"};
+  }
+
+  const sourceItems = [
+    ...(inventoryData.subjects[subject].inventory as unknown as CatalogueItem[]),
+    ...(inventoryData.subjects[subject].reagents as unknown as CatalogueItem[])
+  ];
+  const sourceById = new Map(sourceItems.map(item => [item.id, item]));
+  const seenInstances = new Set<string>();
+  const restored: BenchEntry[] = [];
+  let highestCounter = benchInstanceCounter;
+
+  for (const value of parsed.entries) {
+    if (!isRecord(value) || typeof value.instanceId !== "string" || typeof value.sourceItemId !== "string") {
+      return {entries: [], status: "invalid"};
+    }
+    const item = sourceById.get(value.sourceItemId);
+    const prefix = `${value.sourceItemId}::`;
+    if (!item || !value.instanceId.startsWith(prefix) || seenInstances.has(value.instanceId)) {
+      return {entries: [], status: "invalid"};
+    }
+    const counterText = value.instanceId.slice(prefix.length);
+    if (!/^[1-9]\\d*$/.test(counterText) || !Number.isSafeInteger(Number(counterText))) {
+      return {entries: [], status: "invalid"};
+    }
+    seenInstances.add(value.instanceId);
+    highestCounter = Math.max(highestCounter, Number(counterText));
+    restored.push({instanceId: value.instanceId, item});
+  }
+
+  benchInstanceCounter = highestCounter;
+  return {entries: restored, status: restored.length ? "saved" : "empty"};
 }
 
 function statusLabel(item: CatalogueItem): string {
@@ -226,11 +293,38 @@ export default function App() {
   const [selectedItem, setSelectedItem] = useState<CatalogueItem | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [benchItems, setBenchItems] = useState<BenchEntry[]>([]);
+  const [benchDraftStatus, setBenchDraftStatus] = useState<BenchDraftStatus>("empty");
   const [benchDropActive, setBenchDropActive] = useState(false);
   const [mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
   const toggleMobileSheet = (sheet: "inventory" | "analysis") => {
     setMobileOpenSheet(current => current === sheet ? null : sheet);
   };
+
+  useEffect(() => {
+    if (!activeSubject) return;
+    const storageKey = BENCH_DRAFT_STORAGE_PREFIX + activeSubject;
+    if (benchItems.length === 0) {
+      try {
+        window.localStorage.removeItem(storageKey);
+        if (benchDraftStatus !== "invalid") setBenchDraftStatus("empty");
+      } catch {
+        setBenchDraftStatus("unavailable");
+      }
+      return;
+    }
+    const envelope: BenchDraftEnvelope = {
+      schemaVersion: 1,
+      subject: activeSubject,
+      savedAt: new Date().toISOString(),
+      entries: benchItems.map(({instanceId, item}) => ({instanceId, sourceItemId: item.id}))
+    };
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(envelope));
+      setBenchDraftStatus("saved");
+    } catch {
+      setBenchDraftStatus("unavailable");
+    }
+  }, [activeSubject, benchItems, benchDraftStatus]);
 
   useEffect(() => {
     if (!researchDraftDirty) return;
@@ -372,7 +466,6 @@ export default function App() {
     setTaskGroupFilter("all");
     setSelectedItem(null);
     setSelectedTaskId(null);
-    setBenchItems([]);
   };
 
   const selectWorkspace = (workspace: WorkspaceKey) => {
@@ -394,7 +487,9 @@ export default function App() {
     setTaskGroupFilter("all");
     setSelectedItem(null);
     setSelectedTaskId(null);
-    setBenchItems([]);
+    const restoredBench = loadBenchDraft(subject);
+    setBenchItems(restoredBench.entries);
+    setBenchDraftStatus(restoredBench.status);
   };
 
   const updateResearchDraft = (field: keyof ResearchDraft, value: string) => {
@@ -954,7 +1049,15 @@ export default function App() {
               >
                 <div className="panel-head">
                   <div><div className="eyebrow">PLACEHOLDER WORKSPACE</div><h2>Experiment workbench</h2></div>
-                  <strong>{benchItems.length} objects</strong>
+                  <div className="bench-header-meta">
+                    <strong>{benchItems.length} objects</strong>
+                    <small className="bench-save-status" role="status" aria-live="polite">
+                      {benchDraftStatus === "saved" ? "Setup saved on this device" :
+                        benchDraftStatus === "invalid" ? "Saved setup was ignored because its data was invalid" :
+                        benchDraftStatus === "unavailable" ? "Local save unavailable; this setup may not survive closing the page" :
+                        "No saved setup for this subject"}
+                    </small>
+                  </div>
                 </div>
                 {benchItems.length === 0 ? (
                   <p className="bench-empty">Drag a catalogue item here, or select an item and use “Add selected item”. Touch screens can use the selection button.</p>
@@ -979,7 +1082,7 @@ export default function App() {
                         );
                       })}
                     </div>
-                    <button type="button" className="clear-bench" onClick={() => setBenchItems([])}>Clear workbench</button>
+                    <button type="button" className="clear-bench" onClick={() => { setBenchItems([]); setBenchDraftStatus("empty"); }}>Clear workbench</button>
                   </>
                 )}
                 <p className="bench-drop-hint">Drop target: catalogue candidate items only.</p>
