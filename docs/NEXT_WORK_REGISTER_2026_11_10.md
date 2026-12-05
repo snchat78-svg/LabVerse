@@ -1,3 +1,15 @@
+## 2026-12-05 — Primary pointer rechecked; no source substitution
+
+[Recheck report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
+
+The current accessible Library listing/search still does not contain the registered BIO-KIT-WITH-MICROSCOPE binary (59,620,970 bytes / 199 pages). The eight listed PDFs are different files/sizes. This does not prove the binary is unavailable elsewhere, but it is not accessible through the checked Library route. Do not replace it with MSCL_copy.pdf, the Biology manual, or syllabus material.
+
+**CURRENT PRIMARY EXECUTION POINTER UNCHANGED:** recover the registered specification binary; verify exact filename/byte count; compute SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate the same five candidate IDs in their recorded order. No repeated upload request and no candidate promotion.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D assets/scientific runtime NOT STARTED. No CI PASS claimed.
+
+---
+
 ## 2026-12-04 — Parallel Phase 1.1 Chemistry Unit 2 source retrieval result (pointer retained)
 
 [Retrieval report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02) · [separate source-variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d).
