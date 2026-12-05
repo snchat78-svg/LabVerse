@@ -2,7 +2,7 @@
 
 Implemented the missing React-side disclosure for all four source-backed stockroom proposal conflicts. Physics and Biology workspaces now show both the current taxonomy shelf and the desk-review alternative, with accessible live-status markup. The static dashboard's equivalent wording was aligned. Added React smoke assertions for all four alternatives and parity assertions that compare the complete React/static summaries.
 
-- [Implementation report](https://github.com/snchat78-svg/LabVerse/commit/be302c4a67f6c7d7a0bf1a3bbb933d98b8083d9f).
+- [Implementation report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).
 - [React UI commit c11fbd3](https://github.com/snchat78-svg/LabVerse/commit/c11fbd3cf09e27b4e9ff1d94f2cdcb971a7a42a8).
 - [CSS commit 5f9c84b](https://github.com/snchat78-svg/LabVerse/commit/5f9c84b91b6645d96aa0ce30c829fa50b2a06fb4).
 - [Static dashboard commit e2c59cd](https://github.com/snchat78-svg/LabVerse/commit/e2c59cd51776830659595bc6528edaa979d70ea8).
@@ -10,7 +10,7 @@ Implemented the missing React-side disclosure for all four source-backed stockro
 - [Parity test commit 80c5b0a](https://github.com/snchat78-svg/LabVerse/commit/80c5b0aca479198d273bdbf5aa4e1f70bb08b35f).
 - [Title-case regex fix 1327cfd](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
 
-Dashboard checks #231, dashboard browser smoke #108 and React run #131 passed. Expanded React run #133 completed TypeScript, production build and 39 browser-smoke groups successfully, then failed the new parity step because React category labels were lowercase. The title-case regex was corrected; corrected run #134 was active at this work-log entry. No CI pass is claimed for #134 until its final status is observed.
+Dashboard checks #231, dashboard browser smoke #108 and React run #131 passed. Expanded run #133 exposed a title-case mismatch after TypeScript/build and 39 browser-smoke groups passed; the regex was fixed in 1327cfd. Corrected React run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428) completed **SUCCESS**: TypeScript, production build, 39 browser-smoke groups, 16 static↔React parity groups and full item-level stockroom coverage all passed.
 
 No raw category, cabinet taxonomy, item ID, task mapping, provenance, rights, hazard, stock, method, safety permission, 3D asset or science-runtime result was changed.
 
