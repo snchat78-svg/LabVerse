@@ -29,6 +29,7 @@ GitHub Actions runs install, typecheck and build. No local Python, Node or Andro
 - Class XI/XII filter.
 - Searchable apparatus/material inventory sourced from the existing single dashboard inventory JSON.
 - Practical-to-candidate-source-item navigation and candidate placeholder workbench setup.
+- Subject-wise Virtual Experiment Lab draft autosave and reload restore, with versioned ID-only local storage, subject isolation, invalid-draft rejection and clear semantics.
 - Functional workspace switching across Learning Lab, Virtual Experiment Lab, Scientific Analysis and Research Studio.
 - Research Studio structured local draft autosave, reload restore, explicit clear, versioned JSON export/import and non-executable protocol-planning metadata for question, hypothesis, provenance, candidate materials/equipment, sample plan, repeats, measurements, conditions, analysis and safety-review tracking.
 - Scientific Analysis readiness panel that explicitly shows NOT_MODELLED until a validated engine exists.
@@ -37,11 +38,11 @@ GitHub Actions runs install, typecheck and build. No local Python, Node or Andro
 
 ## Current implementation and remaining boundaries
 
-The React app now includes the four workspace destinations, class XI/XII filtering, inventory type/category filters, subject-specific source coverage, practical-to-candidate-item navigation, explicit unmatched-task explanations and a candidate-only workbench. The selected practical's mapped candidate items can be added together; duplicate item IDs are not added twice.
+The React app now includes the four workspace destinations, class XI/XII filtering, inventory type/category filters, subject-specific source coverage, practical-to-candidate-item navigation, explicit unmatched-task explanations and a candidate-only workbench. The selected practical's mapped candidate items can be added together; duplicate item IDs are not added twice. Candidate workbench setups are saved locally per subject and restored after reload; only source-item and instance IDs are persisted, while item details are rehydrated from the current inventory JSON.
 
 The Biology with-microscope catalogue now shows its item-level visual audit state. The current GitHub evidence records 25 of 175 physical item detail pages as visually checked against a user-uploaded candidate PDF; the other 150 remain OCR/index-only. This is not official NCERT byte authentication, procurement confirmation or scientific approval.
 
-Research Studio drafts persist in browser local storage and can be exported/imported as validated version-2 JSON backup files. Schema-version-1 drafts are migrated without losing the original six fields. Protocol metadata records user planning notes only; safety status is not an approval, methods are not executed and files are not uploaded or cloud-synced. The Virtual Experiment Lab is still a placeholder workbench, not a real 3D environment. Scientific Analysis displays NOT_MODELLED where no validated solver exists. The static dashboard is preserved for parity review.
+Research Studio drafts persist in browser local storage and can be exported/imported as validated version-2 JSON backup files. Virtual Experiment Lab candidate setups also use a separate version-1 local envelope per subject; current catalogue IDs and unique instance counters are checked on restore, and Clear Workbench removes that subject's saved draft. Neither workflow is cloud-synced. Schema-version-1 drafts are migrated without losing the original six fields. Protocol metadata records user planning notes only; safety status is not an approval, methods are not executed and files are not uploaded or cloud-synced. The Virtual Experiment Lab is still a placeholder workbench, not a real 3D environment. Scientific Analysis displays NOT_MODELLED where no validated solver exists. The static dashboard is preserved for parity review.
 
 Still not implemented: original/licensed 3D assets and manipulation, deterministic experiment runtime, validated Chemistry/Physics/Biology solvers, reproducible notebook and data pipeline, offline content-pack persistence, full expert/safety/source-rights sign-off, and Android packaging.
 
