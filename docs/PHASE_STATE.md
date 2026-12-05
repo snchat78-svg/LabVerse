@@ -1,6 +1,6 @@
 ## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
 
-[Evidence report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+[Evidence report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/32d48847b922e32b783cf62d23b06947835b4000).
 
 A recursive Library PDF inventory returned eight files; none matched the registered Biology-with-microscope filename or 59,620,970-byte size. No files are attached in the current turn. The NCERT index separately lists the with- and without-microscope Biology variants; the official direct PDF route did not supply bytes in this run. The two historical uploaded copies remain separate (same byte count, different SHA-256); the official response-length metadata is 35,057 bytes smaller than either upload.
 
