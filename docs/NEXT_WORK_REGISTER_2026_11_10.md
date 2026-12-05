@@ -1,3 +1,19 @@
+## 2026-12-05 — Parallel Phase 4 candidate workbench persistence completed
+
+[Implementation report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_4_VIRTUAL_WORKBENCH_AUTOSAVE_2026_12_05.md) · [successful React Actions #139](https://github.com/snchat78-svg/LabVerse/actions/runs/47521922570).
+
+The React workbench now persists versioned candidate-only setups per subject. It saves source IDs and instance IDs only; reconstructs details from the current catalogue; isolates Physics/Chemistry/Biology; restores after reload; clears local state; rejects malformed/stale entries; and avoids instance-ID collisions. CI passed TypeScript, build, 40 React smoke groups, 16 parity groups and complete 515-item stockroom coverage.
+
+Relevant commits: [implementation](https://github.com/snchat78-svg/LabVerse/commit/8a7c03ae088cd8d22d57a91cd27976e45cb70bd0) · [validation fix](https://github.com/snchat78-svg/LabVerse/commit/1542dc373ab483ff893e7afe89ae84e0c7616059) · [tests](https://github.com/snchat78-svg/LabVerse/commit/3f81c2887c4f84a622bba41de3d5c9436c1fa9e9) · [parity isolation](https://github.com/snchat78-svg/LabVerse/commit/6021f1f94ecd7e79c0ee7f29a5b728f614a934d2).
+
+**Next parallel app work:** Phase 4 continue/recent-practical student workflow and guided-mode readiness disclosures. Keep source evidence, exact methods, hazard reviews and result claims separate.
+
+**PRIMARY Phase 1.1 pointer remains unchanged:** recover/authenticate registered `BIO-KIT-WITH-MICROSCOPE` through an existing authorized route; verify bytes and SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate the same five existing ZN-01 IDs. No repeat upload request and no source substitution.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D assets/scientific runtime NOT STARTED.
+
+---
+
 ## 2026-12-05 — Phase 1.1 ZN-01 evidence guard exact-HEAD CI accepted
 
 [Exact-HEAD source-data Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) — **SUCCESS**, `head_sha=678788137e8be0d461a549a0dd1956a305e03d6b`.
