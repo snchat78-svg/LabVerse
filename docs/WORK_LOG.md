@@ -1,3 +1,18 @@
+## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
+
+Recorded a new, bounded source-recovery attempt without changing the active pointer. Checked the recursive accessible Library PDF inventory (eight entries), the current conversation file inventory (empty), the live NCERT index (which lists the two Biology variants separately), and the direct official with-microscope PDF URL (no bytes returned). Re-read the repository's two historical source fingerprints, the official size-metadata comparison, and the pending SPEC-047/SPEC-125 audit rows.
+
+- [Follow-up report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+- Both historical uploads remain 59,620,970 bytes with different SHA-256 values; neither is authenticated against NCERT. The earlier official response-size metadata is 59,585,913 bytes, a 35,057-byte mismatch.
+- SPEC-047 PDF page 54 and SPEC-125 PDF page 140 remain not visually inspected. No page screenshot, source hash, candidate decision, item promotion, method, hazard, permission, stock, result or asset was invented.
+- The machine-readable route ledger records the current result and evidence boundaries. This was a documentation/data update only; no app code, validator or CI was run.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D assets and Phase 6 scientific runtime NOT STARTED.
+
+**Next exact action:** recover the already-registered source binary through an existing authorized route, verify byte count/SHA-256, inspect pages 54 and 140, then adjudicate the existing five candidate relationships. No repeat upload request.
+
+---
+
 ## 2026-12-05 — ZN-01 source recovery acquisition recheck
 
 Re-read the live main-branch roadmap, phase state, next-work register and canonical product brief. Checked the source registry entry for BIO-KIT-WITH-MICROSCOPE, enumerated the accessible Library PDF listing (eight entries), and ran semantic Library search for the registered specification. No accessible Library file matched the registered filename or 59,620,970-byte source candidate. This is a scoped Library-route finding, not a claim that no copy exists elsewhere.
