@@ -1,12 +1,12 @@
 ## 2026-12-05 — Parallel Phase 4.1 React stockroom disclosure subtask completed; primary pointer retained
 
-[Implementation report](https://github.com/snchat78-svg/LabVerse/commit/be302c4a67f6c7d7a0bf1a3bbb933d98b8083d9f).
+[Implementation report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).
 
 The React workspace and static dashboard now show the exact current taxonomy shelf and desk-review alternative for all four existing pending conflicts. Added accessible status markup and browser smoke/parity coverage. This is navigation disclosure only; no domain decision is made and no catalogue/taxonomy/source field is changed.
 
 Code/test commits: [React UI](https://github.com/snchat78-svg/LabVerse/commit/c11fbd3cf09e27b4e9ff1d94f2cdcb971a7a42a8) · [styling](https://github.com/snchat78-svg/LabVerse/commit/5f9c84b91b6645d96aa0ce30c829fa50b2a06fb4) · [static wording](https://github.com/snchat78-svg/LabVerse/commit/e2c59cd51776830659595bc6528edaa979d70ea8) · [smoke tests](https://github.com/snchat78-svg/LabVerse/commit/63e109057f9d29cb4e448a59da6851aacb3bb4f3) · [parity tests](https://github.com/snchat78-svg/LabVerse/commit/80c5b0aca479198d273bdbf5aa4e1f70bb08b35f) · [case-format fix](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
 
-The first expanded parity run exposed a case-format bug, fixed in 1327cfd. Corrected CI run #134 is in progress; read its final result before closing the verification step.
+The first expanded parity run exposed a case-format bug, fixed in 1327cfd. Corrected React Actions run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428) completed **SUCCESS**: TypeScript, build, 39 browser-smoke groups, 16 parity groups and full item-level coverage passed.
 
 **CURRENT PRIMARY EXECUTION POINTER UNCHANGED:** recover registered `BIO-KIT-WITH-MICROSCOPE` original bytes through an existing authorized route; verify byte count and SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate the same five existing candidate IDs in their recorded order. Do not request another upload, merge the with-/without-microscope variants, or substitute a Biology manual/syllabus/MSCL PDF/unauthenticated mirror.
 
