@@ -1,3 +1,16 @@
+## 2026-12-05 — BN-05 source-data validator syntax repair
+
+Exact-SHA source-data run [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/47520924664) passed all BN-04 documentary checks (58/58) and stopped at BN-05 before the ZN-01 validator/tests. The workflow log shows the same missing closing single-quote in BN-05's task-gap CSV prefix literal; the actual task-gap row begins with `"RBSE-XII-BIO-BN-05"`. Corrected only this string delimiter to match the CSV row. No candidate role, source, rights, card-art restriction, expert-review or scientific assertion changed.
+
+Inspected the BN-05 validator, report and actual task-gap CSV. The task-gap source row is correctly registered; the script's `.startsWith()` literal omitted a closing single-quote and caused a JavaScript SyntaxError. Fixed that delimiter only. Existing checks on all five candidates, card rights, evidence gaps, provenance and expert review remain intact. Run #149 never reached the ZN-01 checks; exact-SHA rerun required.
+
+- [ZN-01 validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).
+- Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**.
+
+**Next exact action:** verify the next exact-HEAD source-data Actions run through BN-05 and ZN-01 steps 42–43.
+
+---
+
 ## 2026-12-05 — BN-04 report-evidence assertion aligned with its five-row detail table
 
 Exact source-data run [#147](https://github.com/snchat78-svg/LabVerse/actions/runs/47520596453) exposed a missing closing quote in the BN-04 gap-register row prefix; [commit 73a38b3](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8) repaired that delimiter. Follow-up run [#148](https://github.com/snchat78-svg/LabVerse/actions/runs/47520810826) parsed the validator and reported 57/58 checks passing. Its only remaining failure was a literal wording mismatch: the report says “all five individual specification/detail pages remain uninspected” and contains five NOT_VISUALLY_CHECKED_THIS_PASS table cells, while the assertion expected a shortened phrase. The assertion now checks the actual wording and confirms five pending rows; no candidate or scientific/safety check was removed.

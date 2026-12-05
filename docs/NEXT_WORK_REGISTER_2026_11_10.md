@@ -1,3 +1,13 @@
+## 2026-12-05 — BN-05 source-data validator syntax repair
+
+Exact-SHA source-data run [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/47520924664) passed all BN-04 documentary checks (58/58) and stopped at BN-05 before the ZN-01 validator/tests. The workflow log shows the same missing closing single-quote in BN-05's task-gap CSV prefix literal; the actual task-gap row begins with `"RBSE-XII-BIO-BN-05"`. Corrected only this string delimiter to match the CSV row. No candidate role, source, rights, card-art restriction, expert-review or scientific assertion changed.
+
+The BN-05 validator's missing quote is corrected; no underlying catalogue data or scientific candidate decision was changed. The previous exact run stopped before the new ZN-01 evidence guard, so its validator and 10 tests are still unverified.
+
+**Current primary pointer:** recover the existing registered Biology-with-microscope PDF via an authorized existing source route, verify complete bytes and SHA-256, inspect SPEC-047 page 54 and SPEC-125 page 140, then adjudicate only the five existing ZN-01 IDs.
+
+---
+
 ## 2026-12-05 — BN-04 report-evidence assertion aligned with its five-row detail table
 
 Exact source-data run [#147](https://github.com/snchat78-svg/LabVerse/actions/runs/47520596453) exposed a missing closing quote in the BN-04 gap-register row prefix; [commit 73a38b3](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8) repaired that delimiter. Follow-up run [#148](https://github.com/snchat78-svg/LabVerse/actions/runs/47520810826) parsed the validator and reported 57/58 checks passing. Its only remaining failure was a literal wording mismatch: the report says “all five individual specification/detail pages remain uninspected” and contains five NOT_VISUALLY_CHECKED_THIS_PASS table cells, while the assertion expected a shortened phrase. The assertion now checks the actual wording and confirms five pending rows; no candidate or scientific/safety check was removed.
