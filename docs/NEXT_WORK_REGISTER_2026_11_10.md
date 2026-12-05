@@ -1,6 +1,6 @@
 ## 2026-12-05 — ZN-01 official-source follow-up; primary pointer retained
 
-[Follow-up audit](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route evidence ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+[Follow-up audit](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route evidence ledger](https://github.com/snchat78-svg/LabVerse/commit/32d48847b922e32b783cf62d23b06947835b4000).
 
 A new check covered the recursive accessible Library PDF list (eight PDFs), current conversation attachments (none), the live NCERT specification index, and a direct official PDF access attempt. NCERT continues to list with-microscope and without-microscope Biology specifications separately. The direct PDF attempt returned no bytes. Two historical 59,620,970-byte upload fingerprints remain distinct because their SHA-256 hashes differ; both exceed the previously recorded official response-size metadata by 35,057 bytes. No page inspection or candidate promotion was made.
 
