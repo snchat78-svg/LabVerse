@@ -2,7 +2,7 @@
 
 Recorded a new, bounded source-recovery attempt without changing the active pointer. Checked the recursive accessible Library PDF inventory (eight entries), the current conversation file inventory (empty), the live NCERT index (which lists the two Biology variants separately), and the direct official with-microscope PDF URL (no bytes returned). Re-read the repository's two historical source fingerprints, the official size-metadata comparison, and the pending SPEC-047/SPEC-125 audit rows.
 
-- [Follow-up report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+- [Follow-up report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/32d48847b922e32b783cf62d23b06947835b4000).
 - Both historical uploads remain 59,620,970 bytes with different SHA-256 values; neither is authenticated against NCERT. The earlier official response-size metadata is 59,585,913 bytes, a 35,057-byte mismatch.
 - SPEC-047 PDF page 54 and SPEC-125 PDF page 140 remain not visually inspected. No page screenshot, source hash, candidate decision, item promotion, method, hazard, permission, stock, result or asset was invented.
 - The machine-readable route ledger records the current result and evidence boundaries. This was a documentation/data update only; no app code, validator or CI was run.
