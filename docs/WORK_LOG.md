@@ -1,3 +1,18 @@
+## 2026-12-05 — ZN-01 source recovery acquisition recheck
+
+Re-read the live main-branch roadmap, phase state, next-work register and canonical product brief. Checked the source registry entry for BIO-KIT-WITH-MICROSCOPE, enumerated the accessible Library PDF listing (eight entries), and ran semantic Library search for the registered specification. No accessible Library file matched the registered filename or 59,620,970-byte source candidate. This is a scoped Library-route finding, not a claim that no copy exists elsewhere.
+
+- [Recheck report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [report commit a58c068](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
+- No source bytes recovered, no SHA-256 computed, no PDF detail page inspected, no candidate adjudication or validator run.
+- No source/item/task IDs, candidate order, scientific claims, safety permissions, rights or asset states changed.
+- No CI run; documentation-only audit.
+
+Phase 1.1 IN PROGRESS (ZN-01 source recovery remains primary); Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5 real 3D and Phase 6 runtime NOT STARTED.
+
+**Next exact action:** recover the registered specification binary via an existing accessible route, hash it, inspect PDF pages 54 and 140, then adjudicate the existing five candidate relationships.
+
+---
+
 ## 2026-12-04 — Chemistry Unit 2 official-source retrieval recheck
 
 Recorded official NCERT's Unit-2 Basic Laboratory Techniques index link to `kelm202.pdf`; the PDF body could not be acquired from the official endpoint or alternate NCERT host in this session. NDLI lists a separate Hindi Class XI Chemistry laboratory manual variant (22 pages / 7,403,922 bytes), but no bytes/hash were obtained. Added a separate source-variant CSV and retrieval report; left the existing PRA-02/PRA-03 crosswalk untouched.
