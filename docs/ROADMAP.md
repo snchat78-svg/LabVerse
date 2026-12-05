@@ -1,3 +1,15 @@
+## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
+
+[Follow-up report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [machine-readable route ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+
+The recursive accessible Library PDF inventory returned eight files and no registered 59,620,970-byte Biology-with-microscope source; the current-turn attachment inventory was empty. The live NCERT index lists the with-microscope and without-microscope Biology variants separately, but the direct with-microscope PDF route did not yield bytes in this run. The two historical 59,620,970-byte uploads remain separate because their SHA-256 hashes differ; both are 35,057 bytes larger than the previously recorded official response content length (59,585,913 bytes). No byte authentication or PDF page inspection is claimed.
+
+The five ZN-01 candidate IDs remain unchanged. SPEC-047 PDF p.54 and SPEC-125 PDF p.140 remain pending detail inspection. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D assets and scientific runtime NOT STARTED. Documentation/data-only; no CI run claimed.
+
+**Primary pointer unchanged:** recover the registered source binary through an existing authorized route → record byte count/SHA-256 → inspect pages 54 and 140 → adjudicate the existing five candidate relationships. No repeat upload request and no source substitution.
+
+---
+
 ## 2026-12-05 — ZN-01 registered specification acquisition rechecked
 
 Re-read the live roadmap/phase pointers and canonical brief, inspected the current Library PDF inventory and searched for the registered Biology-with-microscope specification. The eight accessible Library PDFs contain no matching filename or 59,620,970-byte candidate; semantic search did not surface the specification. The source registry remains unchanged and official-byte equality remains unverified. [Recheck report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
