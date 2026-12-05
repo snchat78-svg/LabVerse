@@ -42,3 +42,8 @@ The ZN-01 validator and its 10 focused tests remain unexecuted in these two runs
 ## Follow-up: BN-05 syntax failure and narrow correction (2026-12-05)
 
 The exact-HEAD run [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/47520924664), for [commit f94bc00](https://github.com/snchat78-svg/LabVerse/commit/f94bc007d08223b7ed4e7999de0d72b953545a4b), passed BN-04 and failed when Node parsed the BN-05 validator. The job log identifies a missing closing single-quote in the task-gap row-prefix literal. The actual gap-register record begins with `"RBSE-XII-BIO-BN-05"`; only that literal delimiter is corrected. No scientific or rights assertion is altered. The next exact-SHA run must pass BN-05 and reach ZN-01 steps 42–43 before this validation work can be accepted.
+
+
+## Follow-up: ZN-01 focused regression test diagnosis (2026-12-05)
+
+Exact-HEAD source-data run [#150](https://github.com/snchat78-svg/LabVerse/actions/runs/47521126808), for [commit fcd85c1](https://github.com/snchat78-svg/LabVerse/commit/fcd85c1be402663ee3e72e21d0569ed64160dde2), completed the existing Physics/Chemistry/Biology validators, BN-04 (58 checks), BN-05 (60 checks), and the new ZN-01 evidence validator successfully. The 10 focused tests produced 9 PASS / 1 FAIL. The sole failure is the duplicate-header test regex: the parser correctly throws `duplicate CSV headers`, while the test expected the less specific phrase `duplicate headers`. The test now asserts the actual explicit diagnostic. Parser behavior and the evidence contract are unchanged. A new exact-HEAD run must still pass all 10 tests and the full workflow.

@@ -1,3 +1,13 @@
+## 2026-12-05 — ZN-01 duplicate-header regression assertion corrected
+
+Exact-SHA source-data run [#150](https://github.com/snchat78-svg/LabVerse/actions/runs/47521126808) passed BN-04 (58 checks), BN-05 (60 checks) and the new ZN-01 ledger validator. Its focused test suite reported 9/10: the duplicate-header test expected `/duplicate headers/i`, but the parser correctly emitted `duplicate CSV headers`. Updated only that test regex to match the parser's exact diagnostic. No parser behavior or evidence rule is modified.
+
+Phase 1.1 remains **IN PROGRESS**; registered ZN-01 official bytes and pending detail pages 54/140 remain blocked. Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**.
+
+**Next exact action:** verify a new exact-HEAD source-data run passes all 10 ZN-01 tests and completes the whole workflow.
+
+---
+
 ## 2026-12-05 — BN-05 source-data validator syntax repair
 
 Exact-SHA source-data run [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/47520924664) passed all BN-04 documentary checks (58/58) and stopped at BN-05 before the ZN-01 validator/tests. The workflow log shows the same missing closing single-quote in BN-05's task-gap CSV prefix literal; the actual task-gap row begins with `"RBSE-XII-BIO-BN-05"`. Corrected only this string delimiter to match the CSV row. No candidate role, source, rights, card-art restriction, expert-review or scientific assertion changed.

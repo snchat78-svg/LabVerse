@@ -16,7 +16,7 @@ test("CSV parser handles CRLF, quoted commas, escaped quotes and embedded newlin
 });
 
 test("CSV parser rejects duplicate headers", () => {
-  assert.throws(() => parseCsv("id,id\n1,2\n", "duplicate.csv"), /duplicate headers/i);
+  assert.throws(() => parseCsv("id,id\n1,2\n", "duplicate.csv"), /duplicate CSV headers/i);
 });
 
 test("CSV parser rejects uneven row widths", () => {
