@@ -711,7 +711,7 @@ export default function App() {
                     <ul>
                       {stockroomReviewEntries.map(([category, review]) => (
                         <li key={category}>
-                          <strong>{category.replaceAll("_", " ").toLowerCase().replace(/\\b\\w/g, character => character.toUpperCase())}</strong>
+                          <strong>{category.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, character => character.toUpperCase())}</strong>
                           <span>Current shelf: {review.taxonomy_cabinet} · desk-review alternative: {review.desk_review_candidate}</span>
                         </li>
                       ))}
