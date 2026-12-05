@@ -242,7 +242,7 @@ function loadBenchDraft(subject: SubjectKey): { entries: BenchEntry[]; status: B
       return {entries: [], status: "invalid"};
     }
     const counterText = value.instanceId.slice(prefix.length);
-    if (!/^[1-9]\\d*$/.test(counterText) || !Number.isSafeInteger(Number(counterText))) {
+    if (!/^[1-9]\d*$/.test(counterText) || !Number.isSafeInteger(Number(counterText))) {
       return {entries: [], status: "invalid"};
     }
     seenInstances.add(value.instanceId);
