@@ -59,6 +59,7 @@ No page 54 or page 140 inspection is claimed in this follow-up. Do not copy NCER
 ## Machine-readable audit
 
 - Route evidence ledger: `data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv`.
+- Latest route-ledger commit: https://github.com/snchat78-svg/LabVerse/commit/32d48847b922e32b783cf62d23b06947835b4000. Read-back validation: 7 data rows, 11 columns per row; all CSV quotes parsed successfully.
 - This ledger records the official-index check, direct-PDF retrieval outcome, complete accessible Library PDF inventory, current-turn attachment state, historical source fingerprints, size comparison and pending page queue.
 - No source/item/task IDs, crosswalk relationships, rights, hazards, stock status, assets or scientific outcomes were changed.
 
