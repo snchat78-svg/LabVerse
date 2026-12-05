@@ -18,7 +18,7 @@ Show class and subject; searchable practical catalogue with topic/type filters; 
 
 ## Workbench
 
-Empty canvas on a new session; equipment tray with search/categories; tap/drag placement; object selection and contextual actions; live result/analysis dashboard; step guide in Guided mode; notebook and reset controls.
+Empty canvas on a new session; equipment tray with search/categories; tap/drag placement; object selection and contextual actions; live result/analysis dashboard; step guide in Guided mode; notebook and reset controls. Candidate equipment arrangements must be saveable per subject on the learner's device and restorable when returning to that subject; the saved draft preserves source IDs and instance identity, not physical-stock or approval claims.
 
 On mobile, tray and analysis are collapsible bottom sheets. Keep the workbench primary.
 
