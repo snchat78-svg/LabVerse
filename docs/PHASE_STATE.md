@@ -1,3 +1,20 @@
+## 2026-12-05 — Phase 4.1 React stockroom conflict disclosure subtask
+
+[Work report](https://github.com/snchat78-svg/LabVerse/commit/be302c4a67f6c7d7a0bf1a3bbb933d98b8083d9f).
+
+React and static dashboard stockrooms now expose the four existing current-vs-alternative cabinet proposals in the same format. Accessible status summary, styling, Physics/Biology smoke assertions and React/static summary-parity assertions were added. The raw taxonomy and all four pending expert decisions remain unchanged.
+
+- Dashboard Actions run #231 and dashboard browser run #108: **SUCCESS**.
+- React run #131 at the static-asset commit: **SUCCESS**.
+- Expanded React run #133: TypeScript, production build and 39 browser-smoke groups passed; parity detected title-case mismatch. Fixed in [commit 1327cfd](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
+- Corrected React run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428): in progress at this update; verify final outcome before marking this subtask CI-complete.
+
+**Phase gates:** Phase 1.1 **IN PROGRESS** (ZN-01 remains primary); Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS** (four qualified subject decisions remain); real 3D assets and scientific runtime **NOT STARTED**.
+
+**Next exact primary task:** recover/hash the registered Biology-with-microscope specification through an existing authorized source route, inspect PDF pages 54 and 140, then adjudicate only the existing five ZN-01 IDs.
+
+---
+
 ## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
 
 [Evidence report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/32d48847b922e32b783cf62d23b06947835b4000).
