@@ -1,3 +1,19 @@
+## 2026-12-05 — Phase 4 subject-wise candidate workbench autosave/restore
+
+[Implementation report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_4_VIRTUAL_WORKBENCH_AUTOSAVE_2026_12_05.md).
+
+**Completed parallel app work:** the React Virtual Experiment Lab now auto-saves candidate source IDs/instance IDs to versioned subject-specific browser storage and restores them from the canonical subject inventory. Physics, Chemistry and Biology drafts are isolated; clear removes the subject draft; malformed/stale data is rejected; restored instance counters remain unique. Added accessible save status and reload/isolation/clear/corruption smoke tests. This is a candidate draft only—not a verified physical setup, 3D scene, executable practical or scientific result.
+
+Code/test commits: [autosave/restore](https://github.com/snchat78-svg/LabVerse/commit/8a7c03ae088cd8d22d57a91cd27976e45cb70bd0) · [counter validation](https://github.com/snchat78-svg/LabVerse/commit/1542dc373ab483ff893e7afe89ae84e0c7616059) · [save status styling](https://github.com/snchat78-svg/LabVerse/commit/1547b3a2cb9bfeabfeb2ac1abb98324e2d3afe74) · [regression tests](https://github.com/snchat78-svg/LabVerse/commit/3f81c2887c4f84a622bba41de3d5c9436c1fa9e9) · [parity test isolation](https://github.com/snchat78-svg/LabVerse/commit/6021f1f94ecd7e79c0ee7f29a5b728f614a934d2).
+
+React Actions [run #139](https://github.com/snchat78-svg/LabVerse/actions/runs/47521922570): **SUCCESS** — TypeScript PASS, production build PASS, React browser smoke **40 groups PASS**, static↔React parity **16 groups PASS**, and all **515/515** stockroom source IDs plus **515/515** cabinet memberships verified.
+
+**Phase gates unchanged:** Phase 1.1 IN PROGRESS (ZN-01 source acquisition/page inspection remains primary); Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four qualified cabinet decisions remain); Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+
+**Next exact parallel app lane:** add learner-facing continue/recent-practical state and guided-mode readiness disclosures. Keep procedures, measurements and results behind source/method/safety acceptance; do not infer missing method specifications.
+
+---
+
 ## 2026-12-05 — Phase 1.1 ZN-01 evidence guard exact-HEAD CI accepted
 
 [Exact-HEAD source-data Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) — **SUCCESS**, `head_sha=678788137e8be0d461a549a0dd1956a305e03d6b`.
