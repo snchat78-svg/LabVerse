@@ -41,13 +41,12 @@ No domain decision has been made. Every decision remains pending qualified subje
 
 ## Verification
 
-- GitHub Actions dashboard checks [run #231](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198196): **SUCCESS** after the static dashboard asset edit.
-- GitHub Actions dashboard browser smoke [run #108](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198156): **SUCCESS** after the static dashboard asset edit.
-- The React app check on that same static-dashboard commit [run #131](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198155): **SUCCESS** (baseline compile/build/browser/parity/coverage at that commit; subsequent added parity assertions are evaluated by the later runs).
-- React app run [#133](https://github.com/snchat78-svg/LabVerse/actions/runs/47520206383) completed with TypeScript, production build and 39-group React browser smoke passing, but its new static-to-React parity assertion failed because the React category labels were lowercase. This was diagnosed from the job log and corrected in `1327cfd`.
-- Corrected React app run [#134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428) was queued/in progress at report creation; final status must be updated from the actual workflow result. Do not treat the failed run as a pass.
-- Repository read-back confirmed the changed React component, styles, static dashboard script and two test files. No physical Android device certification is claimed.
-
+- Dashboard checks [run #231](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198196): **SUCCESS**.
+- Dashboard browser smoke [run #108](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198156): **SUCCESS**.
+- React app check [run #131](https://github.com/snchat78-svg/LabVerse/actions/runs/47520198155): **SUCCESS** at the static-dashboard asset commit.
+- The expanded React run [#133](https://github.com/snchat78-svg/LabVerse/actions/runs/47520206383) completed TypeScript, production build and 39-group browser smoke successfully, then exposed a title-case mismatch in the newly added parity assertion. The job log was used to diagnose and correct the escaping in commit [1327cfd](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
+- Corrected React app [run #134](https://github.com/snchat78-svg/LabVerse/actions/runs/47520275428) completed **SUCCESS**. Verified steps: TypeScript typecheck, production build, React browser smoke **39 groups PASS**, static-to-React parity **16 groups PASS**, and full item-level stockroom coverage **PASS**. Both Physics and Biology conflict-disclosure parity assertions passed. The Vite build emitted its existing large-chunk advisory, but the build completed successfully.
+- Repository read-back confirmed the updated React component, styles, static dashboard script, smoke/parity tests and tracking documents. No physical Android-device certification is claimed.
 ## Scope boundary
 
 This work changes only navigation disclosure. It does not rewrite raw categories or taxonomy, approve any proposed cabinet, change item IDs or membership, assert physical school stock, change source evidence, approve methods/hazards/rights, or implement 3D assets/scientific runtime.
