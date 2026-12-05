@@ -1,3 +1,11 @@
+## 2026-12-05 — ZN-01 registered specification acquisition rechecked
+
+Re-read the live roadmap/phase pointers and canonical brief, inspected the current Library PDF inventory and searched for the registered Biology-with-microscope specification. The eight accessible Library PDFs contain no matching filename or 59,620,970-byte candidate; semantic search did not surface the specification. The source registry remains unchanged and official-byte equality remains unverified. [Recheck report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
+
+No source was substituted, no SHA-256/page inspection was possible, and no candidate was promoted. Primary pointer remains ZN-01 recovery → hash → inspect SPEC-047 p.54 and SPEC-125 p.140 → adjudicate existing five candidates. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. No CI PASS claimed.
+
+---
+
 ## 2026-12-04 — Phase 1.1 parallel Chemistry Unit 2 official-source retrieval rechecked
 
 Recorded the currently linked NCERT Class XI Chemistry **Unit-2 Basic Laboratory Techniques** PDF route (`kelm202.pdf`) and a separate NDLI Hindi metadata lead. The official NCERT index link resolves to the exact Unit 2 URL, but the PDF endpoint did not expose bytes in this session; the alternate NCERT host also did not provide usable content. NDLI lists a distinct 22-page / 7,403,922-byte Hindi manual record with no SHA-256 exposed. Neither source was substituted or merged with the previously inspected third-party copy. The current 26-row PRA-02/PRA-03 crosswalk, no-candidate state and all item/reagent promotion boundaries are unchanged. [Report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02) · [variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d).
