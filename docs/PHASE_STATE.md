@@ -1,3 +1,20 @@
+## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
+
+[Evidence report](https://github.com/snchat78-svg/LabVerse/commit/169dd457d0365db824a5a10c691fe49d51bab72b) · [route ledger](https://github.com/snchat78-svg/LabVerse/commit/0eb7975244f98621f17c880cea15f835520faad8).
+
+A recursive Library PDF inventory returned eight files; none matched the registered Biology-with-microscope filename or 59,620,970-byte size. No files are attached in the current turn. The NCERT index separately lists the with- and without-microscope Biology variants; the official direct PDF route did not supply bytes in this run. The two historical uploaded copies remain separate (same byte count, different SHA-256); the official response-length metadata is 35,057 bytes smaller than either upload.
+
+- Phase 1.1: **IN PROGRESS** — source recovery remains open; SPEC-047 PDF p.54 and SPEC-125 PDF p.140 are still uninspected.
+- Phase 2: **BLOCKED** — method provenance, rights, hazards and qualified review gates remain.
+- Phase 4.1: **IN PROGRESS** — four qualified subject-review decisions remain.
+- Phase 5 real 3D assets: **NOT STARTED**.
+- Phase 6 scientific runtime: **NOT STARTED**.
+- Verification: repository/source-record read-back complete; no PDF bytes/hash/page inspection, candidate adjudication, validator or CI run claimed.
+
+**Next exact action:** recover the registered binary from an existing authorized route, verify its byte count and SHA-256, inspect pages 54 and 140, then adjudicate only the five existing candidate IDs.
+
+---
+
 ## 2026-12-05 — ZN-01 source acquisition recheck
 
 [Evidence report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
