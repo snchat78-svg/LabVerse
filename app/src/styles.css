@@ -16,6 +16,8 @@
 .mapped-item small{display:block;color:#94a1b0;font-size:7px;margin-top:3px}
 .setup-button{border:1px solid #cfe8e1;background:#edf8f4;color:#148a77;border-radius:8px;padding:9px;font-size:8px;font-weight:900;cursor:pointer}
 .bench-panel{margin-top:14px}
+.bench-header-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}.bench-header-meta>strong{font-size:9px;color:#405b73}.bench-save-status{max-width:260px;font-size:8px;line-height:1.35;color:#74869a;text-align:right}.subject-view.virtual-workspace .bench-header-meta{gap:4px}
+@media(max-width:760px){.bench-header-meta{align-items:flex-start}.bench-save-status{text-align:left;max-width:210px}}
 .bench-empty{padding:20px 10px;text-align:center;border:1px dashed #dfe7ee;border-radius:8px;color:#8e9bad;font-size:9px;line-height:1.6}
 .bench-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bench-item{border:1px solid #e4eaf0;border-radius:8px;background:#fbfcfe;padding:9px;min-width:0}
