@@ -1,3 +1,20 @@
+## 2026-12-05 — Phase 1.1 ZN-01 evidence guard exact-HEAD CI accepted
+
+[Exact-HEAD source-data Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) — **SUCCESS**, `head_sha=678788137e8be0d461a549a0dd1956a305e03d6b`.
+
+- Full source-data workflow: **46 successful steps**, no failed steps.
+- BN-04 Mendel documentary validator: **59 checks passed**.
+- BN-05 homologous/analogous documentary validator: **60 checks passed**.
+- New ZN-01 seven-route evidence validator: **PASS**.
+- Focused Node regression suite: **10 tests passed, 0 failed**.
+- This confirms repository evidence integrity only. The registered official Biology-with-microscope PDF bytes are still not acquired/authenticated; SPEC-047 PDF p.54 and SPEC-125 PDF p.140 remain uninspected. No candidate/method/rights/stock/asset/scientific result was promoted.
+
+The Phase 1.1 seven-route source-recovery integrity guard is now validated on its exact code commit. The source-data chain, including existing BN-04/BN-05 checks and the new ZN-01 ledger/tests, completed successfully. This does not close source acquisition or permit later-phase transition.
+
+**Primary pointer remains:** retrieve/authenticate the registered Biology-with-microscope original, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate only the already-registered five ZN-01 candidates. Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+---
+
 ## 2026-12-05 — ZN-01 duplicate-header regression assertion corrected
 
 Exact-SHA source-data run [#150](https://github.com/snchat78-svg/LabVerse/actions/runs/47521126808) passed BN-04 (58 checks), BN-05 (60 checks) and the new ZN-01 ledger validator. Its focused test suite reported 9/10: the duplicate-header test expected `/duplicate headers/i`, but the parser correctly emitted `duplicate CSV headers`. Updated only that test regex to match the parser's exact diagnostic. No parser behavior or evidence rule is modified.

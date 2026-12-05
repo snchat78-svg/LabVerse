@@ -1,3 +1,24 @@
+## 2026-12-05 — Phase 1.1 ZN-01 evidence guard exact-HEAD CI accepted
+
+[Exact-HEAD source-data Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) — **SUCCESS**, `head_sha=678788137e8be0d461a549a0dd1956a305e03d6b`.
+
+- Full source-data workflow: **46 successful steps**, no failed steps.
+- BN-04 Mendel documentary validator: **59 checks passed**.
+- BN-05 homologous/analogous documentary validator: **60 checks passed**.
+- New ZN-01 seven-route evidence validator: **PASS**.
+- Focused Node regression suite: **10 tests passed, 0 failed**.
+- This confirms repository evidence integrity only. The registered official Biology-with-microscope PDF bytes are still not acquired/authenticated; SPEC-047 PDF p.54 and SPEC-125 PDF p.140 remain uninspected. No candidate/method/rights/stock/asset/scientific result was promoted.
+
+The exact-HEAD CI diagnosis chain was completed: BN-04 row-prefix syntax and report-wording checks were corrected without weakening evidence assertions; BN-05's matching gap-row delimiter was corrected; the duplicate-header test now asserts the parser's exact `duplicate CSV headers` message. The final run #151 passed all 46 workflow steps, BN-04 (59 checks), BN-05 (60 checks), ZN-01 ledger validation, and all 10 focused tests. The original-source acquisition/detail-page gate remains open.
+
+- Code/test commits: [ledger validator + tests](https://github.com/snchat78-svg/LabVerse/commit/05970dbfa6db943ec3476ec3c35ffb7601bb227f), [BN-04 delimiter](https://github.com/snchat78-svg/LabVerse/commit/73a38b386a8de5eea9ef4b6c1df69294e278b6a8), [BN-04 report assertion](https://github.com/snchat78-svg/LabVerse/commit/f94bc007d08223b7ed4e7999de0d72b953545a4b), [BN-05 delimiter](https://github.com/snchat78-svg/LabVerse/commit/fcd85c1be402663ee3e72e21d0569ed64160dde2), [duplicate-header test](https://github.com/snchat78-svg/LabVerse/commit/678788137e8be0d461a549a0dd1956a305e03d6b).
+- Exact acceptance: [Actions run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751).
+- No official PDF bytes acquired; no source hash verified; no PDF pages visually inspected; no candidates, methods, permissions, stock, assets, or scientific outputs approved.
+
+**Next exact action:** continue the registered ZN-01 original-source recovery and, once its bytes are authenticated, inspect PDF pages 54 and 140.
+
+---
+
 ## 2026-12-05 — ZN-01 duplicate-header regression assertion corrected
 
 Exact-SHA source-data run [#150](https://github.com/snchat78-svg/LabVerse/actions/runs/47521126808) passed BN-04 (58 checks), BN-05 (60 checks) and the new ZN-01 ledger validator. Its focused test suite reported 9/10: the duplicate-header test expected `/duplicate headers/i`, but the parser correctly emitted `duplicate CSV headers`. Updated only that test regex to match the parser's exact diagnostic. No parser behavior or evidence rule is modified.

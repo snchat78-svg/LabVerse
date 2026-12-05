@@ -47,3 +47,10 @@ The exact-HEAD run [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/
 ## Follow-up: ZN-01 focused regression test diagnosis (2026-12-05)
 
 Exact-HEAD source-data run [#150](https://github.com/snchat78-svg/LabVerse/actions/runs/47521126808), for [commit fcd85c1](https://github.com/snchat78-svg/LabVerse/commit/fcd85c1be402663ee3e72e21d0569ed64160dde2), completed the existing Physics/Chemistry/Biology validators, BN-04 (58 checks), BN-05 (60 checks), and the new ZN-01 evidence validator successfully. The 10 focused tests produced 9 PASS / 1 FAIL. The sole failure is the duplicate-header test regex: the parser correctly throws `duplicate CSV headers`, while the test expected the less specific phrase `duplicate headers`. The test now asserts the actual explicit diagnostic. Parser behavior and the evidence contract are unchanged. A new exact-HEAD run must still pass all 10 tests and the full workflow.
+
+
+## Exact-HEAD CI acceptance (2026-12-05)
+
+The follow-up source-data workflow [run #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47521221751) completed **SUCCESS** on exact head SHA `678788137e8be0d461a549a0dd1956a305e03d6b`. All 46 workflow steps succeeded; BN-04 passed 59 documentary checks, BN-05 passed 60 documentary checks, the ZN-01 seven-route ledger validator passed, and the focused regression suite passed **10/10 tests**. The parser/test fixes were limited to matching registered CSV row delimiters, the exact report wording/five pending detail rows, and the duplicate-header test's expected diagnostic.
+
+This acceptance is limited to repository evidence integrity. The official Biology-with-microscope PDF binary has not been acquired/authenticated in this run; neither SPEC-047 PDF p.54 nor SPEC-125 PDF p.140 has been visually inspected; no candidate, right, method, physical stock, asset, or scientific result is approved. Phase 1.1 remains IN PROGRESS and its primary ZN-01 source-recovery pointer is unchanged.
