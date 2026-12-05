@@ -1,3 +1,23 @@
+## 2026-12-05 — React/static stockroom review-alternative disclosure
+
+Implemented the missing React-side disclosure for all four source-backed stockroom proposal conflicts. Physics and Biology workspaces now show both the current taxonomy shelf and the desk-review alternative, with accessible live-status markup. The static dashboard's equivalent wording was aligned. Added React smoke assertions for all four alternatives and parity assertions that compare the complete React/static summaries.
+
+- [Implementation report](https://github.com/snchat78-svg/LabVerse/commit/be302c4a67f6c7d7a0bf1a3bbb933d98b8083d9f).
+- [React UI commit c11fbd3](https://github.com/snchat78-svg/LabVerse/commit/c11fbd3cf09e27b4e9ff1d94f2cdcb971a7a42a8).
+- [CSS commit 5f9c84b](https://github.com/snchat78-svg/LabVerse/commit/5f9c84b91b6645d96aa0ce30c829fa50b2a06fb4).
+- [Static dashboard commit e2c59cd](https://github.com/snchat78-svg/LabVerse/commit/e2c59cd51776830659595bc6528edaa979d70ea8).
+- [Smoke test commit 63e1090](https://github.com/snchat78-svg/LabVerse/commit/63e109057f9d29cb4e448a59da6851aacb3bb4f3).
+- [Parity test commit 80c5b0a](https://github.com/snchat78-svg/LabVerse/commit/80c5b0aca479198d273bdbf5aa4e1f70bb08b35f).
+- [Title-case regex fix 1327cfd](https://github.com/snchat78-svg/LabVerse/commit/1327cfd20da091b0ff626655e4ad5fc13512b3ea).
+
+Dashboard checks #231, dashboard browser smoke #108 and React run #131 passed. Expanded React run #133 completed TypeScript, production build and 39 browser-smoke groups successfully, then failed the new parity step because React category labels were lowercase. The title-case regex was corrected; corrected run #134 was active at this work-log entry. No CI pass is claimed for #134 until its final status is observed.
+
+No raw category, cabinet taxonomy, item ID, task mapping, provenance, rights, hazard, stock, method, safety permission, 3D asset or science-runtime result was changed.
+
+Phase 1.1 remains IN PROGRESS with ZN-01 source recovery as the primary next action; Phase 2 remains BLOCKED; Phase 4.1 remains IN PROGRESS pending four qualified subject-expert decisions; real 3D assets and scientific runtime remain NOT STARTED.
+
+---
+
 ## 2026-12-05 — ZN-01 official-source follow-up acquisition audit
 
 Recorded a new, bounded source-recovery attempt without changing the active pointer. Checked the recursive accessible Library PDF inventory (eight entries), the current conversation file inventory (empty), the live NCERT index (which lists the two Biology variants separately), and the direct official with-microscope PDF URL (no bytes returned). Re-read the repository's two historical source fingerprints, the official size-metadata comparison, and the pending SPEC-047/SPEC-125 audit rows.
