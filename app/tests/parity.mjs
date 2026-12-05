@@ -180,6 +180,9 @@ async function main() {
     await react.locator(".subject-card.violet").click();
     await legacy.locator('.subject-card[data-subject="physics"]').click();
     await react.locator(".workspace-tabs button",{hasText:"Virtual Experiment Lab"}).click();
+    // Persistence is tested in the React smoke suite; clear this test's subject draft for deterministic Add parity.
+    const existingBenchClear = react.locator(".clear-bench");
+    if (await existingBenchClear.count()) await existingBenchClear.click();
     await react.locator(".content-grid .search").first().fill("Vernier caliper");
     await react.locator(".item").filter({has:react.locator("strong",{hasText:/^Vernier caliper$/})}).click();
     const reactAdd = react.locator(".detail-panel").getByRole("button",{name:"Add selected item as candidate placeholder"});
