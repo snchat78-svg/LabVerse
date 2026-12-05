@@ -1,3 +1,17 @@
+## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
+
+[Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).
+
+Added a strict validator and regression tests for the existing seven-record ZN-01 route ledger, then connected both to source-data GitHub Actions. Checks preserve distinct with/without-microscope variants, reject unsupported official-byte claims, recalculate the 35,057-byte metadata difference, and keep SPEC-047 PDF p.54 / SPEC-125 PDF p.140 uninspected until the registered binary is recovered. This documentary integrity guard acquires no source bytes and approves no scientific candidate, method or result.
+
+- Phase 1.1: **IN PROGRESS** — existing ZN-01 source-recovery pointer unchanged.
+- Phase 2: **BLOCKED**; Phase 4.1: **IN PROGRESS** (four qualified subject-review decisions remain).
+- Phase 5 real 3D assets: **NOT STARTED**; Phase 6 scientific runtime: **NOT STARTED**.
+
+**Next exact action:** recover the registered Biology-with-microscope specification via an existing authorized route, verify byte count/SHA-256, then inspect pages 54 and 140 before adjudicating the five existing candidates.
+
+---
+
 ## 2026-12-05 — Phase 4.1 React stockroom conflict disclosure subtask
 
 [Work report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).

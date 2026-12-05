@@ -1,3 +1,13 @@
+## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
+
+[Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).
+
+The current Phase 1.1 ZN-01 pointer is unchanged. The seven-step acquisition ledger now has a strict evidence validator, adversarial regression tests and source-data CI coverage. This checks recorded route metadata only; it does not authenticate a source binary or permit candidate promotion. All phase gates remain unchanged.
+
+**Next exact action:** recover the registered Biology-with-microscope PDF from an authorized prior source route, verify byte count and SHA-256, inspect SPEC-047 PDF p.54 and SPEC-125 PDF p.140, then adjudicate only the five existing ZN-01 candidates.
+
+---
+
 ## 2026-12-05 — Parallel Phase 4.1 React stockroom disclosure subtask completed; primary pointer retained
 
 [Implementation report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).

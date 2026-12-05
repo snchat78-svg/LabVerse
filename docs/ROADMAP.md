@@ -1,3 +1,13 @@
+## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
+
+[Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).
+
+Phase 1.1 received a focused evidence-quality guard: the seven-route ZN-01 acquisition ledger now has a strict CSV/evidence validator and regression tests wired into source-data CI. It prevents source-variant merging, unsupported claims of official bytes, stale size-difference arithmetic, and premature page-inspection status. It changes no scientific mapping or approval state. The first open roadmap pointer remains ZN-01 source recovery; Phase 2 stays BLOCKED, Phase 4.1 IN PROGRESS, and Phase 5/6 NOT STARTED.
+
+**Next exact action:** recover and hash the registered Biology-with-microscope specification from an existing authorized source route, then inspect SPEC-047 p.54 and SPEC-125 p.140.
+
+---
+
 ## 2026-12-05 — Phase 4.1 React/static stockroom review-alternative disclosure parity
 
 [Implementation and verification report](https://github.com/snchat78-svg/LabVerse/commit/95034b9631de55c863b19e9502cc92a0fdaa4919).

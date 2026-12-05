@@ -1,3 +1,15 @@
+## 2026-12-05 — Phase 1.1 ZN-01 source-recovery ledger integrity guard
+
+Added a focused Phase 1.1 evidence-integrity unit around the existing ZN-01 audit. The validator checks all seven route records, official-index/direct-PDF separation, Library inventory scope, the two distinct historical SHA-256 values, the 35,057-byte size difference, and the pending SPEC-047/SPEC-125 detail pages. Added Node regression tests for CSV parsing and adversarial evidence mutations. Wired the validator and tests into both push/PR path filters and source-data Actions.
+
+- [Validation report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md).
+- No binary acquired, new SHA-256 calculated, PDF page inspected, candidate/task ID changed, or method/rights/hazard/stock/asset/result approved.
+- Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**.
+
+**Next exact action:** recover the registered official Biology-with-microscope specification via an existing authorized route, verify bytes/SHA-256, then inspect pages 54 and 140.
+
+---
+
 ## 2026-12-05 — React/static stockroom review-alternative disclosure
 
 Implemented the missing React-side disclosure for all four source-backed stockroom proposal conflicts. Physics and Biology workspaces now show both the current taxonomy shelf and the desk-review alternative, with accessible live-status markup. The static dashboard's equivalent wording was aligned. Added React smoke assertions for all four alternatives and parity assertions that compare the complete React/static summaries.

@@ -142,6 +142,10 @@ on:
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
       - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
       - "data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv"
+      - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
+      - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
+      - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
+      - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -235,6 +239,10 @@ on:
       - "data/catalogues/ncert_biology_with_microscope_spec_items.csv"
       - "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv"
       - "data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv"
+      - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
+      - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
+      - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
+      - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
   workflow_dispatch:
 
 permissions:
@@ -327,3 +335,7 @@ jobs:
         run: node scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs
       - name: Validate Class XII Biology Botany Minor BN-05 homologous/analogous candidate adjudication
         run: node scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs
+      - name: Validate Biology ZN-01 source-recovery evidence ledger
+        run: node scripts/validate-biology-zn01-source-recovery-followup.mjs
+      - name: Test Biology ZN-01 source-recovery validator
+        run: node --test scripts/tests/biology-zn01-source-recovery-followup.test.mjs
