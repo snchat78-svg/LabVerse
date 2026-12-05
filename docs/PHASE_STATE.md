@@ -1,3 +1,20 @@
+## 2026-12-05 — ZN-01 source acquisition recheck
+
+[Evidence report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_05.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/a58c06857ef42cc120332bcf49218cd5432fa1a6).
+
+The accessible Library inventory contains eight PDFs but no registered Biology-with-microscope specification filename or 59,620,970-byte candidate; semantic search did not locate it. This is limited to the accessible Library route. No binary/hash/page inspection was possible; do not substitute the Biology manual or syllabus PDFs.
+
+- Phase 1.1: **IN PROGRESS** — primary pointer remains ZN-01 source recovery.
+- Phase 2: **BLOCKED** — method provenance, rights, hazards and qualified review gates remain.
+- Phase 4.1: **IN PROGRESS** — four qualified subject-review decisions remain.
+- Phase 5 real 3D assets: **NOT STARTED**.
+- Phase 6 scientific runtime: **NOT STARTED**.
+- CI: no run/verification claimed for this documentation-only audit.
+
+Next: recover registered specification bytes, verify filename/size, compute SHA-256, inspect PDF pages 54 and 140, then adjudicate existing candidates.
+
+---
+
 ## 2026-12-04 — Parallel Phase 1.1 Class XI Chemistry Unit 2 retrieval recheck
 
 [Report](docs/PHASE_1_1_CLASS_XI_CHEMISTRY_UNIT2_RETRIEVAL_RECHECK_2026_12_04.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/22d1ef197c3f532d974d8ae7fcba930b54e63b02) · [source-variant CSV](data/catalogues/ncert_xi_chemistry_unit2_source_variant_discovery_2026_12_04.csv) · [CSV commit](https://github.com/snchat78-svg/LabVerse/commit/9bd0dbcedadf083c945a714c1da95f18a501f77d).
