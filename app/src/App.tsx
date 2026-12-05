@@ -320,6 +320,10 @@ export default function App() {
       .map(([cabinet, details]) => ({cabinet, ...details}));
   }, [activeData, activeSubject]);
 
+  const stockroomReviewEntries = activeSubject
+    ? Object.entries(stockroomReviewBySubject[activeSubject].categories)
+    : [];
+
   const selectedTask = activeData?.tasks.find((task) => task.id === selectedTaskId) ?? null;
   const selectedTaskItems = selectedTask
     ? selectedTask.sourceItemIds
@@ -701,6 +705,19 @@ export default function App() {
                   <small>{stockroomShelves.length} cabinets · {activeData.inventory.length + activeData.reagents.length} records</small>
                 </div>
                 <div className="cabinet-review-note" role="note"><strong>Provisional classification</strong><span>Category/cabinet labels are navigation metadata pending subject-expert review. Original source categories, record IDs and evidence states remain unchanged.</span></div>
+                {stockroomReviewEntries.length > 0 && (
+                  <div id="category-review-summary" className="category-review-summary" role="status" aria-live="polite">
+                    <div className="category-review-summary-title">Review required</div>
+                    <ul>
+                      {stockroomReviewEntries.map(([category, review]) => (
+                        <li key={category}>
+                          <strong>{category.replaceAll("_", " ").toLowerCase().replace(/\\b\\w/g, character => character.toUpperCase())}</strong>
+                          <span>Current shelf: {review.taxonomy_cabinet} · desk-review alternative: {review.desk_review_candidate}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="stockroom-shelves" aria-label={`${activeData.name} stockroom cabinets`}>
                   <button
                     type="button"
