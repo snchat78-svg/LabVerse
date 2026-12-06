@@ -189,6 +189,75 @@ type BenchDraftEnvelope = {
 };
 const BENCH_DRAFT_STORAGE_PREFIX = "labverse.virtual-workbench.v1.";
 const BENCH_DRAFT_MAX_ENTRIES = 250;
+type CurriculumClass = "XI" | "XII";
+type RecentPracticalEntry = {
+  subject: SubjectKey;
+  taskId: string;
+  class: CurriculumClass;
+  lastOpenedAt: string;
+};
+type RecentPracticalLoad = {
+  entries: RecentPracticalEntry[];
+  status: "empty" | "saved" | "invalid" | "unavailable";
+};
+const RECENT_PRACTICALS_STORAGE_KEY = "labverse.recent-practicals.v1";
+const RECENT_PRACTICALS_SCHEMA_VERSION = 1;
+const RECENT_PRACTICALS_MAX = 5;
+
+function isSubjectKey(value: unknown): value is SubjectKey {
+  return value === "physics" || value === "chemistry" || value === "biology";
+}
+
+function loadRecentPracticalHistory(): RecentPracticalLoad {
+  let raw: string | null;
+  try {
+    raw = window.localStorage.getItem(RECENT_PRACTICALS_STORAGE_KEY);
+  } catch {
+    return {entries: [], status: "unavailable"};
+  }
+  if (!raw) return {entries: [], status: "empty"};
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return {entries: [], status: "invalid"};
+  }
+  if (!isRecord(parsed) ||
+      parsed.schemaVersion !== RECENT_PRACTICALS_SCHEMA_VERSION ||
+      !Array.isArray(parsed.entries) ||
+      parsed.entries.length > RECENT_PRACTICALS_MAX) {
+    return {entries: [], status: "invalid"};
+  }
+
+  const entries: RecentPracticalEntry[] = [];
+  const seen = new Set<string>();
+  for (const candidate of parsed.entries) {
+    if (!isRecord(candidate) ||
+        !isSubjectKey(candidate.subject) ||
+        typeof candidate.taskId !== "string" ||
+        (candidate.class !== "XI" && candidate.class !== "XII") ||
+        typeof candidate.lastOpenedAt !== "string" ||
+        !Number.isFinite(Date.parse(candidate.lastOpenedAt))) {
+      return {entries: [], status: "invalid"};
+    }
+    const task = inventoryData.subjects[candidate.subject].tasks.find(
+      (currentTask) => currentTask.id === candidate.taskId
+    );
+    const entryKey = candidate.subject + ":" + candidate.taskId;
+    if (!task || task.class !== candidate.class || seen.has(entryKey)) {
+      return {entries: [], status: "invalid"};
+    }
+    seen.add(entryKey);
+    entries.push({
+      subject: candidate.subject,
+      taskId: candidate.taskId,
+      class: candidate.class,
+      lastOpenedAt: candidate.lastOpenedAt
+    });
+  }
+  return {entries, status: entries.length ? "saved" : "empty"};
+}
 
 let benchInstanceCounter = 0;
 function createBenchEntry(item: CatalogueItem): BenchEntry {
@@ -292,6 +361,9 @@ export default function App() {
   const [taskGroupFilter, setTaskGroupFilter] = useState("all");
   const [selectedItem, setSelectedItem] = useState<CatalogueItem | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [initialRecentPracticalHistory] = useState<RecentPracticalLoad>(loadRecentPracticalHistory);
+  const [recentPracticals, setRecentPracticals] = useState<RecentPracticalEntry[]>(initialRecentPracticalHistory.entries);
+  const [recentPracticalStatus, setRecentPracticalStatus] = useState<RecentPracticalLoad["status"]>(initialRecentPracticalHistory.status);
   const [benchItems, setBenchItems] = useState<BenchEntry[]>([]);
   const [benchDraftStatus, setBenchDraftStatus] = useState<BenchDraftStatus>("empty");
   const [benchDropActive, setBenchDropActive] = useState(false);
@@ -453,6 +525,11 @@ export default function App() {
     });
   }, [activeData, classFilter, taskGroupFilter, taskSearch]);
 
+  const recentPracticalCards = recentPracticals.flatMap((entry) => {
+    const task = inventoryData.subjects[entry.subject].tasks.find((candidate) => candidate.id === entry.taskId);
+    return task && task.class === entry.class ? [{...entry, task}] : [];
+  });
+
   const goHome = () => {
     setMobileOpenSheet(null);
     setActiveSubject(null);
@@ -490,6 +567,50 @@ export default function App() {
     const restoredBench = loadBenchDraft(subject);
     setBenchItems(restoredBench.entries);
     setBenchDraftStatus(restoredBench.status);
+  };
+
+  const recordRecentPractical = (subject: SubjectKey, taskId: string) => {
+    const task = inventoryData.subjects[subject].tasks.find((candidate) => candidate.id === taskId);
+    if (!task) return;
+    const updated: RecentPracticalEntry[] = [
+      {subject, taskId, class: task.class as CurriculumClass, lastOpenedAt: new Date().toISOString()},
+      ...recentPracticals.filter((entry) => !(entry.subject === subject && entry.taskId === taskId))
+    ].slice(0, RECENT_PRACTICALS_MAX);
+    setRecentPracticals(updated);
+    try {
+      window.localStorage.setItem(RECENT_PRACTICALS_STORAGE_KEY, JSON.stringify({
+        schemaVersion: RECENT_PRACTICALS_SCHEMA_VERSION,
+        entries: updated
+      }));
+      setRecentPracticalStatus("saved");
+    } catch {
+      setRecentPracticalStatus("unavailable");
+    }
+  };
+
+  const continueRecentPractical = (entry: RecentPracticalEntry) => {
+    const task = inventoryData.subjects[entry.subject].tasks.find((candidate) => candidate.id === entry.taskId);
+    if (!task || task.class !== entry.class) {
+      setRecentPracticals((current) => current.filter((candidate) =>
+        !(candidate.subject === entry.subject && candidate.taskId === entry.taskId)
+      ));
+      setRecentPracticalStatus("invalid");
+      return;
+    }
+    openSubject(entry.subject);
+    setClassFilter(task.class as CurriculumClass);
+    setSelectedTaskId(task.id);
+    recordRecentPractical(entry.subject, task.id);
+  };
+
+  const clearRecentPracticals = () => {
+    setRecentPracticals([]);
+    try {
+      window.localStorage.removeItem(RECENT_PRACTICALS_STORAGE_KEY);
+      setRecentPracticalStatus("empty");
+    } catch {
+      setRecentPracticalStatus("unavailable");
+    }
   };
 
   const updateResearchDraft = (field: keyof ResearchDraft, value: string) => {
@@ -710,6 +831,46 @@ export default function App() {
               <div><span>Science directions</span><strong>03</strong><small>Physics · Chemistry · Biology</small></div>
               <div><span>Evidence status</span><strong>Visible</strong><small>Candidate and reviewed records remain distinct</small></div>
             </div>
+
+            <section className="recent-practicals" aria-labelledby="recent-practicals-title">
+              <div className="section-heading recent-practicals-heading">
+                <div>
+                  <div className="eyebrow">LEARNING CONTINUITY</div>
+                  <h2 id="recent-practicals-title">Continue where you left off</h2>
+                </div>
+                <span>Saved on this device only · {recentPracticalCards.length} recent</span>
+                {recentPracticalCards.length > 0 && (
+                  <button type="button" className="clear-recent-practicals" onClick={clearRecentPracticals}>
+                    Clear history
+                  </button>
+                )}
+              </div>
+              {recentPracticalStatus === "invalid" && (
+                <p className="recent-history-status" role="status">Saved practical history was ignored because it did not match the current catalogue. Open a practical to create a fresh entry.</p>
+              )}
+              {recentPracticalStatus === "unavailable" && (
+                <p className="recent-history-status" role="status">This device does not currently allow local history storage.</p>
+              )}
+              {recentPracticalCards.length === 0 ? (
+                <p className="recent-practical-empty">No recent practical yet. Open a subject and inspect a practical to see it here. Your history stays on this device.</p>
+              ) : (
+                <div className="recent-practical-list">
+                  {recentPracticalCards.map((entry) => (
+                    <article className="recent-practical-card" key={entry.subject + ":" + entry.taskId}>
+                      <div className="recent-practical-copy">
+                        <small>{subjectMeta[entry.subject].title} · CLASS {entry.class} · {entry.task.id}</small>
+                        <h3>{entry.task.title}</h3>
+                        <p>Last opened {new Date(entry.lastOpenedAt).toLocaleString()} · Source pages {entry.task.sourcePages}</p>
+                        <span className="recent-guided-status">Guided mode not ready</span>
+                      </div>
+                      <button type="button" className="continue-practical-button" onClick={() => continueRecentPractical(entry)}>
+                        Continue →
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
 
             <div className="section-heading">
               <div><div className="eyebrow">CHOOSE A DIRECTION</div><h2>Three science workspaces</h2></div>
@@ -1002,12 +1163,21 @@ export default function App() {
                       <small>CLASS {task.class} · {task.id} · {task.sourcePages}</small>
                       <strong>{task.title}</strong>
                       <span>{mappedCount} candidate source item links · {task.status}</span>
+                      <span className="task-guided-status">GUIDED MODE NOT READY</span>
                       {mappingGap && <p className="mapping-gap">{mappingGap}</p>}
-                      <button type="button" className="task-open" onClick={() => setSelectedTaskId(isSelected ? null : task.id)}>
+                      <button type="button" className="task-open" onClick={() => {
+                        if (!isSelected && activeSubject) recordRecentPractical(activeSubject, task.id);
+                        setSelectedTaskId(isSelected ? null : task.id);
+                      }}>
                         {isSelected ? "Close source mapping ↑" : "Inspect mapped items →"}
                       </button>
                       {isSelected && (
                         <div className="mapped-items">
+                          <div className="guided-readiness-note" role="note" aria-label="Guided mode readiness">
+                            <strong>Guided mode is not ready for this practical.</strong>
+                            <p>The current task record is design-only, with no implemented model or execution tests. Candidate links are references, not an approved setup. Guided steps and scientific results stay disabled until the task's source/method, rights where relevant, hazard review, qualified review and tested model gates are satisfied.</p>
+                            <small>Recorded task status: {task.status}</small>
+                          </div>
                           {selectedTaskItems.length === 0 ? (
                             <p>No candidate source-item links are recorded for this task.</p>
                           ) : (

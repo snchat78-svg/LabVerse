@@ -548,6 +548,49 @@ async function main() {
       await touchContext.close();
     }
 
+    // Recent practical history and guided-mode readiness disclosures.
+    const recentPage = await browser.newPage({viewport:{width:1280,height:900}});
+    recentPage.on("pageerror", error => errors.push(error.message));
+    recentPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await recentPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await recentPage.locator(".recent-practical-empty").waitFor();
+    assert.match(await recentPage.locator(".recent-practical-empty").innerText(), /No recent practical yet/);
+    await recentPage.locator(".subject-card.violet").click();
+    await recentPage.locator(".class-select select").selectOption("XI");
+    const recentTask = recentPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    await recentTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    assert.match(await recentTask.locator(".guided-readiness-note").innerText(), /Guided mode is not ready/);
+    assert.match(await recentTask.locator(".guided-readiness-note").innerText(), /DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN/);
+    const recentEnvelope = await recentPage.evaluate(() => JSON.parse(localStorage.getItem("labverse.recent-practicals.v1") || "null"));
+    assert.equal(recentEnvelope.schemaVersion, 1);
+    assert.equal(recentEnvelope.entries.length, 1);
+    assert.equal(recentEnvelope.entries[0].subject, "physics");
+    assert.equal(recentEnvelope.entries[0].taskId, "RBSE-XI-PHY-EXP-01");
+    assert.equal(recentEnvelope.entries[0].class, "XI");
+    assert.equal(Number.isFinite(Date.parse(recentEnvelope.entries[0].lastOpenedAt)), true);
+    await recentPage.locator(".back-button").click();
+    const recentCard = recentPage.locator(".recent-practical-card").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    await recentCard.waitFor();
+    assert.match(await recentCard.innerText(), /Vernier|RBSE-XI-PHY-EXP-01/);
+    await recentCard.getByRole("button", {name:/Continue/}).click();
+    assert.equal(await recentPage.locator(".class-select select").inputValue(), "XI");
+    const continuedTask = recentPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    assert.equal(await continuedTask.getAttribute("class"), "task selected");
+    assert.match(await continuedTask.locator(".guided-readiness-note").innerText(), /Candidate links are references/);
+    await recentPage.locator(".clear-recent-practicals").click();
+    assert.equal(await recentPage.evaluate(() => localStorage.getItem("labverse.recent-practicals.v1")), null);
+    await recentPage.locator(".recent-practical-empty").waitFor();
+    await recentPage.evaluate(() => localStorage.setItem("labverse.recent-practicals.v1", JSON.stringify({
+      schemaVersion: 99, entries: []
+    })));
+    await recentPage.reload({waitUntil:"networkidle"});
+    assert.match(await recentPage.locator(".recent-history-status").innerText(), /history was ignored/i);
+    assert.equal(await recentPage.locator(".recent-practical-card").count(), 0);
+    results.push("Recent practical history save/restore/continue/clear and invalid-data rejection");
+    results.push("Guided-mode readiness clearly blocked for the design-only task state");
+
     // Keyboard-only flow: tab through inventory controls, Enter to add/remove.
     const keyboardPage = await browser.newPage({viewport:{width:1280,height:900}});
     keyboardPage.on("pageerror", error => errors.push(error.message));
