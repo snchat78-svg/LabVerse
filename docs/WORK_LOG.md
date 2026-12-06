@@ -1,3 +1,18 @@
+## 2026-12-06 — Phase 1.1 ZN-01 source-ledger CI validation
+
+- Live main and four execution pointers plus canonical product brief re-read before the work unit; registered original-source recovery remains the primary Phase 1.1 task.
+- Added `scripts/validate-biology-zn01-source-recovery-recheck.mjs`, which reuses the existing strict CSV parser and enforces the 2026-12-06 ledger's exact headers/11 columns, seven ordered unique route records, fixed audit date, source/task identity, three distinct official URL forms (bare host, www alias, query variant), zero-acquisition boundaries, complete Library scope, zero current PDF attachments, public GitHub binary/rights boundary, exact two historic SHA-256 fingerprints and pending SPEC-047/SPEC-125 pages.
+- Added `scripts/tests/biology-zn01-source-recovery-recheck.test.mjs` with 9 tests, including adverse mutations for duplicate IDs, changed date/order, altered official URL, false acquired bytes, merged fingerprints, false page inspection, widened Library result, source substitution and no-repeat-upload violation.
+- Updated `.github/workflows/labverse-source-data-check.yml` path filters for push and pull request, plus steps to run the validator and its test suite.
+- Feature/CI wiring commit: [`629caa89002fdafc51611fb2cf5e34cc7a8c1ba7`](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7).
+- Exact-head source-data Actions [#47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426): **SUCCESS**. Recheck-ledger validator PASS; **9/9 tests PASS**; previous source-data integrity checks PASS.
+- The official PDF is still unavailable; this validator is a record-integrity guard, not source authentication. No SHA-256 was recomputed; no PDF pages inspected; no candidate, item/task ID, crosswalk, method, rights, hazard, stock, model, observation or result was promoted.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact primary task:** recover the existing `BIO-KIT-WITH-MICROSCOPE` original through an authorized source route, measure and hash the complete bytes, inspect SPEC-047 PDF p.54 and SPEC-125 p.140, then adjudicate only the existing five candidate IDs. No repeat upload or source substitution.
+
+---
+
+
 ## 2026-12-06 — Phase 1.1 ZN-01 official and internal source-route audit
 
 - Re-read live `main`, ROADMAP, PHASE_STATE, NEXT_WORK_REGISTER, WORK_LOG and canonical workbench brief. Primary pointer remained registered Biology-with-microscope source recovery → exact bytes/SHA-256 → SPEC-047 p.54 and SPEC-125 p.140 inspection → same five candidate adjudications.

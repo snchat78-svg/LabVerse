@@ -84,7 +84,17 @@ Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with
 - GitHub main recursive tree: 392 entries, 0 PDF files.
 - NCERT official index: both specification variants separately listed.
 - Official PDF retrieval: inaccessible on bare host, `www` alias and query-parameter retry; no PDF bytes/hash/page image acquired.
-- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication, method/rights/safety approval or dedicated new-ledger validator is claimed. The new CSV read-back confirms 7 data rows, 11 columns each and unique IDs. Dashboard-integrity [run #47639201734](https://github.com/snchat78-svg/LabVerse/actions/runs/47639201734) completed **SUCCESS** (JavaScript syntax, source catalogue read-model and JSON schema checks); it did not validate the new route ledger. This is an evidence-based retrieval audit only.
+- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication or method/rights/safety approval is claimed. At the initial audit commit, no dedicated new-ledger validator existed; the following separately committed unit added and ran it, as recorded below.
+
+## Dedicated ledger validation added after the route audit
+
+- Validator: `scripts/validate-biology-zn01-source-recovery-recheck.mjs` (reuses the already-tested strict CSV parser from the 2026-12-05 validator).
+- Tests: `scripts/tests/biology-zn01-source-recovery-recheck.test.mjs` — **9/9 PASS**.
+- CI wiring: `.github/workflows/labverse-source-data-check.yml` now path-filters this ledger, validator, test and report, then runs the validator and tests on push and pull request.
+- [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7).
+- Exact-head [GitHub Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426): **SUCCESS**. New seven-row ledger validator PASS; 9/9 new regression tests PASS; all existing source-data checks PASS.
+- Mutation coverage rejects duplicate route IDs, changed audit date/order, altered official URL forms, false official byte acquisition, merged historical hashes, pending-page promotion, changed Library count, source substitution and no-repeat-upload boundary changes.
+- This validates ledger data integrity only. It does not acquire/authenticate the PDF, inspect either detail page or approve any candidate/method/rights/hazard.
 
 ## Phase status
 

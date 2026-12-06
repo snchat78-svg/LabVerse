@@ -1,3 +1,18 @@
+## 2026-12-06 — Phase 1.1 ZN-01 route-ledger validator and CI regression guard — PASS
+
+[Validator](`scripts/validate-biology-zn01-source-recovery-recheck.mjs`) · [9 regression tests](`scripts/tests/biology-zn01-source-recovery-recheck.test.mjs`) · [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7) · [source-data integrity Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426).
+
+Added a date-specific validator for the seven-row 2026-12-06 route ledger. It reuses the existing strict CSV parser and checks the exact 11-column schema, ordered unique route IDs, source identity, audit date, three official URL forms (including the `www` alias), evidence/no-acquisition boundaries, current Library/attachment scope, the public-repository PDF boundary, both historical SHA-256 values in order, and the unchanged SPEC-047 p.54 / SPEC-125 p.140 queue. Added mutation tests for duplicate IDs, changed date/order, altered URL aliases, false acquired bytes, merged hashes, false page promotion, changed Library count, source substitution and no-repeat-upload boundary. The workflow now runs the validator and tests on push/pull request path filters.
+
+Exact-head Actions #47641001426 at `629caa89002fdafc51611fb2cf5e34cc7a8c1ba7`: **SUCCESS**. New-ledger validator PASS; **9/9 regression tests PASS**; all previously registered source-data validators also PASS. This validates ledger integrity only, not the source PDF or scientific suitability.
+
+The official PDF remains unacquired. No item/task IDs, page evidence, crosswalk relationships, method, rights, hazard permission, 3D assets or scientific results were promoted. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+**Next exact primary task:** obtain the already-registered `BIO-KIT-WITH-MICROSCOPE` original via an existing authorized route, record exact filename/byte count/SHA-256, inspect SPEC-047 PDF p.54 and SPEC-125 PDF p.140, then adjudicate only the existing five candidate IDs. Do not request another upload or substitute another source.
+
+---
+
+
 ## 2026-12-06 — Phase 1.1 ZN-01 source recovery recheck; blocker evidence refreshed
 
 [Evidence report](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`) · [route ledger](`data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`).

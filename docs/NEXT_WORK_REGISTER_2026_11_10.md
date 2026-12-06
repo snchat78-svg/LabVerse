@@ -1,3 +1,15 @@
+## 2026-12-06 — Phase 1.1 ZN-01 ledger validation CI gate added and verified
+
+[Validator](`scripts/validate-biology-zn01-source-recovery-recheck.mjs`) · [tests](`scripts/tests/biology-zn01-source-recovery-recheck.test.mjs`) · [commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7) · [Actions #47641001426 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426).
+
+A new validator now protects the 2026-12-06 seven-route ledger. It checks exact schema/order, date and unique route IDs, NCERT route forms, no-acquisition claims, Library/current-conversation scope, public-repository rights boundary, both historical hashes and the two unchanged pending detail pages. Nine mutation tests exercise the key failure modes. The source-data workflow runs the validator and tests on relevant pushes and pull requests.
+
+**Verification:** exact-head Actions #47641001426 SUCCESS; new ledger validator PASS; 9/9 tests PASS; all previous source-data checks PASS. The original PDF was not recovered and no candidate/detail evidence was promoted.
+
+**Primary source task remains unchanged:** recover/authenticate the existing `BIO-KIT-WITH-MICROSCOPE` source through an authorized route, compute exact SHA-256, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate the same five IDs. No repeat upload/source substitution.
+
+---
+
 ## 2026-12-06 — ZN-01 source-route recheck; primary pointer retained
 
 [Evidence report](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`) · [machine-readable route ledger](`data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`).
