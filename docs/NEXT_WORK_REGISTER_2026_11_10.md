@@ -1,8 +1,10 @@
-## 2026-12-06 — Parallel Phase 4 recent-practical lane delivered; primary pointer unchanged
+## 2026-12-06 — Parallel Phase 4 recent-practical lane implemented and CI-verified; primary pointer unchanged
 
-[Report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+[Report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [correction commit]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [final exact-HEAD React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).
 
-Completed the registered parallel app lane: local-only recent-practical history, validated Continue-to-same-task navigation, clear-history, invalid-data rejection and task-level Guided mode NOT READY disclosure. All current 171 task rows remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN`; this UI change does not make any practical executable. GitHub read-back passed; exact-HEAD Actions was **IN PROGRESS** at this update, so no CI result is claimed yet. Do not repeat this app lane.
+Completed the registered parallel app lane: local-only recent-practical history (five entries maximum), validated Continue-to-same-task navigation, clear-history, invalid-data rejection and Guided mode NOT READY disclosure. Added a follow-up test fix so Continue always opens Learning Lab even when Research Studio was queued. Initial run #47638310768 failed at the smoke-test clear-history locator because the test remained in the subject view; the correction returns to the dashboard before using that dashboard-only control.
+
+Final exact-HEAD Actions #47638512231: **SUCCESS** — TypeScript/build PASS, browser smoke 42 groups PASS, parity 16 groups PASS, stockroom 515/515 IDs and 515/515 memberships PASS. Current 171 task rows remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN`; this does not make any practical executable. Do not repeat this app lane.
 
 **PRIMARY NEXT ACTION (unchanged):** recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original via an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate only the same five existing ZN-01 candidate IDs. No repeat upload request and no source substitution.
 

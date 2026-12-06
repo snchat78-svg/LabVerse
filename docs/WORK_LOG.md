@@ -1,15 +1,15 @@
-## 2026-12-06 — Phase 4 recent-practical continuity and guided-mode readiness
+## 2026-12-06 — Phase 4 recent-practical continuity and guided-mode readiness — verified
 
-- Re-read live `main`, the four execution pointers and canonical product brief before work. Phase 1.1 ZN-01 source recovery remains the primary pointer; this commit completes only the previously recorded parallel Phase 4 app lane.
-- Implemented versioned local history for the five most recently opened practicals using canonical subject/task IDs, class and last-opened timestamp; storage validation confirms the task and class still exist in the current subject catalogue.
-- Added dashboard Continue navigation to the same subject/class/selected task, clear-history, explicit invalid/unavailable storage disclosure and selected-task readiness explanation.
-- Added “Guided mode not ready” status to task cards. Existing data audit confirms 171/171 task rows are still `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN` (Physics 80, Chemistry 41, Biology 50). Guided steps and scientific results remain unavailable; no source evidence, task or item IDs, procedures, quantities, hazards, rights, physical stock, 3D assets or results were promoted.
-- [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce); [read-back](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce).
-- Changed and verified: `app/src/App.tsx`, `app/src/styles.css`, `app/tests/smoke.mjs`.
-- Added smoke assertions for persistence, continue, class/task restoration, clearing, invalid storage rejection and readiness disclosure.
-- Exact-HEAD GitHub Actions [run #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768) was **IN PROGRESS** at this log update. No TypeScript/build/browser/parity/stockroom CI PASS claimed yet.
-- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four expert decisions remain); Phase 5 real 3D and Phase 6 runtime NOT STARTED.
-- **Next exact action:** recover/authenticate the registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 p.54 and SPEC-125 p.140; only then adjudicate the five existing ZN-01 candidates. No repeat upload request/source substitution.
+- Re-read live `main`, four execution pointers and canonical product brief before work. The primary Phase 1.1 ZN-01 source-recovery pointer remained unchanged; this was the explicitly registered parallel Phase 4 lane.
+- Feature implementation [commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ): recent-practical local history (up to five records) storing only canonical subject/task ID, class and timestamp; catalogue/schema validation; dashboard Continue; return to same task/class; clear-history; invalid/unavailable storage disclosures; Guided mode NOT READY task disclosures.
+- Follow-up [correction commit]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ): Continue now always opens Learning Lab even if another workspace was previously queued. Smoke coverage returns to dashboard before clearing recent history and checks the queued-Research-Studio navigation edge case.
+- Source-backed readiness check: 171/171 tasks remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN` (Physics 80, Chemistry 41, Biology 50). No procedures, quantities, concentrations, hazards, permissions, stock, 3D asset, observations or results were promoted.
+- Changed files read back from GitHub: `app/src/App.tsx`, `app/src/styles.css`, `app/tests/smoke.mjs`.
+- Initial [Actions #47638310768]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768 ) failed only because the smoke test queried the dashboard Clear history button while the subject view was active. Test navigation was corrected; no typecheck/build regression was involved.
+- Final exact-HEAD [Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ), head `56dbae56f90153f14060cc41e0c6d4ebceb99dc3`: **SUCCESS** — TypeScript PASS; production build PASS; React browser smoke **42 groups PASS**; static↔React parity **16 groups PASS**; stockroom coverage PASS with **515/515** unique All-stock IDs and **515/515** cabinet memberships.
+- Vite reports a >500 kB main bundle advisory; build succeeds. Track code splitting/performance as a separate task.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four qualified category decisions remain); Phase 5 real 3D and Phase 6 runtime NOT STARTED.
+- **Next exact action:** recover/authenticate registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 p.54 and SPEC-125 p.140; only then adjudicate the five existing ZN-01 candidates. No repeat upload request/source substitution.
 
 ---
 

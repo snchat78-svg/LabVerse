@@ -1,10 +1,12 @@
-## 2026-12-06 — Phase 4 learner recent-practical continuity and guided-mode readiness
+## 2026-12-06 — Phase 4 learner recent-practical continuity and guided-mode readiness — verified
 
-[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [navigation/test correction]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [final exact-HEAD React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).
 
-Added a device-local recent-practical history (maximum five validated canonical subject/task entries), home-dashboard Continue action, return to the exact subject/class/task, explicit local history clearing, schema/catalogue validation, and a task-level guided-mode readiness disclosure. The disclosure is backed by the existing read-model status: Physics 80/80, Chemistry 41/41 and Biology 50/50 remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN`. Candidate IDs are not approved setups; guided steps/results remain disabled. Added browser smoke coverage for the new flow.
+Added device-local recent-practical history (maximum five catalogue-validated subject/task entries), home-dashboard Continue navigation to the same task/class, explicit local history clearing, invalid-data rejection and task-specific Guided mode NOT READY disclosures. Current catalogue truth remains Physics 80/80, Chemistry 41/41 and Biology 50/50 design-only tasks; this UI does not enable procedures or scientific results.
 
-At documentation time the exact-HEAD workflow was still **IN PROGRESS**; no test/CI PASS is claimed. Phase 1.1 remains primary and unchanged: recover/authenticate registered `BIO-KIT-WITH-MICROSCOPE`, verify bytes/SHA-256, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate only the same five IDs. Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+Initial Actions #47638310768 failed only because the smoke assertion searched for the dashboard-only clear-history control while the subject view was open. Corrected the test flow and made Continue force the Learning Lab workspace even when another workspace had been queued. Follow-up exact-HEAD run #47638512231: **SUCCESS** — TypeScript/build PASS, browser smoke 42 groups PASS, React/static parity 16 groups PASS, all 515/515 stockroom IDs and 515/515 cabinet memberships PASS.
+
+Phase 1.1 remains IN PROGRESS and its primary pointer is unchanged: recover/authenticate registered `BIO-KIT-WITH-MICROSCOPE`, verify exact bytes/SHA-256, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate only the same five existing IDs. Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
 
 ---
 

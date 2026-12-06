@@ -1,14 +1,14 @@
-## 2026-12-06 — Phase 4 recent-practical continuity implemented; CI running
+## 2026-12-06 — Phase 4 recent-practical continuity verified; exact-HEAD CI SUCCESS
 
-[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [follow-up correction]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [successful React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).
 
-- Added a local-only, schema-versioned history of up to five canonical subject/task entries with timestamp; restore validates task IDs and class against the live catalogue.
-- Home dashboard now offers Continue, returns to the same subject/class/task, and supports clearing local history.
-- Learning catalogue now explicitly discloses Guided mode NOT READY for the current 171/171 design-only tasks and explains the evidence/model gates; no instructions or results are enabled.
-- Smoke tests cover history persistence, continuation, clear, invalid schema rejection and readiness disclosure.
-- GitHub read-back verified the three implementation/test files. Exact-HEAD Actions was **IN PROGRESS** at this state update; no CI PASS claimed.
+- Added a device-local versioned history for up to five existing practicals. Entries retain canonical subject/task ID, class and timestamp only; load checks the current task catalogue and class.
+- Added home-dashboard Continue, exact task/class restoration, explicit clear-history, and invalid/unavailable storage disclosures.
+- Added task-level Guided mode NOT READY disclosure; no procedure or result can be run from the current design-only task data.
+- Initial run #47638310768 exposed a smoke-test navigation assumption (dashboard-only Clear history button was queried while in a subject view). The test now returns home before clearing, and Continue explicitly restores the Learning Lab even if Research Studio was queued.
+- Final exact-HEAD run #47638512231 at `56dbae56f90153f14060cc41e0c6d4ebceb99dc3`: **SUCCESS** — TypeScript PASS, production build PASS, React browser smoke **42 groups PASS**, parity **16 groups PASS**, stockroom coverage **515/515 unique All-stock IDs and 515/515 cabinet memberships PASS**.
 
-**Phase gates unchanged:** Phase 1.1 IN PROGRESS (registered ZN-01 original recovery/hash/pages 54/140 remains primary); Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four qualified category decisions pending); Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+**Phase gates:** Phase 1.1 **IN PROGRESS** (registered ZN-01 original recovery/hash/pages 54/140 remains primary); Phase 2 **BLOCKED**; Phase 4/4.1 **IN PROGRESS** (four qualified category decisions pending); Phase 5 real 3D **NOT STARTED**; Phase 6 scientific runtime **NOT STARTED**.
 
 **Next exact primary action:** recover/authenticate the registered `BIO-KIT-WITH-MICROSCOPE` binary from an existing authorized route; verify filename/byte count/SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate only the existing five ZN-01 IDs. No repeat upload or source substitution.
 
