@@ -1,3 +1,20 @@
+## 2026-12-06 — Phase 4 recent-practical continuity and guided-mode readiness
+
+- Re-read live `main`, the four execution pointers and canonical product brief before work. Phase 1.1 ZN-01 source recovery remains the primary pointer; this commit completes only the previously recorded parallel Phase 4 app lane.
+- Implemented versioned local history for the five most recently opened practicals using canonical subject/task IDs, class and last-opened timestamp; storage validation confirms the task and class still exist in the current subject catalogue.
+- Added dashboard Continue navigation to the same subject/class/selected task, clear-history, explicit invalid/unavailable storage disclosure and selected-task readiness explanation.
+- Added “Guided mode not ready” status to task cards. Existing data audit confirms 171/171 task rows are still `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN` (Physics 80, Chemistry 41, Biology 50). Guided steps and scientific results remain unavailable; no source evidence, task or item IDs, procedures, quantities, hazards, rights, physical stock, 3D assets or results were promoted.
+- [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce); [read-back](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce).
+- Changed and verified: `app/src/App.tsx`, `app/src/styles.css`, `app/tests/smoke.mjs`.
+- Added smoke assertions for persistence, continue, class/task restoration, clearing, invalid storage rejection and readiness disclosure.
+- Exact-HEAD GitHub Actions [run #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768) was **IN PROGRESS** at this log update. No TypeScript/build/browser/parity/stockroom CI PASS claimed yet.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four expert decisions remain); Phase 5 real 3D and Phase 6 runtime NOT STARTED.
+- **Next exact action:** recover/authenticate the registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 p.54 and SPEC-125 p.140; only then adjudicate the five existing ZN-01 candidates. No repeat upload request/source substitution.
+
+---
+
+
+
 ## 2026-12-06 — ZN-01 official index route recheck
 
 - Re-read the live `main` phase pointer, roadmap, next-work register and canonical product brief before acting.

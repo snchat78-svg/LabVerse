@@ -1,3 +1,17 @@
+## 2026-12-06 — Parallel Phase 4 recent-practical lane delivered; primary pointer unchanged
+
+[Report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+
+Completed the registered parallel app lane: local-only recent-practical history, validated Continue-to-same-task navigation, clear-history, invalid-data rejection and task-level Guided mode NOT READY disclosure. All current 171 task rows remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN`; this UI change does not make any practical executable. GitHub read-back passed; exact-HEAD Actions was **IN PROGRESS** at this update, so no CI result is claimed yet. Do not repeat this app lane.
+
+**PRIMARY NEXT ACTION (unchanged):** recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original via an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate only the same five existing ZN-01 candidate IDs. No repeat upload request and no source substitution.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+---
+
+
+
 ## 2026-12-06 — ZN-01 official index recheck; primary pointer retained
 
 [Evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).

@@ -1,3 +1,15 @@
+## 2026-12-06 — Phase 4 learner recent-practical continuity and guided-mode readiness
+
+[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+
+Added a device-local recent-practical history (maximum five validated canonical subject/task entries), home-dashboard Continue action, return to the exact subject/class/task, explicit local history clearing, schema/catalogue validation, and a task-level guided-mode readiness disclosure. The disclosure is backed by the existing read-model status: Physics 80/80, Chemistry 41/41 and Biology 50/50 remain `DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN`. Candidate IDs are not approved setups; guided steps/results remain disabled. Added browser smoke coverage for the new flow.
+
+At documentation time the exact-HEAD workflow was still **IN PROGRESS**; no test/CI PASS is claimed. Phase 1.1 remains primary and unchanged: recover/authenticate registered `BIO-KIT-WITH-MICROSCOPE`, verify bytes/SHA-256, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate only the same five IDs. Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+---
+
+
+
 ## 2026-12-06 — Phase 1.1 ZN-01 official index recheck
 
 [Evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).

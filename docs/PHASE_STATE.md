@@ -1,3 +1,21 @@
+## 2026-12-06 — Phase 4 recent-practical continuity implemented; CI running
+
+[Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [code commit](https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce) · [exact-HEAD React Actions #47638310768](https://github.com/snchat78-svg/LabVerse/actions/runs/47638310768).
+
+- Added a local-only, schema-versioned history of up to five canonical subject/task entries with timestamp; restore validates task IDs and class against the live catalogue.
+- Home dashboard now offers Continue, returns to the same subject/class/task, and supports clearing local history.
+- Learning catalogue now explicitly discloses Guided mode NOT READY for the current 171/171 design-only tasks and explains the evidence/model gates; no instructions or results are enabled.
+- Smoke tests cover history persistence, continuation, clear, invalid schema rejection and readiness disclosure.
+- GitHub read-back verified the three implementation/test files. Exact-HEAD Actions was **IN PROGRESS** at this state update; no CI PASS claimed.
+
+**Phase gates unchanged:** Phase 1.1 IN PROGRESS (registered ZN-01 original recovery/hash/pages 54/140 remains primary); Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS (four qualified category decisions pending); Phase 5 real 3D NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+
+**Next exact primary action:** recover/authenticate the registered `BIO-KIT-WITH-MICROSCOPE` binary from an existing authorized route; verify filename/byte count/SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate only the existing five ZN-01 IDs. No repeat upload or source substitution.
+
+---
+
+
+
 ## 2026-12-06 — ZN-01 official index route recheck
 
 [Evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md) · [report commit](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).
