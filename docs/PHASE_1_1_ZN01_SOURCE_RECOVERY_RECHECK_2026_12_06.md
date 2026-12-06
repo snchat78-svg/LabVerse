@@ -84,7 +84,7 @@ Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with
 - GitHub main recursive tree: 392 entries, 0 PDF files.
 - NCERT official index: both specification variants separately listed.
 - Official PDF retrieval: inaccessible on bare host, `www` alias and query-parameter retry; no PDF bytes/hash/page image acquired.
-- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication, method/rights/safety approval, validator run or CI run is claimed. This is an evidence-based retrieval audit only.
+- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication, method/rights/safety approval or dedicated new-ledger validator is claimed. The new CSV read-back confirms 7 data rows, 11 columns each and unique IDs. Dashboard-integrity [run #47639201734](https://github.com/snchat78-svg/LabVerse/actions/runs/47639201734) completed **SUCCESS** (JavaScript syntax, source catalogue read-model and JSON schema checks); it did not validate the new route ledger. This is an evidence-based retrieval audit only.
 
 ## Phase status
 

@@ -8,7 +8,7 @@
 - Re-read historical registry/receipts: two 59,620,970-byte/199-page user uploads have different hashes; neither is official-byte authenticated. Both fingerprints remain distinct.
 - SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate adjudication or promotion.
 
-**Phase gates unchanged:** Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4/4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**. No CI run claimed; audit/report and ledger only.
+**Phase gates unchanged:** Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4/4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**. Dashboard-integrity [run #47639201734](https://github.com/snchat78-svg/LabVerse/actions/runs/47639201734): **SUCCESS** (JavaScript syntax, source catalogue read-model and JSON schema checks). This was not a dedicated validator run for the new ZN-01 route ledger. The new ledger also passed a GitHub read-back structure check (7 records, 11 columns each).
 
 **Next exact primary action:** recover the registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized route, compute exact SHA-256, inspect the two pending pages, then adjudicate only the five existing ZN-01 candidate IDs. No repeat upload or source substitution.
 

@@ -4,7 +4,7 @@
 
 Live NCERT index still lists both Biology kit variants separately. Today's direct official PDF retry via bare host, `www` alias and query variant remained inaccessible. Library recursive PDF listing returned 8 items without the registered Biology-with-microscope filename or 59,620,970-byte size; current conversation contains 0 PDF attachments; GitHub main tree contains no PDF binaries. Historical registry still preserves both distinct upload fingerprints at equal size/page count but different SHA-256 values. Neither is byte-authenticated against NCERT. SPEC-047 p.54 and SPEC-125 p.140 remain pending.
 
-This is a bounded evidence audit, not candidate adjudication. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED. No CI or source authentication claimed.
+This is a bounded evidence audit, not candidate adjudication. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED. Dashboard-integrity [run #47639201734](https://github.com/snchat78-svg/LabVerse/actions/runs/47639201734): **SUCCESS** (JavaScript syntax, source catalogue read-model and JSON schema checks). This was not a dedicated validator run for the new ZN-01 route ledger. The new ledger passed a GitHub read-back structure check (7 records, 11 columns each).
 
 **PRIMARY NEXT ACTION:** recover the existing `BIO-KIT-WITH-MICROSCOPE` original through an authorized source route; verify exact filename/bytes/SHA-256; inspect SPEC-047 PDF p.54 and SPEC-125 p.140; then adjudicate only the same five candidate IDs. No repeat upload request, source substitution or public PDF binary commit.
 
