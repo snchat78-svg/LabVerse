@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+/**
+ * Validate the 2026-12-06 Biology ZN-01 source-recovery route ledger.
+ * This protects evidence provenance and non-promotion boundaries; it does not
+ * authenticate a PDF or convert an index label into scientific approval.
+ */
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseCsv } from "./validate-biology-zn01-source-recovery-followup.mjs";
+
+export const LEDGER_PATH = "data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv";
+export const EXPECTED_HEADERS = [
+  "route_check_id", "checked_at", "source_id", "route", "reference",
+  "expected_byte_count", "observed_byte_count", "observed_file_count",
+  "outcome", "evidence_boundary", "next_action",
+];
+const ROUTES = [
+  ["ZN01-2026-12-06-01", "NCERT_OFFICIAL_SPECIFICATION_INDEX", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-02", "NCERT_OFFICIAL_DIRECT_PDF_HOST_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-03", "LIBRARY_RECURSIVE_PDF_INVENTORY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-04", "CURRENT_CONVERSATION_FILE_INVENTORY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-05", "PUBLIC_GITHUB_REPOSITORY_BINARY_TREE", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-06", "HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-06-07", "PENDING_DETAIL_PAGE_QUEUE", "RBSE-XII-BIO-ZN-01"],
+];
+const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
+const PDF_URLS = [
+  "https://ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf",
+  "https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf",
+  "https://ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf?download=1",
+];
+const SHA_OLD = "c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2";
+const SHA_CURRENT = "9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb";
+const blank = (value) => value === undefined || value === null || value === "";
+
+export function validateRows(rows) {
+  const errors = [];
+  const check = (ok, message) => { if (!ok) errors.push(message); };
+  check(Array.isArray(rows), "ledger must be an array");
+  if (!Array.isArray(rows)) return errors;
+  check(rows.length === ROUTES.length, "expected exactly seven route records");
+  if (rows.length && rows[0] && typeof rows[0] === "object") {
+    const headers = Object.keys(rows[0]);
+    check(headers.length === EXPECTED_HEADERS.length && headers.every((h, i) => h === EXPECTED_HEADERS[i]),
+      "CSV headers/order must match the 11-column ZN-01 recheck contract");
+  }
+  const ids = rows.map((r) => r?.route_check_id);
+  check(new Set(ids).size === ids.length, "route_check_id values must be unique");
+  for (let i = 0; i < ROUTES.length; i += 1) {
+    const row = rows[i];
+    if (!row) continue;
+    check(row.route_check_id === ROUTES[i][0], ROUTES[i][0] + ": route order/ID changed");
+    check(row.route === ROUTES[i][1], ROUTES[i][0] + ": route name changed");
+    check(row.source_id === ROUTES[i][2], ROUTES[i][0] + ": registered source/task ID changed");
+    check(row.checked_at === "2026-12-06", ROUTES[i][0] + ": audit date changed");
+    check(typeof row.evidence_boundary === "string" && row.evidence_boundary.trim().length > 0,
+      ROUTES[i][0] + ": missing evidence boundary");
+    check(typeof row.next_action === "string" && row.next_action.trim().length > 0,
+      ROUTES[i][0] + ": missing next action");
+  }
+  const byRoute = new Map(rows.map((r) => [r?.route, r]));
+  const index = byRoute.get(ROUTES[0][1]);
+  const direct = byRoute.get(ROUTES[1][1]);
+  const library = byRoute.get(ROUTES[2][1]);
+  const current = byRoute.get(ROUTES[3][1]);
+  const github = byRoute.get(ROUTES[4][1]);
+  const fingerprints = byRoute.get(ROUTES[5][1]);
+  const pages = byRoute.get(ROUTES[6][1]);
+
+  if (index) {
+    check(index.reference === INDEX_URL, "official NCERT index URL changed");
+    check(index.outcome === "WITH_AND_WITHOUT_MICROSCOPE_VARIANTS_SEPARATELY_LISTED",
+      "with/without-microscope specifications must remain separate");
+    check(index.evidence_boundary.includes("not binary authentication"),
+      "index evidence must not authenticate the PDF bytes");
+    check(blank(index.expected_byte_count) && blank(index.observed_byte_count) && blank(index.observed_file_count),
+      "index lookup must not claim file acquisition or measured bytes");
+  }
+  if (direct) {
+    const attempted = direct.reference.split(" | ");
+    check(attempted.length === PDF_URLS.length && attempted.every((url, i) => url === PDF_URLS[i]),
+      "official PDF route list must preserve the three checked URL forms");
+    check(direct.expected_byte_count === "59585913", "historical response-size metadata changed");
+    check(blank(direct.observed_byte_count), "inaccessible official route must not claim observed bytes");
+    check(direct.observed_file_count === "0", "official PDF attempts must retain zero acquired files");
+    check(direct.outcome === "OFFICIAL_PDF_BYTES_NOT_ACQUIRED_ON_ANY_TRIED_ROUTE",
+      "official PDF outcome must remain not acquired");
+    check(direct.evidence_boundary.includes("historical response-content-length metadata") &&
+      direct.evidence_boundary.includes("not a measured download"),
+      "historical Content-Length must not be presented as a current measurement");
+    check(direct.evidence_boundary.includes("No bytes, ETag, SHA-256 or page image were obtained"),
+      "failed retrieval must not claim PDF evidence");
+    check(direct.next_action.includes("compute SHA-256 before any page inspection"),
+      "complete-file hashing must precede page inspection");
+  }
+  if (library) {
+    check(library.observed_file_count === "8", "accessible Library PDF count changed");
+    check(blank(library.expected_byte_count) && blank(library.observed_byte_count),
+      "Library inventory must not claim acquisition of registered source bytes");
+    check(library.outcome === "REGISTERED_CANDIDATE_NOT_PRESENT_IN_ACCESSIBLE_LIBRARY_PDF_LIST",
+      "Library outcome must stay scoped to the accessible listing");
+    check(library.evidence_boundary.includes("None matches either registered Biology-with-microscope filename"),
+      "Library absence must not be generalized beyond the checked listing");
+    check(library.evidence_boundary.includes("MSCL_copy.pdf") &&
+      library.evidence_boundary.includes("11_2027_copy.pdf") &&
+      library.evidence_boundary.includes("12_2027_copy.pdf"),
+      "Library inventory must distinguish the Chemistry spec and RBSE syllabus PDFs");
+    check(library.next_action.includes("Do not substitute") && library.next_action.includes("no-repeat-upload policy"),
+      "no-substitution/no-repeat-upload boundary changed");
+  }
+  if (current) {
+    check(current.observed_file_count === "0", "current conversation PDF count changed");
+    check(blank(current.expected_byte_count) && blank(current.observed_byte_count),
+      "empty conversation must not claim source byte counts");
+    check(current.outcome === "NO_CURRENT_CONVERSATION_PDF_ATTACHMENT",
+      "current conversation attachment outcome changed");
+    check(current.evidence_boundary.includes("does not erase or contradict the two historical upload receipts"),
+      "historical upload receipts must remain recognized");
+    check(current.next_action.includes("do not request another upload"),
+      "no-repeat-upload requirement missing");
+  }
+  if (github) {
+    check(github.observed_file_count === "0", "public GitHub tree must not claim PDF binaries");
+    check(blank(github.expected_byte_count) && blank(github.observed_byte_count),
+      "repository tree enumeration must not claim a source download");
+    check(github.outcome === "NO_PDF_BINARY_IN_REPOSITORY_TREE",
+      "public-repository binary outcome changed");
+    check(github.evidence_boundary.includes("no .pdf file") &&
+      github.evidence_boundary.includes("public repository"),
+      "repository binary/rights boundary missing");
+    check(github.next_action.includes("Do not commit raw copyrighted PDF bytes"),
+      "public repository PDF restriction missing");
+  }
+  if (fingerprints) {
+    check(fingerprints.expected_byte_count === "59620970" &&
+      fingerprints.observed_byte_count === "59620970",
+      "historical upload byte counts changed");
+    check(fingerprints.observed_file_count === "2", "two historical variants must remain separate");
+    check(fingerprints.outcome === "TWO_DISTINCT_HISTORICAL_USER_UPLOAD_HASHES_RETAINED",
+      "historical fingerprint outcome changed");
+    const hashes = fingerprints.evidence_boundary.match(/\b[a-f0-9]{64}\b/g) ?? [];
+    check(hashes.length === 2, "exactly two historical SHA-256 fingerprints must be present");
+    check(hashes[0] === SHA_OLD && hashes[1] === SHA_CURRENT,
+      "historical SHA-256 values/order changed");
+    check(new Set(hashes).size === 2, "equal size/page count must not be treated as byte identity");
+    check(fingerprints.evidence_boundary.includes("neither is authenticated against official NCERT bytes"),
+      "historical user uploads must remain unauthenticated");
+  }
+  if (pages) {
+    check(pages.reference === "SPEC-047: PDF p.54 / printed p.59; SPEC-125: PDF p.140 / printed p.145",
+      "pending detail-page locations changed");
+    check(pages.outcome === "BOTH_DETAIL_PAGES_REMAIN_UNINSPECTED",
+      "pending page details must not be promoted to inspected");
+    check(blank(pages.expected_byte_count) && blank(pages.observed_byte_count) && blank(pages.observed_file_count),
+      "pending page queue must not claim source acquisition");
+    check(pages.evidence_boundary.includes("NOT_VISUALLY_CHECKED_THIS_PASS") &&
+      pages.evidence_boundary.includes("index-only detail"),
+      "index labels must not be promoted to detail-page evidence");
+    check(pages.next_action.includes("After full source authentication"),
+      "page inspection must follow complete source authentication");
+    check(pages.next_action.includes("only the five already-registered candidate IDs"),
+      "page follow-up must not create new candidate IDs");
+  }
+  return errors;
+}
+
+async function main() {
+  const path = process.argv[2] ?? LEDGER_PATH;
+  const rows = parseCsv(await readFile(path, "utf8"), path);
+  const errors = validateRows(rows);
+  if (errors.length) {
+    for (const error of errors) console.error("FAIL: " + error);
+    process.exitCode = 1;
+    return;
+  }
+  console.log("PASS: 2026-12-06 ZN-01 route ledger (" + rows.length + " ordered records)");
+  console.log("PASS: official bytes remain unacquired; two historical SHA-256 variants remain distinct");
+  console.log("PASS: SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate or asset promotion");
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}

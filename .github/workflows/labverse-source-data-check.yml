@@ -145,6 +145,10 @@ on:
       - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
       - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
       - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
+      - "data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv"
+      - "scripts/validate-biology-zn01-source-recovery-recheck.mjs"
+      - "scripts/tests/biology-zn01-source-recovery-recheck.test.mjs"
+      - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
   pull_request:
     paths:
@@ -242,6 +246,10 @@ on:
       - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
       - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
       - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
+      - "data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv"
+      - "scripts/validate-biology-zn01-source-recovery-recheck.mjs"
+      - "scripts/tests/biology-zn01-source-recovery-recheck.test.mjs"
+      - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
   workflow_dispatch:
 
@@ -339,3 +347,7 @@ jobs:
         run: node scripts/validate-biology-zn01-source-recovery-followup.mjs
       - name: Test Biology ZN-01 source-recovery validator
         run: node --test scripts/tests/biology-zn01-source-recovery-followup.test.mjs
+      - name: Validate Biology ZN-01 source-recovery recheck ledger
+        run: node scripts/validate-biology-zn01-source-recovery-recheck.mjs
+      - name: Test Biology ZN-01 source-recovery recheck validator
+        run: node --test scripts/tests/biology-zn01-source-recovery-recheck.test.mjs
