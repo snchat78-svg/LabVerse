@@ -574,11 +574,16 @@ async function main() {
     const recentCard = recentPage.locator(".recent-practical-card").filter({hasText:"RBSE-XI-PHY-EXP-01"});
     await recentCard.waitFor();
     assert.match(await recentCard.innerText(), /Vernier|RBSE-XI-PHY-EXP-01/);
+    // Simulate a workspace previously queued from the sidebar; Continue must
+    // still land on the selected Learning Lab task, not Research Studio.
+    await recentPage.locator(".sidebar .nav-link").filter({hasText:"Research Studio"}).click();
     await recentCard.getByRole("button", {name:/Continue/}).click();
+    assert.equal(await recentPage.locator(".workspace-tabs button.active").innerText(), "Learning Lab");
     assert.equal(await recentPage.locator(".class-select select").inputValue(), "XI");
     const continuedTask = recentPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
     assert.equal(await continuedTask.getAttribute("class"), "task selected");
     assert.match(await continuedTask.locator(".guided-readiness-note").innerText(), /Candidate links are references/);
+    await recentPage.locator(".back-button").click();
     await recentPage.locator(".clear-recent-practicals").click();
     assert.equal(await recentPage.evaluate(() => localStorage.getItem("labverse.recent-practicals.v1")), null);
     await recentPage.locator(".recent-practical-empty").waitFor();

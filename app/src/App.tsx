@@ -598,6 +598,10 @@ export default function App() {
       return;
     }
     openSubject(entry.subject);
+    // Continue always returns to the Learning Lab practical catalogue, even
+    // when the dashboard previously had another workspace queued for launch.
+    setActiveWorkspace("learning");
+    setRequestedWorkspace(null);
     setClassFilter(task.class as CurriculumClass);
     setSelectedTaskId(task.id);
     recordRecentPractical(entry.subject, task.id);
