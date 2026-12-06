@@ -1,3 +1,13 @@
+## 2026-12-06 — Phase 1.1 ZN-01 official index recheck
+
+[Evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).
+
+The live NCERT DEK index separately lists the Grade 11–12 Biology kit with microscope and without microscope. The page was discoverable but not readable through the current retrieval route; no PDF bytes, SHA-256 or page inspection were obtained. No substitution or candidate promotion. Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. No CI run claimed.
+
+**Next exact task:** recover/authenticate the registered with-microscope original, inspect PDF pages 54 and 140, then adjudicate only the existing five ZN-01 candidates.
+
+---
+
 ## 2026-12-05 — Phase 4 subject-wise candidate workbench autosave/restore
 
 [Implementation report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_4_VIRTUAL_WORKBENCH_AUTOSAVE_2026_12_05.md).
