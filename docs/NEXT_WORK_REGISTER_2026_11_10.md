@@ -1,3 +1,15 @@
+## 2026-12-06 — ZN-01 official index recheck; primary pointer retained
+
+[Evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md) · [commit](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).
+
+The live NCERT DEK index independently continues to list the with-microscope and without-microscope Grade 11–12 Biology specifications separately. The official page could not be opened by the available reader, so no PDF bytes/hash/page inspection or candidate adjudication occurred. Do not substitute another manual/specification or merge variants.
+
+**PRIMARY NEXT ACTION unchanged:** recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original via an existing authorized route; verify filename, exact byte count and SHA-256; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; then adjudicate only the same five candidate IDs.
+
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified decisions remain); Phase 5/6 NOT STARTED. No CI run claimed.
+
+---
+
 ## 2026-12-05 — Parallel Phase 4 candidate workbench persistence completed
 
 [Implementation report](https://github.com/snchat78-svg/LabVerse/blob/main/docs/PHASE_4_VIRTUAL_WORKBENCH_AUTOSAVE_2026_12_05.md) · [successful React Actions #139](https://github.com/snchat78-svg/LabVerse/actions/runs/47521922570).
