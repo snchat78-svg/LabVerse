@@ -1,3 +1,14 @@
+## 2026-12-06 — ZN-01 official index route recheck
+
+- Re-read the live `main` phase pointer, roadmap, next-work register and canonical product brief before acting.
+- Checked the live NCERT DEK specification index. It continues to list the Grade 11–12 Biology kit **with microscope** and **without microscope** as distinct specifications; preserve the variants separately.
+- The official page was discoverable but the available page reader could not open it. No PDF bytes, exact size, SHA-256 or page images were obtained. No candidate, method, rights, hazard, stock, permission or result was promoted or inferred.
+- Added [evidence report](docs/PHASE_1_1_ZN01_OFFICIAL_INDEX_RECHECK_2026_12_06.md), commit [`1b25874`](https://github.com/snchat78-svg/LabVerse/commit/1b258742a3c6037e74fb02bb103e09cf7b42b149).
+- Verification: report commit created; documentation read-back and CI verification pending. No validator/CI PASS claimed.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified decisions); Phase 5 real 3D and Phase 6 scientific runtime NOT STARTED.
+- **Next exact action:** recover/authenticate the registered `BIO-KIT-WITH-MICROSCOPE` binary, inspect SPEC-047 p.54 and SPEC-125 p.140, then adjudicate only the five existing ZN-01 candidates.
+
+
 ## 2026-12-05 — Subject-wise Virtual Experiment Lab candidate workbench autosave
 
 Implemented browser-local, versioned, subject-specific candidate workbench persistence in React. The draft stores only the subject, timestamp, original catalogue source IDs and generated instance IDs. On restore, current catalogue records are rehydrated from the subject's canonical inventory. Subject isolation, malformed/stale draft rejection, safe instance-counter restore, clear/remove semantics and status disclosure are covered by tests.
