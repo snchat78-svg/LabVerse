@@ -1,3 +1,9 @@
+## 2026-12-06 — ZN-01 official index link-click follow-on
+
+NCERT official index link 21 resolves to the registered with-microscope PDF URL, but the PDF remains inaccessible through direct web-reader open and index-link click. No source bytes/hash/page image acquired. Route 08 appended; validator and regression suite extended. Eight-row ledger/10 tests pending exact-head CI. Primary pointer remains authorized original retrieval → SHA-256 → SPEC-047/SPEC-125 detail inspection → existing five-candidate adjudication. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED.
+
+---
+
 ## 2026-12-06 — Phase 1.1 ZN-01 route-ledger validator and CI regression guard — PASS
 
 [Validator](`scripts/validate-biology-zn01-source-recovery-recheck.mjs`) · [9 regression tests](`scripts/tests/biology-zn01-source-recovery-recheck.test.mjs`) · [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7) · [source-data integrity Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426).

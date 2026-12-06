@@ -1,3 +1,14 @@
+## 2026-12-06 — ZN-01 official index link-click follow-on
+
+- Opened the official NCERT DEK specification index and followed link 21 for Secondary Stage Biology Kit with Microscope (Grade 11 & 12).
+- Confirmed the link target is the registered `SSBK_with_Microscope.pdf` URL; direct PDF open and official index-link click both returned inaccessible/internal-error through the web reader.
+- No PDF bytes, ETag, SHA-256 or page image obtained; no page/candidate/method/rights/safety status promoted.
+- Appended route 08 to the ledger; expanded dedicated validator and mutation suite to eight records and 10 tests.
+- Exact-head CI for this follow-on commit is pending.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED. Primary source-recovery pointer unchanged.
+
+---
+
 ## 2026-12-06 — Phase 1.1 ZN-01 source-ledger CI validation
 
 - Live main and four execution pointers plus canonical product brief re-read before the work unit; registered original-source recovery remains the primary Phase 1.1 task.

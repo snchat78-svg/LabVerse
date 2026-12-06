@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-06 ledger has the exact 11-column schema and seven ordered records", async () => {
+test("2026-12-06 ledger has the exact 11-column schema and eight ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 8);
   assert.deepEqual(validateRows(rows), []);
 });
 
@@ -71,4 +71,14 @@ test("validator rejects source substitution and a broken no-repeat-upload bounda
   const changed = cloneRows(await readLedger());
   changed[0].source_id = "BIO-KIT-WITHOUT-MICROSCOPE";
   assert.ok(validateRows(changed).some((error) => /registered source\/task ID changed/i.test(error)));
+});
+
+test("validator records the official index link target without claiming PDF acquisition", async () => {
+  const rows = cloneRows(await readLedger());
+  const linkClick = rows[7];
+  assert.equal(linkClick.route, "NCERT_OFFICIAL_INDEX_LINK_CLICK_RETRY");
+  assert.equal(linkClick.observed_file_count, "0");
+  assert.ok(validateRows(rows).length === 0);
+  linkClick.observed_byte_count = "59620970";
+  assert.ok(validateRows(rows).some((error) => /must not claim acquired PDF bytes/i.test(error)));
 });

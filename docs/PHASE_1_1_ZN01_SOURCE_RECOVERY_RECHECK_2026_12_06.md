@@ -67,7 +67,7 @@ SPEC-073 and SPEC-060 retain their prior detail-page visual checks; SPEC-176 rem
 
 ## Machine-readable ledger
 
-Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with seven route/fingerprint/page-queue checks. The earlier 2026-12-05 follow-up ledger remains append-only and unchanged. The new ledger separates:
+Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with eight route/fingerprint/page-queue checks. The earlier 2026-12-05 follow-up ledger remains append-only and unchanged. The new ledger separates:
 - today's official index observation;
 - three failed official PDF URL attempts;
 - today's complete Library PDF inventory and empty current-conversation file list;
@@ -84,17 +84,28 @@ Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with
 - GitHub main recursive tree: 392 entries, 0 PDF files.
 - NCERT official index: both specification variants separately listed.
 - Official PDF retrieval: inaccessible on bare host, `www` alias and query-parameter retry; no PDF bytes/hash/page image acquired.
+- Additional official navigation check: NCERT index link 21 resolves to the registered `SSBK_with_Microscope.pdf` URL; direct open and index-link click both return inaccessible/internal-error through the web reader. No PDF payload, ETag, hash or page image obtained.
 - No source hash recomputation, PDF screenshot/page inspection, candidate adjudication or method/rights/safety approval is claimed. At the initial audit commit, no dedicated new-ledger validator existed; the following separately committed unit added and ran it, as recorded below.
 
 ## Dedicated ledger validation added after the route audit
 
 - Validator: `scripts/validate-biology-zn01-source-recovery-recheck.mjs` (reuses the already-tested strict CSV parser from the 2026-12-05 validator).
-- Tests: `scripts/tests/biology-zn01-source-recovery-recheck.test.mjs` — **9/9 PASS**.
+- Tests: `scripts/tests/biology-zn01-source-recovery-recheck.test.mjs` — **10/10 PASS** after the official index link-click check.
 - CI wiring: `.github/workflows/labverse-source-data-check.yml` now path-filters this ledger, validator, test and report, then runs the validator and tests on push and pull request.
 - [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7).
-- Exact-head [GitHub Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426): **SUCCESS**. New seven-row ledger validator PASS; 9/9 new regression tests PASS; all existing source-data checks PASS.
+- Exact-head [GitHub Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426): **SUCCESS** for the original seven-row ledger; 9/9 initial regression tests PASS. The follow-on eight-row update is pending its own CI run.
 - Mutation coverage rejects duplicate route IDs, changed audit date/order, altered official URL forms, false official byte acquisition, merged historical hashes, pending-page promotion, changed Library count, source substitution and no-repeat-upload boundary changes.
 - This validates ledger data integrity only. It does not acquire/authenticate the PDF, inspect either detail page or approve any candidate/method/rights/hazard.
+
+
+## Follow-on official-index navigation check (2026-12-06)
+
+The official NCERT index page was opened and its link 21 (“Secondary Stage Biology Kit with Microscope (Grade 11 & 12)”) was followed. The link resolves to the already-registered `https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf` URL. Both direct PDF open and index-link click returned inaccessible/internal-error responses through the available web reader. No payload, ETag, SHA-256 or page image was received. This is a new access-channel observation, not successful retrieval and not a reason to use a mirror.
+
+- Appended route `ZN01-2026-12-06-08` to the CSV ledger.
+- Extended the dedicated validator to require the exact official index target and zero acquired bytes.
+- Added a regression test that rejects any false byte-acquisition claim for the web-reader attempt.
+- Eight-row ledger and 10-test suite are pending the exact-head CI run for this follow-on commit.
 
 ## Phase status
 

@@ -23,6 +23,7 @@ const ROUTES = [
   ["ZN01-2026-12-06-05", "PUBLIC_GITHUB_REPOSITORY_BINARY_TREE", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-06-06", "HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-06-07", "PENDING_DETAIL_PAGE_QUEUE", "RBSE-XII-BIO-ZN-01"],
+  ["ZN01-2026-12-06-08", "NCERT_OFFICIAL_INDEX_LINK_CLICK_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -67,6 +68,7 @@ export function validateRows(rows) {
   const github = byRoute.get(ROUTES[4][1]);
   const fingerprints = byRoute.get(ROUTES[5][1]);
   const pages = byRoute.get(ROUTES[6][1]);
+  const webClick = byRoute.get(ROUTES[7][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -162,6 +164,21 @@ export function validateRows(rows) {
     check(pages.next_action.includes("only the five already-registered candidate IDs"),
       "page follow-up must not create new candidate IDs");
   }
+  if (webClick) {
+    check(webClick.reference === "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en link 21 -> https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf",
+      "official index link target changed");
+    check(webClick.outcome === "OFFICIAL_INDEX_LINK_RESOLVED_BUT_PDF_UNAVAILABLE_VIA_WEB_READER",
+      "official index link-click outcome changed");
+    check(blank(webClick.expected_byte_count) && blank(webClick.observed_byte_count) &&
+      webClick.observed_file_count === "0",
+      "web-reader failure must not claim acquired PDF bytes");
+    check(webClick.evidence_boundary.includes("entry 21 resolved to the registered with-microscope PDF URL") &&
+      webClick.evidence_boundary.includes("No PDF bytes, ETag, SHA-256 or page image were obtained"),
+      "official link-click evidence boundary missing");
+    check(webClick.next_action.includes("complete original payload") &&
+      webClick.next_action.includes("SHA-256 before inspecting"),
+      "official link-click next action must retain byte-authentication gate");
+  }
   return errors;
 }
 
@@ -177,6 +194,7 @@ async function main() {
   console.log("PASS: 2026-12-06 ZN-01 route ledger (" + rows.length + " ordered records)");
   console.log("PASS: official bytes remain unacquired; two historical SHA-256 variants remain distinct");
   console.log("PASS: SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate or asset promotion");
+  console.log("PASS: official index link resolves to the registered PDF URL, but no web-reader payload was acquired");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {
