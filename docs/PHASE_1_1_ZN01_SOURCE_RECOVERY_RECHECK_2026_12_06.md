@@ -1,0 +1,99 @@
+# Phase 1.1 — ZN-01 official-source and internal-route recheck (2026-12-06)
+
+## Decision
+
+The live primary task remains `RBSE-XII-BIO-ZN-01`, Biology practical-register row ordinal 31, “Blastula stage of mammalian embryonic development”, source pages 144–147, choice group `ZOOLOGY_MINOR_ANY_ONE`.
+
+This bounded work unit retried the official NCERT route and re-enumerated currently accessible internal source locations. The registered Biology-with-microscope PDF was not recovered. No candidate was promoted, no PDF detail page was visually inspected, and no alternate manual/specification was substituted.
+
+## Live official NCERT route
+
+- Current official index: https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en
+- The index explicitly lists **Secondary Stage Biology Kit with Microscope (Grade 11 & 12)** and **Secondary Stage Biology Kit without Microscope (Grade 11 & 12)** as separate links.
+- Registered with-microscope attachment: https://ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf
+- Retried the bare `ncert.nic.in` URL, the official `www.ncert.nic.in` host alias, and a `?download=1` variant. All returned inaccessible/internal-error responses through the available reader.
+- No response body containing PDF bytes, full download, ETag, SHA-256 or page image was obtained. The previously recorded 59,585,913-byte Content-Length is historical endpoint metadata only; it is not a new measurement in this run.
+
+## Current internal source-location inventory
+
+The current conversation file list contains **0 PDF attachments**.
+
+The complete recursive ChatGPT Library PDF listing returned **8 entries** and no pagination cursor:
+
+| Library PDF | Bytes |
+|---|---:|
+| `MSCL_copy.pdf` | 19,798,501 |
+| `12_2027_copy.pdf` | 18,279,805 |
+| `11_2027_copy.pdf` | 23,343,499 |
+| `Document from S_L_K_1998.pdf` | 8,213,743 |
+| `20260924_194053.pdf` | 459,717 |
+| `5_6334453055039216442.pdf` (entry 1) | 301,414 |
+| `5_6334453055039216442.pdf` (entry 2) | 301,414 |
+| `मानदेय सूचना.pdf` | 13,764 |
+
+No Library entry has either registered Biology-with-microscope filename or the registered 59,620,970-byte size. In particular:
+- `11_2027_copy.pdf` is already registered as the RBSE Class XI syllabus (155 pages; 23,343,499 bytes).
+- `12_2027_copy.pdf` is already registered as the RBSE Class XII syllabus (169 pages; 18,279,805 bytes).
+- `MSCL_copy.pdf` is a separate Chemistry microscale-lab specification candidate (65 pages; 19,798,501 bytes).
+- The Biology manual 13163 is a distinct 141-page teaching manual, not the with-microscope kit specification.
+
+The live recursive GitHub `main` tree contained 392 entries and no `.pdf` files. This is expected under the repository's existing public-repository rights boundary: source receipts, hashes, provenance and extracted catalogues are retained; raw rights-restricted NCERT binaries are not committed to the public repo. Do not change repository visibility or commit a raw PDF as a retrieval workaround.
+
+## Historical upload identity — preserve both variants
+
+The append-only registry and receipt preserve two prior user-upload fingerprints:
+
+| Variant | Bytes | Pages | SHA-256 |
+|---|---:|---:|---|
+| Earlier `SSBK_with_Microscope_copy.pdf` | 59,620,970 | 199 | `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` |
+| Current indexed `SSBK_with_Microscope_222.pdf` | 59,620,970 | 199 | `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` |
+
+The size/page counts match but the SHA-256 values differ. Neither historical upload is authenticated as byte-identical to the official NCERT attachment. They remain separate source variants; do not merge, replace or choose between them based only on size.
+
+## ZN-01 candidate and page boundary
+
+Preserve the existing candidate order and IDs only:
+1. `NCERT-BIO-WM-SPEC-047` — Slide Box
+2. `NCERT-BIO-WM-SPEC-073` — Glass Slide
+3. `NCERT-BIO-WM-SPEC-060` — Cover Slips
+4. `NCERT-BIO-WM-SPEC-125` — Visual Card - T.S. of Mammalian Blastocyst (Blastula stage)
+5. `NCERT-BIO-WM-SPEC-176` — Student Laboratory Microscope
+
+Pending page-level inspection:
+- SPEC-047: PDF page 54 / printed page 59. Current evidence confirms the index label/page locator only; detail is still `NOT_VISUALLY_CHECKED_THIS_PASS`.
+- SPEC-125: PDF page 140 / printed page 145. Current evidence is index-only; artwork/specification content and reuse rights remain unverified.
+
+SPEC-073 and SPEC-060 retain their prior detail-page visual checks; SPEC-176 remains a microscope, not a slide. These facts do not close the two pending checks or verify an embryo specimen. Do not infer a species, specimen, slide preparation, stain, procedure, dimensions, quantities, hazard permission, results or licence from a catalogue label.
+
+## Machine-readable ledger
+
+Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with seven route/fingerprint/page-queue checks. The earlier 2026-12-05 follow-up ledger remains append-only and unchanged. The new ledger separates:
+- today's official index observation;
+- three failed official PDF URL attempts;
+- today's complete Library PDF inventory and empty current-conversation file list;
+- today's GitHub tree binary check;
+- the two historical upload fingerprints;
+- the unchanged SPEC-047/SPEC-125 detail-page queue.
+
+## Verification
+
+- Re-read live `main`, the four execution pointers and canonical stockroom/3D workbench brief before acting.
+- Re-read source registry, upload receipts, 177-row Biology source index audit, 150-row detail-page queue, prior recovery reports and existing task crosswalk.
+- Library PDF listing: complete, 8 entries, no next cursor.
+- Current conversation PDF attachments: 0.
+- GitHub main recursive tree: 392 entries, 0 PDF files.
+- NCERT official index: both specification variants separately listed.
+- Official PDF retrieval: inaccessible on bare host, `www` alias and query-parameter retry; no PDF bytes/hash/page image acquired.
+- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication, method/rights/safety approval, validator run or CI run is claimed. This is an evidence-based retrieval audit only.
+
+## Phase status
+
+- Phase 1.1: **IN PROGRESS** — ZN-01 source recovery and two item-detail pages remain open.
+- Phase 2: **BLOCKED** — authoritative method provenance, rights, specimen/source identity, hazards and qualified Biology review remain open.
+- Phase 4/4.1: **IN PROGRESS** — today's work did not change learner workflow or cabinet expert-review status.
+- Phase 5 real 3D assets: **NOT STARTED**.
+- Phase 6 deterministic scientific runtime: **NOT STARTED**.
+
+## Next exact action
+
+Recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized source route (not a repeat upload request and not a different source). Once bytes are accessible, record the filename, complete byte count and SHA-256; preserve both historical hashes; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; only then adjudicate the same five existing ZN-01 candidate relationships. If no authorized route exposes the binary, keep the gate blocked and record the specific route outcome rather than substituting an unauthenticated mirror.

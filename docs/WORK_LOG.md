@@ -1,3 +1,19 @@
+## 2026-12-06 — Phase 1.1 ZN-01 official and internal source-route audit
+
+- Re-read live `main`, ROADMAP, PHASE_STATE, NEXT_WORK_REGISTER, WORK_LOG and canonical workbench brief. Primary pointer remained registered Biology-with-microscope source recovery → exact bytes/SHA-256 → SPEC-047 p.54 and SPEC-125 p.140 inspection → same five candidate adjudications.
+- Retrieved the live NCERT DEK index; the two Grade 11–12 Biology kit variants remain separately listed. Retried the official with-microscope attachment via bare host, `www` alias and query variant; all were inaccessible. No binary/hash/page image obtained.
+- Re-enumerated Library PDFs: 8 entries, no matching registered filename or 59,620,970-byte file. Current conversation PDF attachment count: 0.
+- Enumerated live GitHub `main` recursive tree: 392 entries, 0 `.pdf` files. Public-repo rights boundary remains in force; do not commit raw restricted PDF bytes.
+- Re-read source registry and upload receipts: two historic 59,620,970-byte / 199-page uploads preserve different SHA-256 hashes (`c881...` and `9df4...`); neither is authenticated against official NCERT bytes. Kept both identities separate.
+- Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` (seven route/fingerprint/page-queue records) and [detailed audit](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`). Prior 2026-12-05 ledger and its data were not overwritten.
+- No source/item/task IDs, crosswalk links, candidate classifications, methods, rights, hazards, permissions, stock, 3D assets or scientific results changed. SPEC-047 p.54 / SPEC-125 p.140 were not visually inspected.
+- Verification: CSV has 8 lines including header and 11 columns per row; all values quoted; Library listing complete/no cursor; current attachment count 0; repository tree checked; official index result retrieved. No validator/CI pass claimed (documentation/data evidence unit only).
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact action:** recover the already-registered Biology-with-microscope original through an existing authorized source route; compute exact byte count/SHA-256; inspect the two pending detail pages; then adjudicate only the existing five ZN-01 IDs. Do not ask for another upload or use another manual/specification/mirror.
+
+---
+
+
 ## 2026-12-06 — Phase 4 recent-practical continuity and guided-mode readiness — verified
 
 - Re-read live `main`, four execution pointers and canonical product brief before work. The primary Phase 1.1 ZN-01 source-recovery pointer remained unchanged; this was the explicitly registered parallel Phase 4 lane.

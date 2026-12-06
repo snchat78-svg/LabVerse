@@ -1,3 +1,16 @@
+## 2026-12-06 — ZN-01 source-route recheck; primary pointer retained
+
+[Evidence report](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`) · [machine-readable route ledger](`data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`).
+
+Live NCERT index still lists both Biology kit variants separately. Today's direct official PDF retry via bare host, `www` alias and query variant remained inaccessible. Library recursive PDF listing returned 8 items without the registered Biology-with-microscope filename or 59,620,970-byte size; current conversation contains 0 PDF attachments; GitHub main tree contains no PDF binaries. Historical registry still preserves both distinct upload fingerprints at equal size/page count but different SHA-256 values. Neither is byte-authenticated against NCERT. SPEC-047 p.54 and SPEC-125 p.140 remain pending.
+
+This is a bounded evidence audit, not candidate adjudication. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED. No CI or source authentication claimed.
+
+**PRIMARY NEXT ACTION:** recover the existing `BIO-KIT-WITH-MICROSCOPE` original through an authorized source route; verify exact filename/bytes/SHA-256; inspect SPEC-047 PDF p.54 and SPEC-125 p.140; then adjudicate only the same five candidate IDs. No repeat upload request, source substitution or public PDF binary commit.
+
+---
+
+
 ## 2026-12-06 — Parallel Phase 4 recent-practical lane implemented and CI-verified; primary pointer unchanged
 
 [Report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [correction commit]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [final exact-HEAD React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).

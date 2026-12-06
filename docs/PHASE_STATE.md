@@ -1,3 +1,20 @@
+## 2026-12-06 — Phase 1.1 ZN-01 source recovery recheck; blocker evidence refreshed
+
+[Evidence report](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`) · [route ledger](`data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`).
+
+- Rechecked the live NCERT DEK specification index: with-microscope and without-microscope Grade XI–XII Biology specifications remain separate entries.
+- Retried the registered official PDF on bare `ncert.nic.in`, `www.ncert.nic.in` and a download query variant; all returned inaccessible/internal-error. No official bytes, ETag, SHA-256 or page images were obtained.
+- Current recursive Library PDF listing: 8 files, no candidate filename/59,620,970-byte match; current-conversation PDF attachments: 0; live GitHub tree: 392 entries, 0 PDF binaries. Raw copyrighted PDFs remain outside the public repository by design.
+- Re-read historical registry/receipts: two 59,620,970-byte/199-page user uploads have different hashes; neither is official-byte authenticated. Both fingerprints remain distinct.
+- SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate adjudication or promotion.
+
+**Phase gates unchanged:** Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 4/4.1 **IN PROGRESS**; Phase 5/6 **NOT STARTED**. No CI run claimed; audit/report and ledger only.
+
+**Next exact primary action:** recover the registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized route, compute exact SHA-256, inspect the two pending pages, then adjudicate only the five existing ZN-01 candidate IDs. No repeat upload or source substitution.
+
+---
+
+
 ## 2026-12-06 — Phase 4 recent-practical continuity verified; exact-HEAD CI SUCCESS
 
 [Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [follow-up correction]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [successful React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).

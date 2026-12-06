@@ -1,3 +1,16 @@
+## 2026-12-06 — Phase 1.1 ZN-01 official and internal source-route recheck
+
+[Evidence report](`docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md`) · [machine-readable ledger](`data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`).
+
+Today's live NCERT index still lists the with-microscope and without-microscope Grade 11–12 Biology kit specifications separately. The official attachment was retried via bare host, `www` alias and a query-parameter variant; all were inaccessible. Current Library listing returned eight PDFs with no registered filename/size match; current conversation had 0 PDF attachments; live public GitHub tree had 392 entries and 0 PDF binaries. Existing registry/receipts still preserve two distinct 59,620,970-byte / 199-page uploads with SHA-256 `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` and `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`. Neither is authenticated against official NCERT bytes.
+
+No PDF bytes, hash, page image or new detail inspection were obtained. SPEC-047 PDF p.54 and SPEC-125 PDF p.140 remain uninspected. The prior five candidate IDs are unchanged. No source substitution or candidate promotion. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4/4.1 IN PROGRESS; Phase 5/6 NOT STARTED. No CI run claimed.
+
+**Next exact task:** recover/authenticate the already-registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized source route; record exact filename/bytes/SHA-256; inspect the same two detail pages; then adjudicate only the existing five candidate IDs. Do not request another upload or substitute the Biology manual, syllabus, MSCL file or a mirror.
+
+---
+
+
 ## 2026-12-06 — Phase 4 learner recent-practical continuity and guided-mode readiness — verified
 
 [Implementation report](`docs/PHASE_4_RECENT_PRACTICAL_CONTINUE_READINESS_2026_12_06.md`) · [feature commit]( https://github.com/snchat78-svg/LabVerse/commit/04fed7483d1b0b5c8af0a8e85f1f2d54f9174dce ) · [navigation/test correction]( https://github.com/snchat78-svg/LabVerse/commit/56dbae56f90153f14060cc41e0c6d4ebceb99dc3 ) · [final exact-HEAD React Actions #47638512231]( https://github.com/snchat78-svg/LabVerse/actions/runs/47638512231 ).
