@@ -124,3 +124,11 @@ Recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original through an exi
 The NCERT Department of Educational Kits' indexed [kit-manuals page](https://www.ncert.nic.in/division/dek/kit-manuals.php?ln=en) lists a **Manual of Secondary Stage Biology Laboratory Kit for Classes 11 and 12**. This is related official material, but it is not the separately registered **Secondary Stage Biology Kit with Microscope specification** PDF. The page itself could not be opened through the available reader in this check; the discovery is limited to the indexed NCERT page result. No manual or specification PDF bytes, ETag, SHA-256 or page image were obtained.
 
 This route therefore does not satisfy ZN-01's exact-source acquisition gate and is not used as a substitute. Added route `ZN01-2026-12-07-09` to the append-only ledger, plus validator/test coverage to ensure the manual remains distinct and no acquired bytes are claimed. The existing five candidate IDs and two pending detail pages are unchanged.
+
+## Ledger contract correction and verification (2026-12-07)
+
+- Corrected the route-02 URL sequence to the three variants documented by the audit: bare `ncert.nic.in`, `www.ncert.nic.in`, and the bare-host `?download=1` variant. The previous CSV accidentally repeated the bare-host URL twice.
+- Corrected the validator's row-count diagnostic to derive the expected count from its nine-entry route registry. The previous hard-coded “seven” message was stale after route 08.
+- Strengthened the URL-alias regression test to assert the baseline ledger is valid before mutating the `www` alias; added a separate test protecting the related-manual/non-substitution boundary.
+- Commits: [route-09 audit + docs](https://github.com/snchat78-svg/LabVerse/commit/5a50a353a68a89b179124115807d3d8efc46525b) · [URL alias and regression correction](https://github.com/snchat78-svg/LabVerse/commit/1b318e5950252f152aeb08b72f771c7674485dfc).
+- Exact-head CI has not yet reported for the Git-data ref updates; no green status is claimed for these two commits. The previously observed #47641939651 success predates these corrections and does not validate them.
