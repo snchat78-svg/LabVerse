@@ -52,6 +52,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Check production bundle budget
+        run: npm run test:bundle-budget
+
       - name: Start production preview
         run: |
           npm run preview -- --host 127.0.0.1 --port 4174 > /tmp/labverse-app-preview.log 2>&1 &

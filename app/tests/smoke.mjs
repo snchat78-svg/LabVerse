@@ -32,8 +32,15 @@ async function main() {
     results.push("React overview and three subjects");
 
     // Physics catalogue search and source detail
+    const dashboardScriptUrls = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name).filter(url => /\/assets\/.*\.js(?:$|\?)/.test(url)));
     await page.locator(".subject-card.violet").click();
     await page.getByRole("heading", {name:"Physics Lab"}).waitFor();
+    const physicsScriptUrls = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name).filter(url => /\/assets\/.*\.js(?:$|\?)/.test(url)));
+    assert.ok(physicsScriptUrls.some(url => !dashboardScriptUrls.includes(url)),
+      "opening Physics must fetch a new subject catalogue JavaScript chunk");
+    results.push("Subject catalogue data loads on demand, after dashboard navigation");
     assert.equal(await page.getByRole("group", {name:"LabVerse workspaces"}).count(), 1,
       "workspace controls must use a group because they are not keyboard-managed tabs");
     assert.equal(await page.getByRole("button", {name:"Learning Lab", pressed:true}).count(), 1,

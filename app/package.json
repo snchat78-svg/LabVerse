@@ -4,13 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "vite build",
+    "dev": "npm run generate:subject-data && vite",
+    "typecheck": "npm run generate:subject-data && tsc --noEmit -p tsconfig.json",
+    "build": "npm run generate:subject-data && vite build",
     "preview": "vite preview",
     "test:smoke": "node tests/smoke.mjs",
     "test:parity": "node tests/parity.mjs",
-    "test:stockroom-coverage": "node tests/stockroom-coverage.mjs"
+    "test:stockroom-coverage": "node tests/stockroom-coverage.mjs",
+    "generate:subject-data": "node scripts/generate-subject-data.mjs",
+    "test:bundle-budget": "node tests/bundle-budget.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

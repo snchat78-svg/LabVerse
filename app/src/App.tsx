@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent } from "react";
-import inventoryData from "../../dashboard/data/inventory.json";
+import type inventoryData from "../../dashboard/data/inventory.json";
+import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 
@@ -44,6 +45,20 @@ const subjectMeta: Record<
 };
 
 type SubjectData = (typeof inventoryData.subjects)[SubjectKey];
+
+const subjectDataLoaders = {
+  physics: () => import("./generated/subjects/physics.json"),
+  chemistry: () => import("./generated/subjects/chemistry.json"),
+  biology: () => import("./generated/subjects/biology.json")
+};
+
+function loadSubjectData(subject: SubjectKey): Promise<SubjectData> {
+  return subjectDataLoaders[subject]().then(module => module.default as SubjectData);
+}
+
+function findTaskSummary(subject: SubjectKey, taskId: string) {
+  return inventorySummary.subjects[subject].tasks.find(task => task.id === taskId);
+}
 
 type SafetyReviewStatus = "NOT_REVIEWED" | "REVIEW_REQUESTED" | "REFERENCE_RECORDED_NOT_VERIFIED";
 type ResearchDraft = {
@@ -241,9 +256,7 @@ function loadRecentPracticalHistory(): RecentPracticalLoad {
         !Number.isFinite(Date.parse(candidate.lastOpenedAt))) {
       return {entries: [], status: "invalid"};
     }
-    const task = inventoryData.subjects[candidate.subject].tasks.find(
-      (currentTask) => currentTask.id === candidate.taskId
-    );
+    const task = findTaskSummary(candidate.subject, candidate.taskId);
     const entryKey = candidate.subject + ":" + candidate.taskId;
     if (!task || task.class !== candidate.class || seen.has(entryKey)) {
       return {entries: [], status: "invalid"};
@@ -265,7 +278,7 @@ function createBenchEntry(item: CatalogueItem): BenchEntry {
   return {instanceId: `${item.id}::${benchInstanceCounter}`, item};
 }
 
-function loadBenchDraft(subject: SubjectKey): { entries: BenchEntry[]; status: BenchDraftStatus } {
+function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries: BenchEntry[]; status: BenchDraftStatus } {
   let raw: string | null;
   try {
     raw = window.localStorage.getItem(BENCH_DRAFT_STORAGE_PREFIX + subject);
@@ -293,8 +306,8 @@ function loadBenchDraft(subject: SubjectKey): { entries: BenchEntry[]; status: B
   }
 
   const sourceItems = [
-    ...(inventoryData.subjects[subject].inventory as unknown as CatalogueItem[]),
-    ...(inventoryData.subjects[subject].reagents as unknown as CatalogueItem[])
+    ...(sourceData.inventory as unknown as CatalogueItem[]),
+    ...(sourceData.reagents as unknown as CatalogueItem[])
   ];
   const sourceById = new Map(sourceItems.map(item => [item.id, item]));
   const seenInstances = new Set<string>();
@@ -345,6 +358,10 @@ function statusLabel(item: CatalogueItem): string {
 
 export default function App() {
   const [activeSubject, setActiveSubject] = useState<SubjectKey | null>(null);
+  const [activeData, setActiveData] = useState<SubjectData | null>(null);
+  const [loadedSubject, setLoadedSubject] = useState<SubjectKey | null>(null);
+  const [subjectLoadStatus, setSubjectLoadStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [subjectLoadRetry, setSubjectLoadRetry] = useState(0);
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceKey>("learning");
   const [requestedWorkspace, setRequestedWorkspace] = useState<WorkspaceKey | null>(null);
   const [initialResearchDraft] = useState<ResearchDraftLoad>(loadResearchDraft);
@@ -373,7 +390,33 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (!activeSubject) return;
+    if (!activeSubject) {
+      setActiveData(null);
+      setLoadedSubject(null);
+      setSubjectLoadStatus("idle");
+      return;
+    }
+    let current = true;
+    setActiveData(null);
+    setLoadedSubject(null);
+    setSubjectLoadStatus("loading");
+    setBenchItems([]);
+    loadSubjectData(activeSubject).then(sourceData => {
+      if (!current) return;
+      const restoredBench = loadBenchDraft(activeSubject, sourceData);
+      setActiveData(sourceData);
+      setBenchItems(restoredBench.entries);
+      setBenchDraftStatus(restoredBench.status);
+      setLoadedSubject(activeSubject);
+      setSubjectLoadStatus("ready");
+    }).catch(() => {
+      if (current) setSubjectLoadStatus("error");
+    });
+    return () => { current = false; };
+  }, [activeSubject, subjectLoadRetry]);
+
+  useEffect(() => {
+    if (!activeSubject || loadedSubject !== activeSubject) return;
     const storageKey = BENCH_DRAFT_STORAGE_PREFIX + activeSubject;
     if (benchItems.length === 0) {
       try {
@@ -424,10 +467,6 @@ export default function App() {
     }
   }, [researchDraft, researchDraftDirty]);
 
-
-  const activeData: SubjectData | null = activeSubject
-    ? inventoryData.subjects[activeSubject]
-    : null;
 
   const items = useMemo(() => {
     if (!activeData) return [];
@@ -526,7 +565,7 @@ export default function App() {
   }, [activeData, classFilter, taskGroupFilter, taskSearch]);
 
   const recentPracticalCards = recentPracticals.flatMap((entry) => {
-    const task = inventoryData.subjects[entry.subject].tasks.find((candidate) => candidate.id === entry.taskId);
+    const task = findTaskSummary(entry.subject, entry.taskId);
     return task && task.class === entry.class ? [{...entry, task}] : [];
   });
 
@@ -564,13 +603,11 @@ export default function App() {
     setTaskGroupFilter("all");
     setSelectedItem(null);
     setSelectedTaskId(null);
-    const restoredBench = loadBenchDraft(subject);
-    setBenchItems(restoredBench.entries);
-    setBenchDraftStatus(restoredBench.status);
+
   };
 
   const recordRecentPractical = (subject: SubjectKey, taskId: string) => {
-    const task = inventoryData.subjects[subject].tasks.find((candidate) => candidate.id === taskId);
+    const task = findTaskSummary(subject, taskId);
     if (!task) return;
     const updated: RecentPracticalEntry[] = [
       {subject, taskId, class: task.class as CurriculumClass, lastOpenedAt: new Date().toISOString()},
@@ -589,7 +626,7 @@ export default function App() {
   };
 
   const continueRecentPractical = (entry: RecentPracticalEntry) => {
-    const task = inventoryData.subjects[entry.subject].tasks.find((candidate) => candidate.id === entry.taskId);
+    const task = findTaskSummary(entry.subject, entry.taskId);
     if (!task || task.class !== entry.class) {
       setRecentPracticals((current) => current.filter((candidate) =>
         !(candidate.subject === entry.subject && candidate.taskId === entry.taskId)
@@ -833,7 +870,7 @@ export default function App() {
             </div>
 
             <div className="stats">
-              <div><span>RBSE task index</span><strong>{inventoryData.stats.rbseTaskIds}</strong><small>XI + XII · 3 subjects</small></div>
+              <div><span>RBSE task index</span><strong>{inventorySummary.stats.rbseTaskIds}</strong><small>XI + XII · 3 subjects</small></div>
               <div><span>Science directions</span><strong>03</strong><small>Physics · Chemistry · Biology</small></div>
               <div><span>Evidence status</span><strong>Visible</strong><small>Candidate and reviewed records remain distinct</small></div>
             </div>
@@ -886,8 +923,8 @@ export default function App() {
             <div className="subject-grid">
               {(Object.keys(subjectMeta) as SubjectKey[]).map((key) => {
                 const meta = subjectMeta[key];
-                const subject = inventoryData.subjects[key];
-                const count = subject.inventory.length;
+                const subject = inventorySummary.subjects[key];
+                const count = subject.inventoryCount;
                 return (
                   <button key={key} className={`subject-card ${meta.colour}`} onClick={() => openSubject(key)}>
                     <div className="subject-icon">{meta.icon}</div>
@@ -896,7 +933,7 @@ export default function App() {
                     <p>{meta.focus}</p>
                     <div className="card-foot">
                       <span>{count} catalogue records</span>
-                      <b>{subject.tasks.length} RBSE tasks</b>
+                      <b>{subject.taskCount} RBSE tasks</b>
                     </div>
                     <div className="open-label">Open {meta.title} Lab <span>→</span></div>
                   </button>
@@ -1130,8 +1167,8 @@ export default function App() {
             {activeWorkspace === "learning" && <section className="panel practical-panel">
               <div className="eyebrow">TASK / SOURCE COVERAGE</div>
               <div className="coverage-note">
-                <strong>{inventoryData.traceabilityCoverage[activeSubject].tasksWithSourceItemLinks}/{inventoryData.traceabilityCoverage[activeSubject].taskCount} tasks linked</strong>
-                <span>{inventoryData.traceabilityCoverage[activeSubject].tasksWithoutSourceItemLinks} unmatched tasks · {inventoryData.traceabilityCoverage[activeSubject].unresolvedSourceItemIds} unresolved item IDs</span>
+                <strong>{inventorySummary.traceabilityCoverage[activeSubject].tasksWithSourceItemLinks}/{inventorySummary.traceabilityCoverage[activeSubject].taskCount} tasks linked</strong>
+                <span>{inventorySummary.traceabilityCoverage[activeSubject].tasksWithoutSourceItemLinks} unmatched tasks · {inventorySummary.traceabilityCoverage[activeSubject].unresolvedSourceItemIds} unresolved item IDs</span>
               </div>
               <div className="panel-head">
                 <div><div className="eyebrow">RBSE CLASS 11–12</div><h2>Practical catalogue</h2></div>
@@ -1425,7 +1462,19 @@ export default function App() {
               <p>Inventory records retain their evidence status. This React scaffold does not run an experiment, calculate a result or turn candidate data into approved physical-use instructions.</p>
             </div>
           </section>
-        ) : null}
+        ) : (
+          <section className="subject-view subject-loading" aria-busy={subjectLoadStatus === "loading"}>
+            {subjectLoadStatus === "error" ? (
+              <div className="subject-load-error" role="alert">
+                <h2>{subjectMeta[activeSubject].title} data could not be loaded.</h2>
+                <p>Check your connection and retry. The dashboard and saved local drafts remain available.</p>
+                <button type="button" className="setup-button" onClick={() => setSubjectLoadRetry(current => current + 1)}>Retry subject data</button>
+              </div>
+            ) : (
+              <p role="status">Loading {subjectMeta[activeSubject].title} catalogue…</p>
+            )}
+          </section>
+        )}
       </main>
       </div>
     </>
