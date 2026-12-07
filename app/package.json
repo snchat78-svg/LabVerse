@@ -12,7 +12,8 @@
     "test:parity": "node tests/parity.mjs",
     "test:stockroom-coverage": "node tests/stockroom-coverage.mjs",
     "generate:subject-data": "node scripts/generate-subject-data.mjs",
-    "test:bundle-budget": "node tests/bundle-budget.mjs"
+    "test:bundle-budget": "node tests/bundle-budget.mjs",
+    "test:subject-data": "npm run generate:subject-data && node tests/subject-data.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

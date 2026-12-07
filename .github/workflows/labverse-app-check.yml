@@ -46,6 +46,9 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
+      - name: Verify generated subject data against canonical inventory
+        run: npm run test:subject-data
+
       - name: Install Chromium for app smoke tests
         run: npx playwright install --with-deps chromium
 
