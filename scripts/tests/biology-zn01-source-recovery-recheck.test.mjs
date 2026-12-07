@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-06 ledger has the exact 11-column schema and nine ordered records", async () => {
+test("2026-12-07 recheck ledger has the exact 11-column schema and ten ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   assert.deepEqual(validateRows(rows), []);
 });
 
@@ -95,4 +95,22 @@ test("validator keeps the related NCERT Biology kit manual separate from the reg
   const acquired = cloneRows(await readLedger());
   acquired[8].observed_byte_count = "59620970";
   assert.ok(validateRows(acquired).some((error) => /must not claim any acquired PDF bytes/i.test(error)));
+});
+
+test("validator records the exact official download-client failure without claiming source absence", async () => {
+  const rows = cloneRows(await readLedger());
+  const download = rows[9];
+  assert.equal(download.route, "NCERT_OFFICIAL_DOWNLOAD_CLIENT_RETRY");
+  assert.equal(download.reference, "https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf");
+  assert.equal(download.outcome, "NCERT_OFFICIAL_DOWNLOAD_CLIENT_FAILED_NO_BYTES");
+  assert.equal(download.observed_file_count, "0");
+  assert.deepEqual(validateRows(rows), []);
+  download.observed_byte_count = "59620970";
+  assert.ok(validateRows(rows).some((error) => /must not claim downloaded PDF bytes/i.test(error)));
+  const absent = cloneRows(await readLedger());
+  absent[9].outcome = "REGISTERED_SOURCE_DOES_NOT_EXIST";
+  assert.ok(validateRows(absent).some((error) => /must not claim that the source does not exist/i.test(error)));
+  const retry = cloneRows(await readLedger());
+  retry[9].next_action = "Retry the identical download-client attempt immediately.";
+  assert.ok(validateRows(retry).some((error) => /avoid a pointless retry/i.test(error)));
 });
