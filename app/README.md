@@ -68,3 +68,14 @@ React's ordinary Add action is idempotent; the explicit Add another instance act
 The 390×844 touch-enabled Chromium test is mobile emulation, not certification on a physical Android phone. Keyboard tests cover selected inventory/workbench flows, not a complete WCAG or assistive-technology audit. Static Research Studio remains a roadmap placeholder; React Research Studio contains the structured schema-v2 local workflow. No cloud synchronization is claimed.
 
 The workbench still displays 2D catalogue placeholders, not actual 3D apparatus. Scientific Analysis stays NOT_MODELLED until a validated domain model exists. The React mobile inventory tray and selected-item analysis panel already use mutually exclusive collapsible bottom sheets; the 390×844 touch-emulated smoke suite verifies open, close, switching, item selection, add/copy actions and viewport changes. This is browser emulation, not physical Android-device certification. The bottom-sheet UI subtask is implemented; Phase 4.1 overall remains IN PROGRESS because qualified subject-level taxonomy decisions and broader acceptance gates remain open. Phase 1/1.1 remains the main active phase and Phase 2 science remains blocked.
+
+
+## Phase 3 — on-demand subject catalogue loading and bundle budgets (2026-12-07)
+
+- The React dashboard loads a small generated summary and recent-practical index at startup. Full Physics, Chemistry and Biology item/task data is generated from the single canonical `dashboard/data/inventory.json` source and loaded as a separate dynamic chunk only when that subject is opened.
+- Run `npm run generate:subject-data` to regenerate the ignored development chunks. `npm run dev`, `npm run typecheck` and `npm run build` run the generator automatically before starting/checking/building. Generated files are not committed; the canonical dashboard inventory remains the only maintained source.
+- `npm run test:bundle-budget` checks the production output after build: total JavaScript gzip <= 135 KiB, largest JavaScript chunk gzip <= 96 KiB, and total CSS gzip <= 10 KiB. CI runs this check before browser smoke.
+- Exact-head CI: [Actions #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47792852721) — **SUCCESS**, commit `98c618fd5f74bd7f480ea34f3049846b2fdbd1d9`; 44/44 React browser groups, 16/16 parity groups and all 515/515 stockroom IDs/memberships passed.
+- Bundle measurement: initial app entry **89.72 kB gzip**, down from **117.65 kB gzip** before subject splitting (about 23.7% less initial JavaScript). Physics, Chemistry and Biology are separate deferred JS chunks; opening Physics is directly covered by the browser smoke test.
+
+This is web-app JavaScript data code-splitting, not an installable PWA or Android APK. PWA/Capacitor packaging remains its own later roadmap phase.

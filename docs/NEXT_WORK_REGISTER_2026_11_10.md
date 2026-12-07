@@ -1,3 +1,18 @@
+## 2026-12-07 — Phase 3 subject catalogue lazy loading and bundle budget — verified
+
+[Implementation and exact-head report](docs/PHASE_3_SUBJECT_DATA_CODE_SPLITTING_2026_12_07.md).
+
+- Replaced the eager full-catalogue JS import with a generated lightweight summary and three dynamic subject chunks derived from the single canonical `dashboard/data/inventory.json`; generated files are ignored, not maintained duplicates.
+- Subject-specific inventory/tasks now load when a learner opens Physics, Chemistry or Biology. The loader has an explicit loading/error/retry state and stale-response protection; workbench restoration waits for the matching subject data.
+- Initial JavaScript entry fell from **117.65 kB gzip** to **89.72 kB gzip** (about **23.7% less**). The full subject payloads are deferred until their subject workspace is selected.
+- Added production bundle budgets to CI and browser coverage for dashboard-first/no-subject-chunk startup plus a new chunk load on Physics selection.
+- Exact-head React app Actions [#151](https://github.com/snchat78-svg/LabVerse/actions/runs/47792852721): **SUCCESS**, `head_sha=98c618fd5f74bd7f480ea34f3049846b2fdbd1d9`; bundle budgets PASS, **44/44** browser groups PASS, **16/16** parity groups PASS, **515/515** All-stock IDs and **515/515** cabinet memberships PASS.
+- Phase 3 remains **PARTIAL**; this does not start PWA/Android packaging or scientific runtime.
+- Phase 1.1 remains **IN PROGRESS** (ZN-01 exact-source recovery); Phase 2 science **BLOCKED**; Phase 4 bounded navigation **DONE**; Phase 4.1 **IN PROGRESS** (four qualified category decisions); Phase 5 real 3D and Phase 6 deterministic runtime **NOT STARTED**.
+- No scientific method, task/item ID, category adjudication, physical-use permission, hazard/rights approval, 3D asset or scientific result changed.
+- **Primary next action unchanged:** recover the registered Biology-with-microscope original via an existing authorized route, verify complete bytes/SHA-256, inspect SPEC-047 PDF p.54 and SPEC-125 PDF p.140, and adjudicate only the five existing IDs. Do not repeat an identical failed download path or substitute another source.
+
+---
 ## 2026-12-07 — Phase 3 keyboard and screen-reader navigation foundation — verified
 
 [Implementation and exact-head verification report](docs/PHASE_3_ACCESSIBILITY_FOUNDATION_2026_12_07.md).
