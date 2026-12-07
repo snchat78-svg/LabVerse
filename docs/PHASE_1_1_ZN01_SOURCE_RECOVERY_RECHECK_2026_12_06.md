@@ -135,3 +135,20 @@ This route therefore does not satisfy ZN-01's exact-source acquisition gate and 
 
 - Follow-up correction: route dates are now validated per record (the eight 2026-12-06 observations remain dated 2026-12-06; route 09 is dated 2026-12-07). The first nine-row CI attempt correctly caught this mismatch; it was fixed without changing the source evidence.
 - Date-contract fix commit: https://github.com/snchat78-svg/LabVerse/commit/76f1320a3d752b19fc8080dde5aa4fccd4da7c79.
+
+
+## Additional authorized download-client attempt (2026-12-07)
+
+A separate download-client attempt was made against the exact official attachment target already resolved from NCERT's Grade 11–12 Biology Kit with Microscope index:
+
+`https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf`
+
+The available download client returned `ERROR: download failed`. No local file was created; no byte count, ETag, SHA-256 or page image was obtained. This is a failed client-path observation only. It does **not** show that the official source does not exist, and it does not prove that every possible authorized retrieval path is unavailable.
+
+- Appended route `ZN01-2026-12-07-10` to the existing append-only ledger; no previous route or historical fingerprint was changed.
+- Extended the route validator to ten ordered records and derive each expected date from its route ID; added a regression test for false byte-acquisition claims, false source-absence claims and needless identical retries.
+- The route is specific to the download-client invocation; it is not a duplicate of the existing web-reader link-click record.
+- No mirror, manual substitution, repeat-upload request, item-ID edit, candidate promotion, method, rights, hazard or experiment-result claim was made.
+- No fresh download or page inspection resulted. The complete-source SHA-256 and both SPEC-047/SPEC-125 detail-page inspections remain prerequisites.
+
+Verification and exact-head CI are recorded in the control documents after the run completes.
