@@ -30,7 +30,7 @@ The long-term goal is to let learners and researchers explore scientific questio
 - Phase 0: DONE — planning/documentation baseline only.
 - Main source-audit phase: Phase 1 — IN PROGRESS.
 - User-authorized dashboard track: subject-wise category cabinet navigation, class/type/search filters, source-to-practical navigation, and the 515-row stockroom item audit baseline (Phase 4.1 IN PROGRESS).
-- React/TypeScript/Vite UI foundation: strict typecheck and production build pass; latest React browser smoke **38/38 groups**, static ↔ React parity **13/13 groups**, and static desktop/mobile browser smoke **9/9 groups** pass.
+- React/TypeScript/Vite UI foundation: reproducible npm dependency lock and clean `npm ci` are in place; Node/npm support is declared; latest React browser smoke **42/42 groups**, static ↔ React parity **16/16 groups**, and complete stockroom coverage **515/515 IDs + 515/515 cabinet memberships** pass. Phase 3 remains PARTIAL while broader architecture hardening continues.
 - Candidate workbench items are 2D placeholders only. Real 3D assets, experiment runtime and scientific solvers are NOT IMPLEMENTED. Source candidates remain unverified for official byte authenticity, procurement equivalence, rights, physical use and scientific validity.
 - Phase 1/1.1 source, safety, rights and expert-review gates remain open; Phase 2 scientific results remain blocked. The dashboard-only track proceeds in parallel without promoting candidate records.
 
@@ -40,7 +40,7 @@ The long-term goal is to let learners and researchers explore scientific questio
 - [React app architecture and current test boundary](app/README.md)
 - [React app browser validation](https://github.com/snchat78-svg/LabVerse/actions/runs/42750813972)
 
-Latest React CI: https://github.com/snchat78-svg/LabVerse/actions/runs/45132091549 — strict TypeScript/build PASS, React browser smoke **38/38 groups PASS**, static ↔ React parity **13/13 groups PASS**. Static dashboard checks: https://github.com/snchat78-svg/LabVerse/actions/runs/44688375294 (PASS); static desktop/mobile browser smoke: https://github.com/snchat78-svg/LabVerse/actions/runs/44688375256 (**9/9 groups PASS**). Learning Lab has class and source-backed practical-group filters; mapped practical cards can open the candidate workbench directly. Research Studio supports schema-v2 planning, local draft persistence, validated JSON import/export and a non-approval text-presence checklist. Scientific Analysis remains NOT_MODELLED; candidate workbench items are placeholders, not real 3D or live experiments.
+Latest React CI: https://github.com/snchat78-svg/LabVerse/actions/runs/47785231296 — strict TypeScript/build PASS, React browser smoke **42/42 groups PASS**, static ↔ React parity **16/16 groups PASS**, and complete stockroom coverage **515/515 IDs + 515/515 cabinet memberships PASS**. App dependencies install from the committed `app/package-lock.json` using `npm ci`. Static dashboard checks: https://github.com/snchat78-svg/LabVerse/actions/runs/44688375294 (PASS); static desktop/mobile browser smoke: https://github.com/snchat78-svg/LabVerse/actions/runs/44688375256 (**9/9 groups PASS**). Learning Lab has class and source-backed practical-group filters; mapped practical cards can open the candidate workbench directly. Research Studio supports schema-v2 planning, local draft persistence, validated JSON import/export and a non-approval text-presence checklist. Scientific Analysis remains NOT_MODELLED; candidate workbench items are placeholders, not real 3D or live experiments.
 
 ## Dashboard preview
 
@@ -405,7 +405,7 @@ Exact official targets are available for Biology kit manual 13163, Biology with/
 
 ### Phase boundaries after React app starter
 
-Phase 3 remains partial: the React/TypeScript/Vite foundation is validated, but workspace migration continues. Phase 4 Dashboard remains in progress. Real 3D workbench and scientific engines are not implemented. See [Phase State](docs/PHASE_STATE.md) and [Next Work Register](docs/NEXT_WORK_REGISTER_2026_11_10.md).
+Phase 3 remains partial: the React/TypeScript/Vite foundation now has a reproducible dependency install, while broader architecture hardening remains open. Phase 4 dashboard/workspace navigation is DONE at its bounded prototype scope. Real 3D workbench and scientific engines are not implemented; Phase 5/6 remain NOT STARTED. Phase 1.1 remains the main source-audit track. See [Phase State](docs/PHASE_STATE.md) and [Next Work Register](docs/NEXT_WORK_REGISTER_2026_11_10.md).
 
 ## Persistent user-provided PDF source register
 
