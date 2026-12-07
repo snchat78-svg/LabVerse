@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "review_snapshot": "2026-11-29",
+  "meaning": "CONFLICTING_PROPOSALS_REVIEW_REQUIRED means the existing category-to-cabinet proposal differs from the subject desk-review recommendation. It is not an expert decision or physical stock statement.",
+  "subjects": {
+    "physics": {
+      "category_review_count": 60,
+      "categories": {
+        "ALIGNMENT": {
+          "status": "CONFLICTING_PROPOSALS_REVIEW_REQUIRED",
+          "taxonomy_cabinet": "Alignment & Levelling",
+          "desk_review_candidate": "Mechanics, Oscillations & Waves",
+          "member_ids": [
+            "NCERT-PHY-KIT-038",
+            "NCERT-PHY-KIT-086"
+          ],
+          "desk_review_status": "PENDING_QUALIFIED_PHYSICS_SUBJECT_REVIEW"
+        },
+        "LIQUID_TRANSFER": {
+          "status": "CONFLICTING_PROPOSALS_REVIEW_REQUIRED",
+          "taxonomy_cabinet": "Liquid Handling & Transfer",
+          "desk_review_candidate": "Fluids & Materials",
+          "member_ids": [
+            "NCERT-PHY-KIT-105"
+          ],
+          "desk_review_status": "PENDING_QUALIFIED_PHYSICS_SUBJECT_REVIEW"
+        }
+      }
+    },
+    "chemistry": {
+      "category_review_count": 30,
+      "categories": {}
+    },
+    "biology": {
+      "category_review_count": 45,
+      "categories": {
+        "DATA_RECORDING": {
+          "status": "CONFLICTING_PROPOSALS_REVIEW_REQUIRED",
+          "taxonomy_cabinet": "Data & Recording",
+          "desk_review_candidate": "Visual Aids",
+          "member_ids": [
+            "NCERT-BIO-WM-SPEC-040"
+          ],
+          "desk_review_status": "PENDING_QUALIFIED_BIOLOGY_SUBJECT_REVIEW"
+        },
+        "SAMPLE_CONTAINER": {
+          "status": "CONFLICTING_PROPOSALS_REVIEW_REQUIRED",
+          "taxonomy_cabinet": "Samples & Containers",
+          "desk_review_candidate": "Storage & Lab Support",
+          "member_ids": [
+            "NCERT-BIO-WM-SPEC-059"
+          ],
+          "desk_review_status": "PENDING_QUALIFIED_BIOLOGY_SUBJECT_REVIEW"
+        }
+      }
+    }
+  },
+  "sources": [
+    "data/catalogues/physics_stockroom_cabinet_desk_review_2026_11_29.csv",
+    "data/catalogues/biology_stockroom_cabinet_desk_review_2026_11_29.csv",
+    "data/catalogues/stockroom_category_taxonomy_2026_11_23.csv"
+  ],
+  "boundary": "NAVIGATION_DISCLOSURE_ONLY; KEEP_TAXONOMY_PROPOSALS_UNCHANGED; NOT_EXPERT_APPROVED; NOT_PHYSICAL_STOCK; NOT_PROCUREMENT; NOT_SAFETY_OR_METHOD_APPROVAL; NOT_3D_ASSET_OR_RUNTIME"
+}

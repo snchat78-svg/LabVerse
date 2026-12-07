@@ -1,0 +1,134 @@
+# Phase 1.1 — ZN-01 official-source and internal-route recheck (2026-12-06)
+
+## Decision
+
+The live primary task remains `RBSE-XII-BIO-ZN-01`, Biology practical-register row ordinal 31, “Blastula stage of mammalian embryonic development”, source pages 144–147, choice group `ZOOLOGY_MINOR_ANY_ONE`.
+
+This bounded work unit retried the official NCERT route and re-enumerated currently accessible internal source locations. The registered Biology-with-microscope PDF was not recovered. No candidate was promoted, no PDF detail page was visually inspected, and no alternate manual/specification was substituted.
+
+## Live official NCERT route
+
+- Current official index: https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en
+- The index explicitly lists **Secondary Stage Biology Kit with Microscope (Grade 11 & 12)** and **Secondary Stage Biology Kit without Microscope (Grade 11 & 12)** as separate links.
+- Registered with-microscope attachment: https://ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf
+- Retried the bare `ncert.nic.in` URL, the official `www.ncert.nic.in` host alias, and a `?download=1` variant. All returned inaccessible/internal-error responses through the available reader.
+- No response body containing PDF bytes, full download, ETag, SHA-256 or page image was obtained. The previously recorded 59,585,913-byte Content-Length is historical endpoint metadata only; it is not a new measurement in this run.
+
+## Current internal source-location inventory
+
+The current conversation file list contains **0 PDF attachments**.
+
+The complete recursive ChatGPT Library PDF listing returned **8 entries** and no pagination cursor:
+
+| Library PDF | Bytes |
+|---|---:|
+| `MSCL_copy.pdf` | 19,798,501 |
+| `12_2027_copy.pdf` | 18,279,805 |
+| `11_2027_copy.pdf` | 23,343,499 |
+| `Document from S_L_K_1998.pdf` | 8,213,743 |
+| `20260924_194053.pdf` | 459,717 |
+| `5_6334453055039216442.pdf` (entry 1) | 301,414 |
+| `5_6334453055039216442.pdf` (entry 2) | 301,414 |
+| `मानदेय सूचना.pdf` | 13,764 |
+
+No Library entry has either registered Biology-with-microscope filename or the registered 59,620,970-byte size. In particular:
+- `11_2027_copy.pdf` is already registered as the RBSE Class XI syllabus (155 pages; 23,343,499 bytes).
+- `12_2027_copy.pdf` is already registered as the RBSE Class XII syllabus (169 pages; 18,279,805 bytes).
+- `MSCL_copy.pdf` is a separate Chemistry microscale-lab specification candidate (65 pages; 19,798,501 bytes).
+- The Biology manual 13163 is a distinct 141-page teaching manual, not the with-microscope kit specification.
+
+The live recursive GitHub `main` tree contained 392 entries and no `.pdf` files. This is expected under the repository's existing public-repository rights boundary: source receipts, hashes, provenance and extracted catalogues are retained; raw rights-restricted NCERT binaries are not committed to the public repo. Do not change repository visibility or commit a raw PDF as a retrieval workaround.
+
+## Historical upload identity — preserve both variants
+
+The append-only registry and receipt preserve two prior user-upload fingerprints:
+
+| Variant | Bytes | Pages | SHA-256 |
+|---|---:|---:|---|
+| Earlier `SSBK_with_Microscope_copy.pdf` | 59,620,970 | 199 | `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` |
+| Current indexed `SSBK_with_Microscope_222.pdf` | 59,620,970 | 199 | `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` |
+
+The size/page counts match but the SHA-256 values differ. Neither historical upload is authenticated as byte-identical to the official NCERT attachment. They remain separate source variants; do not merge, replace or choose between them based only on size.
+
+## ZN-01 candidate and page boundary
+
+Preserve the existing candidate order and IDs only:
+1. `NCERT-BIO-WM-SPEC-047` — Slide Box
+2. `NCERT-BIO-WM-SPEC-073` — Glass Slide
+3. `NCERT-BIO-WM-SPEC-060` — Cover Slips
+4. `NCERT-BIO-WM-SPEC-125` — Visual Card - T.S. of Mammalian Blastocyst (Blastula stage)
+5. `NCERT-BIO-WM-SPEC-176` — Student Laboratory Microscope
+
+Pending page-level inspection:
+- SPEC-047: PDF page 54 / printed page 59. Current evidence confirms the index label/page locator only; detail is still `NOT_VISUALLY_CHECKED_THIS_PASS`.
+- SPEC-125: PDF page 140 / printed page 145. Current evidence is index-only; artwork/specification content and reuse rights remain unverified.
+
+SPEC-073 and SPEC-060 retain their prior detail-page visual checks; SPEC-176 remains a microscope, not a slide. These facts do not close the two pending checks or verify an embryo specimen. Do not infer a species, specimen, slide preparation, stain, procedure, dimensions, quantities, hazard permission, results or licence from a catalogue label.
+
+## Machine-readable ledger
+
+Added `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv` with eight route/fingerprint/page-queue checks. The earlier 2026-12-05 follow-up ledger remains append-only and unchanged. The new ledger separates:
+- today's official index observation;
+- three failed official PDF URL attempts;
+- today's complete Library PDF inventory and empty current-conversation file list;
+- today's GitHub tree binary check;
+- the two historical upload fingerprints;
+- the unchanged SPEC-047/SPEC-125 detail-page queue.
+
+## Verification
+
+- Re-read live `main`, the four execution pointers and canonical stockroom/3D workbench brief before acting.
+- Re-read source registry, upload receipts, 177-row Biology source index audit, 150-row detail-page queue, prior recovery reports and existing task crosswalk.
+- Library PDF listing: complete, 8 entries, no next cursor.
+- Current conversation PDF attachments: 0.
+- GitHub main recursive tree: 392 entries, 0 PDF files.
+- NCERT official index: both specification variants separately listed.
+- Official PDF retrieval: inaccessible on bare host, `www` alias and query-parameter retry; no PDF bytes/hash/page image acquired.
+- Additional official navigation check: NCERT index link 21 resolves to the registered `SSBK_with_Microscope.pdf` URL; direct open and index-link click both return inaccessible/internal-error through the web reader. No PDF payload, ETag, hash or page image obtained.
+- No source hash recomputation, PDF screenshot/page inspection, candidate adjudication or method/rights/safety approval is claimed. At the initial audit commit, no dedicated new-ledger validator existed; the following separately committed unit added and ran it, as recorded below.
+
+## Dedicated ledger validation added after the route audit
+
+- Validator: `scripts/validate-biology-zn01-source-recovery-recheck.mjs` (reuses the already-tested strict CSV parser from the 2026-12-05 validator).
+- Tests: `scripts/tests/biology-zn01-source-recovery-recheck.test.mjs` — **10/10 PASS** after the official index link-click check.
+- CI wiring: `.github/workflows/labverse-source-data-check.yml` now path-filters this ledger, validator, test and report, then runs the validator and tests on push and pull request.
+- [Implementation commit](https://github.com/snchat78-svg/LabVerse/commit/629caa89002fdafc51611fb2cf5e34cc7a8c1ba7).
+- Exact-head [GitHub Actions #47641001426](https://github.com/snchat78-svg/LabVerse/actions/runs/47641001426): **SUCCESS** for the original seven-row ledger; 9/9 initial regression tests PASS. The follow-on eight-row update is pending its own CI run.
+- Mutation coverage rejects duplicate route IDs, changed audit date/order, altered official URL forms, false official byte acquisition, merged historical hashes, pending-page promotion, changed Library count, source substitution and no-repeat-upload boundary changes.
+- This validates ledger data integrity only. It does not acquire/authenticate the PDF, inspect either detail page or approve any candidate/method/rights/hazard.
+
+
+## Follow-on official-index navigation check (2026-12-06)
+
+The official NCERT index page was opened and its link 21 (“Secondary Stage Biology Kit with Microscope (Grade 11 & 12)”) was followed. The link resolves to the already-registered `https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf` URL. Both direct PDF open and index-link click returned inaccessible/internal-error responses through the available web reader. No payload, ETag, SHA-256 or page image was received. This is a new access-channel observation, not successful retrieval and not a reason to use a mirror.
+
+- Appended route `ZN01-2026-12-06-08` to the CSV ledger.
+- Extended the dedicated validator to require the exact official index target and zero acquired bytes.
+- Added a regression test that rejects any false byte-acquisition claim for the web-reader attempt.
+- Eight-row ledger and 10-test suite are pending the exact-head CI run for this follow-on commit.
+
+## Phase status
+
+- Phase 1.1: **IN PROGRESS** — ZN-01 source recovery and two item-detail pages remain open.
+- Phase 2: **BLOCKED** — authoritative method provenance, rights, specimen/source identity, hazards and qualified Biology review remain open.
+- Phase 4/4.1: **IN PROGRESS** — today's work did not change learner workflow or cabinet expert-review status.
+- Phase 5 real 3D assets: **NOT STARTED**.
+- Phase 6 deterministic scientific runtime: **NOT STARTED**.
+
+## Next exact action
+
+Recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized source route (not a repeat upload request and not a different source). Once bytes are accessible, record the filename, complete byte count and SHA-256; preserve both historical hashes; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; only then adjudicate the same five existing ZN-01 candidate relationships. If no authorized route exposes the binary, keep the gate blocked and record the specific route outcome rather than substituting an unauthenticated mirror.
+
+## Additional official NCERT route check (2026-12-07)
+
+The NCERT Department of Educational Kits' indexed [kit-manuals page](https://www.ncert.nic.in/division/dek/kit-manuals.php?ln=en) lists a **Manual of Secondary Stage Biology Laboratory Kit for Classes 11 and 12**. This is related official material, but it is not the separately registered **Secondary Stage Biology Kit with Microscope specification** PDF. The page itself could not be opened through the available reader in this check; the discovery is limited to the indexed NCERT page result. No manual or specification PDF bytes, ETag, SHA-256 or page image were obtained.
+
+This route therefore does not satisfy ZN-01's exact-source acquisition gate and is not used as a substitute. Added route `ZN01-2026-12-07-09` to the append-only ledger, plus validator/test coverage to ensure the manual remains distinct and no acquired bytes are claimed. The existing five candidate IDs and two pending detail pages are unchanged.
+
+## Ledger contract correction and verification (2026-12-07)
+
+- Corrected the route-02 URL sequence to the three variants documented by the audit: bare `ncert.nic.in`, `www.ncert.nic.in`, and the bare-host `?download=1` variant. The previous CSV accidentally repeated the bare-host URL twice.
+- Corrected the validator's row-count diagnostic to derive the expected count from its nine-entry route registry. The previous hard-coded “seven” message was stale after route 08.
+- Strengthened the URL-alias regression test to assert the baseline ledger is valid before mutating the `www` alias; added a separate test protecting the related-manual/non-substitution boundary.
+- Commits: [route-09 audit + docs](https://github.com/snchat78-svg/LabVerse/commit/5a50a353a68a89b179124115807d3d8efc46525b) · [URL alias and regression correction](https://github.com/snchat78-svg/LabVerse/commit/1b318e5950252f152aeb08b72f771c7674485dfc).
+- Exact-head CI has not yet reported for the Git-data ref updates; no green status is claimed for these two commits. The previously observed #47641939651 success predates these corrections and does not validate them.
