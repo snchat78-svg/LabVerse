@@ -132,3 +132,6 @@ This route therefore does not satisfy ZN-01's exact-source acquisition gate and 
 - Strengthened the URL-alias regression test to assert the baseline ledger is valid before mutating the `www` alias; added a separate test protecting the related-manual/non-substitution boundary.
 - Commits: [route-09 audit + docs](https://github.com/snchat78-svg/LabVerse/commit/5a50a353a68a89b179124115807d3d8efc46525b) · [URL alias and regression correction](https://github.com/snchat78-svg/LabVerse/commit/1b318e5950252f152aeb08b72f771c7674485dfc).
 - Exact-head CI has not yet reported for the Git-data ref updates; no green status is claimed for these two commits. The previously observed #47641939651 success predates these corrections and does not validate them.
+
+- Follow-up correction: route dates are now validated per record (the eight 2026-12-06 observations remain dated 2026-12-06; route 09 is dated 2026-12-07). The first nine-row CI attempt correctly caught this mismatch; it was fixed without changing the source evidence.
+- Date-contract fix commit: https://github.com/snchat78-svg/LabVerse/commit/76f1320a3d752b19fc8080dde5aa4fccd4da7c79.
