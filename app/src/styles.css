@@ -253,3 +253,5 @@
   .recent-practical-card{align-items:flex-start;flex-direction:column}
   .continue-practical-button{width:100%}
 }
+
+.skip-link{position:absolute;left:12px;top:12px;z-index:1000;transform:translateY(-160%);padding:11px 14px;border-radius:8px;background:#fff;color:#123d38;border:2px solid #087b6d;font-size:13px;font-weight:800;box-shadow:0 6px 20px #101a2b33}.skip-link:focus{transform:translateY(0)}:is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #087b6d!important;outline-offset:3px}#main-content{scroll-margin-top:1rem}
