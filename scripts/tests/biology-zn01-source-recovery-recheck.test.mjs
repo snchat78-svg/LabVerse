@@ -33,6 +33,7 @@ test("validator rejects changing the audit date or record order", async () => {
 
 test("validator requires distinct official URL attempts including the www alias", async () => {
   const rows = cloneRows(await readLedger());
+  assert.deepEqual(validateRows(rows), []);
   rows[1].reference = rows[1].reference.replace("https://www.ncert.nic.in/", "https://ncert.nic.in/");
   assert.ok(validateRows(rows).some((error) => /three checked URL forms/i.test(error)));
 });
