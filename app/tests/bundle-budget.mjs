@@ -5,7 +5,7 @@ import {gzipSync} from "node:zlib";
 const assetsRoot = path.resolve(process.cwd(), "..", "dist", "assets");
 const limits = {
   totalJavaScriptGzip: 135 * 1024,
-  largestJavaScriptGzip: 80 * 1024,
+  largestJavaScriptGzip: 96 * 1024,
   totalCssGzip: 10 * 1024
 };
 

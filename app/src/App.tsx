@@ -955,7 +955,7 @@ export default function App() {
               </section>
             )}
           </section>
-        ) : activeData ? (
+        ) : activeData && loadedSubject === activeSubject ? (
           <section className={activeWorkspace === "virtual" ? "subject-view virtual-workspace" : "subject-view"}>
             <button className="back-button" onClick={goHome}>← Dashboard</button>
             <div className="eyebrow">{subjectMeta[activeSubject].short}</div>
