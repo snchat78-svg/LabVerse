@@ -1,3 +1,17 @@
+## 2026-12-07 — Phase 3 keyboard and screen-reader navigation foundation — verified
+
+[Implementation and exact-head verification report](docs/PHASE_3_ACCESSIBILITY_FOUNDATION_2026_12_07.md).
+
+- Added first-keyboard-stop skip navigation to the main landmark, high-visibility keyboard focus styling, and accessible names/semantics for the workspace button group, inventory search and stockroom cabinet group.
+- Replaced the inaccurate tablist semantics: the control had no arrow-key/roving-tabindex tab pattern, so it is correctly represented as a named button group with `aria-pressed`.
+- Added Playwright checks for skip-link visibility/focus movement, workspace group/pressed state and inventory search naming.
+- Exact-head React app Actions [#149](https://github.com/snchat78-svg/LabVerse/actions/runs/47787133552): **SUCCESS**, `head_sha=3d6c44e87c5db7e23bbc2586764390f0661218be`; typecheck/build PASS, **43/43** browser smoke groups PASS, **16/16** static↔React parity groups PASS, **515/515** unique All-stock IDs plus **515/515** cabinet memberships PASS.
+- Phase 3 remains **PARTIAL**; this is a focused automated accessibility foundation, not a full WCAG/screen-reader audit or release sign-off.
+- Phase 1.1 remains **IN PROGRESS** (ZN-01 exact-source recovery); Phase 2 scientific models **BLOCKED**; Phase 4 bounded navigation prototype **DONE**; Phase 4.1 **IN PROGRESS** (four qualified cabinet decisions); Phase 5 real 3D and Phase 6 deterministic runtime **NOT STARTED**.
+- No scientific method, item/task ID, source classification, candidate decision, safety/rights status, 3D asset or experiment result changed.
+- **Primary next action unchanged:** obtain the registered Biology-with-microscope original through an existing authorized route, verify complete bytes/SHA-256, inspect SPEC-047 PDF p.54 and SPEC-125 PDF p.140, then adjudicate only the five existing ZN-01 IDs. Do not repeat the identical failed download route or substitute another source.
+
+---
 ## 2026-12-07 — Phase 3 reproducible app dependency install — verified
 
 [Implementation and verification report](docs/PHASE_3_REPRODUCIBLE_APP_DEPENDENCIES_2026_12_07.md).
