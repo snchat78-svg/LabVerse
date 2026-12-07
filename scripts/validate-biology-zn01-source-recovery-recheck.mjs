@@ -25,6 +25,7 @@ const ROUTES = [
   ["ZN01-2026-12-06-07", "PENDING_DETAIL_PAGE_QUEUE", "RBSE-XII-BIO-ZN-01"],
   ["ZN01-2026-12-06-08", "NCERT_OFFICIAL_INDEX_LINK_CLICK_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-07-09", "NCERT_OFFICIAL_KIT_MANUALS_INDEX_REVIEW", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-07-10", "NCERT_OFFICIAL_DOWNLOAD_CLIENT_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -55,7 +56,7 @@ export function validateRows(rows) {
     check(row.route_check_id === ROUTES[i][0], ROUTES[i][0] + ": route order/ID changed");
     check(row.route === ROUTES[i][1], ROUTES[i][0] + ": route name changed");
     check(row.source_id === ROUTES[i][2], ROUTES[i][0] + ": registered source/task ID changed");
-    const expectedDate = ROUTES[i][0] === "ZN01-2026-12-07-09" ? "2026-12-07" : "2026-12-06";
+    const expectedDate = ROUTES[i][0].match(/^ZN01-(\\d{4}-\\d{2}-\\d{2})-\\d+$/)?.[1];
     check(row.checked_at === expectedDate, ROUTES[i][0] + ": audit date changed");
     check(typeof row.evidence_boundary === "string" && row.evidence_boundary.trim().length > 0,
       ROUTES[i][0] + ": missing evidence boundary");
@@ -72,6 +73,7 @@ export function validateRows(rows) {
   const pages = byRoute.get(ROUTES[6][1]);
   const webClick = byRoute.get(ROUTES[7][1]);
   const manualIndex = byRoute.get(ROUTES[8][1]);
+  const downloadClient = byRoute.get(ROUTES[9][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -189,6 +191,22 @@ export function validateRows(rows) {
     check(manualIndex.evidence_boundary.includes("not the registered Secondary Stage Biology Kit with Microscope specification PDF") && manualIndex.evidence_boundary.includes("no manual or specification bytes"), "related-manual evidence boundary missing");
     check(manualIndex.next_action.includes("Do not substitute the manual") && manualIndex.next_action.includes("exact registered original"), "related-manual next action must preserve exact-source boundary");
   }
+  if (downloadClient) {
+    check(downloadClient.reference === "https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf",
+      "download-client route must use the exact registered official PDF URL");
+    check(downloadClient.outcome === "NCERT_OFFICIAL_DOWNLOAD_CLIENT_FAILED_NO_BYTES",
+      "download-client failure must not claim that the source does not exist");
+    check(blank(downloadClient.expected_byte_count) && blank(downloadClient.observed_byte_count) &&
+      downloadClient.observed_file_count === "0",
+      "download-client failure must not claim downloaded PDF bytes");
+    check(downloadClient.evidence_boundary.includes("ERROR: download failed") &&
+      downloadClient.evidence_boundary.includes("no local file was created") &&
+      downloadClient.evidence_boundary.includes("does not establish that the source does not exist"),
+      "download-client evidence must distinguish tool failure from source absence");
+    check(downloadClient.next_action.includes("Do not repeat the identical download-client attempt") &&
+      downloadClient.next_action.includes("new authorized route"),
+      "download-client next action must avoid a pointless retry and preserve authorized-source limits");
+  }
   return errors;
 }
 
@@ -201,11 +219,12 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  console.log("PASS: 2026-12-06 ZN-01 route ledger (" + rows.length + " ordered records)");
+  console.log("PASS: ZN-01 source-recovery route ledger (" + rows.length + " ordered records)");
   console.log("PASS: official bytes remain unacquired; two historical SHA-256 variants remain distinct");
   console.log("PASS: SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate or asset promotion");
   console.log("PASS: official index link resolves to the registered PDF URL, but no web-reader payload was acquired");
   console.log("PASS: related Biology kit manual is not substituted for the registered with-microscope specification");
+  console.log("PASS: failed download-client attempt is recorded without claiming source absence or acquired bytes");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {
