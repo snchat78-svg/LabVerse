@@ -38,10 +38,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: app/package.json
+          cache-dependency-path: app/package-lock.json
 
       - name: Install pinned dependencies
-        run: npm install --no-package-lock
+        run: npm ci
 
       - name: TypeScript typecheck
         run: npm run typecheck
