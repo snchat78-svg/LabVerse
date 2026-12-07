@@ -1,3 +1,18 @@
+## 2026-12-07 — Phase 3 reproducible app dependency install — verified
+
+[Implementation and verification report](docs/PHASE_3_REPRODUCIBLE_APP_DEPENDENCIES_2026_12_07.md).
+
+- Closed one bounded Phase 3 subtask: added committed `app/package-lock.json` (npm lockfile v3; 79 package entries), declared Node.js `>=22.12.0 <25` / npm `>=10 <12`, added a lock-refresh workflow, switched standard React CI to `npm ci`, and updated app setup documentation.
+- The lock-refresh workflow creates the lock on Node 24, verifies a clean `npm ci`, typecheck, production build, React browser smoke, static↔React parity and 515-item stockroom coverage, then commits to `main` only after every check passes and the triggering branch head is unchanged.
+- Lock generation Actions [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/47785023154): **SUCCESS** — clean `npm ci`, typecheck, build, **42/42** React browser groups, **16/16** parity groups, and **515/515** unique All-stock IDs plus **515/515** cabinet memberships PASS. Lockfile commit: [`6e45da2`](https://github.com/snchat78-svg/LabVerse/commit/6e45da253105be785825eeb43a0dc75614dc20c6).
+- Standard app CI Actions [#145](https://github.com/snchat78-svg/LabVerse/actions/runs/47785214370): **SUCCESS**, exact head `3c32676ba2db42721d5108f754853b5aee8cfe73`; the revised workflow using `npm ci` passed typecheck, production build, React smoke, parity and full stockroom coverage.
+- Phase 3 remains **PARTIAL**; only reproducible dependency installation is done. Broader architecture hardening/release-structure acceptance remains open.
+- Phase 1.1 remains **IN PROGRESS** (ZN-01 exact-source recovery); Phase 2 scientific models **BLOCKED**; Phase 4 bounded navigation prototype **DONE**; Phase 4.1 **IN PROGRESS** (four qualified cabinet decisions); Phase 5 real 3D and Phase 6 deterministic runtime **NOT STARTED**.
+- No scientific method, item/task ID, candidate decision, safety/rights status, 3D asset or experiment result changed.
+- **Primary next action unchanged:** obtain the registered Biology-with-microscope original through an existing authorized route, verify complete bytes/SHA-256, inspect SPEC-047 PDF p.54 and SPEC-125 PDF p.140, then adjudicate only the five existing ZN-01 IDs. Do not repeat the identical failed download route or substitute another source.
+
+---
+
 ## 2026-12-07 — ZN-01 official download-client route recorded; exact-HEAD CI PASS
 
 - The exact NCERT official attachment URL already resolved from the Grade 11–12 Biology Kit with Microscope index was tried through a separate download-client path. The client returned `ERROR: download failed`; no local file, observed byte count, ETag, SHA-256 or page image was obtained. This is a failed retrieval path only, not proof that the source does not exist and not proof that all authorized routes are unavailable.
