@@ -56,7 +56,7 @@ export function validateRows(rows) {
     check(row.route_check_id === ROUTES[i][0], ROUTES[i][0] + ": route order/ID changed");
     check(row.route === ROUTES[i][1], ROUTES[i][0] + ": route name changed");
     check(row.source_id === ROUTES[i][2], ROUTES[i][0] + ": registered source/task ID changed");
-    const expectedDate = ROUTES[i][0].match(/^ZN01-(\\d{4}-\\d{2}-\\d{2})-\\d+$/)?.[1];
+    const expectedDate = ROUTES[i][0].match(/^ZN01-(\d{4}-\d{2}-\d{2})-\d+$/)?.[1];
     check(row.checked_at === expectedDate, ROUTES[i][0] + ": audit date changed");
     check(typeof row.evidence_boundary === "string" && row.evidence_boundary.trim().length > 0,
       ROUTES[i][0] + ": missing evidence boundary");
