@@ -15,6 +15,17 @@ async function main() {
 
     await page.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
     await page.locator(".hero-row h1").waitFor();
+    const skipLink = page.getByRole("link", {name:"Skip to main content"});
+    assert.equal(await skipLink.count(), 1, "keyboard users must have a skip-navigation link");
+    await page.keyboard.press("Tab");
+    assert.equal(await skipLink.evaluate(element => document.activeElement === element), true,
+      "the first keyboard stop must be the skip-navigation link");
+    assert.ok(await skipLink.evaluate(element => element.getBoundingClientRect().top >= 0),
+      "the skip-navigation link must become visible on focus");
+    await skipLink.click();
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "main-content",
+      "skip navigation must move focus to the main landmark");
+    results.push("Keyboard skip-navigation and visible focus treatment");
     assert.match(await page.locator(".hero-row h1").innerText(), /Explore\. Experiment\.[\s\S]*Understand\./);
     assert.match(await page.locator(".stats").innerText(), /171/);
     assert.equal(await page.locator(".subject-card").count(), 3);
@@ -23,6 +34,12 @@ async function main() {
     // Physics catalogue search and source detail
     await page.locator(".subject-card.violet").click();
     await page.getByRole("heading", {name:"Physics Lab"}).waitFor();
+    assert.equal(await page.getByRole("group", {name:"LabVerse workspaces"}).count(), 1,
+      "workspace controls must use a group because they are not keyboard-managed tabs");
+    assert.equal(await page.getByRole("button", {name:"Learning Lab", pressed:true}).count(), 1,
+      "the current workspace must be announced as pressed");
+    assert.equal(await page.getByRole("searchbox", {name:"Search Physics inventory"}).count(), 1,
+      "inventory search must have a programmatic accessible name");
     assert.ok(await page.locator(".stockroom-shelf").count() > 1, "Physics stockroom must expose cabinet navigation");
     assert.match(await page.locator(".stockroom-heading").innerText(), /Browse the cabinets/);
     assert.match(await page.locator(".cabinet-review-note").innerText(), /pending subject-expert review/i);
