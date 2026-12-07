@@ -9,13 +9,13 @@ This directory begins Phase 3 of the master roadmap. It is a separate React + Ty
 - TypeScript 7.0.2
 - Strict TypeScript settings and a production build target at repository `dist/`
 
-These versions are pinned exactly. The Vite compatibility guide requires Node.js 20.19+ or 22.12+; CI uses Node 24. See the official [React versions](https://react.dev/versions), [Vite release notes](https://vite.dev/releases), [Vite getting started](https://vite.dev/guide/) and npm package version records.
+Direct dependencies are pinned exactly and the full transitive dependency tree is committed in `package-lock.json`. The supported runtime is Node.js `>=22.12.0 <25` with npm `>=10 <12`; CI uses Node 24. `npm ci` fails rather than silently changing dependencies when the manifest and lockfile disagree. See the official [React versions](https://react.dev/versions), [Vite release notes](https://vite.dev/releases), [Vite getting started](https://vite.dev/guide/) and npm package version records.
 
 ## Commands
 
 Run from this directory:
 
-- `npm install --no-package-lock`
+- `npm ci` (installs the exact committed dependency tree from `package-lock.json`)
 - `npm run typecheck`
 - `npm run build`
 - `npm run dev`
