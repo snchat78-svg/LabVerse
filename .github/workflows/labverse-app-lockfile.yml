@@ -1,0 +1,101 @@
+name: LabVerse app dependency lock
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/package.json"
+      - ".github/workflows/labverse-app-lockfile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: labverse-app-lockfile-main
+  cancel-in-progress: false
+
+jobs:
+  refresh-lock-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up supported Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate dependency lock without running install scripts
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Verify a clean locked install
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Production build
+        run: npm run build
+
+      - name: Start React production preview
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4174 > /tmp/labverse-app-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
+              echo "React app preview ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/labverse-app-preview.log
+          exit 1
+
+      - name: Start static dashboard preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory .. > /tmp/labverse-static-dashboard.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/dashboard/index.html > /dev/null; then
+              echo "Static dashboard preview ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/labverse-static-dashboard.log
+          exit 1
+
+      - name: React browser smoke
+        run: npm run test:smoke
+
+      - name: Static dashboard to React parity
+        run: npm run test:parity
+
+      - name: Complete stockroom coverage
+        run: npm run test:stockroom-coverage
+
+      - name: Commit verified lockfile to main
+        working-directory: .
+        run: |
+          git add app/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Dependency lockfile is already current"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Lock verified LabVerse app npm dependency tree"
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "main moved during lock generation; refusing a non-fast-forward push"
+            exit 1
+          fi
+          git push origin HEAD:main
