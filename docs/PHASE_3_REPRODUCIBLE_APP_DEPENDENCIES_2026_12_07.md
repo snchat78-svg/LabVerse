@@ -49,3 +49,6 @@ No task/item IDs, source classifications, candidate promotions, procedures, quan
 ## Next exact primary action
 
 Resume the existing Phase 1.1 ZN-01 pointer only when an existing authorized route yields the complete registered `BIO-KIT-WITH-MICROSCOPE` original. Record filename, complete byte count and SHA-256; then inspect the two queued item-detail pages and adjudicate only the existing five candidate IDs. Do not repeat an identical failed download path, request a repeat upload or substitute the related manual/a mirror.
+
+
+The app setup-documentation update was also checked by [standard app Actions #146](https://github.com/snchat78-svg/LabVerse/actions/runs/47785231296) — **SUCCESS**, exact head `544ddb378794062ba581c03aa2833e`; **42/42** React browser groups, **16/16** parity groups, and **515/515** All-stock IDs plus **515/515** cabinet memberships passed.
