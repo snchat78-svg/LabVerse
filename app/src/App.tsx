@@ -754,7 +754,9 @@ export default function App() {
       : "Invalid — enter a whole number from 1 to 100";
 
   return (
-    <div className="app-shell">
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="app-shell">
       <aside className="sidebar">
         <button className="brand" onClick={goHome} aria-label="LabVerse dashboard">
           <span className="brand-mark">LV</span>
@@ -804,7 +806,7 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main">
+      <main id="main-content" className="main" tabIndex={-1}>
         <header className="topbar">
           <div className="crumb">
             <span>LabVerse</span><b>/</b><strong>{activeData?.name ?? "Dashboard"}</strong>
@@ -923,13 +925,12 @@ export default function App() {
             <h1>{activeData.name} Lab</h1>
             <p className="description">{activeData.sourceNote}</p>
 
-            <div className="workspace-tabs" role="tablist" aria-label="LabVerse workspaces">
+            <div className="workspace-tabs" role="group" aria-label="LabVerse workspaces">
               {(Object.keys(workspaceNames) as WorkspaceKey[]).map((workspace) => (
                 <button
                   type="button"
                   key={workspace}
-                  role="tab"
-                  aria-selected={activeWorkspace === workspace}
+                  aria-pressed={activeWorkspace === workspace}
                   className={activeWorkspace === workspace ? "active" : ""}
                   onClick={() => { setActiveWorkspace(workspace); setMobileOpenSheet(null); }}
                 >
@@ -978,7 +979,7 @@ export default function App() {
                     </ul>
                   </div>
                 )}
-                <div className="stockroom-shelves" aria-label={`${activeData.name} stockroom cabinets`}>
+                <div className="stockroom-shelves" role="group" aria-label={`${activeData.name} stockroom cabinets`}>
                   <button
                     type="button"
                     className={cabinetFilter === "all" ? "stockroom-shelf active" : "stockroom-shelf"}
@@ -1011,6 +1012,7 @@ export default function App() {
                 <input
                   className="search"
                   type="search"
+                  aria-label={`Search ${activeData.name} inventory`}
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search instrument, apparatus, chemical..."
@@ -1425,6 +1427,7 @@ export default function App() {
           </section>
         ) : null}
       </main>
-    </div>
+      </div>
+    </>
   );
 }
