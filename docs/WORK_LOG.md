@@ -1,3 +1,9 @@
+## 2026-12-07 — ZN-01 related official manual route audited; exact-source boundary retained
+
+NCERT's indexed DEK kit-manuals page lists a Secondary Stage Biology Laboratory Kit manual for Classes XI–XII, but this is not the registered with-microscope kit specification. The page could not be opened through the available reader and no PDF bytes/hash/page image were obtained. Added route 09, a nine-record ledger contract, and a regression test preventing manual/specification substitution. The validator's exact row-count diagnostic now derives from its route registry. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED. Primary action remains authorized retrieval of the exact registered specification, then SHA-256 and SPEC-047/SPEC-125 page inspection.
+
+---
+
 ## 2026-12-06 — ZN-01 official index link-click follow-on
 
 - Opened the official NCERT DEK specification index and followed link 21 for Secondary Stage Biology Kit with Microscope (Grade 11 & 12).

@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-06 ledger has the exact 11-column schema and eight ordered records", async () => {
+test("2026-12-06 ledger has the exact 11-column schema and nine ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 8);
+  assert.equal(rows.length, 9);
   assert.deepEqual(validateRows(rows), []);
 });
 
@@ -81,4 +81,17 @@ test("validator records the official index link target without claiming PDF acqu
   assert.ok(validateRows(rows).length === 0);
   linkClick.observed_byte_count = "59620970";
   assert.ok(validateRows(rows).some((error) => /must not claim acquired PDF bytes/i.test(error)));
+});
+
+test("validator keeps the related NCERT Biology kit manual separate from the registered specification", async () => {
+  const rows = cloneRows(await readLedger());
+  const relatedManual = rows[8];
+  assert.equal(relatedManual.route, "NCERT_OFFICIAL_KIT_MANUALS_INDEX_REVIEW");
+  assert.equal(relatedManual.observed_file_count, "0");
+  assert.ok(validateRows(rows).length === 0);
+  relatedManual.outcome = "REGISTERED_SPECIFICATION_ACQUIRED";
+  assert.ok(validateRows(rows).some((error) => /related manual must not be substituted/i.test(error)));
+  const acquired = cloneRows(await readLedger());
+  acquired[8].observed_byte_count = "59620970";
+  assert.ok(validateRows(acquired).some((error) => /must not claim any acquired PDF bytes/i.test(error)));
 });

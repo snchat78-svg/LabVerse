@@ -118,3 +118,9 @@ The official NCERT index page was opened and its link 21 (“Secondary Stage Bio
 ## Next exact action
 
 Recover the already-registered `BIO-KIT-WITH-MICROSCOPE` original through an existing authorized source route (not a repeat upload request and not a different source). Once bytes are accessible, record the filename, complete byte count and SHA-256; preserve both historical hashes; inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145; only then adjudicate the same five existing ZN-01 candidate relationships. If no authorized route exposes the binary, keep the gate blocked and record the specific route outcome rather than substituting an unauthenticated mirror.
+
+## Additional official NCERT route check (2026-12-07)
+
+The NCERT Department of Educational Kits' indexed [kit-manuals page](https://www.ncert.nic.in/division/dek/kit-manuals.php?ln=en) lists a **Manual of Secondary Stage Biology Laboratory Kit for Classes 11 and 12**. This is related official material, but it is not the separately registered **Secondary Stage Biology Kit with Microscope specification** PDF. The page itself could not be opened through the available reader in this check; the discovery is limited to the indexed NCERT page result. No manual or specification PDF bytes, ETag, SHA-256 or page image were obtained.
+
+This route therefore does not satisfy ZN-01's exact-source acquisition gate and is not used as a substitute. Added route `ZN01-2026-12-07-09` to the append-only ledger, plus validator/test coverage to ensure the manual remains distinct and no acquired bytes are claimed. The existing five candidate IDs and two pending detail pages are unchanged.

@@ -1,3 +1,9 @@
+## 2026-12-07 — ZN-01 related official manual route audited; exact-source boundary retained
+
+NCERT's indexed DEK kit-manuals page lists a Secondary Stage Biology Laboratory Kit manual for Classes XI–XII, but this is not the registered with-microscope kit specification. The page could not be opened through the available reader and no PDF bytes/hash/page image were obtained. Added route 09, a nine-record ledger contract, and a regression test preventing manual/specification substitution. The validator's exact row-count diagnostic now derives from its route registry. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED. Primary action remains authorized retrieval of the exact registered specification, then SHA-256 and SPEC-047/SPEC-125 page inspection.
+
+---
+
 ## 2026-12-06 — ZN-01 official index link-click follow-on
 
 The official NCERT index link 21 was followed; it resolves to the registered with-microscope PDF URL, but both direct open and link-click return inaccessible/internal-error through the web reader. No payload/hash/page image acquired. Appended route 08 to the ZN-01 ledger and extended its dedicated validator/test. Eight-row ledger and 10 tests await this commit's exact-head CI. Phase 1.1 remains IN PROGRESS; Phase 2 remains BLOCKED. [Source report](docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md).

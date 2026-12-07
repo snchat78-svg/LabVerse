@@ -24,6 +24,7 @@ const ROUTES = [
   ["ZN01-2026-12-06-06", "HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-06-07", "PENDING_DETAIL_PAGE_QUEUE", "RBSE-XII-BIO-ZN-01"],
   ["ZN01-2026-12-06-08", "NCERT_OFFICIAL_INDEX_LINK_CLICK_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-07-09", "NCERT_OFFICIAL_KIT_MANUALS_INDEX_REVIEW", "BIO-KIT-WITH-MICROSCOPE"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -40,7 +41,7 @@ export function validateRows(rows) {
   const check = (ok, message) => { if (!ok) errors.push(message); };
   check(Array.isArray(rows), "ledger must be an array");
   if (!Array.isArray(rows)) return errors;
-  check(rows.length === ROUTES.length, "expected exactly seven route records");
+  check(rows.length === ROUTES.length, "expected exactly " + ROUTES.length + " ordered route records");
   if (rows.length && rows[0] && typeof rows[0] === "object") {
     const headers = Object.keys(rows[0]);
     check(headers.length === EXPECTED_HEADERS.length && headers.every((h, i) => h === EXPECTED_HEADERS[i]),
@@ -69,6 +70,7 @@ export function validateRows(rows) {
   const fingerprints = byRoute.get(ROUTES[5][1]);
   const pages = byRoute.get(ROUTES[6][1]);
   const webClick = byRoute.get(ROUTES[7][1]);
+  const manualIndex = byRoute.get(ROUTES[8][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -179,6 +181,13 @@ export function validateRows(rows) {
       webClick.next_action.includes("SHA-256 before inspecting"),
       "official link-click next action must retain byte-authentication gate");
   }
+  if (manualIndex) {
+    check(manualIndex.reference === "https://www.ncert.nic.in/division/dek/kit-manuals.php?ln=en (indexed NCERT DEK page; Biology Laboratory Kit Manual Classes 11 & 12)", "related official manual-index reference changed");
+    check(manualIndex.outcome === "RELATED_OFFICIAL_MANUAL_LISTED_BUT_NOT_THE_REGISTERED_SPECIFICATION", "related manual must not be substituted for the registered kit specification");
+    check(blank(manualIndex.expected_byte_count) && blank(manualIndex.observed_byte_count) && manualIndex.observed_file_count === "0", "manual-index discovery must not claim any acquired PDF bytes");
+    check(manualIndex.evidence_boundary.includes("not the registered Secondary Stage Biology Kit with Microscope specification PDF") && manualIndex.evidence_boundary.includes("no manual or specification bytes"), "related-manual evidence boundary missing");
+    check(manualIndex.next_action.includes("Do not substitute the manual") && manualIndex.next_action.includes("exact registered original"), "related-manual next action must preserve exact-source boundary");
+  }
   return errors;
 }
 
@@ -195,6 +204,7 @@ async function main() {
   console.log("PASS: official bytes remain unacquired; two historical SHA-256 variants remain distinct");
   console.log("PASS: SPEC-047 p.54 and SPEC-125 p.140 remain uninspected; no candidate or asset promotion");
   console.log("PASS: official index link resolves to the registered PDF URL, but no web-reader payload was acquired");
+  console.log("PASS: related Biology kit manual is not substituted for the registered with-microscope specification");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {
