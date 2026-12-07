@@ -8,7 +8,7 @@ Reduce the JavaScript that must download before the learner can see the LabVerse
 - The React app imports only summary counts, traceability metadata and a compact recent-task index at startup. Full inventory, reagent and task rows are loaded using subject-specific dynamic imports after the learner opens that subject.
 - The subject loading state is explicit and has a retry path. Stale async responses are discarded; saved candidate workbench entries are restored only after the matching subject catalogue has loaded, preventing one subject's previous state from being written under another subject.
 - `dev`, `typecheck` and `build` regenerate the derived data before use. Generated subject data is ignored by Git; no second maintained inventory copy was created.
-- Added `app/tests/bundle-budget.mjs` and a CI step with limits: total JavaScript gzip <= 135 KiB, largest JavaScript chunk gzip <= 96 KiB, and total CSS gzip <= 10 KiB.
+- Added `app/tests/subject-data.mjs` and `npm run test:subject-data`; CI regenerates the derived files and deep-compares all Physics/Chemistry/Biology inventory, reagent and task payloads plus summary task rows/counts against the canonical inventory. Added `app/tests/bundle-budget.mjs` and a CI step with limits: total JavaScript gzip <= 135 KiB, largest JavaScript chunk gzip <= 96 KiB, and total CSS gzip <= 10 KiB.
 - Extended browser smoke coverage to prove no subject chunk is required for the dashboard and opening Physics fetches a new JS chunk.
 
 ## Measured result
@@ -20,11 +20,12 @@ Reduce the JavaScript that must download before the learner can see the LabVerse
 
 ## Exact-head verification
 
-[GitHub Actions #151](https://github.com/snchat78-svg/LabVerse/actions/runs/47792852721) — **SUCCESS**, exact `head_sha=98c618fd5f74bd7f480ea34f3049846b2fdbd1d9`.
+[GitHub Actions #153](https://github.com/snchat78-svg/LabVerse/actions/runs/47793321473) — **SUCCESS**, exact `head_sha=b60f3c49da1863e3641fb9feb314fe060be9eafb`.
 
 - Clean pinned `npm ci`: PASS.
 - Strict TypeScript typecheck: PASS.
 - Vite production build: PASS.
+- Generated subject-data integrity: **PASS** — all **171 task IDs** and **515 inventory/reagent records** match the canonical inventory exactly.
 - Production bundle budgets: PASS.
 - React browser smoke: **44/44 groups PASS**, including lazy subject loading, saved-workbench restore and mobile/keyboard flows.
 - Static dashboard ↔ React parity: **16/16 groups PASS**.
