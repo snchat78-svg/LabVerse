@@ -1,3 +1,19 @@
+## 2026-12-08 — Phase 4.1: source-backed recommendations for four category conflicts — implemented; CI pending
+
+[Four-row official-source evidence ledger](data/catalogues/stockroom_category_conflict_source_evidence_2026_12_08.csv) · [validator](scripts/validate-stockroom-category-conflict-source-evidence.mjs) · [7 focused tests](scripts/tests/stockroom-category-conflict-source-evidence.test.mjs) · [report](docs/PHASE_4_1_STOCKROOM_CATEGORY_CONFLICT_SOURCE_EVIDENCE_2026_12_08.md).
+
+- Re-read the current Physics/Biology cabinet desk-review ledgers and confirmed the four existing conflicts and exact member IDs remain unchanged.
+- Checked the official NCERT Physics kit manual: spirit level checks horizontal alignment, plumb line checks setup verticality, and the glass dropper transfers chemical drops. Checked the official NCERT Biology kit manual: graph paper supports quantitative leaf-area calculation; Petri dish is described as a container and appears in practical requirements.
+- Added source-backed navigation recommendations: ALIGNMENT → Alignment & Levelling; LIQUID_TRANSFER → Liquid Handling & Transfer; DATA_RECORDING → Data & Recording; SAMPLE_CONTAINER → Samples & Containers.
+- Each recommendation is explicitly `SOURCE_SUPPORTED_NAVIGATION_RECOMMENDATION_ONLY`, not a qualified-expert approval. Existing alternatives remain visible and review statuses stay pending.
+- Added deterministic checks against current Physics/Biology desk-review ledgers, four member sets, official NCERT host, recommendation/approval boundary and no-taxonomy/no-item/no-task mutation.
+- Wired the new ledger, validator, test file and report into push and pull-request source-data CI. CI result must be read from the exact final head SHA.
+- Rights boundary retained: Physics manual is © NCERT 2018 and all rights reserved; Biology manual says it may be distributed only with its kit. Only short paraphrases are stored; no original figures, tables or passages are copied and no reuse permission is inferred.
+- No taxonomy, raw category, inventory item, task link, physical stock, safety state, procurement field, 3D asset or simulation runtime was changed.
+- **Next exact action:** qualified Physics and Biology reviewers must approve/revise/reject these four recommendations. Keep the alternatives exposed until a reviewer decision is recorded. In parallel, Phase 1.1 still requires the full original Biology-with-microscope specification binary and its SHA-256 before pending detail-page inspection.
+
+---
+
 ## 2026-12-08 — ZN-01: supplementary official Biology manual evidence (primary specification gate remains open)
 
 [Evidence report](docs/PHASE_1_1_ZN01_SUPPLEMENTARY_OFFICIAL_MANUAL_EVIDENCE_2026_12_08.md) · [Updated 11-route source-recovery ledger](data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv) · [Validator](scripts/validate-biology-zn01-source-recovery-recheck.mjs) · [Regression tests](scripts/tests/biology-zn01-source-recovery-recheck.test.mjs).
