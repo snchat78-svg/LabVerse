@@ -59,8 +59,16 @@ on:
       - "dashboard/data/stockroom-review-status.json"
       - "scripts/validate-stockroom-review-status.mjs"
       - "scripts/validate-biology-stockroom-cabinet-desk-review.mjs"
+      - "data/catalogues/stockroom_category_conflict_source_evidence_2026_12_08.csv"
+      - "scripts/validate-stockroom-category-conflict-source-evidence.mjs"
+      - "scripts/tests/stockroom-category-conflict-source-evidence.test.mjs"
+      - "docs/PHASE_4_1_STOCKROOM_CATEGORY_CONFLICT_SOURCE_EVIDENCE_2026_12_08.md"
       - "data/catalogues/biology_stockroom_cabinet_desk_review_2026_11_29.csv"
       - "scripts/validate-biology-stockroom-cabinet-desk-review.mjs"
+      - "data/catalogues/stockroom_category_conflict_source_evidence_2026_12_08.csv"
+      - "scripts/validate-stockroom-category-conflict-source-evidence.mjs"
+      - "scripts/tests/stockroom-category-conflict-source-evidence.test.mjs"
+      - "docs/PHASE_4_1_STOCKROOM_CATEGORY_CONFLICT_SOURCE_EVIDENCE_2026_12_08.md"
       - "data/catalogues/stockroom_category_taxonomy_2026_11_23.csv"
       - "data/catalogues/stockroom_category_membership_review_2026_11_23.csv"
       - "data/catalogues/physics_stockroom_cabinet_desk_review_2026_11_29.csv"
@@ -317,6 +325,10 @@ jobs:
         run: node scripts/validate-asset-provenance-license-manifest.mjs
       - name: Validate Biology stockroom cabinet desk review
         run: node scripts/validate-biology-stockroom-cabinet-desk-review.mjs
+      - name: Validate source-backed stockroom category conflict recommendations
+        run: node scripts/validate-stockroom-category-conflict-source-evidence.mjs
+      - name: Test source-backed stockroom category conflict recommendations
+        run: node --test scripts/tests/stockroom-category-conflict-source-evidence.test.mjs
       - name: Validate Biology practical-register to task-catalogue crosswalk
         run: node scripts/validate-rbse-biology-practical-register-crosswalk.mjs
       - name: Validate Class XI Biology spotting catalogue candidate adjudication
