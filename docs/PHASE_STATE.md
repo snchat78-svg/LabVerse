@@ -1,3 +1,18 @@
+## 2026-12-08 — ZN-01: supplementary official Biology manual evidence (primary specification gate remains open)
+
+[Evidence report](docs/PHASE_1_1_ZN01_SUPPLEMENTARY_OFFICIAL_MANUAL_EVIDENCE_2026_12_08.md) · [Updated 11-route source-recovery ledger](data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv) · [Validator](scripts/validate-biology-zn01-source-recovery-recheck.mjs) · [Regression tests](scripts/tests/biology-zn01-source-recovery-recheck.test.mjs).
+
+- Located the NCERT-hosted *Manual of Secondary Stage Biology Laboratory Kit*, Grades XI–XII (2018; ISBN 978-93-5292-528-5). Its indexed content covers the microscope exercise and use procedure, so it is useful as supplementary method/learning evidence.
+- The official-hosted manual is **not** the registered with-microscope kit specification PDF. Its indexed text is not a binary download; no complete bytes, current byte count, ETag, SHA-256 or page image was acquired. The historical `BIO-MANUAL-13163` user-upload hash remains explicitly unauthenticated against official NCERT bytes.
+- Captured the manual's printed distribution condition: “can be distributed only with its kit”. No source text/figure was copied into the app or repository; rights/kit-terms review remains required before publication or distribution.
+- Added route `ZN01-2026-12-08-11`, extended the deterministic 11-route validator and added regression tests to prevent source substitution, false byte-authentication claims and rights-boundary loss.
+- The exact with-microscope specification source gate remains **OPEN**. Do not promote SPEC-047 / SPEC-125 until the complete registered original is acquired, SHA-256 is computed, and the detail pages are visually inspected.
+- No new source ID, curriculum item, task link, kit stock item, 3D asset or executable scientific method was created.
+- CI for this update is pending at the time of this note; it must be verified at the exact final commit.
+- **Next exact action:** continue only with a new authorized route that yields the complete original `SSBK_with_Microscope.pdf` payload; do not repeat the unchanged download-client attempt or substitute the manual.
+
+---
+
 ## 2026-12-08 — Phase 4.1 unlinked inventory reconciliation — implemented; CI pending
 
 [46-row reconciliation ledger](data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv) · [decision and evidence report](docs/PHASE_4_1_UNLINKED_INVENTORY_RECONCILIATION_2026_12_08.md) · [deterministic validator](scripts/validate-unlinked-inventory-reconciliation.mjs).
