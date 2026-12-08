@@ -1,3 +1,19 @@
+## 2026-12-08 — Phase 4.1 Chemistry/Biology reagent-reference audit — verified
+
+[Audit report](docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md) · [182-row evidence ledger](data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs).
+
+- Reconciled all **182 reagent-reference records** in the canonical read-model: Chemistry 124 numbered historical MSCL labels; Biology 58 manual references. All have **zero direct links** in canonical task `sourceItemIds`.
+- Chemistry: **22 unique IDs** appear as documentary candidates across 34 matrix occurrences and 16 task IDs; all remain expert/method-review-required and **NOT_PROMOTED**. Six additional lexical hits are explicitly excluded as non-reagent/out-of-scope mentions; 96 numbered labels have no exact candidate ID reference in the reviewed task ledgers.
+- Chemistry safety screen: 18 exact-label text-occurrence candidates requiring expert validation; 106 without an exact label text match (not proof of no reagent). All 124 remain `BLOCKED_NO_LIVE_USE; SIMULATION_REFERENCE_ONLY` and `NOT_A_CURRENT_SUPPLY_OR_BOM_RECORD`.
+- Biology: one Acetocarmine reference appears in BM-06 as `REFERENCE_ONLY_NOT_KIT_ITEM`, not supplied, not approved and not promoted; the other 57 IDs have no exact reference in the reviewed task ledgers. All 58 remain `NOT_SUPPLIED_WITH_KIT` / `REFERENCE_ONLY; NO_LIVE_USE_APPROVAL`.
+- Exact-head source-data Actions [#170](https://github.com/snchat78-svg/LabVerse/actions/runs/48015683763): **SUCCESS** at `1683fac4150d971a02f0ef62d327ede104fe6869`; the 182-row reagent-reference validator and all existing source-data checks passed.
+- Two supplemental MSCL manual-body references (potassium permanganate and potassium iodide) remain separate; they were not merged into the numbered 124.
+- No task IDs, `sourceItemIds`, reagent identities, formulas, concentrations, grades, quantities, supply/procurement claims, SDS decisions, rights, safety approval, methods, assets or results changed.
+- Phase 4.1 remains **IN PROGRESS**: four qualified cabinet decisions still need review (Physics ALIGNMENT/LIQUID_TRANSFER; Biology DATA_RECORDING/SAMPLE_CONTAINER). Phase 1.1 remains **IN PROGRESS** on exact ZN-01 source recovery; Phase 2 remains **BLOCKED**; Phase 5/6 remain **NOT STARTED**.
+- **Next exact gate:** obtain the four qualified category decisions and complete exact ZN-01 source recovery when an existing authorized route can expose the original; then resolve the 22 Chemistry documentary candidates only from authoritative method/formulation evidence plus qualified review. Do not turn manual references or lexical mentions into live reagents or production simulation actions.
+
+---
+
 ## 2026-12-08 — Phase 4.1 unlinked stockroom item reconciliation — verified
 
 [Reconciliation report](docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md) · [46-row decision ledger](data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-unlinked-item-reconciliation.mjs).
