@@ -44,6 +44,8 @@ This audit does **not** approve safety, rights, procurement, physical stock, pro
 
 A deterministic Node validator, `scripts/validate-stockroom-item-metadata-coverage.mjs`, rebuilds the expected CSV from the canonical inventory and task links, byte-compares it to the committed audit, checks row/ID uniqueness, checks that every task reference resolves, and asserts the snapshot totals and explicit metadata boundaries. It is wired into scientific source-data CI.
 
+- Exact-head source-data Actions [#166](https://github.com/snchat78-svg/LabVerse/actions/runs/47997715017): **SUCCESS** at `2d35e33f5e94144bc70ded99684e7e9e989ea1c2`; the new metadata-coverage validator and all existing source-data checks passed.
+
 ## Next exact work
 
 1. Continue ZN-01 only when an existing authorized route provides the complete registered original; verify bytes and SHA-256 before inspecting SPEC-047 PDF p.54 and SPEC-125 PDF p.140.
