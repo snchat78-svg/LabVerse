@@ -156,6 +156,9 @@ on:
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
+      - "data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv"
+      - "scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs"
+      - "docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -260,6 +263,12 @@ on:
       - "data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv"
       - "scripts/validate-stockroom-item-metadata-coverage.mjs"
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
+      - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
+      - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
+      - "data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv"
+      - "scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs"
+      - "docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md"
   workflow_dispatch:
 
 permissions:
@@ -364,3 +373,5 @@ jobs:
         run: node scripts/validate-stockroom-item-metadata-coverage.mjs
       - name: Validate unlinked stockroom item reconciliation
         run: node scripts/validate-stockroom-unlinked-item-reconciliation.mjs
+      - name: Validate reagent-reference task-evidence audit
+        run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
