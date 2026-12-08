@@ -33,6 +33,10 @@ The eight unlinked Chemistry apparatus records were not found as direct item can
 
 This finding is strictly scoped to those existing ledgers. It does not mean that these storage items, consumables, care tools, visual aids, specimens or slides are unimportant. It means there is not enough source evidence in the checked task registers to attach them to a named practical. Index-only Biology cards/slides/specimens remain subject to individual detail-page verification.
 
+## Verification
+
+- Exact-head source-data Actions [#172](https://github.com/snchat78-svg/LabVerse/actions/runs/48083842904): **SUCCESS** at `8ba4220a7106c6c91aae464494f43b4306fa91cc`; the 46-item reconciliation validator and all existing source-data checks passed.
+
 ## Exact changes
 
 - Added a **46-row** append-only-style reconciliation ledger with source label, evidence state, existing task-link state, pre-existing candidate IDs, relationship type, promotion boundary and next evidence action.
