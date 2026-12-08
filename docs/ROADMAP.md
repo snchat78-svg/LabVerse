@@ -1,3 +1,18 @@
+## 2026-12-08 — Phase 4.1 unlinked stockroom item reconciliation — verified
+
+[Reconciliation report](docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md) · [46-row decision ledger](data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-unlinked-item-reconciliation.mjs).
+
+- Reconciled all **46 inventory rows** with zero task links from the 515-row coverage audit against current source-backed task/candidate ledgers: Physics 10, Chemistry 8, Biology 28.
+- **Five Physics IDs** already have nine source-backed candidate relationships in the XI Physics additional-item relevance ledger: KIT-016, KIT-022, KIT-038, KIT-047 and KIT-052. Every relation remains **NOT_PROMOTED**; these are not task links. Method equivalence, procurement, rights and safety/execution approvals remain unresolved.
+- The remaining **41 IDs** (Physics 5, Chemistry 8, Biology 28) have no exact item-ID reference in the reviewed task/candidate ledgers. They remain in the catalogue; no item was deleted or auto-linked.
+- The validator rebuilds the exact CSV from canonical inventory + metadata audit + candidate evidence and verifies absence across the registered subject task/candidate ledgers. The Physics serial/page source ledger is treated as catalogue provenance, not task mapping.
+- Exact-head source-data Actions [#168](https://github.com/snchat78-svg/LabVerse/actions/runs/48014470793): **SUCCESS** at `326f2ab00f521709662d010ae8577a444cd3f45d`; the new 46-item reconciliation validator and all prior source-data checks passed.
+- No `sourceItemIds`, task IDs, item identity, category, source evidence, procurement, safety, rights, assets or science results changed.
+- Phase 4.1 remains **IN PROGRESS** because four qualified category decisions remain (Physics ALIGNMENT/LIQUID_TRANSFER; Biology DATA_RECORDING/SAMPLE_CONTAINER). Phase 1.1 remains **IN PROGRESS** on exact NCERT Biology-with-microscope source recovery; Phase 2 remains **BLOCKED**; Phase 5/6 remain **NOT STARTED**.
+- **Next bounded work:** reconcile the remaining **182 reagent-reference records** against their existing task-scoped reagent crosswalks (preserve candidate/contextual/excluded distinctions and no-live-use boundaries); do not infer concentrations, quantities, procurement, safety permission or experiment links. Keep the ZN-01 exact-source and four expert-decision gates unchanged.
+
+---
+
 ## 2026-12-08 — Phase 4.1 stockroom metadata and task-link coverage audit — verified
 
 [Read-only audit report](docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md) · [515-row evidence ledger](data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-item-metadata-coverage.mjs).
