@@ -1,0 +1,191 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const root = new URL("../", import.meta.url);
+const csvPath = "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv";
+const metadataPath = "data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv";
+const inventoryPath = "dashboard/data/inventory.json";
+const physicsCandidatePath = "data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv";
+
+async function readText(path) { return readFile(new URL(path, root), "utf8"); }
+function parseCsv(source, path) {
+  const records = []; let row = [], value = "", quoted = false;
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (quoted) {
+      if (char === '"' && source[i + 1] === '"') { value += '"'; i += 1; }
+      else if (char === '"') quoted = false;
+      else value += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ",") { row.push(value); value = ""; }
+    else if (char === "\n") { row.push(value.replace(/\r$/, "")); records.push(row); row = []; value = ""; }
+    else if (char !== "\r") value += char;
+  }
+  if (quoted) throw new Error(path + ": unterminated quoted CSV value");
+  if (value.length || row.length) { row.push(value); records.push(row); }
+  const headers = records.shift();
+  assert.ok(headers?.length, path + ": missing headers");
+  assert.equal(new Set(headers).size, headers.length, path + ": duplicate headers");
+  for (const record of records) assert.equal(record.length, headers.length, path + ": inconsistent column count");
+  return records.filter(record => record.some(cell => cell.length)).map(record =>
+    Object.fromEntries(headers.map((header, index) => [header, record[index] ?? ""]))
+  );
+}
+const cell = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
+const unique = values => [...new Set(values.filter(Boolean))].sort();
+
+const biologyLedgers = [
+  "data/catalogues/rbse_xi_biology_botany_major_candidate_adjudication_2026_12_01.csv",
+  "data/catalogues/rbse_xi_biology_botany_minor_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",
+  "data/catalogues/rbse_xi_biology_zoology_major_candidate_adjudication_2026_12_01.csv",
+  "data/catalogues/rbse_xi_biology_zoology_minor_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_bm02_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_bm03_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_bm04_candidate_adjudication_2026_12_02.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_bm05_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_major_bm06_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_botany_minor_bn05_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm01_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm02_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm03_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv",
+  "data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv"
+];
+const chemistryLedgers = [
+  "data/catalogues/ncert_mscl_manual_to_rbse_chemistry_crosswalk.csv",
+  "data/catalogues/rbse_mscl_reagent_crosswalk_reconciliation_2026_11_10.csv",
+  "data/catalogues/rbse_xi_chemistry_unit2_apparatus_item_candidates_2026_11_26.csv",
+  "data/catalogues/rbse_xi_chemistry_unit3_apparatus_reagent_candidates_2026_11_26.csv",
+  "data/catalogues/rbse_xi_chemistry_unit4_apparatus_reagent_candidates_2026_11_27.csv",
+  "data/catalogues/rbse_xi_chemistry_unit5_apparatus_reagent_candidates_2026_11_27.csv",
+  "data/catalogues/rbse_xi_chemistry_unit5_source_retrieval_audit_2026_11_27.csv",
+  "data/catalogues/rbse_xi_chemistry_unit6_pra14_apparatus_reagent_candidates_2026_11_27.csv",
+  "data/catalogues/rbse_xi_chemistry_unit7_pra18_ion_scope_crosswalk_2026_11_27.csv",
+  "data/catalogues/rbse_xi_chemistry_unit7_pra19_material_inventory_crosswalk_2026_11_29.csv"
+];
+const sharedLedgers = [
+  "data/curriculum/rbse_2026_2027_curriculum_to_task_crosswalk_2026_11_24.csv"
+];
+const physicsNegativeLedgers = [
+  "data/curriculum/rbse_xi_physics_candidate_item_relevance_audit_2026_11_25.csv"
+];
+const biologySharedLedgers = [
+  "data/catalogues/biology_task_level_gap_register.csv",
+  "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"
+];
+
+const inventory = JSON.parse(await readText(inventoryPath));
+const metadata = parseCsv(await readText(metadataPath), metadataPath);
+const candidates = parseCsv(await readText(physicsCandidatePath), physicsCandidatePath);
+const candidateMap = new Map();
+for (const row of candidates) {
+  if (!row.candidate_item_id) continue;
+  if (!candidateMap.has(row.candidate_item_id)) candidateMap.set(row.candidate_item_id, []);
+  candidateMap.get(row.candidate_item_id).push(row);
+}
+const candidateIdsExpected = [
+  "NCERT-PHY-KIT-016", "NCERT-PHY-KIT-022", "NCERT-PHY-KIT-038",
+  "NCERT-PHY-KIT-047", "NCERT-PHY-KIT-052"
+];
+assert.deepEqual(unique(candidateMap.keys()), candidateIdsExpected);
+assert.equal(candidateIdsExpected.reduce((n, id) => n + candidateMap.get(id).length, 0), 9);
+
+const unlinked = metadata.filter(row =>
+  row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
+);
+assert.equal(unlinked.length, 46);
+const inventoryMap = new Map();
+for (const [subject, data] of Object.entries(inventory.subjects)) {
+  for (const item of data.inventory ?? []) inventoryMap.set(item.id, { subject, item });
+}
+const subjects = {
+  physics: "General 158-row curriculum/task crosswalk; 139-row XI Physics additional relevance adjudication; 219-row XI Physics candidate relevance audit. Physics serial/page crosswalk checked as catalogue provenance only, not a task link.",
+  chemistry: "General 158-row curriculum/task crosswalk; NCERT MSCL manual-to-RBSE Chemistry crosswalk; 32-row MSCL reagent crosswalk reconciliation; Unit 2, 3, 4, 5, 6 PRA-14, 7 PRA-18 and 7 PRA-19 task-scoped candidate/retrieval ledgers.",
+  biology: "General 158-row curriculum/task crosswalk; Biology task-level gap register; 52-row Biology practical-register/task crosswalk; 22 existing XI/XII Biology candidate-adjudication ledgers."
+};
+const headers = [
+  "subject", "item_id", "item_name", "source_category", "record_type", "source_reference",
+  "evidence_state", "current_task_link_count", "reconciliation_status", "candidate_task_ids",
+  "candidate_task_titles", "candidate_relationships", "candidate_decisions", "catalogue_promotion_status",
+  "reviewed_crosswalk_scope", "disposition"
+];
+const expected = [];
+for (const metadataRow of unlinked) {
+  const found = inventoryMap.get(metadataRow.item_id);
+  assert.ok(found, "Unlinked item does not resolve in canonical inventory: " + metadataRow.item_id);
+  assert.equal(found.subject, metadataRow.subject);
+  const item = found.item;
+  assert.equal(item.name, metadataRow.item_name);
+  assert.equal(item.category, metadataRow.source_category);
+  assert.equal(item.evidence, metadataRow.evidence_state);
+  const candidateRows = metadataRow.subject === "physics" ? (candidateMap.get(item.id) ?? []) : [];
+  const taskIds = unique(candidateRows.map(row => row.curriculum_record_id));
+  const titles = unique(candidateRows.map(row => row.rbse_task_title));
+  const relationships = unique(candidateRows.map(row => row.analogue_strength));
+  const decisions = unique(candidateRows.map(row => row.decision));
+  const promotions = unique(candidateRows.map(row => row.catalogue_link_promotion_status));
+  const hasCandidate = candidateRows.length > 0;
+  assert.equal(Number(metadataRow.linked_task_count), 0);
+  if (hasCandidate) assert.ok(promotions.every(status => status === "NOT_PROMOTED"));
+  const disposition = hasCandidate
+    ? "Keep candidate-only. Do not add to task sourceItemIds until RBSE-vs-NCERT method scope, qualified subject review, procurement and rights gates are resolved."
+    : "Keep catalogue row; no task link or deletion decision. Revisit only with new source-backed task evidence; do not infer links from category/name similarity.";
+  expected.push({
+    subject: metadataRow.subject, item_id: item.id, item_name: item.name, source_category: item.category,
+    record_type: item.type, source_reference: item.source, evidence_state: item.evidence,
+    current_task_link_count: metadataRow.linked_task_count,
+    reconciliation_status: hasCandidate ? "SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED" : "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS",
+    candidate_task_ids: taskIds.join(";"), candidate_task_titles: titles.join(" | "),
+    candidate_relationships: relationships.join(";"), candidate_decisions: decisions.join(";"),
+    catalogue_promotion_status: promotions.join(";") || "NOT_APPLICABLE_NO_CANDIDATE",
+    reviewed_crosswalk_scope: subjects[metadataRow.subject], disposition
+  });
+}
+expected.sort((a, b) => ["physics", "chemistry", "biology"].indexOf(a.subject) - ["physics", "chemistry", "biology"].indexOf(b.subject) || a.item_id.localeCompare(b.item_id));
+const expectedCsv = [headers.join(","), ...expected.map(row => headers.map(key => cell(row[key])).join(","))].join("\n") + "\n";
+const actualCsv = await readText(csvPath);
+assert.equal(actualCsv, expectedCsv, "Unlinked-item reconciliation CSV is stale or has been edited outside canonical evidence");
+
+const bySubject = Object.fromEntries(["physics", "chemistry", "biology"].map(subject => [
+  subject, expected.filter(row => row.subject === subject)
+]));
+assert.equal(bySubject.physics.length, 10);
+assert.equal(bySubject.chemistry.length, 8);
+assert.equal(bySubject.biology.length, 28);
+assert.equal(expected.filter(row => row.reconciliation_status === "SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED").length, 5);
+assert.equal(expected.filter(row => row.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS").length, 41);
+
+// For the 41 no-match rows, check all relevant task/candidate ledgers by exact stable-ID occurrence.
+const [sharedTexts, physicsNegativeTexts, chemistryTexts, biologyTexts] = await Promise.all([
+  Promise.all(sharedLedgers.map(readText)),
+  Promise.all(physicsNegativeLedgers.map(readText)),
+  Promise.all(chemistryLedgers.map(readText)),
+  Promise.all([...biologySharedLedgers, ...biologyLedgers].map(readText))
+]);
+const absentFrom = new Map();
+for (const row of expected.filter(x => x.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS")) {
+  const texts = row.subject === "physics"
+    ? [...sharedTexts, ...physicsNegativeTexts]
+    : row.subject === "chemistry"
+      ? [...sharedTexts, ...chemistryTexts]
+      : [...sharedTexts, ...biologyTexts];
+  for (const text of texts) assert.ok(!text.includes(row.item_id), row.item_id + " unexpectedly appears in a reviewed task/candidate ledger");
+  absentFrom.set(row.item_id, true);
+}
+assert.equal(absentFrom.size, 41);
+
+// Keep the source-evidence distinction visible: Physics serial/page rows can establish item provenance but do not create task links.
+const physicsSerialPath = "data/catalogues/ncert_physics_item_serial_page_crosswalk_2026_11_25.csv";
+const physicsSerial = await readText(physicsSerialPath);
+for (const row of bySubject.physics) assert.ok(physicsSerial.includes(row.item_id), "Physics item source-serial provenance missing: " + row.item_id);
+
+console.log("LabVerse stockroom unlinked-item reconciliation: PASS");
+console.log("46 unlinked inventory rows reconciled; 5 Physics source-backed candidate IDs remain NOT_PROMOTED; 41 IDs absent from the reviewed task/candidate ledgers.");
+console.log("Physics 10, Chemistry 8, Biology 28; no sourceItemIds, item records or phase gates were changed.");
