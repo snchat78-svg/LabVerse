@@ -114,3 +114,33 @@ test("validator records the exact official download-client failure without claim
   retry[9].next_action = "Retry the identical download-client attempt immediately.";
   assert.ok(validateRows(retry).some((error) => /avoid a pointless retry/i.test(error)));
 });
+
+test("2026-12-08 official Biology kit manual is retained as supplementary, not the registered specification", async () => {
+  const rows = cloneRows(await readLedger());
+  const manual = rows[10];
+  assert.equal(manual.route_check_id, "ZN01-2026-12-08-11");
+  assert.equal(manual.source_id, "BIO-MANUAL-13163");
+  assert.equal(manual.route, "NCERT_OFFICIAL_RELATED_BIOLOGY_KIT_MANUAL_CONTENT_REVIEW");
+  assert.equal(manual.outcome, "OFFICIAL_RELATED_MANUAL_CONTENT_SURFACED_NOT_THE_REGISTERED_SPECIFICATION");
+  assert.equal(manual.observed_file_count, "0");
+  assert.equal(manual.observed_byte_count, "");
+  assert.deepEqual(validateRows(rows), []);
+});
+
+test("validator rejects substituting the supplementary manual for the registered specification", async () => {
+  const rows = cloneRows(await readLedger());
+  rows[10].outcome = "REGISTERED_SPECIFICATION_ACQUIRED";
+  assert.ok(validateRows(rows).some((error) => /must remain supplementary, not the registered specification/i.test(error)));
+});
+
+test("validator rejects treating indexed manual text as acquired or authenticated PDF bytes", async () => {
+  const rows = cloneRows(await readLedger());
+  rows[10].observed_byte_count = "20028910";
+  assert.ok(validateRows(rows).some((error) => /must not be claimed as complete local PDF acquisition/i.test(error)));
+});
+
+test("validator requires the manual distribution and source-byte identity boundaries", async () => {
+  const rows = cloneRows(await readLedger());
+  rows[10].evidence_boundary = rows[10].evidence_boundary.replace("can be distributed only with its kit", "can be freely distributed");
+  assert.ok(validateRows(rows).some((error) => /distribution\/byte-identity boundaries missing/i.test(error)));
+});
