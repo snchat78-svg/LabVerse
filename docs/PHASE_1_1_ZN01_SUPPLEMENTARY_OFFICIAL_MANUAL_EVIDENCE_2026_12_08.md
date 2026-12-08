@@ -25,6 +25,10 @@ This gives us an official-hosted **supplementary teaching-manual route** for sou
 - The manual's distribution condition is retained. Do not republish, embed, or distribute its content/assets in the app until applicable rights and kit-distribution terms are reviewed. No permission is inferred for copying figures or source text.
 - The manual must not be substituted for the registered “Secondary Stage Biology Laboratory Kit (with microscope)” specification. The official specification's complete original bytes remain unacquired.
 
+## Verification
+
+- Exact-head source-data Actions [#178](https://github.com/snchat78-svg/LabVerse/actions/runs/48086181913): **SUCCESS** at `95575daf1a2a8a785ca992468c9e94794748f174`; the 11-route ZN-01 recheck validator, its 16 focused regression tests, and the complete source-data integrity job passed.
+
 ## Repository changes
 
 - Added route `ZN01-2026-12-08-11` to `data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv`, under the pre-existing source ID `BIO-MANUAL-13163`.
