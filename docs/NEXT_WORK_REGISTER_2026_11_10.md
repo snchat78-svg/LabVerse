@@ -1,4 +1,4 @@
-## 2026-12-08 — Phase 4.1 stockroom metadata and task-link coverage audit — added; CI pending
+## 2026-12-08 — Phase 4.1 stockroom metadata and task-link coverage audit — verified
 
 [Read-only audit report](docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md) · [515-row evidence ledger](data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-item-metadata-coverage.mjs).
 
@@ -8,6 +8,7 @@
 - Derived class linkage for the 287 linked IDs: 111 XI-only, 101 XII-only and 75 linked to both classes.
 - Metadata capture: safety notes recorded on 331/515 rows (184 empty/not present); procurement field recorded on 105/515 rows (all explicitly `NOT_ESTABLISHED_BY_ITEM_SCHEDULE`, with 410 not present); quantity recorded on 228/515 rows (287 not present). None of these values proves current physical stock or permission.
 - Added a validator that rebuilds the CSV from the canonical inventory, verifies exact row-by-row parity and checks reference integrity/counts. Wired it into source-data CI on push and pull requests.
+- Exact-head source-data Actions [#166](https://github.com/snchat78-svg/LabVerse/actions/runs/47997715017): **SUCCESS** at `2d35e33f5e94144bc70ded99684e7e9e989ea1c2`; the new metadata-coverage validator and all existing source-data checks passed.
 - No catalogue data, task mappings, item IDs, source evidence, safety/rights/procurement decisions, category approvals, assets or scientific results changed.
 - Phase 4.1 remains **IN PROGRESS**: four qualified category decisions remain (Physics ALIGNMENT/LIQUID_TRANSFER; Biology DATA_RECORDING/SAMPLE_CONTAINER). Phase 1.1 remains **IN PROGRESS** on exact ZN-01 source recovery; Phase 2 remains **BLOCKED**; Phase 5/6 remain **NOT STARTED**.
 - **Next exact work:** reconcile the 46 unlinked inventory IDs against existing task-register/candidate crosswalks without inventing joins; maintain the ZN-01 exact-source acquisition gate and obtain the four qualified subject decisions. Do not begin production 3D assets or scientific runtime ahead of these gates.
