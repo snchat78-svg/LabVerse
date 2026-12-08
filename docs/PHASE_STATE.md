@@ -6,6 +6,7 @@
 - The official-hosted manual is **not** the registered with-microscope kit specification PDF. Its indexed text is not a binary download; no complete bytes, current byte count, ETag, SHA-256 or page image was acquired. The historical `BIO-MANUAL-13163` user-upload hash remains explicitly unauthenticated against official NCERT bytes.
 - Captured the manual's printed distribution condition: “can be distributed only with its kit”. No source text/figure was copied into the app or repository; rights/kit-terms review remains required before publication or distribution.
 - Added route `ZN01-2026-12-08-11`, extended the deterministic 11-route validator and added regression tests to prevent source substitution, false byte-authentication claims and rights-boundary loss.
+- Exact-head source-data Actions [#178](https://github.com/snchat78-svg/LabVerse/actions/runs/48086181913): **SUCCESS** at `95575daf1a2a8a785ca992468c9e94794748f174`; the 11-route ZN-01 recheck validator, its 16 focused regression tests, and the complete source-data integrity job passed.
 - The exact with-microscope specification source gate remains **OPEN**. Do not promote SPEC-047 / SPEC-125 until the complete registered original is acquired, SHA-256 is computed, and the detail pages are visually inspected.
 - No new source ID, curriculum item, task link, kit stock item, 3D asset or executable scientific method was created.
 - CI for this update is pending at the time of this note; it must be verified at the exact final commit.
