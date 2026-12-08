@@ -150,6 +150,9 @@ on:
       - "scripts/tests/biology-zn01-source-recovery-recheck.test.mjs"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
+      - "data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv"
+      - "scripts/validate-unlinked-inventory-reconciliation.mjs"
+      - "docs/PHASE_4_1_UNLINKED_INVENTORY_RECONCILIATION_2026_12_08.md"
       - "data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv"
       - "scripts/validate-stockroom-item-metadata-coverage.mjs"
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
@@ -371,6 +374,8 @@ jobs:
         run: node --test scripts/tests/biology-zn01-source-recovery-recheck.test.mjs
       - name: Validate stockroom item metadata coverage audit
         run: node scripts/validate-stockroom-item-metadata-coverage.mjs
+      - name: Validate unlinked inventory reconciliation
+        run: node scripts/validate-unlinked-inventory-reconciliation.mjs
       - name: Validate unlinked stockroom item reconciliation
         run: node scripts/validate-stockroom-unlinked-item-reconciliation.mjs
       - name: Validate reagent-reference task-evidence audit
