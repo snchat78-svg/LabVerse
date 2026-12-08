@@ -26,6 +26,7 @@ const ROUTES = [
   ["ZN01-2026-12-06-08", "NCERT_OFFICIAL_INDEX_LINK_CLICK_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-07-09", "NCERT_OFFICIAL_KIT_MANUALS_INDEX_REVIEW", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-07-10", "NCERT_OFFICIAL_DOWNLOAD_CLIENT_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-08-11", "NCERT_OFFICIAL_RELATED_BIOLOGY_KIT_MANUAL_CONTENT_REVIEW", "BIO-MANUAL-13163"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -74,6 +75,7 @@ export function validateRows(rows) {
   const webClick = byRoute.get(ROUTES[7][1]);
   const manualIndex = byRoute.get(ROUTES[8][1]);
   const downloadClient = byRoute.get(ROUTES[9][1]);
+  const officialManual = byRoute.get(ROUTES[10][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -207,6 +209,29 @@ export function validateRows(rows) {
       downloadClient.next_action.includes("new authorized route"),
       "download-client next action must avoid a pointless retry and preserve authorized-source limits");
   }
+
+  if (officialManual) {
+    check(officialManual.reference === "https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf",
+      "supplementary official manual URL changed");
+    check(officialManual.outcome === "OFFICIAL_RELATED_MANUAL_CONTENT_SURFACED_NOT_THE_REGISTERED_SPECIFICATION",
+      "related Biology manual must remain supplementary, not the registered specification");
+    check(blank(officialManual.expected_byte_count) && blank(officialManual.observed_byte_count) &&
+      officialManual.observed_file_count === "0",
+      "parsed web-reader text must not be claimed as complete local PDF acquisition");
+    check(officialManual.evidence_boundary.includes("ISBN 978-93-5292-528-5") &&
+      officialManual.evidence_boundary.includes("ALL RIGHTS RESERVED"),
+      "supplementary manual identity evidence missing");
+    check(officialManual.evidence_boundary.includes("can be distributed only with its kit") &&
+      officialManual.evidence_boundary.includes("official byte equality unverified"),
+      "manual distribution/byte-identity boundaries missing");
+    check(officialManual.evidence_boundary.includes("not the registered Secondary Stage Biology Laboratory Kit (with microscope) specification") &&
+      officialManual.evidence_boundary.includes("must not authenticate or substitute"),
+      "supplementary manual must not be promoted to the specification source");
+    check(officialManual.next_action.includes("Do not substitute") &&
+      officialManual.next_action.includes("rights/kit-terms review") &&
+      officialManual.next_action.includes("Continue exact with-microscope specification recovery"),
+      "supplementary manual next action must preserve rights and primary-source gates");
+  }
   return errors;
 }
 
@@ -225,6 +250,7 @@ async function main() {
   console.log("PASS: official index link resolves to the registered PDF URL, but no web-reader payload was acquired");
   console.log("PASS: related Biology kit manual is not substituted for the registered with-microscope specification");
   console.log("PASS: failed download-client attempt is recorded without claiming source absence or acquired bytes");
+  console.log("PASS: official 2018 Biology kit manual is recorded as supplementary only; specification, rights and binary-authentication gates remain open");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {
