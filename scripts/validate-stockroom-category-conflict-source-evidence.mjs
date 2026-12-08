@@ -33,9 +33,9 @@ export function validateEvidence(rows,physicsRows,biologyRows){
   assert.equal(current.alignment_status,"CONFLICTING_PROPOSALS_REVIEW_REQUIRED","conflict must remain visible");
   assert.equal(current.desk_review_status,row.qualified_expert_status,"expert status must stay pending");
   assert.equal(row.review_date,"2026-12-08");
-  assert.equal(row.recommendation_status,"SOURCE_SUPPORTED_NAVIGATION_RECOMMENDATION_ONLY");
-  assert.equal(row.no_taxonomy_mutation,"TRUE");
-  assert.equal(row.no_item_or_task_link_mutation,"TRUE");
+  assert.equal(row.recommendation_status,"SOURCE_SUPPORTED_NAVIGATION_RECOMMENDATION_ONLY","recommendation must remain provisional");
+  assert.equal(row.no_taxonomy_mutation,"TRUE","no_taxonomy_mutation must remain TRUE");
+  assert.equal(row.no_item_or_task_link_mutation,"TRUE","no_item_or_task_link_mutation must remain TRUE");
   assert.ok(/^https:\/\/ncert\.nic\.in\/division\/dek\/pdf\//.test(row.official_source_url),"must use official NCERT-hosted source");
   assert.ok(row.source_evidence_locator.length>0&&row.source_use_paraphrase.length>0&&row.rationale.length>0);
   assert.ok(row.rights_boundary.includes("permission review"));
