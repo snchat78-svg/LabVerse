@@ -34,6 +34,10 @@ The same manual explicitly describes the plastic Petri dish as a container and l
 - The Biology manual identifies NCERT, 2018, ISBN 978-93-5292-528-5 and says it can be distributed only with its kit. This is evidence of item function, not a standalone redistribution licence.
 - These manuals do not establish physical school stock, procurement, hazard approval, experiment validation, 3D modelling rights or runtime behavior.
 
+## Verification
+
+- Exact-head source-data Actions [#180](https://github.com/snchat78-svg/LabVerse/actions/runs/48088889136): **SUCCESS** at `95fc9902ce2ab8c67d9fada0da884d0dd147759d`; the four-conflict NCERT evidence validator, all 7 focused regression tests and the complete source-data integrity job passed.
+
 ## Repository changes
 
 - Added a four-row source-evidence ledger with official NCERT URLs, item IDs, paraphrased item-use evidence, current and alternative shelves, recommendations and rights boundaries.
