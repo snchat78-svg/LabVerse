@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-07 recheck ledger has the exact 11-column schema and ten ordered records", async () => {
+test("2026-12-08 recheck ledger has the exact 11-column schema and eleven ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 10);
+  assert.equal(rows.length, 11);
   assert.deepEqual(validateRows(rows), []);
 });
 
