@@ -1,4 +1,4 @@
-## 2026-12-08 — Phase 4.1: source-backed recommendations for four category conflicts — implemented; CI pending
+## 2026-12-08 — Phase 4.1: source-backed recommendations for four category conflicts — implemented; CI verified
 
 [Four-row official-source evidence ledger](data/catalogues/stockroom_category_conflict_source_evidence_2026_12_08.csv) · [validator](scripts/validate-stockroom-category-conflict-source-evidence.mjs) · [7 focused tests](scripts/tests/stockroom-category-conflict-source-evidence.test.mjs) · [report](docs/PHASE_4_1_STOCKROOM_CATEGORY_CONFLICT_SOURCE_EVIDENCE_2026_12_08.md).
 
@@ -7,7 +7,8 @@
 - Added source-backed navigation recommendations: ALIGNMENT → Alignment & Levelling; LIQUID_TRANSFER → Liquid Handling & Transfer; DATA_RECORDING → Data & Recording; SAMPLE_CONTAINER → Samples & Containers.
 - Each recommendation is explicitly `SOURCE_SUPPORTED_NAVIGATION_RECOMMENDATION_ONLY`, not a qualified-expert approval. Existing alternatives remain visible and review statuses stay pending.
 - Added deterministic checks against current Physics/Biology desk-review ledgers, four member sets, official NCERT host, recommendation/approval boundary and no-taxonomy/no-item/no-task mutation.
-- Wired the new ledger, validator, test file and report into push and pull-request source-data CI. CI result must be read from the exact final head SHA.
+- Wired the new ledger, validator, test file and report into push and pull-request source-data CI.
+- Exact-head source-data Actions [#180](https://github.com/snchat78-svg/LabVerse/actions/runs/48088889136): **SUCCESS** at `95fc9902ce2ab8c67d9fada0da884d0dd147759d`; the four-conflict NCERT evidence validator, all 7 focused regression tests and the complete source-data integrity job passed.
 - Rights boundary retained: Physics manual is © NCERT 2018 and all rights reserved; Biology manual says it may be distributed only with its kit. Only short paraphrases are stored; no original figures, tables or passages are copied and no reuse permission is inferred.
 - No taxonomy, raw category, inventory item, task link, physical stock, safety state, procurement field, 3D asset or simulation runtime was changed.
 - **Next exact action:** qualified Physics and Biology reviewers must approve/revise/reject these four recommendations. Keep the alternatives exposed until a reviewer decision is recorded. In parallel, Phase 1.1 still requires the full original Biology-with-microscope specification binary and its SHA-256 before pending detail-page inspection.
