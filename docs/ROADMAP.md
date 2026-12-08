@@ -1,3 +1,18 @@
+## 2026-12-08 — Phase 4.1 unlinked inventory reconciliation — implemented; CI pending
+
+[46-row reconciliation ledger](data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv) · [decision and evidence report](docs/PHASE_4_1_UNLINKED_INVENTORY_RECONCILIATION_2026_12_08.md) · [deterministic validator](scripts/validate-unlinked-inventory-reconciliation.mjs).
+
+- Followed the verified 2026-12-08 metadata coverage audit; this is the next reconciliation unit, not a repeat of the 515-record audit.
+- Reviewed all 46 unlinked inventory records against the existing subject task/candidate ledgers: Physics 10, Chemistry 8, Biology 28.
+- Preserved five existing Physics source-backed candidate relationships as **NOT_PROMOTED**: KIT-016 → EXP-11; KIT-022 → EXP-10 (partial analogue); KIT-038 → EXP-07/EXP-08/ACT-A02/ACT-A04/ACT-A06; KIT-047 → EXP-11; KIT-052 → EXP-16. None is added to current task `sourceItemIds`.
+- The other 41 records have no task-scoped candidate in the reviewed ledgers. This is explicitly limited to the reviewed evidence scope and is not a deletion or irrelevance decision.
+- Added a deterministic validator checking the exact 46-ID set, current inventory names/categories/source/evidence, candidate-only status, per-subject counts, and zero mutation/task-link additions. Added it to source-data CI push/PR filters and job steps.
+- No catalogue item, raw category, practical method, task link, safety/procurement/rights decision, 3D asset or scientific result was changed.
+- Phase 4.1 remains **IN PROGRESS** (four qualified category decisions pending); Phase 1.1 remains **IN PROGRESS** (exact NCERT Biology-with-microscope source gate); Phase 2 remains **BLOCKED**; Phase 5/6 remain **NOT STARTED**.
+- **Next exact action:** resolve the exact ZN-01 source gate without substituting a manual/mirror, and continue item/page-level source and task relevance checks for the 41 unresolved records. Do not promote candidate IDs or start executable experiments without source/method, rights, hazard and expert gates.
+
+---
+
 ## 2026-12-08 — Phase 4.1 Chemistry/Biology reagent-reference audit — verified
 
 [Audit report](docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md) · [182-row evidence ledger](data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv) · [deterministic validator](scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs).
