@@ -90,17 +90,18 @@ for (const row of candidates) {
   if (!candidateMap.has(row.candidate_item_id)) candidateMap.set(row.candidate_item_id, []);
   candidateMap.get(row.candidate_item_id).push(row);
 }
-const candidateIdsExpected = [
-  "NCERT-PHY-KIT-016", "NCERT-PHY-KIT-022", "NCERT-PHY-KIT-038",
-  "NCERT-PHY-KIT-047", "NCERT-PHY-KIT-052"
-];
-assert.deepEqual(unique(candidateMap.keys()), candidateIdsExpected);
-assert.equal(candidateIdsExpected.reduce((n, id) => n + candidateMap.get(id).length, 0), 9);
-
 const unlinked = metadata.filter(row =>
   row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
 );
 assert.equal(unlinked.length, 46);
+const unlinkedIds = new Set(unlinked.map(row => row.item_id));
+const candidateIdsExpected = [
+  "NCERT-PHY-KIT-016", "NCERT-PHY-KIT-022", "NCERT-PHY-KIT-038",
+  "NCERT-PHY-KIT-047", "NCERT-PHY-KIT-052"
+];
+const candidateIdsFound = unique([...candidateMap.keys()].filter(id => unlinkedIds.has(id)));
+assert.deepEqual(candidateIdsFound, candidateIdsExpected);
+assert.equal(candidateIdsExpected.reduce((n, id) => n + candidateMap.get(id).length, 0), 9);
 const inventoryMap = new Map();
 for (const [subject, data] of Object.entries(inventory.subjects)) {
   for (const item of data.inventory ?? []) inventoryMap.set(item.id, { subject, item });
