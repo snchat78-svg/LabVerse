@@ -62,6 +62,8 @@ Several visual/slide/specimen rows are still index-only; the reconciliation does
 
 A deterministic validator rebuilds this 46-row reconciliation from the canonical inventory, the last metadata coverage audit and the existing Physics candidate evidence. It also checks exact absence of the other 41 IDs across the registered subject-specific task/candidate ledgers. The script and ledger are wired into source-data CI.
 
+- Exact-head source-data Actions [#168](https://github.com/snchat78-svg/LabVerse/actions/runs/48014470793): **SUCCESS** at `326f2ab00f521709662d010ae8577a444cd3f45d`; the new 46-item reconciliation validator and all prior source-data checks passed.
+
 ## Next exact work
 
 1. Resume the exact Biology ZN-01 original-source recovery only when an existing authorized route can expose the complete registered file; do not retry failed routes or substitute a different PDF.
