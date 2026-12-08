@@ -39,6 +39,10 @@ The two unnumbered supplemental manual-body references (potassium permanganate a
 
 No reagent identity, source label, formula, concentration, grade, quantity, procurement, physical stock, safety approval, SDS decision, rights status, experiment method, task ID, `sourceItemIds` mapping, 3D asset or scientific result was changed. Names or lexical mentions were not promoted into task links. The records remain documentary references only; unknown/unsupported states stay explicit.
 
+## Verification
+
+- Exact-head source-data Actions [#170](https://github.com/snchat78-svg/LabVerse/actions/runs/48015683763): **SUCCESS** at `1683fac4150d971a02f0ef62d327ede104fe6869`; the 182-row reagent-reference validator and all existing source-data checks passed.
+
 ## Phase status
 
 - Phase 4.1 remains **IN PROGRESS**: the three-subject stockroom metadata and 46 unlinked-inventory reconciliations are audited, but four cabinet decisions still require qualified Physics/Biology review.
