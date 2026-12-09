@@ -1,3 +1,20 @@
+## 2026-12-09 — Physics measurement: Beam Balance calculator — implemented; exact-head CI verified
+
+Implementation report: docs/PHASE_3_BEAM_BALANCE_CALCULATOR_2026_12_09.md. Component: app/src/BeamBalanceCalculator.tsx. Calculation contract: app/src/beamBalance.ts. Shared transfer support: app/src/instrumentTransfer.ts and app/src/ObservationNotebook.tsx.
+
+- Added the Class XI Physics calculation tool for RBSE practical RBSE-XI-PHY-EXP-04; it is shown only for this task.
+- Each of the two objects has its own observation table. Learners enter summed gram and milligram standard masses for at least three readings per object; the calculator converts mg to g and derives each mean under the equal-arm assumption.
+- Shows the principle of moments and the equal-arm result m = m₁. Incomplete/invalid rows block saving; four physical setup confirmations are required.
+- One action transfers both object means, raw per-trial gram/milligram entries, setup confirmations and practical ID into the local Observation Notebook. Existing schema version 1 remains unchanged.
+- The existing candidate apparatus links were not changed. NCERT E4 also lists a physical weight box and spirit level; weight box NCERT-PHY-KIT-025 remains a separate additional candidate and spirit level NCERT-PHY-KIT-038 is not linked to this task row. Both need qualified review before any link promotion.
+- Actual capacity/sensitivity, zero adjustment, calibration and physical moment behavior remain unverified. NCERT's “usually up to 250 g” note is not treated as a universal balance rating. This is a calculator, not a physical beam simulation.
+- Exact-head app/test commit fc63c3900811d2a3cbd9989ce3bfdce77835d199: GitHub Actions run #184 (https://github.com/snchat78-svg/LabVerse/actions/runs/48306200184) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (63 groups), static↔React parity (16 groups) and all 515 stockroom IDs passed.
+- Total JavaScript gzip budget was adjusted from 135 KiB to 144 KiB for the additional lazy-loaded practical tool; the 96 KiB per-chunk and 10 KiB CSS limits remain unchanged.
+
+**Next sequential build target:** RBSE-XI-PHY-EXP-05 — parallelogram law for the weight of a wooden block. Continue from the existing task/source gap ledger; do not promote apparatus IDs without qualified review. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
+
+---
+
 ## 2026-12-09 — Physics measurement: Spherometer calculator — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_SPHEROMETER_CALCULATOR_2026_12_09.md. Component: app/src/SpherometerCalculator.tsx. Calculation contract: app/src/spherometer.ts. Notebook transfer is supported by app/src/instrumentTransfer.ts and app/src/ObservationNotebook.tsx.
