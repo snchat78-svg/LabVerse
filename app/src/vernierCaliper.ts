@@ -131,7 +131,7 @@ export function meanCorrectedReading(values: number[]): number | null {
 
 export function formatMeasurement(value: number): string {
   if (!Number.isFinite(value)) return "—";
-  return Number(clean(value).toFixed(6)).toString();
+  return Number(clean(value).toFixed(9)).toString();
 }
 
 export function convertMeasurementUnit(
