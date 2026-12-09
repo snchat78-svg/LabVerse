@@ -598,7 +598,8 @@ async function main() {
     await spherometerTask.getByRole("button", {name:/Inspect mapped items/}).click();
     await spherometerPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     await spherometerPage.getByRole("heading", {name:"Spherometer Calculator"}).waitFor();
-    assert.match(await spherometerPage.locator(".screw-calibration-summary").innerText(), /1 mm[\\s\\S]*0\\.01 mm/);
+    const spherometerCalibrationText = await spherometerPage.locator(".screw-calibration-summary").innerText();
+    assert.ok(spherometerCalibrationText.includes("1 mm") && spherometerCalibrationText.includes("0.01 mm"));
     for (const [id,value] of [["#spherometer-leg-ab","30"],["#spherometer-leg-bc","30"],["#spherometer-leg-ca","30"]]) {
       await spherometerPage.locator(id).fill(value);
     }
@@ -617,7 +618,7 @@ async function main() {
     assert.match(spherometerResultText, /Mean sagitta h/);
     assert.match(spherometerResultText, /1 mm/);
     assert.match(spherometerResultText, /Radius of curvature R/);
-    assert.match(spherometerResultText, /150\\.5 mm/);
+    assert.ok(spherometerResultText.includes("150.5 mm"));
     assert.equal(await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).isEnabled(), true);
     await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).click();
     await spherometerPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
