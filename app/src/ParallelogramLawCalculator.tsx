@@ -96,7 +96,7 @@ function notesForTrials(states: TrialState[], checks: SetupChecks, meanGraphical
       formatParallelogramForce(state.forceQ) + " N; theta=" + formatParallelogramForce(state.angle) +
       " deg; theoretical R=" + formatParallelogramForce(state.theoretical) + " N; scale=1 cm : " +
       formatParallelogramForce(state.scale) + " N; OC=" + formatParallelogramForce(state.diagonal) +
-      " cm; graphical X=OC x scale=" + formatParallelogramForce(state.graphical) + " N; graphical-minus-theory=" +
+      " cm; Graphical block weight X=OC x scale=" + formatParallelogramForce(state.graphical) + " N; graphical-minus-theory=" +
       formatParallelogramForce(state.difference) + " N; COC-prime=" +
       (state.deviation === null ? "not entered" : formatParallelogramForce(state.deviation) + " deg")
   ] : []);
@@ -135,6 +135,8 @@ export default function ParallelogramLawCalculator({ onTransfer }: { onTransfer:
   const validStates = states.filter((state): state is Extract<TrialState, { kind: "valid" }> => state.kind === "valid");
   const meanGraphical = allValid ? meanParallelogramValue(validStates.map(state => state.graphical), 2) : null;
   const meanTheory = allValid ? meanParallelogramValue(validStates.map(state => state.theoretical), 2) : null;
+  const distinctLoadSetCount = new Set(validStates.map(state => state.forceP + "|" + state.forceQ)).size;
+  const differentLoadSetsReady = distinctLoadSetCount >= 2;
   const meanPercentageDifference = allValid
     ? meanParallelogramValue(validStates.map(state => state.percentageDifference), 2)
     : null;
@@ -142,7 +144,7 @@ export default function ParallelogramLawCalculator({ onTransfer }: { onTransfer:
   const notes = meanGraphical !== null && meanTheory !== null
     ? notesForTrials(states, checks, meanGraphical, meanTheory)
     : "";
-  const canTransfer = allValid && checksReady && meanGraphical !== null && meanTheory !== null &&
+  const canTransfer = allValid && differentLoadSetsReady && checksReady && meanGraphical !== null && meanTheory !== null &&
     notes.length <= 1750;
 
   const updateTrial = (id: number, field: keyof Omit<TrialDraft, "id">, value: string) => {
@@ -270,7 +272,8 @@ export default function ParallelogramLawCalculator({ onTransfer }: { onTransfer:
 
       <div className="parallelogram-actions">
         <button type="button" onClick={addTrial} disabled={trials.length >= 8}>Add force reading</button>
-        <small>At least two complete readings using different sets of hanger loads are required. A blank or invalid row prevents saving.</small>
+        <small>At least two complete readings using different P/Q hanger-load sets are required. A blank or invalid row prevents saving.</small>
+        {allValid && !differentLoadSetsReady && <p role="status">Change P or Q in at least one reading so the trials use two different hanger-load sets.</p>}
       </div>
 
       <div className="parallelogram-mean-results" aria-live="polite">
