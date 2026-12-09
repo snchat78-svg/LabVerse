@@ -540,3 +540,52 @@
   .beam-reading-table{width:650px;min-width:650px}
   .beam-transfer{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Parallelogram-law practical: measured force pairs, scale drawing and equilibrium-direction observations. */
+.parallelogram-calculator{width:100%;max-width:100%;min-width:0;margin-top:14px;padding:16px;overflow:hidden}
+.parallelogram-principle{margin:12px 0;padding:12px;border:1px solid #e2eaf0;border-radius:9px;background:#f7fafc;color:#52677f;font-size:9px;line-height:1.6}
+.parallelogram-principle strong{color:#304b66;font-size:11px}
+.parallelogram-principle p{margin:5px 0}
+.parallelogram-principle small{color:#8292a3}
+.parallelogram-setup-checks{display:grid;gap:8px;margin:13px 0;padding:12px;border:1px solid #e3ebef;border-radius:9px}
+.parallelogram-setup-checks h3{margin:0 0 2px;color:#344d66;font-size:11px}
+.parallelogram-setup-checks label{display:flex;align-items:flex-start;gap:8px;color:#5d7187;font-size:9px;line-height:1.45}
+.parallelogram-setup-checks input{flex:none;margin:1px 0 0;accent-color:#168879}
+.parallelogram-setup-checks p{margin:0;color:#9b6a2d;font-size:8px}
+.parallelogram-trials{display:grid;gap:11px;margin:14px 0}
+.parallelogram-trial-card{min-width:0;padding:12px;border:1px solid #e4ebf0;border-radius:10px;background:#fff}
+.parallelogram-trial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.parallelogram-trial-heading h3{margin:0;color:#30465f;font-size:12px}
+.parallelogram-trial-heading button{font-size:8px;padding:6px 9px}
+.parallelogram-trial-heading button:disabled{opacity:.45;cursor:not-allowed}
+.parallelogram-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.parallelogram-input-grid label{display:grid;gap:5px;min-width:0;color:#718398;font-size:8px;font-weight:800}
+.parallelogram-input-grid input{width:100%;min-width:0;border:1px solid #dfe7ee;border-radius:7px;padding:8px;background:#fff;color:#334a64;font:inherit;font-size:10px}
+.parallelogram-trial-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.parallelogram-trial-result>div{display:grid;gap:4px;padding:8px;border:1px solid #e4ecef;border-radius:7px;background:#f8fafc;min-width:0}
+.parallelogram-trial-result span{color:#718398;font-size:7px;line-height:1.4}
+.parallelogram-trial-result strong{color:#147d6d;font-size:13px;overflow-wrap:anywhere}
+.parallelogram-trial-result p{margin:0;color:#9b6a2d;font-size:8px}
+.parallelogram-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.parallelogram-actions button{font-size:8px;padding:7px 10px}
+.parallelogram-actions small,.parallelogram-transfer small{color:#8191a2;font-size:8px;line-height:1.5}
+.parallelogram-mean-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.parallelogram-mean-results>div{display:grid;gap:5px;padding:11px;border:1px solid #dfebe7;border-radius:8px;background:#f7fbf9;min-width:0}
+.parallelogram-mean-results span{color:#718398;font-size:8px;font-weight:800}
+.parallelogram-mean-results strong{color:#147d6d;font-size:16px;overflow-wrap:anywhere}
+.parallelogram-method-note{margin:12px 0;padding:12px;border:1px solid #e3ebef;border-radius:9px;background:#fbfcfe;color:#657a90;font-size:8px;line-height:1.6}
+.parallelogram-method-note strong{color:#344d66;font-size:10px}
+.parallelogram-method-note p{margin:5px 0}
+.parallelogram-transfer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:900px){
+  .parallelogram-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parallelogram-trial-result{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .parallelogram-calculator{padding:13px;max-width:100%;min-width:0}
+  .parallelogram-input-grid{grid-template-columns:1fr}
+  .parallelogram-trial-result{grid-template-columns:1fr 1fr}
+  .parallelogram-mean-results{grid-template-columns:1fr}
+  .parallelogram-transfer{align-items:flex-start;flex-direction:column}
+}

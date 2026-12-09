@@ -688,6 +688,64 @@ async function main() {
     results.push("Beam Balance calculates means from three gram/milligram readings for each of two objects and atomically transfers both results plus setup checks/raw readings to the XI notebook");
     await beamPage.close();
 
+    // Parallelogram Law: two independent force sets, graphical scale result, formula cross-check and notebook transfer.
+    const parallelogramPage = await browser.newPage({viewport:{width:1280,height:900}});
+    parallelogramPage.on("pageerror", error => errors.push(error.message));
+    parallelogramPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await parallelogramPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await parallelogramPage.locator(".subject-card.violet").click();
+    await parallelogramPage.locator(".class-select select").selectOption("XI");
+    const parallelogramTask = parallelogramPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-05"});
+    await parallelogramTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await parallelogramPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await parallelogramPage.getByRole("heading", {name:"Parallelogram Law — Weight of a Wooden Block"}).waitFor();
+    assert.match(await parallelogramPage.locator(".parallelogram-principle").innerText(), /R = √\(P² \+ Q² \+ 2PQ cos θ\)/);
+    const forceTrials = [
+      {p:"0.5",q:"0.5",angle:"90",scale:"0.5",diagonal:"1.4",deviation:"2"},
+      {p:"0.75",q:"0.5",angle:"90",scale:"0.5",diagonal:"1.8",deviation:"1"}
+    ];
+    for(let i=0;i<forceTrials.length;i++){
+      const trial=i+1, row=forceTrials[i];
+      await parallelogramPage.getByLabel("Force P including hanger trial "+trial).fill(row.p);
+      await parallelogramPage.getByLabel("Force Q including hanger trial "+trial).fill(row.q);
+      await parallelogramPage.getByLabel("Angle between P and Q trial "+trial).fill(row.angle);
+      await parallelogramPage.getByLabel("Graph scale newtons per centimetre trial "+trial).fill(row.scale);
+      await parallelogramPage.getByLabel("Parallelogram diagonal OC centimetres trial "+trial).fill(row.diagonal);
+      await parallelogramPage.getByLabel("Angle COC prime degrees trial "+trial).fill(row.deviation);
+    }
+    assert.ok((await parallelogramPage.locator("#parallelogram-trial-1-theory").innerText()).includes("0.707107 N"));
+    assert.ok((await parallelogramPage.locator("#parallelogram-trial-1-graphical").innerText()).includes("0.7 N"));
+    await parallelogramPage.getByLabel("Angle between P and Q trial 1").fill("181");
+    assert.match(await parallelogramPage.locator(".parallelogram-trial-card").first().innerText(), /0° to 180°/);
+    assert.equal(await parallelogramPage.getByRole("button",{name:"Save mean results and readings to Observation Notebook"}).isEnabled(),false);
+    await parallelogramPage.getByLabel("Angle between P and Q trial 1").fill("90");
+    assert.ok((await parallelogramPage.locator("#parallelogram-mean-graphical").innerText()).includes("0.8 N"));
+    assert.ok((await parallelogramPage.locator("#parallelogram-mean-theory").innerText()).includes("0.804247 N"));
+    for(const label of [
+      "The Gravesand board is vertical; its position was checked with a plumb line.",
+      "Both pulleys move freely and the no-friction knot position was found by repeated settling.",
+      "Threads and hanging loads do not touch the board or table; directions were marked with the mirror-strip no-parallax method.",
+      "P and Q include the hanger and slotted weights; their total forces are recorded in newtons."
+    ]) await parallelogramPage.getByLabel(label).check();
+    assert.equal(await parallelogramPage.getByRole("button",{name:"Save mean results and readings to Observation Notebook"}).isEnabled(),true);
+    await parallelogramPage.getByRole("button",{name:"Save mean results and readings to Observation Notebook"}).click();
+    await parallelogramPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredParallelogram = await parallelogramPage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredParallelogram.records.length,2);
+    assert.equal(transferredParallelogram.records[0].taskId,"RBSE-XI-PHY-EXP-05");
+    assert.equal(transferredParallelogram.records[0].value,"0.8");
+    assert.equal(transferredParallelogram.records[0].unit,"N");
+    assert.equal(transferredParallelogram.records[1].taskId,"RBSE-XI-PHY-EXP-05");
+    assert.equal(transferredParallelogram.records[1].value,"0.804247");
+    assert.match(transferredParallelogram.records[0].notes,/Graphical block weight X=OC x scale=0.7 N/);
+    assert.match(transferredParallelogram.records[0].notes,/COC-prime=2 deg/);
+    assert.match(transferredParallelogram.records[0].notes,/Transfer source: Parallelogram Law/);
+    results.push("Parallelogram Law derives formula resultants and graphical OC×scale weights for multiple trials, records COC-prime, and transfers both mean values plus setup/raw readings to the XI notebook");
+    await parallelogramPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
