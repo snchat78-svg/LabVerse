@@ -296,3 +296,72 @@
   .observation-export-actions{width:100%}
   .observation-record{gap:8px;padding:10px}
 }
+
+/* Vernier caliper calculator — responsive, table-first measurement workflow. */
+.vernier-calculator{margin:16px 0;background:#fff}
+.vernier-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.vernier-heading h2{font-size:18px;margin:0;color:#263e58}
+.vernier-heading p,.vernier-readings-heading p{font-size:9px;line-height:1.6;color:#8190a2;margin:6px 0 0}
+.vernier-tool-tag{flex:none;border-radius:999px;background:#edf6f5;color:#197d70;padding:6px 9px;font-size:8px;font-weight:900;letter-spacing:.3px}
+.vernier-config-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 13px}
+.vernier-config-grid label{display:flex;flex-direction:column;gap:6px;font-size:9px;font-weight:800;color:#5e7187;min-width:0}
+.vernier-config-grid input,.vernier-config-grid select{width:100%;min-width:0;border:1px solid #dfe7ee;border-radius:8px;background:#fff;padding:9px 10px;color:#334a64;font:inherit;font-size:10px}
+.vernier-config-grid input:focus,.vernier-config-grid select:focus,.vernier-reading-input:focus{outline:2px solid #159b8840;border-color:#159b88}
+.vernier-config-grid input:disabled{background:#f4f6f8;color:#a3adba}
+.vernier-input-with-unit{display:flex;align-items:center;border:1px solid #dfe7ee;border-radius:8px;background:#fff;overflow:hidden}
+.vernier-input-with-unit input{border:0;border-radius:0;min-width:0}
+.vernier-input-with-unit span{padding:0 10px;color:#7f8fa1;font-size:9px}
+.vernier-calibration-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 20px}
+.vernier-calibration-summary>div{border:1px solid #dfebe9;border-radius:9px;background:#f5fbfa;padding:11px 13px;min-width:0}
+.vernier-calibration-summary span,.vernier-mean-result span{display:block;font-size:8px;letter-spacing:.5px;text-transform:uppercase;color:#74889a;font-weight:900}
+.vernier-calibration-summary strong{display:block;font-size:18px;color:#147e70;margin:4px 0}
+.vernier-calibration-summary small{display:block;font-size:8px;color:#8797a7;line-height:1.5}
+.vernier-alert{font-size:9px;line-height:1.6;color:#9c6420;background:#fff8eb;border:1px solid #f0dfbd;border-radius:8px;padding:9px 11px;margin:10px 0}
+.vernier-readings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}
+.vernier-readings-heading h3,.vernier-formula-panel h3{font-size:12px;margin:0;color:#334b66}
+.vernier-table-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.vernier-table-actions button{font-size:8px;padding:8px 10px}
+.vernier-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #e5ebf0;border-radius:9px}
+.vernier-reading-table{width:100%;min-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vernier-reading-table th{background:#f5f8fb;color:#718398;font-size:8px;font-weight:900;text-align:left;padding:9px 8px;white-space:nowrap}
+.vernier-reading-table td{border-top:1px solid #edf1f5;padding:7px 8px;color:#435971;font-size:9px;white-space:nowrap;vertical-align:middle}
+.vernier-reading-table tbody th{border-top:1px solid #edf1f5;background:#fff;color:#7f8fa1;padding:7px 9px;font-size:9px}
+.vernier-row-valid td{background:#fbfefd}
+.vernier-reading-input{width:90px;border:1px solid #dfe7ee;border-radius:6px;padding:7px 8px;font:inherit;font-size:9px;color:#31475f}
+.vernier-count-input{width:75px}
+.vernier-corrected-value{font-weight:900;color:#147f70!important}
+.vernier-row-error{display:block;white-space:normal;max-width:180px;color:#ad6d22;font-weight:600;line-height:1.4;margin-top:4px}
+.vernier-remove-row{border:1px solid #efdfde;background:#fff7f6;color:#a44d48;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:15px}
+.vernier-remove-row:disabled{opacity:.35;cursor:not-allowed}
+.vernier-mean-result{display:flex;justify-content:space-between;align-items:center;gap:15px;border:1px solid #dcebe7;background:#f5fbf9;border-radius:9px;padding:12px 14px;margin:12px 0}
+.vernier-mean-result strong{display:block;font-size:19px;color:#147f70;margin-top:5px}
+.vernier-mean-result .vernier-mean-pending{font-size:13px;color:#7f8fa1}
+.vernier-mean-result p{font-size:8px;line-height:1.5;color:#8292a3;margin:0;max-width:300px;text-align:right}
+.vernier-formula-panel{background:#f7f9fc;border:1px solid #e6ecf2;border-radius:9px;padding:13px 15px;margin-top:14px}
+.vernier-formula-panel ol{padding-left:18px;margin:8px 0;color:#657991;font-size:9px;line-height:1.8}
+.vernier-formula-panel li strong{color:#405771}
+.vernier-formula-panel p{font-size:8px;color:#8190a2;line-height:1.6;margin:4px 0 0}
+.vernier-source-note{margin-top:13px;padding:11px 13px;background:#f4f8fc;border:1px solid #e3eaf1;border-radius:8px}
+.vernier-source-note strong{font-size:9px;color:#4b617c}
+.vernier-source-note p{font-size:8px;color:#7b8b9d;line-height:1.6;margin:5px 0}
+.vernier-source-note a{font-size:8px;color:#147d70;font-weight:900;text-decoration:underline}
+.vernier-safety-boundary{font-size:8px;line-height:1.6;color:#8a6b3d;margin:10px 0 0}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:760px){
+  .vernier-calculator{padding:13px}
+  .vernier-heading{gap:8px}
+  .vernier-heading h2{font-size:16px}
+  .vernier-tool-tag{font-size:7px;padding:5px 7px}
+  .vernier-config-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .vernier-calibration-summary{gap:7px}
+  .vernier-calibration-summary>div{padding:9px}
+  .vernier-calibration-summary strong{font-size:16px}
+  .vernier-readings-heading{align-items:flex-start;flex-direction:column}
+  .vernier-table-actions{width:100%;justify-content:flex-start}
+  .vernier-mean-result{align-items:flex-start;flex-direction:column;gap:7px}
+  .vernier-mean-result p{text-align:left;max-width:none}
+}
+@media(max-width:380px){
+  .vernier-config-grid{grid-template-columns:1fr}
+  .vernier-heading{flex-direction:column}
+}
