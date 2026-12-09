@@ -1,3 +1,16 @@
+## 2026-12-09 — Phase 3 Physics EXP-05: Parallelogram-law calculator — implemented and CI verified
+
+- **Task:** `RBSE-XI-PHY-EXP-05` — parallelogram law / weight of a wooden block (RBSE Class XI Physics).
+- **Implementation:** task-scoped React calculator, analytical vector resultant and graphical OC × force-scale calculations, multiple readings with distinct P/Q load pairs, optional COC′ observation, setup confirmations and two-record local Notebook transfer.
+- **Source boundary:** comparable NCERT Physics Kit Manual Experiment 5, printed pages 19–21. Learner-entered values are calculation outputs only; the app does not sense a physical apparatus. Candidate apparatus IDs were not promoted; procurement, rights, safety and expert approval remain open.
+- **Files:** `app/src/parallelogramLaw.ts`, `app/src/ParallelogramLawCalculator.tsx`, `app/src/App.tsx`, `app/src/instrumentTransfer.ts`, `app/src/ObservationNotebook.tsx`, `app/src/styles.css`, `app/tests/smoke.mjs`, EXP-05 row in `data/catalogues/rbse_xi_physics_experiment_traceability.csv`, and `docs/PHASE_3_PARALLELOGRAM_LAW_CALCULATOR_2026_12_09.md`.
+- **Code commit:** `acdd8c116c7b69ff19bf43d30a002d7099a89076`.
+- **Exact-head React CI:** Actions [#186](https://github.com/snchat78-svg/LabVerse/actions/runs/48319185881) **SUCCESS** — TypeScript PASS; generated subject data PASS; production build PASS; bundle budget PASS; browser smoke **64/64**; static ↔ React parity **16/16**; stockroom unique IDs **515/515** and cabinet memberships **515/515**.
+- **Exact-head dashboard/source-data CI:** Actions [#248](https://github.com/snchat78-svg/LabVerse/actions/runs/48319186856) **SUCCESS** — JavaScript syntax, canonical source catalogue read-model and JSON schema validation PASS.
+- **Next task:** `RBSE-XI-PHY-EXP-06` simple pendulum L–T / L–T² graphs and effective length. Biology original-specification source authentication and four Phase 4.1 qualified category decisions remain independent open gates.
+
+---
+
 ## 2026-12-07 — Phase 3 subject catalogue lazy loading and bundle budget — verified
 
 [Implementation and exact-head report](docs/PHASE_3_SUBJECT_DATA_CODE_SPLITTING_2026_12_07.md).

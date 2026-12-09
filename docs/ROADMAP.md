@@ -1,3 +1,26 @@
+## 2026-12-09 — Phase 3 Physics EXP-05: Parallelogram-law calculator — implemented; exact-head CI verified
+
+Implementation report: docs/PHASE_3_PARALLELOGRAM_LAW_CALCULATOR_2026_12_09.md. Component: `app/src/ParallelogramLawCalculator.tsx`. Calculation contract: `app/src/parallelogramLaw.ts`. Notebook transfer: `app/src/instrumentTransfer.ts` and `app/src/ObservationNotebook.tsx`.
+
+- Added a task-scoped Class XI Physics calculator for `RBSE-XI-PHY-EXP-05`.
+- Learners enter P and Q as forces in newtons (including their hangers), the angle between them, graphical force scale, measured diagonal OC, and optional angle COC′.
+- Calculates analytical vector resultant R = √(P² + Q² + 2PQ cos θ), independent graphical weight X = OC × s, signed difference and percentage difference for every trial.
+- Requires at least two complete trials with different P/Q force pairs; validates positive forces, scale and diagonal and the 0°–180° angle domain. Any invalid/blank row or unchecked setup condition blocks saving.
+- Reports mean graphical block weight and mean formula resultant. COC′ is retained as an observation, never automatically corrected or assigned an invented pass/fail threshold.
+- Requires four learner confirmations for board verticality, free pulleys/no-friction knot, string/load clearance and mirror-strip no-parallax direction marking, and inclusion of hanger mass in P/Q.
+- One action saves both mean values plus raw trial inputs, scale, COC′ and setup confirmations to local Observation Notebook records linked to EXP-05. Notebook v1 and local-only persistence remain unchanged.
+- Existing apparatus candidate IDs are unchanged and NOT_PROMOTED. Procurement equivalence, pulley friction, slotted-weight accuracy, source rights and qualified Physics review remain open. This is not a physical force-table simulation, calibration or expert-approved RBSE procedure.
+
+Exact-head React app checks [#186](https://github.com/snchat78-svg/LabVerse/actions/runs/48319185881) **SUCCESS** at `acdd8c116c7b69ff19bf43d30a002d7099a89076`: TypeScript, generated-data verification, production build and bundle budget PASS; browser smoke **64/64 groups PASS**; static ↔ React parity **16/16 groups PASS**; stockroom coverage **515/515 unique IDs + 515/515 cabinet memberships PASS**. The lazy-loaded calculator chunk is 13,302 raw / 4,319 gzip bytes. Total JavaScript gzip is 145,378 bytes under the 144 KiB budget.
+
+Exact-head dashboard/source-data checks [#248](https://github.com/snchat78-svg/LabVerse/actions/runs/48319186856) **SUCCESS** at the same commit: dashboard JavaScript syntax, canonical source catalogue read-model and JSON schema checks PASS.
+
+Phase 3 remains PARTIAL; no PWA/Android package, real 3D apparatus or deterministic experiment runtime is claimed. Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
+**Next sequential Physics build target:** `RBSE-XI-PHY-EXP-06` — simple pendulum L–T / L–T² graphs and effective length. Continue from its existing task/source gap register without promoting candidate apparatus IDs before qualified review. Keep Phase 1.1 source authentication and Phase 4.1 expert decisions as separate open gates.
+
+---
+
 ## 2026-12-09 — Physics measurement: Beam Balance calculator — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_BEAM_BALANCE_CALCULATOR_2026_12_09.md. Component: app/src/BeamBalanceCalculator.tsx. Calculation contract: app/src/beamBalance.ts. Shared transfer support: app/src/instrumentTransfer.ts and app/src/ObservationNotebook.tsx.
@@ -11,7 +34,7 @@ Implementation report: docs/PHASE_3_BEAM_BALANCE_CALCULATOR_2026_12_09.md. Compo
 - Exact-head app/test commit fc63c3900811d2a3cbd9989ce3bfdce77835d199: GitHub Actions run #184 (https://github.com/snchat78-svg/LabVerse/actions/runs/48306200184) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (63 groups), static↔React parity (16 groups) and all 515 stockroom IDs passed.
 - Total JavaScript gzip budget was adjusted from 135 KiB to 144 KiB for the additional lazy-loaded practical tool; the 96 KiB per-chunk and 10 KiB CSS limits remain unchanged.
 
-**Next sequential build target:** RBSE-XI-PHY-EXP-05 — parallelogram law for the weight of a wooden block. Continue from the existing task/source gap ledger; do not promote apparatus IDs without qualified review. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
+**Follow-on delivered:** RBSE-XI-PHY-EXP-05 was subsequently implemented and exact-head CI verified in the 9 December 2026 roadmap entry above. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
 
 ---
 
@@ -27,7 +50,7 @@ Implementation report: docs/PHASE_3_SPHEROMETER_CALCULATOR_2026_12_09.md. Compon
 - Candidate asset/model IDs in the traceability register were not promoted or marked expert-approved. The unresolved watch-glass-to-spherical-surface match remains explicit.
 - Exact-head app/test commit 29567151d18d57ed530df7ab4b075e3d425f65c9: GitHub Actions run #180 (https://github.com/snchat78-svg/LabVerse/actions/runs/48274248798) SUCCESS. TypeScript, generated-data checks, production build, bundle budget, React browser smoke (62 groups), static↔React parity (16 groups) and all 515 stockroom IDs passed.
 
-**Next sequential build target:** RBSE-XI-PHY-EXP-05 — parallelogram law for the weight of a wooden block. Continue to use the existing task/source gap ledger; do not promote apparatus IDs without qualified review. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
+**Follow-on delivered:** RBSE-XI-PHY-EXP-05 was subsequently implemented and exact-head CI verified in the 9 December 2026 roadmap entry above. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
 
 ---
 

@@ -30,7 +30,7 @@ The NCERT manual is a comparable source method, not evidence that the RBSE pract
 
 ## Automated verification scope
 
-The browser smoke test covers two independent force sets, formula and graphical calculations, mean calculation, required setup confirmations, and the two-record Observation Notebook transfer. It also checks that incomplete setup prevents saving. Exact-head CI must be checked before this work unit is called verified.
+The browser smoke test covers two independent force sets, formula and graphical calculations, mean calculation, required setup confirmations, and the two-record Observation Notebook transfer. It also checks that incomplete setup prevents saving. Exact-head code commit: `acdd8c116c7b69ff19bf43d30a002d7099a89076`. React app Actions [#186](https://github.com/snchat78-svg/LabVerse/actions/runs/48319185881) completed **SUCCESS**: TypeScript PASS; generated subject data PASS; production build PASS; bundle budget PASS; React browser smoke **64/64 groups**; static ↔ React parity **16/16 groups**; stockroom coverage **515/515 unique IDs + 515/515 cabinet memberships**. Dashboard/source-data Actions [#248](https://github.com/snchat78-svg/LabVerse/actions/runs/48319186856) also completed **SUCCESS** at the same commit.
 
 ## Limitations and next gates
 
@@ -42,4 +42,4 @@ The browser smoke test covers two independent force sets, formula and graphical 
 
 ## Next roadmap action
 
-Continue sequentially from the next unchecked Physics practical only after recording this exact-head CI result. Keep Phase 1.1 source authentication and Phase 4.1 qualified cabinet decisions in their independent open tracks. Do not promote candidate apparatus links without evidence and qualified review.
+The next sequential Physics target is RBSE-XI-PHY-EXP-06 — simple pendulum L–T / L–T² graphs and effective length. Keep Phase 1.1 source authentication and Phase 4.1 qualified cabinet decisions in their independent open tracks. Do not promote candidate apparatus links without evidence and qualified review.

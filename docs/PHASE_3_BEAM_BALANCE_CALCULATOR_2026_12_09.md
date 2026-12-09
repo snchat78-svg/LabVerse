@@ -72,6 +72,6 @@ The final app/test source commit is `fc63c3900811d2a3cbd9989ce3bfdce77835d199`. 
 
 ## Next roadmap step
 
-The next sequential Class XI Physics coding target is RBSE-XI-PHY-EXP-05 — parallelogram law for a wooden block. Its existing apparatus candidates and unresolved equipment gaps must be reviewed before building a calculation/visual tool. Phase 1.1 Biology original specification authentication and Phase 4.1 qualified category decisions remain open in parallel.
+The subsequent sequential Class XI Physics target, RBSE-XI-PHY-EXP-05 — parallelogram law for a wooden block, has since been implemented as a learner-input calculator and verified in Actions run #186. The next sequential target is RBSE-XI-PHY-EXP-06 — simple pendulum L–T / L–T² graphs and effective length. Phase 1.1 Biology original specification authentication and Phase 4.1 qualified category decisions remain open in parallel.
 
 The report/roadmap documentation commit is separate from the exact-head app/test commit above and does not alter the tested application code.

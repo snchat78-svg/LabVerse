@@ -1,3 +1,14 @@
+## 2026-12-09 — Phase 3 Physics EXP-05 delivered; exact-head CI verified
+
+- Implemented `app/src/ParallelogramLawCalculator.tsx` plus the pure `app/src/parallelogramLaw.ts` calculation contract. It calculates analytical resultant and graphical OC × scale results across multiple distinct P/Q force pairs, records COC′, validates setup checks, and transfers both mean values plus raw readings to Observation Notebook.
+- Exact-head code commit: `acdd8c116c7b69ff19bf43d30a002d7099a89076`; React app Actions [#186](https://github.com/snchat78-svg/LabVerse/actions/runs/48319185881) **SUCCESS** — typecheck, generated subject-data verification, production build, bundle budget, **64/64 browser smoke groups**, **16/16 static↔React parity groups**, and **515/515 stockroom IDs + 515/515 cabinet memberships** passed.
+- Dashboard/source-data Actions [#248](https://github.com/snchat78-svg/LabVerse/actions/runs/48319186856) **SUCCESS** at the same head — JavaScript syntax, canonical source catalogue read-model and JSON schema checks passed.
+- EXP-05 task traceability records `CALCULATION_TOOL_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`. Existing apparatus IDs remain unpromoted. Procurement, friction, weight accuracy, rights and qualified Physics review remain open.
+- This is not a physical 3D force-table simulation, calibrated measurement or expert-approved RBSE procedure. Phase 3 remains PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact Physics coding task:** `RBSE-XI-PHY-EXP-06` — simple pendulum L–T / L–T² graphs and effective length. Use its existing source/task candidate rows; no apparatus promotion without qualified review.
+
+---
+
 ## 2026-12-08 — Phase 4.1: source-backed recommendations for four category conflicts — implemented; CI verified
 
 [Four-row official-source evidence ledger](data/catalogues/stockroom_category_conflict_source_evidence_2026_12_08.csv) · [validator](scripts/validate-stockroom-category-conflict-source-evidence.mjs) · [7 focused tests](scripts/tests/stockroom-category-conflict-source-evidence.test.mjs) · [report](docs/PHASE_4_1_STOCKROOM_CATEGORY_CONFLICT_SOURCE_EVIDENCE_2026_12_08.md).
