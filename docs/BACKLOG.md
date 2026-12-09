@@ -1,17 +1,17 @@
-## 2026-12-09 — Phase 3: subject-linked raw observation notebook — implemented; exact-head CI running
+## 2026-12-09 — Phase 3: subject-linked raw observation notebook — implemented; exact-head CI verified
 
-[Implementation report](docs/PHASE_3_RAW_OBSERVATION_NOTEBOOK_2026_12_09.md) · Component: `app/src/ObservationNotebook.tsx` · Browser coverage: `app/tests/smoke.mjs`.
+[Implementation and verification report](docs/PHASE_3_RAW_OBSERVATION_NOTEBOOK_2026_12_09.md) · Component: `app/src/ObservationNotebook.tsx` · Browser coverage: `app/tests/smoke.mjs`.
 
-- Added a local-first observation notebook to the React Scientific Analysis workspace for Physics, Chemistry and Biology.
-- Students can manually record raw qualitative observations or measured values, units, trial number, notes/conditions and timestamp; entries can be linked to an existing Class XI/XII practical.
-- Added per-subject browser persistence, reload restore, individual delete, subject-matched versioned JSON import, JSON backup export and spreadsheet-ready CSV export.
-- Added strict validation and bounded record/import/field sizes. CSV export guards formula-like user text.
-- The notebook is deliberately a raw-data recorder only. The existing NOT_MODELLED state remains; no solver, predicted result, executable method, real-world safety approval, cloud sync or physical-stock claim is added.
-- Exact implementation head: `cb4d86edd6747d84e46bd5c47f6d2301d41e0cfc`. GitHub Actions [#160](https://github.com/snchat78-svg/LabVerse/actions/runs/48228596350): TypeScript typecheck and generated subject-data parity PASS; production build, bundle budget, browser smoke, static↔React parity and full stockroom coverage were still running when this note was committed.
-- Do not mark the workflow fully verified until the exact-head Actions run concludes successfully. Any later documentation-only commit does not change the tested app source.
-- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS with four expert decisions pending; Phase 5/6 NOT STARTED.
+- Added a local-first observation notebook to the React Scientific Analysis workspace for Physics, Chemistry and Biology. Students can record manually observed raw qualitative data or measured values, units, trial number, notes/conditions and timestamp, linked to an existing Class XI/XII practical.
+- Added per-subject browser persistence and reload restore, individual deletion, subject-matched versioned JSON import, JSON backup export and spreadsheet-ready CSV export. Import schema, field sizes, record counts and record IDs are validated; formula-like CSV text is guarded.
+- The notebook is a raw-data recorder only. The existing NOT_MODELLED state remains. No solver, predicted result, executable method, safety approval, cloud sync or physical-stock claim is added.
+- Exact app/test head `1fddc5e00f4d312921d995df8e7b33b625114ea5`: GitHub Actions [#161](https://github.com/snchat78-svg/LabVerse/actions/runs/48228837503) **SUCCESS**. Typecheck, generated subject-data parity, production build, bundle budget, React browser smoke, static↔React parity and complete item-level stockroom coverage all passed.
+- Notebook-specific browser checks: capture + practical provenance + timestamp; JSON/CSV export; delete/import validation + mobile layout + preservation of NOT_MODELLED all passed. Static↔React parity **16/16 groups PASS**; stockroom coverage **515/515 IDs and 515/515 cabinet memberships PASS**.
+- Phase 3 raw notebook slice: **DONE / CI VERIFIED**. This does not complete all of Phase 3 or start the scientific execution engine.
+- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS with four qualified expert decisions pending; Phase 5/6 NOT STARTED.
 
 ---
+
 
 # Backlog and Future Enhancements
 
