@@ -383,3 +383,18 @@
   .vernier-calibration-summary>div{min-width:0}
   .vernier-table-wrap{width:100%;max-width:100%;min-width:0;contain:inline-size}
 }
+
+/* On phones, cap the table viewport to the visible analysis panel; the 760px table scrolls inside it. */
+@media(max-width:760px){
+  .analysis-workspace{width:100%;max-width:100%;min-width:0}
+  .vernier-calculator{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+  .vernier-table-wrap{
+    width:calc(100vw - 70px);
+    max-width:calc(100vw - 70px);
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+  }
+  .vernier-reading-table{width:760px;min-width:760px}
+}
