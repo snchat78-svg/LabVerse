@@ -7,6 +7,7 @@ import ObservationNotebook from "./ObservationNotebook";
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
+const SpherometerCalculator = lazy(() => import("./SpherometerCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1338,6 +1339,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-02") && (
                   <Suspense fallback={<p role="status">Loading Screw Gauge calculator…</p>}>
                     <ScrewGaugeCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-03") && (
+                  <Suspense fallback={<p role="status">Loading Spherometer calculator…</p>}>
+                    <SpherometerCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook

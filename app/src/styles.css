@@ -477,3 +477,24 @@
   .screw-mean-result p{text-align:left;max-width:none}
   .screw-area-input{grid-template-columns:1fr}
 }
+
+/* Spherometer calculator: measurement-first UI; uses the established instrument table styles. */
+.spherometer-calculator{width:100%;max-width:100%;min-width:0;margin-top:14px;padding:16px;overflow:hidden}
+.spherometer-geometry{margin-top:14px;padding:12px;border:1px solid #e5ebf0;border-radius:9px}
+.spherometer-side-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spherometer-side-grid label{display:grid;gap:5px;color:#687b92;font-size:8px;font-weight:800}
+.spherometer-side-grid input,.spherometer-direction{width:100%;min-width:0;border:1px solid #e3e9ef;border-radius:7px;padding:8px;background:#fff;color:#33465f;font:inherit;font-size:9px}
+.spherometer-geometry-result{margin:10px 0 0;color:#718398;font-size:9px;line-height:1.6}
+.spherometer-geometry-result strong{color:#147d6d}
+.spherometer-reading-table{min-width:1120px}
+.spherometer-direction{min-width:106px}
+.spherometer-mean-result{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.spherometer-mean-result>div{min-width:0}
+.spherometer-transfer{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){
+  .spherometer-calculator{padding:13px;max-width:100%;min-width:0}
+  .spherometer-side-grid{grid-template-columns:1fr}
+  .spherometer-table-wrap{width:calc(100vw - 70px);max-width:calc(100vw - 70px);min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .spherometer-reading-table{width:1120px;min-width:1120px}
+  .spherometer-mean-result{grid-template-columns:1fr;gap:10px}
+}

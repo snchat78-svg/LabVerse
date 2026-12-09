@@ -584,6 +584,56 @@ async function main() {
     results.push("Screw Gauge lamina transfer saves corrected thickness and volume with pitch, divisions, zero error, area and raw readings");
     await screwPage.close();
 
+
+    // Spherometer: four paired sphere/plane readings, three-leg geometry and notebook transfer.
+    const spherometerPage = await browser.newPage({viewport:{width:1280,height:900}});
+    spherometerPage.on("pageerror", error => errors.push(error.message));
+    spherometerPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await spherometerPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await spherometerPage.locator(".subject-card.violet").click();
+    await spherometerPage.locator(".class-select select").selectOption("XI");
+    const spherometerTask = spherometerPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-03"});
+    await spherometerTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await spherometerPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await spherometerPage.getByRole("heading", {name:"Spherometer Calculator"}).waitFor();
+    assert.match(await spherometerPage.locator(".screw-calibration-summary").innerText(), /1 mm[\\s\\S]*0\\.01 mm/);
+    for (const [id,value] of [["#spherometer-leg-ab","30"],["#spherometer-leg-bc","30"],["#spherometer-leg-ca","30"]]) {
+      await spherometerPage.locator(id).fill(value);
+    }
+    const spherometerRows = spherometerPage.locator(".spherometer-reading-table tbody tr");
+    assert.equal(await spherometerRows.count(), 4);
+    for (let i=1;i<=4;i++) {
+      await spherometerPage.getByLabel("Spherical surface main scale reading "+i).fill("2");
+      await spherometerPage.getByLabel("Spherical surface circular division "+i).fill("50");
+      await spherometerPage.getByLabel("Spherical surface circular zero side "+i).selectOption("below");
+      await spherometerPage.getByLabel("Plane reference main scale reading "+i).fill("1");
+      await spherometerPage.getByLabel("Plane reference circular division "+i).fill("50");
+      await spherometerPage.getByLabel("Plane reference circular zero side "+i).selectOption("below");
+    }
+    assert.match(await spherometerPage.locator(".spherometer-geometry-result").innerText(), /Mean leg spacing l: 30 mm/);
+    const spherometerResultText = await spherometerPage.locator(".spherometer-mean-result").innerText();
+    assert.match(spherometerResultText, /Mean sagitta h/);
+    assert.match(spherometerResultText, /1 mm/);
+    assert.match(spherometerResultText, /Radius of curvature R/);
+    assert.match(spherometerResultText, /150\\.5 mm/);
+    assert.equal(await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).isEnabled(), true);
+    await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).click();
+    await spherometerPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredSpherometer = await spherometerPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(transferredSpherometer.records[0].taskId, "RBSE-XI-PHY-EXP-03");
+    assert.equal(transferredSpherometer.records[0].value, "150.5");
+    assert.equal(transferredSpherometer.records[0].unit, "mm");
+    assert.match(transferredSpherometer.records[0].notes, /Pitch distance: 1 mm over 1 complete rotations/);
+    assert.match(transferredSpherometer.records[0].notes, /AB=30 mm; BC=30 mm; CA=30 mm/);
+    assert.match(transferredSpherometer.records[0].notes, /direction=below/);
+    assert.match(transferredSpherometer.records[0].notes, /Mean sagitta h: 1 mm/);
+    assert.match(transferredSpherometer.records[0].notes, /Transfer source: Spherometer/);
+    results.push("Spherometer calculates signed below-zero scale readings, mean sagitta and exact spherical-cap radius, then transfers all geometry and readings to the XI notebook");
+    await spherometerPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

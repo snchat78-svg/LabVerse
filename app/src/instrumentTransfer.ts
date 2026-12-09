@@ -1,4 +1,4 @@
-export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge";
+export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge" | "spherometer";
 
 export type InstrumentTransferObservation = {
   label: string;
