@@ -1321,17 +1321,17 @@ export default function App() {
                 ) : (
                   <p>Select an item from the inventory to inspect its evidence and review state.</p>
                 )}
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
+                  <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
+                    <VernierCaliperCalculator />
+                  </Suspense>
+                )}
                 <ObservationNotebook
                   subject={activeSubject}
                   tasks={activeData.tasks.map(task => ({id: task.id, title: task.title, class: task.class}))}
                   selectedTaskId={selectedTaskId}
                   onSelectedTaskChange={setSelectedTaskId}
                 />
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
-                  <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
-                    <VernierCaliperCalculator />
-                  </Suspense>
-                )}
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>
                   <p>No calculated or predicted result is generated in this workspace yet. Model scope, assumptions, units, uncertainty and domain review must be implemented before results are shown.</p>
