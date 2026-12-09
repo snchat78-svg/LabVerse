@@ -55,7 +55,7 @@ Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Compon
 - [ ] Real 3D assets for required apparatus/material categories.
 - [ ] One end-to-end scientifically verified practical per subject for pilot.
 - [ ] Chemistry visual reaction outcomes from reviewed rules.
-- [ ] Physics instrument readings and calculations.
+- [ ] Physics instrument readings and calculations (partial: Class XI EXP-01 through EXP-04 calculation tools are implemented; remaining practicals, apparatus review and validated scientific models remain open).
 - [ ] Biology microscope/specimen interactions.
 - [ ] Guided/free/exam modes and observation notebook.
 - [ ] Offline operation and low-end Android performance.

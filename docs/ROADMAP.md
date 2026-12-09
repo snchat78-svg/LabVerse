@@ -10,6 +10,8 @@ Implementation report: docs/PHASE_3_SPHEROMETER_CALCULATOR_2026_12_09.md. Compon
 - Candidate asset/model IDs in the traceability register were not promoted or marked expert-approved. The unresolved watch-glass-to-spherical-surface match remains explicit.
 - Exact-head app/test commit 29567151d18d57ed530df7ab4b075e3d425f65c9: GitHub Actions run #180 (https://github.com/snchat78-svg/LabVerse/actions/runs/48274248798) SUCCESS. TypeScript, generated-data checks, production build, bundle budget, React browser smoke (62 groups), static↔React parity (16 groups) and all 515 stockroom IDs passed.
 
+**Next sequential build target:** RBSE-XI-PHY-EXP-05 — parallelogram law for the weight of a wooden block. Continue to use the existing task/source gap ledger; do not promote apparatus IDs without qualified review. Phase 1.1 Biology specification authentication and Phase 4.1 category expert decisions remain separate open gates.
+
 ---
 
 ## 2026-12-09 — Physics instrument result transfer to Observation Notebook — implemented; exact-head CI verified

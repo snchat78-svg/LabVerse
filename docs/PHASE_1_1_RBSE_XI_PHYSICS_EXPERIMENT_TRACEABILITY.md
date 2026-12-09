@@ -14,7 +14,7 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 - RBSE task ID existence check against the all-six-pack register: PASS for all 17 IDs.
 - Procurement specifications: NOT VERIFIED. The 106-row Physics catalogue is a manual item schedule; it does not provide complete procurement quantities/tolerances/acceptance criteria for each instrument.
 - Proposed asset IDs are identifiers only; no GLB/3D or runtime assets are created.
-- Proposed model/rule IDs remain planning identifiers. The three first Physics tasks now have student-input calculation tools; these do not establish calibrated instruments, complete uncertainty budgets, expert validation, a 3D lab runtime or scientifically approved physical simulations.
+- Proposed model/rule IDs remain planning identifiers. The four first Physics tasks now have student-input calculation tools; these do not establish calibrated instruments, complete uncertainty budgets, expert validation, a 3D lab runtime or scientifically approved physical simulations.
 
 ## 2. Full experiment-to-source candidate crosswalk
 
@@ -74,13 +74,23 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 
 ### RBSE-XI-PHY-EXP-04
 
-**Proposed model/rule:** PHY-MEASURE-BALANCE-EQUILIBRIUM-001. At balance equilibrium, compare unknown mass with calibrated standard masses; model sensitivity, zero offset and resolution separately.
+**Proposed model/rule:** PHY-MEASURE-BALANCE-EQUILIBRIUM-001. For an equal-arm two-pan beam balance at equilibrium, the moments relation (m g x_1 = m_1 g x_2) reduces to (m=m_1) when (x_1=x_2). Instrument sensitivity, zero offset, resolution and calibrated physical behavior remain separate model work.
 
-**Planned test vectors (not run):** TV-XI-PHY-EXP-04-ZERO; TV-XI-PHY-EXP-04-EQUILIBRIUM; TV-XI-PHY-EXP-04-MASS-RANGE; TV-XI-PHY-EXP-04-REPEAT.
+**Student-input calculation tool implemented (2026-12-09):** `app/src/beamBalance.ts` and `app/src/BeamBalanceCalculator.tsx`. The learner enters the sum of gram standard masses and the sum of milligram standard masses for each of two named objects. The calculator converts (m_i=x_i+y_i/1000) g, requires at least three complete readings for each object, and reports each object's mean independently. Extra trials can be added; incomplete and invalid rows block transfer.
 
-**Safety boundary:** Virtual only; do not imply an actual calibration certificate.
+**Procedure/setup gate:** The calculator asks the learner to confirm that the unloaded beam is horizontal, both pans are equidistant from the fulcrum, the gram/milligram mass sets have been checked, and standard masses are handled with forceps in descending order and placed centrally. These are user confirmations, not sensor-verified facts.
 
-**Source / curriculum / expert review:** NCERT item-row presence is confirmed in the current Physics manual CSV, but task-to-kit equivalence remains CANDIDATE_MATCH. RBSE task text is captured from the user-supplied PDF; final apparatus matching and scientific interpretation need qualified Physics teacher review. Manual source material is copyrighted; create original LabVerse geometry and explanations, do not copy NCERT artwork or text.
+**Notebook transfer:** Both mean masses are saved together under `RBSE-XI-PHY-EXP-04`, with units, object names, setup confirmations, each gram/milligram entry and each trial total. Existing notebook schema version 1 and local-only persistence are retained.
+
+**Exact-head CI test:** Actions #184 at commit `fc63c3900811d2a3cbd9989ce3bfdce77835d199` verifies two objects, three trials each, milligram-to-gram conversion, 100.25 g and 50.6 g synthetic means, disabled save until all setup checks are confirmed, and transfer of both results to the local notebook. This is a browser regression fixture, not a physical measurement.
+
+**Remaining planned vectors:** TV-XI-PHY-EXP-04-ZERO (unloaded zero condition), TV-XI-PHY-EXP-04-EQUILIBRIUM (moment/equal-arm condition), TV-XI-PHY-EXP-04-MASS-RANGE (actual user instrument capacity) and TV-XI-PHY-EXP-04-REPEAT (additional repeats/mean). The smoke test covers repeat averaging and transfer only; it does not complete all planned vector validation.
+
+**Safety / scientific boundary:** The calculator does not sense tilt, verify equilibrium or equal arm length, simulate torque/friction/inertia, establish standard-mass traceability, capacity or least count, or produce a calibration certificate. It warns learners not to exceed the capacity on the actual balance and not to put hot/cold objects, chemicals, liquids or powders directly on a pan. NCERT says many physical balances are usually designed up to 250 g; this is not a universal balance capacity and is not hard-coded.
+
+**Apparatus and rights gap:** The existing task row continues to list only its previous candidate NCERT source IDs; no candidate-to-task link was silently promoted. NCERT Experiment 4 lists an improvised beam balance, a weight box containing gram and milligram masses, forceps, a spirit level and two objects. The task gap ledger separately records `NCERT-PHY-KIT-025` (physical weight box) as an additional candidate; `NCERT-PHY-KIT-038` (spirit level) is not linked to this task row. Both remain candidates for qualified review, not verified school stock or approved procurement. The NCERT manual is copyrighted; the app uses original wording and no NCERT artwork.
+
+**Source / curriculum / expert review:** NCERT Manual of Secondary Stage Physics Laboratory Kit, Experiment 4, printed pages 16–17 (official manual PDF, linked in the implementation report). RBSE task text is captured from the user-supplied PDF and is not cryptographically authenticated here. Task-to-kit equivalence and scientific interpretation still require qualified Physics teacher review.
 
 ### RBSE-XI-PHY-EXP-05
 
