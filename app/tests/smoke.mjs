@@ -799,8 +799,10 @@ async function main() {
     assert.equal(transferredPendulum.records[0].unit,"cm");
     assert.equal(transferredPendulum.records[1].unit,"m/s²");
     assert.equal(transferredPendulum.records[2].unit,"1");
-    assert.match(transferredPendulum.records[0].notes,/Effective length L = string length l \+ bob radius r \+ hook length e/);
+    assert.match(transferredPendulum.records[0].notes,/L=l\+r\+e/);
     assert.match(transferredPendulum.records[0].notes,/Transfer source: Simple Pendulum/);
+    const exactFirstTiming = (35*2*Math.PI*Math.sqrt(0.65/9.81)-0.02).toFixed(5);
+    assert.ok(transferredPendulum.records[0].notes.includes(exactFirstTiming));
     results.push("Simple Pendulum calculates L=l+r+e and mean T from repeated timings, fits L–T and L–T² graphs, estimates the T²=4 s² effective length, and transfers graph results plus raw timing inputs to the XI notebook");
     await pendulumPage.close();
 

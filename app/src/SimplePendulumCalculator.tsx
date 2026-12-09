@@ -25,9 +25,11 @@ type TrialState =
   | {
       kind: "valid";
       stringLengthCm: number;
+      stringLengthRaw: string;
       effectiveLengthCm: number;
       oscillations: number;
       times: [number, number, number];
+      timeInputs: [string, string, string];
       meanElapsedSeconds: number;
       periodSeconds: number;
       periodSquaredSeconds: number;
@@ -74,9 +76,11 @@ function evaluateTrial(
   return {
     kind: "valid",
     stringLengthCm,
+    stringLengthRaw: trial.stringLength,
     effectiveLengthCm,
     oscillations,
     times,
+    timeInputs: [trial.time1, trial.time2, trial.time3],
     meanElapsedSeconds,
     periodSeconds,
     periodSquaredSeconds: periodSeconds * periodSeconds
@@ -85,48 +89,42 @@ function evaluateTrial(
 
 function buildNotes(
   states: TrialState[],
-  radius: number,
-  hookLength: number,
-  meterLeastCountMm: number,
-  stopwatchLeastCount: number,
+  radiusRaw: string,
+  hookRaw: string,
+  meterLeastCountRaw: string,
+  stopwatchLeastCountRaw: string,
   checks: SetupChecks,
   summary: ReturnType<typeof summarizeSimplePendulum>
 ): string {
+  if (!summary) return "";
   const setup = [
-    "Small angular displacement not more than 15 degrees: " + (checks.smallAngle ? "confirmed" : "not confirmed"),
-    "Motion in one vertical plane; no bob spin, vertical bob motion or elliptical path: " + (checks.planarMotion ? "confirmed" : "not confirmed"),
-    "Clamp stand and split-cork support are firm: " + (checks.standSecure ? "confirmed" : "not confirmed"),
-    "Bob swings freely without touching the table or floor: " + (checks.freeClearSwing ? "confirmed" : "not confirmed")
+    "Setup confirmed: angular displacement <=15 deg; single-plane/no-spin/no-vertical motion; firm stand/split cork; free swing clear of table/floor."
   ];
   const observations = states.flatMap((state, index) => state.kind === "valid" ? [
-    "Reading " + (index + 1) + ": string l=" + formatPendulumValue(state.stringLengthCm, 3) +
-      " cm; effective L=" + formatPendulumValue(state.effectiveLengthCm, 3) + " cm; n=" +
-      state.oscillations + "; repeated t=" + state.times.map(value => formatPendulumValue(value, 3)).join("/") +
-      " s; mean t=" + formatPendulumValue(state.meanElapsedSeconds, 3) + " s; T=" +
+    (index + 1) + ": l=" + state.stringLengthRaw + " cm; L=" +
+      formatPendulumValue(state.effectiveLengthCm, 3) + " cm; n=" + state.oscillations +
+      "; t1/t2/t3=" + state.timeInputs.join("/") + " s; mean t=" +
+      formatPendulumValue(state.meanElapsedSeconds, 3) + " s; T=" +
       formatPendulumValue(state.periodSeconds) + " s; T2=" +
       formatPendulumValue(state.periodSquaredSeconds) + " s2"
   ] : []);
-  if (!summary) return "";
   return [
-    "Practical: RBSE-XI-PHY-EXP-06 — simple pendulum L–T and L–T2 graphs; seconds pendulum effective length.",
-    "Comparable method: NCERT Manual of Secondary Stage Physics Laboratory Kit, Experiment 6, printed pages 23–26; not an RBSE procedure approval.",
-    "Effective length L = string length l + bob radius r + hook length e. Period T = mean elapsed time for n oscillations divided by n.",
-    "Common inputs: bob radius r=" + formatPendulumValue(radius, 3) + " cm; hook length e=" +
-      formatPendulumValue(hookLength, 3) + " cm; metre-scale least count=" +
-      formatPendulumValue(meterLeastCountMm, 3) + " mm; stopwatch least count=" +
-      formatPendulumValue(stopwatchLeastCount, 4) + " s.",
+    "RBSE-XI-PHY-EXP-06 simple pendulum; comparable NCERT Physics Kit Manual E6 pp.23–26 (not RBSE approval).",
+    "L=l+r+e; l ends at top of bob hook; T=mean of 3 elapsed times/n. Units: l,L cm; t,T s; T2 s2.",
+    "r=" + radiusRaw + " cm; hook e=" + hookRaw + " cm; metre-scale LC=" +
+      meterLeastCountRaw + " mm; stopwatch LC=" + stopwatchLeastCountRaw + " s.",
     ...setup,
-    "Raw readings and derived values:",
+    "Readings: l, effective L, n, raw t1/t2/t3, mean t, T, T2:",
     ...observations,
-    "T2 versus L linear fit: slope=" + formatPendulumValue(summary.regression.slope) +
+    "T2 vs L fit: slope=" + formatPendulumValue(summary.regression.slope) +
       " s2/m; intercept=" + formatPendulumValue(summary.regression.intercept) +
       " s2; R2=" + formatPendulumValue(summary.regression.rSquared) + ".",
-    "Seconds-pendulum effective length at T2=4 s2: " +
-      formatPendulumValue(summary.secondsPendulumLengthMetres * 100, 3) + " cm (" +
-      (summary.withinMeasuredLengthRange ? "within measured length span" : "outside measured length span; extrapolated") + ").",
-    "Apparent g derived from the simple-pendulum model and the fitted slope: " +
-      formatPendulumValue(summary.apparentGravity, 4) + " m/s2. It is a fit-derived estimate, not a local gravity reference measurement.",
-    "Model assumptions: small-angle approximation; air buoyancy and viscous damping can affect the measured period. All times and lengths are learner-entered; the app does not sense an apparatus."
+    "Seconds-pendulum length at T2=4 s2: " +
+      formatPendulumValue(summary.secondsPendulumLengthMetres * 100, 3) + " cm; " +
+      (summary.withinMeasuredLengthRange ? "within measured range" : "outside measured range; extrapolated") + ".",
+    "Apparent g=4pi2/slope=" + formatPendulumValue(summary.apparentGravity, 4) +
+      " m/s2; fit-derived, not a local gravity reference measurement.",
+    "Limits: small-angle approximation; air buoyancy and viscous drag can affect T. Values are learner-entered; no apparatus is sensed."
   ].join("\n");
 }
 
@@ -238,7 +236,7 @@ export default function SimplePendulumCalculator({ onTransfer }: { onTransfer: I
     ? summarizeSimplePendulum(readings)
     : null;
   const checksReady = Object.values(checks).every(Boolean);
-  const notes = summary ? buildNotes(states, common.radius, common.hook, common.meterLc, common.stopwatchLc, checks, summary) : "";
+  const notes = summary ? buildNotes(states, bobRadius, hookLength, meterLeastCount, stopwatchLeastCount, checks, summary) : "";
   const canTransfer = Boolean(summary) && checksReady && notes.length <= 1750;
   const minimumElapsed = validStates.length > 0
     ? Math.min(...validStates.map(state => state.meanElapsedSeconds)) : null;
