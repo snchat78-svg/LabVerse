@@ -37,13 +37,16 @@ The existing **NOT_MODELLED** panel remains in place. The notebook is not an exp
 
 ## Verification
 
-- Exact implementation head: `cb4d86edd6747d84e46bd5c47f6d2301d41e0cfc`.
-- GitHub Actions run [#160](https://github.com/snchat78-svg/LabVerse/actions/runs/48228596350) was triggered for that exact head.
-- TypeScript typecheck and generated subject-data parity have passed in this run. Production build, bundle budget, browser smoke, static↔React parity and complete stockroom coverage are still running at the time of this note. Do not call this implementation fully verified until the exact-head run succeeds.
+- Tested implementation head: `1fddc5e00f4d312921d995df8e7b33b625114ea5`.
+- GitHub Actions [#161](https://github.com/snchat78-svg/LabVerse/actions/runs/48228837503): **SUCCESS** on that exact app/test head.
+- TypeScript typecheck, generated subject-data parity, production build, bundle budget, React browser smoke, static↔React parity and full item-level stockroom coverage all passed.
+- The browser smoke explicitly passed all three notebook-specific groups: add timestamped subject/practical-linked raw observations; JSON/CSV export with practical provenance; delete/import validation, mobile layout and preserved NOT_MODELLED boundary.
+- Static↔React parity: **16/16 groups PASS**. Stockroom coverage: **515 unique item IDs and 515 cabinet memberships PASS**.
+- Subsequent commits only update this report and roadmap/backlog documentation; app source and tests are unchanged from the exact head verified by run #161.
 
 ## Phase state
 
-- Phase 3 student workflow: observation notebook implemented; exact-head CI verification pending.
+- Phase 3 student workflow: observation notebook implemented and exact-head CI verified (run #161 SUCCESS).
 - Phase 1.1: remains in progress; the exact Biology-with-microscope specification source/authentication gate is unchanged.
 - Phase 2: remains blocked until method/source provenance, rights, hazard and expert gates are satisfied.
 - Phase 4.1: remains in progress; four category recommendations still require qualified subject-expert decisions.
