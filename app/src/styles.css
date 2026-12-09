@@ -589,3 +589,65 @@
   .parallelogram-mean-results{grid-template-columns:1fr}
   .parallelogram-transfer{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Simple pendulum: learner-entered lengths and repeat timing, plus L–T / L–T² graph views. */
+.pendulum-calculator{width:100%;max-width:100%;min-width:0;margin-top:14px;padding:16px;overflow:hidden}
+.pendulum-principle{margin:12px 0;padding:12px;border:1px solid #e2eaf0;border-radius:9px;background:#f7fafc;color:#52677f;font-size:9px;line-height:1.6}
+.pendulum-principle strong{color:#304b66;font-size:11px}
+.pendulum-principle p{margin:5px 0}
+.pendulum-principle small{color:#8292a3}
+.pendulum-common-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.pendulum-common-inputs label,.pendulum-row-inputs label{display:grid;gap:5px;min-width:0;color:#718398;font-size:8px;font-weight:800}
+.pendulum-common-inputs input,.pendulum-row-inputs input{width:100%;min-width:0;border:1px solid #dfe7ee;border-radius:7px;padding:8px;background:#fff;color:#334a64;font:inherit;font-size:10px}
+.pendulum-setup-checks{display:grid;gap:8px;margin:13px 0;padding:12px;border:1px solid #e3ebef;border-radius:9px}
+.pendulum-setup-checks h3{margin:0 0 2px;color:#344d66;font-size:11px}
+.pendulum-setup-checks label{display:flex;align-items:flex-start;gap:8px;color:#5d7187;font-size:9px;line-height:1.45}
+.pendulum-setup-checks input{flex:none;margin:1px 0 0;accent-color:#168879}
+.pendulum-setup-checks p{margin:0;color:#9b6a2d;font-size:8px}
+.pendulum-trials{display:grid;gap:10px;margin:14px 0}
+.pendulum-trial-card{min-width:0;padding:12px;border:1px solid #e4ebf0;border-radius:10px;background:#fff}
+.pendulum-trial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pendulum-trial-heading h3{margin:0;color:#30465f;font-size:12px}
+.pendulum-trial-heading button{font-size:8px;padding:6px 9px}
+.pendulum-row-inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pendulum-trial-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.pendulum-trial-result>div{display:grid;gap:4px;padding:8px;border:1px solid #e4ecef;border-radius:7px;background:#f8fafc;min-width:0}
+.pendulum-trial-result span{color:#718398;font-size:7px;line-height:1.4}
+.pendulum-trial-result strong{color:#147d6d;font-size:12px;overflow-wrap:anywhere}
+.pendulum-trial-result>p{grid-column:1/-1;margin:0;color:#9b6a2d;font-size:8px}
+.pendulum-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.pendulum-actions button{font-size:8px;padding:7px 10px}
+.pendulum-actions small{color:#8191a2;font-size:8px;line-height:1.5}
+.pendulum-actions p{width:100%;margin:0;color:#9b6a2d;font-size:8px}
+.pendulum-inline-warning{margin:7px 0;padding:8px;border-left:2px solid #dfa64c;background:#fff8ed;color:#916321;font-size:8px;line-height:1.5}
+.pendulum-summary-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.pendulum-summary-results>div{display:grid;gap:5px;padding:11px;border:1px solid #dfebe7;border-radius:8px;background:#f7fbf9;min-width:0}
+.pendulum-summary-results span{color:#718398;font-size:8px;font-weight:800}
+.pendulum-summary-results strong{color:#147d6d;font-size:16px;overflow-wrap:anywhere}
+.pendulum-summary-results small{color:#8494a4;font-size:8px;line-height:1.45}
+.pendulum-summary-placeholder{margin:12px 0;padding:16px;border:1px dashed #d9e3e9;border-radius:9px;color:#8291a4;font-size:9px;line-height:1.6;text-align:center}
+.pendulum-graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pendulum-graph-card{min-width:0;padding:10px;border:1px solid #e4ebf0;border-radius:9px;background:#fff}
+.pendulum-graph-card h3{margin:0 0 6px;color:#344d66;font-size:10px}
+.pendulum-graph{display:block;width:100%;height:auto;overflow:visible}
+.pendulum-axis{stroke:#8293a5;stroke-width:1.3}
+.pendulum-axis-label{fill:#728398;font-size:10px}
+.pendulum-data-line{fill:none;stroke:#7ca9a0;stroke-width:1.4;stroke-dasharray:3 4}
+.pendulum-fit-curve{fill:none;stroke:#168b78;stroke-width:2.1}
+.pendulum-data-point{fill:#fff;stroke:#168b78;stroke-width:2}
+.pendulum-graph-card p{margin:5px 0 0;color:#8391a3;font-size:8px;line-height:1.5}
+.pendulum-transfer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pendulum-transfer small{color:#8191a2;font-size:8px;line-height:1.5}
+@media(max-width:900px){
+  .pendulum-common-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pendulum-row-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pendulum-trial-result{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .pendulum-calculator{padding:13px;max-width:100%;min-width:0}
+  .pendulum-common-inputs,.pendulum-row-inputs{grid-template-columns:1fr 1fr}
+  .pendulum-trial-result{grid-template-columns:1fr 1fr}
+  .pendulum-summary-results,.pendulum-graphs{grid-template-columns:1fr}
+  .pendulum-transfer{align-items:flex-start;flex-direction:column}
+}

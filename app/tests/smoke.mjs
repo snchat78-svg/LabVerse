@@ -746,6 +746,60 @@ async function main() {
     results.push("Parallelogram Law derives formula resultants and graphical OC×scale weights for multiple trials, records COC-prime, and transfers both mean values plus setup/raw readings to the XI notebook");
     await parallelogramPage.close();
 
+    // Simple Pendulum: effective-length correction, repeated timing, graph fit and notebook transfer.
+    const pendulumPage = await browser.newPage({viewport:{width:1280,height:900}});
+    pendulumPage.on("pageerror", error => errors.push(error.message));
+    pendulumPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await pendulumPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await pendulumPage.locator(".subject-card.violet").click();
+    await pendulumPage.locator(".class-select select").selectOption("XI");
+    const pendulumTask = pendulumPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-06"});
+    await pendulumTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await pendulumPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await pendulumPage.getByRole("heading", {name:"Simple Pendulum — L–T and L–T² Graphs"}).waitFor();
+    await pendulumPage.getByLabel("Bob radius r centimetres").fill("1");
+    await pendulumPage.getByLabel("Hook length e centimetres").fill("2");
+    await pendulumPage.getByLabel("Metre scale least count millimetres").fill("1");
+    await pendulumPage.getByLabel("Stopwatch least count seconds").fill("0.01");
+    for(let i=0;i<6;i++){
+      const row=i+1, stringLength=62+i*10, effectiveLength=(stringLength+1+2)/100;
+      const period=2*Math.PI*Math.sqrt(effectiveLength/9.81);
+      const elapsed=35*period;
+      await pendulumPage.getByLabel("String length l centimetres "+row).fill(String(stringLength));
+      await pendulumPage.getByLabel("Oscillations counted n "+row).fill("35");
+      await pendulumPage.getByLabel("Elapsed time trial "+row+" repeat 1 seconds").fill((elapsed-0.02).toFixed(5));
+      await pendulumPage.getByLabel("Elapsed time trial "+row+" repeat 2 seconds").fill(elapsed.toFixed(5));
+      await pendulumPage.getByLabel("Elapsed time trial "+row+" repeat 3 seconds").fill((elapsed+0.02).toFixed(5));
+    }
+    assert.ok((await pendulumPage.locator(".pendulum-trial-card").first().innerText()).includes("65 cm"));
+    assert.ok((await pendulumPage.locator("#pendulum-second-length").innerText()).includes("99.4"));
+    assert.ok((await pendulumPage.locator("#pendulum-fit-gravity").innerText()).includes("9.81"));
+    assert.equal(await pendulumPage.locator(".pendulum-graph-lt circle").count(),6);
+    assert.equal(await pendulumPage.locator(".pendulum-graph-squared circle").count(),6);
+    assert.equal(await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).isEnabled(),false);
+    for(const label of [
+      "Angular displacement is not more than 15° from the vertical.",
+      "The bob moves in one vertical plane without spinning, up/down motion or an elliptical path.",
+      "The clamp stand and split-cork support are firm and the bob hangs vertically.",
+      "The bob swings freely without touching the table or floor."
+    ]) await pendulumPage.getByLabel(label).check();
+    assert.equal(await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).isEnabled(),true);
+    await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).click();
+    await pendulumPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredPendulum = await pendulumPage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredPendulum.records.length,3);
+    assert.equal(transferredPendulum.records[0].taskId,"RBSE-XI-PHY-EXP-06");
+    assert.equal(transferredPendulum.records[0].unit,"cm");
+    assert.equal(transferredPendulum.records[1].unit,"m/s²");
+    assert.equal(transferredPendulum.records[2].unit,"1");
+    assert.match(transferredPendulum.records[0].notes,/Effective length L = string length l \+ bob radius r \+ hook length e/);
+    assert.match(transferredPendulum.records[0].notes,/Transfer source: Simple Pendulum/);
+    results.push("Simple Pendulum calculates L=l+r+e and mean T from repeated timings, fits L–T and L–T² graphs, estimates the T²=4 s² effective length, and transfers graph results plus raw timing inputs to the XI notebook");
+    await pendulumPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
