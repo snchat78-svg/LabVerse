@@ -169,9 +169,21 @@ function PendulumGraph({
         role="img" aria-label={title + " using six or more measured points"}>
         <line x1={left} y1={top + innerHeight} x2={left + innerWidth} y2={top + innerHeight} className="pendulum-axis" />
         <line x1={left} y1={top} x2={left} y2={top + innerHeight} className="pendulum-axis" />
+        {xTicks.map((value, index) => (
+          <g key={"x-tick-" + index}>
+            <line x1={x(value)} y1={top + innerHeight} x2={x(value)} y2={top + innerHeight + 5} className="pendulum-axis" />
+            <text x={x(value)} y={top + innerHeight + 18} textAnchor="middle" className="pendulum-tick-label">{value.toFixed(2)}</text>
+          </g>
+        ))}
+        {yTicks.map((value, index) => (
+          <g key={"y-tick-" + index}>
+            <line x1={left - 5} y1={y(value)} x2={left} y2={y(value)} className="pendulum-axis" />
+            <text x={left - 8} y={y(value) + 3} textAnchor="end" className="pendulum-tick-label">{value.toFixed(2)}</text>
+          </g>
+        ))}
         {fitPath && <path d={fitPath} className="pendulum-fit-curve" />}
         <polyline points={pointString} className="pendulum-data-line" />
-        {points.map((point, index) => <circle key={index} cx={x(point.x)} cy={y(point.y)} r="4" className="pendulum-data-point" />)}
+        {orderedPoints.map((point, index) => <circle key={index} cx={x(point.x)} cy={y(point.y)} r="4" className="pendulum-data-point" />)}
         <text x={left + innerWidth / 2} y={height - 9} textAnchor="middle" className="pendulum-axis-label">Effective length L (m)</text>
         <text x="14" y={top + innerHeight / 2} transform={"rotate(-90 14 " + (top + innerHeight / 2) + ")"} textAnchor="middle" className="pendulum-axis-label">
           {curve === "period" ? "Period T (s)" : "Period squared T² (s²)"}
