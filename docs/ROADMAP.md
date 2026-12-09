@@ -1,3 +1,17 @@
+## 2026-12-09 — Physics measurement: Spherometer calculator — implemented; exact-head CI verified
+
+Implementation report: docs/PHASE_3_SPHEROMETER_CALCULATOR_2026_12_09.md. Component: app/src/SpherometerCalculator.tsx. Calculation contract: app/src/spherometer.ts. Notebook transfer is supported by app/src/instrumentTransfer.ts and app/src/ObservationNotebook.tsx.
+
+- Added the Class XI Physics calculation tool for RBSE practical RBSE-XI-PHY-EXP-03, linked only to its own practical selection.
+- Learners enter their actual pitch distance, complete rotations, circular-scale divisions, the three leg-impression sides (AB/BC/CA), and at least four paired readings on the spherical surface and plane-glass reference.
+- Calculates pitch, least count, direction-aware above/below-reference readings, mean leg spacing, positive mean sagitta and the full radius relation R = l²/(6h) + h/2.
+- The notebook transfer retains the result, practical identity, instrument setup, triangle geometry, raw surface/plane readings, direction and per-trial/mean sagittas. Existing schema version 1 and local-only persistence remain unchanged.
+- The 1 mm pitch / 100-division example is editable, not a universal instrument spec. The candidate apparatus mapping, procurement/calibration details and Physics subject-expert review remain pending; the tool is not a calibrated instrument or physical 3D simulation.
+- Candidate asset/model IDs in the traceability register were not promoted or marked expert-approved. The unresolved watch-glass-to-spherical-surface match remains explicit.
+- Exact-head app/test commit 29567151d18d57ed530df7ab4b075e3d425f65c9: GitHub Actions run #180 (https://github.com/snchat78-svg/LabVerse/actions/runs/48274248798) SUCCESS. TypeScript, generated-data checks, production build, bundle budget, React browser smoke (62 groups), static↔React parity (16 groups) and all 515 stockroom IDs passed.
+
+---
+
 ## 2026-12-09 — Physics instrument result transfer to Observation Notebook — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_INSTRUMENT_RESULT_TRANSFER_2026_12_09.md. Shared transfer contract: app/src/instrumentTransfer.ts. Notebook persistence: app/src/ObservationNotebook.tsx.

@@ -73,4 +73,5 @@ Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Compon
 
 - [x] Class XI Vernier caliper calculation tool; exact-head app CI verified on 9 December 2026.
 - [x] Class XI Screw Gauge calculation tool covering wire diameter, sheet thickness and irregular-lamina volume; exact-head app CI verified by Actions run #176.
+- [x] Class XI Spherometer student-input calculation tool with paired surface/plane readings, mean sagitta, radius relation and Observation Notebook transfer; exact-head app CI verified by Actions run #180. Expert approval, procurement/calibration and physical simulation remain open.
 - [x] Add a deliberate action to transfer corrected instrument outputs plus instrument settings and zero-error assumptions into saved Observation Notebook records (exact-head CI verification tracked in the dated roadmap entry).

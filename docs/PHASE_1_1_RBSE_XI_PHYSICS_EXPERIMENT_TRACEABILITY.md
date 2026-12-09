@@ -2,7 +2,7 @@
 
 Audit date: 2026-11-08  
 Phase: 1 / subphase 1.1  
-Status: PARTIAL TRACEABILITY DESIGN — not source-verified implementation and not ready for learners.  
+Status (updated 2026-12-09): PARTIAL TRACEABILITY DESIGN. Student-input calculation tools now exist for Class XI Physics EXP-01, EXP-02 and EXP-03, but no task-to-kit equivalence or scientific model has been approved by a qualified Physics reviewer; this register is not release readiness.  
 RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. The current task ID/title strings are taken from docs/PHASE_1_RBSE_ALL_PRACTICAL_COVERAGE_REGISTER.md. The uploaded RBSE PDF provenance has not been independently cryptographically authenticated.
 
 ## 1. Coverage result
@@ -14,7 +14,7 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 - RBSE task ID existence check against the all-six-pack register: PASS for all 17 IDs.
 - Procurement specifications: NOT VERIFIED. The 106-row Physics catalogue is a manual item schedule; it does not provide complete procurement quantities/tolerances/acceptance criteria for each instrument.
 - Proposed asset IDs are identifiers only; no GLB/3D or runtime assets are created.
-- Model/rule and test IDs are plans only; no numerical model implementation or scientific validation is claimed.
+- Proposed model/rule IDs remain planning identifiers. The three first Physics tasks now have student-input calculation tools; these do not establish calibrated instruments, complete uncertainty budgets, expert validation, a 3D lab runtime or scientifically approved physical simulations.
 
 ## 2. Full experiment-to-source candidate crosswalk
 
@@ -62,13 +62,15 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 
 ### RBSE-XI-PHY-EXP-03
 
-**Proposed model/rule:** PHY-MEASURE-SPHEROMETER-001, PHY-OPTICS-RADIUS-CURVATURE-001. For equilateral leg spacing l and sagitta h: R = l²/(6h) + h/2; instrument geometry and sign convention must be specified.
+**Proposed model/rule:** PHY-MEASURE-SPHEROMETER-001, PHY-OPTICS-RADIUS-CURVATURE-001. For equilateral leg spacing l and positive sagitta magnitude h: R = l²/(6h) + h/2. The calculator implements the student-input calculation only; the proposed rule IDs are not registered as an expert-approved scientific runtime.
 
-**Planned test vectors (not run):** TV-XI-PHY-EXP-03-ZERO; TV-XI-PHY-EXP-03-GEOMETRY; TV-XI-PHY-EXP-03-UNIT; TV-XI-PHY-EXP-03-SMALL-SAGITTA.
+**Implementation:** app/src/spherometer.ts and app/src/SpherometerCalculator.tsx calculate pitch = measured travel / complete rotations, least count = pitch / circular divisions, total scale readings with above/below-reference signed circular contribution, mean leg spacing l = (AB + BC + CA)/3, paired sagitta magnitudes hᵢ = |sphere reading − plane-glass reading|, mean h, and the spherical-cap radius. Four valid paired readings are required. The result and entered setup/readings can be saved to the local Observation Notebook for this RBSE task.
 
-**Safety boundary:** Low virtual handling hazard; geometry and contact-point assumptions require review.
+**CI smoke coverage:** Actions #180 at source/test commit 29567151d18d57ed530df7ab4b075e3d425f65c9 verifies a synthetic below-reference fixture, 30 mm equilateral leg sides, h = 1 mm, and R = 150.5 mm, including transfer of raw settings/readings. This does not mean every planned test vector has been completed. Remaining focused vectors include zero/circular-division boundary, mm↔cm conversion, small-sagitta stability and non-equilateral leg-impression geometry.
 
-**Source / curriculum / expert review:** NCERT item-row presence is confirmed in the current Physics manual CSV, but task-to-kit equivalence remains CANDIDATE_MATCH. RBSE task text is captured from the user-supplied PDF; final apparatus matching and scientific interpretation need qualified Physics teacher review. Manual source material is copyrighted; create original LabVerse geometry and explanations, do not copy NCERT artwork or text.
+**Safety / scientific boundary:** Student-entered values only. The supplied instrument's calibration, range, leg spacing, contact geometry, uncertainty and physical behavior are not known; the task-to-kit match is still not expert-verified. No physical simulation or approved experiment is claimed.
+
+**Source / curriculum / expert review:** NCERT Manual of Secondary Stage Physics Laboratory Kit, Experiment 3, printed pages 12–15, gives the method, pitch/least-count procedure, paired spherical-surface/plane-glass readings and radius relation. Its item schedule lists candidate spherometer, plane-glass plate and watch-glass items; it does not prove that the watch glass is the required spherical surface for every setup. Qualified Physics teacher review remains required. Create original LabVerse visuals and explanations; do not copy NCERT artwork or tables.
 
 ### RBSE-XI-PHY-EXP-04
 
