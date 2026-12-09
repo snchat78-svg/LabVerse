@@ -2,7 +2,7 @@
 
 **Date:** 9 December 2026  
 **Scope:** Explicit Save/Transfer actions for the Class XI Physics Vernier caliper and Screw Gauge calculators.  
-**Implementation state:** Code and browser regression checks added; exact-head Actions verification pending.
+**Implementation state:** Implemented; exact-head Actions verification passed.
 
 ## Student workflow
 
@@ -29,4 +29,4 @@ Browser smoke additions cover:
 - Screw Gauge lamina transfer creates two practical-linked records (mean thickness and volume) and preserves pitch setup, number of rotations, circular divisions, zero correction, graph-paper area and individual readings.
 - Both actions update the local notebook and display the explicit local-only save status.
 
-Exact-head Actions verification: pending.
+Exact-head app/test commit 65416b7e9bf0460b48527a25542de34f3ee23a17: GitHub Actions run #178 (https://github.com/snchat78-svg/LabVerse/actions/runs/48272077671) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (61 groups), static↔React parity (16 groups) and complete item-level stockroom coverage (515 unique IDs) all passed.

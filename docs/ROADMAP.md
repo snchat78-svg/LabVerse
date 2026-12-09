@@ -1,4 +1,4 @@
-## 2026-12-09 — Physics instrument result transfer to Observation Notebook — implemented; exact-head CI pending
+## 2026-12-09 — Physics instrument result transfer to Observation Notebook — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_INSTRUMENT_RESULT_TRANSFER_2026_12_09.md. Shared transfer contract: app/src/instrumentTransfer.ts. Notebook persistence: app/src/ObservationNotebook.tsx.
 
@@ -8,7 +8,7 @@ Implementation report: docs/PHASE_3_INSTRUMENT_RESULT_TRANSFER_2026_12_09.md. Sh
 - Screw Gauge irregular-lamina mode saves both the corrected mean thickness and the derived volume as separate linked notebook records, retaining graph-paper area.
 - Kept the existing notebook schema version 1. Transfers validate all records and capacity before writing; they are persisted as one local-storage update before the UI reports success. Duplicate pending actions are guarded.
 - Updated notebook wording to distinguish manually entered observations from explicitly transferred calculation outputs. The local-only / no-cloud-sync boundary is preserved.
-- Exact-head CI verification pending.
+- Exact-head app/test commit 65416b7e9bf0460b48527a25542de34f3ee23a17: GitHub Actions run #178 (https://github.com/snchat78-svg/LabVerse/actions/runs/48272077671) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (61 groups), static↔React parity (16 groups) and complete item-level stockroom coverage (515 unique IDs) all passed.
 
 ---
 
