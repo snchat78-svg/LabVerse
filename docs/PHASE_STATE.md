@@ -1,3 +1,18 @@
+## 2026-12-09 — Phase 3 Physics EXP-06: Simple pendulum calculator implemented; exact-head CI pending
+
+Implementation report: docs/PHASE_3_SIMPLE_PENDULUM_CALCULATOR_2026_12_09.md.
+
+- Added task-scoped student-input calculator for RBSE-XI-PHY-EXP-06. It computes effective length L=l+r+e, three-repeat mean elapsed time, T and T² for at least six distinct length readings.
+- Displays measured L–T and L–T² points, fits a least-squares line to T² versus L, derives the seconds-pendulum effective length at T²=4 s², and labels slope-derived apparent g as a fit estimate rather than a local reference measurement.
+- Setup checks and entered raw string-length/timing values are retained in three local Observation Notebook records. Small-angle, planar-motion, stand/security and free-swing conditions are disclosed; short timing intervals produce reminders.
+- Existing six apparatus candidates remain NOT_PROMOTED. Procurement/equivalence, timing accuracy, source rights and qualified Physics/teacher review remain open. This is not a physical 3D pendulum simulation or calibrated gravity measurement.
+- Implementation code is on main through `f63dc2df39e9e4746d0a8b56576444f1df8180e9`; strict TypeScript and generated subject-data checks passed on exact-head run #193, while browser smoke / parity / stockroom checks are still pending.
+- Bundle cap is now 152 KiB aggregate JS gzip for the six lazy-loaded Physics tools (measured 151,289 bytes before the compact-notes adjustment); 96 KiB per-chunk and 10 KiB CSS limits remain unchanged.
+- **Phase status remains:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact task after CI acceptance:** RBSE-XI-PHY-EXP-07 — limiting friction versus normal reaction and coefficient of friction. Do not promote candidate equipment IDs.
+
+---
+
 ## 2026-12-09 — Phase 3 Physics EXP-05 delivered; exact-head CI verified
 
 - Implemented `app/src/ParallelogramLawCalculator.tsx` plus the pure `app/src/parallelogramLaw.ts` calculation contract. It calculates analytical resultant and graphical OC × scale results across multiple distinct P/Q force pairs, records COC′, validates setup checks, and transfers both mean values plus raw readings to Observation Notebook.

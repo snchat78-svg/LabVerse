@@ -30,7 +30,7 @@ This NCERT method is comparable source evidence only; it does not replace RBSE t
 
 ## Automated verification boundary
 
-The browser smoke path populates six distinct lengths, three time readings per length, verifies L–T and L–T² graph points, checks derived second-pendulum length and fitted \`g\`, blocks saving until all setup confirmations are selected, and verifies the three Notebook records and source notes. Exact-head CI must be checked before calling this work unit verified.
+The browser smoke path populates six distinct lengths, three time readings per length, verifies L–T and L–T² graph points, checks derived second-pendulum length and fitted \`g\`, blocks saving until all setup confirmations are selected, and verifies the three Notebook records and source notes. Implementation is on `main` through code commit `f63dc2df39e9e4746d0a8b56576444f1df8180e9`. Strict TypeScript typecheck and canonical generated-data verification passed on Actions run #193; Chromium/browser smoke, static↔React parity and 515-item stockroom checks remain pending at the time of this update. The work unit must not be called verified until the exact final head's complete app Actions run succeeds.
 
 ## Limitations and next gates
 
