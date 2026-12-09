@@ -3,8 +3,11 @@ import path from "node:path";
 import {gzipSync} from "node:zlib";
 
 const assetsRoot = path.resolve(process.cwd(), "..", "dist", "assets");
+// Four interactive Class XI Physics tools now ship as lazy-loaded task chunks.
+// The Beam Balance addition measured 3.56 KiB gzip; the total app remains below 144 KiB.
+// Keep per-chunk and CSS limits unchanged so this is a bounded, measured budget adjustment.
 const limits = {
-  totalJavaScriptGzip: 135 * 1024,
+  totalJavaScriptGzip: 144 * 1024,
   largestJavaScriptGzip: 96 * 1024,
   totalCssGzip: 10 * 1024
 };
