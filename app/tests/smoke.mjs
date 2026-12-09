@@ -333,11 +333,11 @@ async function main() {
     await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     await notebookPage.locator(".observation-record").waitFor();
     assert.equal(await notebookPage.locator(".observation-record").count(), 1);
-    assert.match(await notebookPage.locator(".observation-record").innerText(), /Measured length[\\s\\S]*12\.5 cm/);
+    assert.match(await notebookPage.locator(".observation-record").innerText(), /Measured length[\s\S]*12\.5 cm/);
     const jsonDownloadPromise = notebookPage.waitForEvent("download");
     await notebookPage.locator(".observation-export-actions").getByRole("button", {name:"Export JSON"}).click();
     const jsonDownload = await jsonDownloadPromise;
-    assert.match(jsonDownload.suggestedFilename(), /^labverse-observations-physics-\\d{4}-\\d{2}-\\d{2}\\.json$/);
+    assert.match(jsonDownload.suggestedFilename(), /^labverse-observations-physics-\d{4}-\d{2}-\d{2}\\.json$/);
     const jsonPath = await jsonDownload.path();
     assert.ok(jsonPath);
     const exportedNotebook = JSON.parse(await readFile(jsonPath, "utf8"));
@@ -345,7 +345,7 @@ async function main() {
     const csvDownloadPromise = notebookPage.waitForEvent("download");
     await notebookPage.locator(".observation-export-actions").getByRole("button", {name:"Export CSV"}).click();
     const csvDownload = await csvDownloadPromise;
-    assert.match(csvDownload.suggestedFilename(), /^labverse-observations-physics-\\d{4}-\\d{2}-\\d{2}\\.csv$/);
+    assert.match(csvDownload.suggestedFilename(), /^labverse-observations-physics-\d{4}-\d{2}-\d{2}\\.csv$/);
     const csvPath = await csvDownload.path();
     assert.ok(csvPath);
     const exportedCsv = await readFile(csvPath, "utf8");
