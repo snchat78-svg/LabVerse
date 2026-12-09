@@ -398,3 +398,10 @@
   }
   .vernier-reading-table{width:760px;min-width:760px}
 }
+
+/* Prevent wide Vernier table cells from propagating scroll width outside the Analysis page. */
+@media(max-width:760px){
+  .subject-view{overflow-x:clip}
+  .analysis-workspace{overflow-x:clip}
+  .vernier-calculator{contain:paint}
+}
