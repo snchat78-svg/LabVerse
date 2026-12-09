@@ -388,8 +388,8 @@ async function main() {
     await vernierPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
     await vernierPage.locator(".subject-card.violet").click();
     await vernierPage.locator(".class-select select").selectOption("XI");
-    const vernierTask = vernierPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
-    await vernierTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    const vernierPracticalCard = vernierPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    await vernierPracticalCard.getByRole("button", {name:/Inspect mapped items/}).click();
     await vernierPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     await vernierPage.getByRole("heading", {name:"Vernier Caliper Calculator"}).waitFor();
     assert.equal(await vernierPage.locator("#vernier-main-division").inputValue(), "1");
