@@ -635,6 +635,59 @@ async function main() {
     results.push("Spherometer calculates signed below-zero scale readings, mean sagitta and exact spherical-cap radius, then transfers all geometry and readings to the XI notebook");
     await spherometerPage.close();
 
+
+    // Beam Balance: two objects, gram + milligram standard masses, three repeats each, atomic notebook transfer.
+    const beamPage = await browser.newPage({viewport:{width:1280,height:900}});
+    beamPage.on("pageerror", error => errors.push(error.message));
+    beamPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await beamPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await beamPage.locator(".subject-card.violet").click();
+    await beamPage.locator(".class-select select").selectOption("XI");
+    const beamTask = beamPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-04"});
+    await beamTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await beamPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await beamPage.getByRole("heading", {name:"Beam Balance — Mass of Two Objects"}).waitFor();
+    assert.match(await beamPage.locator(".beam-balance-principle").innerText(), /m g x₁ = m₁ g x₂[\s\S]*m = m₁/);
+    const beamTrials = [
+      ["Object 1",100,250],["Object 1",100,260],["Object 1",100,240],
+      ["Object 2",50,500],["Object 2",50,600],["Object 2",50,700]
+    ];
+    for(let i=0;i<3;i++){
+      await beamPage.getByLabel("Object 1 gram standard masses trial "+(i+1)).fill(String(beamTrials[i][1]));
+      await beamPage.getByLabel("Object 1 milligram standard masses trial "+(i+1)).fill(String(beamTrials[i][2]));
+      await beamPage.getByLabel("Object 2 gram standard masses trial "+(i+1)).fill(String(beamTrials[i+3][1]));
+      await beamPage.getByLabel("Object 2 milligram standard masses trial "+(i+1)).fill(String(beamTrials[i+3][2]));
+    }
+    assert.ok((await beamPage.locator("#beam-object-first-mean").innerText()).includes("100.25 g"));
+    assert.ok((await beamPage.locator("#beam-object-second-mean").innerText()).includes("50.6 g"));
+    assert.equal(await beamPage.getByRole("button",{name:"Save both object masses to Observation Notebook"}).isEnabled(),false);
+    for(const label of [
+      "Unloaded beam is horizontal.",
+      "The two pans are at equal distances from the fulcrum.",
+      "Gram and milligram standard-mass sets have been checked.",
+      "Standard masses are handled with forceps, added largest first, and placed at the pan centre."
+    ]) await beamPage.getByLabel(label).check();
+    assert.equal(await beamPage.getByRole("button",{name:"Save both object masses to Observation Notebook"}).isEnabled(),true);
+    await beamPage.getByRole("button",{name:"Save both object masses to Observation Notebook"}).click();
+    await beamPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredBeam = await beamPage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredBeam.records.length,2);
+    assert.equal(transferredBeam.records[0].taskId,"RBSE-XI-PHY-EXP-04");
+    assert.equal(transferredBeam.records[0].value,"100.25");
+    assert.equal(transferredBeam.records[0].unit,"g");
+    assert.equal(transferredBeam.records[1].taskId,"RBSE-XI-PHY-EXP-04");
+    assert.equal(transferredBeam.records[1].value,"50.6");
+    assert.match(transferredBeam.records[0].notes,/milligram standard masses=250 mg/);
+    assert.match(transferredBeam.records[0].notes,/Equal pan distances from fulcrum: confirmed/);
+    assert.match(transferredBeam.records[0].notes,/Trial 3:/);
+    assert.match(transferredBeam.records[1].notes,/milligram standard masses=700 mg/);
+    assert.match(transferredBeam.records[1].notes,/Transfer source: Beam Balance/);
+    results.push("Beam Balance calculates means from three gram/milligram readings for each of two objects and atomically transfers both results plus setup checks/raw readings to the XI notebook");
+    await beamPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

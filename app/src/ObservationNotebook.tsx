@@ -187,8 +187,8 @@ export default function ObservationNotebook({
 
     const task = tasks.find(candidate => candidate.id === pendingTransfer.taskId);
     const observations = pendingTransfer.observations;
-    const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge" || pendingTransfer.source === "spherometer";
-    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : pendingTransfer.source === "screw-gauge" ? "Screw Gauge" : "Spherometer";
+    const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge" || pendingTransfer.source === "spherometer" || pendingTransfer.source === "beam-balance";
+    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : pendingTransfer.source === "screw-gauge" ? "Screw Gauge" : pendingTransfer.source === "spherometer" ? "Spherometer" : "Beam Balance";
     const transferSourceNote = "\nTransfer source: " + sourceName;
     const validObservations = Array.isArray(observations) &&
       observations.length >= 1 && observations.length <= 3 &&

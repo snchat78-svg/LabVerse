@@ -498,3 +498,45 @@
   .spherometer-reading-table{width:1120px;min-width:1120px}
   .spherometer-mean-result{grid-template-columns:1fr;gap:10px}
 }
+
+/* Beam balance: two separate three-or-more-trial standard-mass observation tables. */
+.beam-balance-calculator{width:100%;max-width:100%;min-width:0;margin-top:14px;padding:16px;overflow:hidden}
+.beam-balance-principle{margin:12px 0;padding:12px;border:1px solid #e2eaf0;border-radius:9px;background:#f7fafc;color:#52677f;font-size:9px;line-height:1.6}
+.beam-balance-principle strong{color:#304b66;font-size:11px}
+.beam-balance-principle p{margin:5px 0}
+.beam-balance-principle small{color:#8292a3}
+.beam-setup-checks{display:grid;gap:8px;margin:13px 0;padding:12px;border:1px solid #e3ebef;border-radius:9px}
+.beam-setup-checks h3{margin:0 0 2px;color:#344d66;font-size:11px}
+.beam-setup-checks label{display:flex;align-items:flex-start;gap:8px;color:#5d7187;font-size:9px;line-height:1.45}
+.beam-setup-checks input{flex:none;margin:1px 0 0;accent-color:#168879}
+.beam-setup-checks p{margin:0;color:#9b6a2d;font-size:8px}
+.beam-object-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.beam-object-card{min-width:0;padding:12px;border:1px solid #e4ebf0;border-radius:10px;background:#fff}
+.beam-object-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.beam-object-heading h3{margin:0;color:#30465f;font-size:12px}
+.beam-object-heading label{display:grid;gap:5px;min-width:140px;color:#718398;font-size:8px;font-weight:800}
+.beam-object-heading input{width:100%;border:1px solid #dfe7ee;border-radius:7px;padding:8px;color:#334a64;font:inherit;font-size:9px}
+.beam-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.beam-reading-table{width:100%;min-width:650px;border-collapse:collapse;font-size:8px}
+.beam-reading-table th,.beam-reading-table td{padding:7px 6px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:middle;white-space:nowrap}
+.beam-reading-table thead th{background:#f7f9fb;color:#72839a;font-weight:900}
+.beam-reading-table tbody th{color:#7a8a9b}
+.beam-reading-input{width:105px;min-width:0;border:1px solid #dfe7ee;border-radius:6px;padding:7px;background:#fff;color:#314760;font:inherit;font-size:9px}
+.beam-mass-valid{color:#138a73;font-weight:800}
+.beam-row-error{display:block;max-width:180px;white-space:normal;color:#b45c48;font-size:7px;margin-top:3px}
+.beam-object-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.beam-object-actions button{font-size:8px;padding:7px 10px}
+.beam-object-result{display:grid;gap:4px;margin-top:10px;padding:10px;border:1px solid #dfebe7;border-radius:8px;background:#f7fbf9}
+.beam-object-result span{color:#718398;font-size:8px;font-weight:800}
+.beam-object-result strong{color:#147d6d;font-size:17px;overflow-wrap:anywhere}
+.beam-object-result small{color:#8494a4;font-size:8px}
+.beam-transfer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.beam-transfer small{color:#8191a2;font-size:8px;line-height:1.5}
+@media(max-width:760px){
+  .beam-balance-calculator{padding:13px;max-width:100%;min-width:0}
+  .beam-object-heading{align-items:flex-start;flex-direction:column}
+  .beam-object-heading label{width:100%}
+  .beam-table-wrap{width:calc(100vw - 70px);max-width:calc(100vw - 70px);min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .beam-reading-table{width:650px;min-width:650px}
+  .beam-transfer{align-items:flex-start;flex-direction:column}
+}
