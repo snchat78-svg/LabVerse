@@ -125,8 +125,10 @@ function downloadFile(filename: string, content: string, mimeType: string): void
 }
 
 function csvCell(value: string): string {
-  const isPlainNumber = /^[\\t ]*[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(value);
-  const safeValue = /^[\\t ]*[=+\\-@]/.test(value) && !isPlainNumber ? `'${value}` : value;
+  const firstNonWhitespace = value.trimStart().charAt(0);
+  const formulaLike = ["=", "+", "-", "@"].includes(firstNonWhitespace);
+  const isPlainNumber = value.trim() !== "" && Number.isFinite(Number(value));
+  const safeValue = formulaLike && !isPlainNumber ? `'${value}` : value;
   return `"${safeValue.replaceAll('"', '""')}"`;
 }
 
