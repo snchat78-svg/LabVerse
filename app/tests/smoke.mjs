@@ -480,6 +480,81 @@ async function main() {
     results.push("Vernier calculator rejects off-scale MSR/coincidence inputs and remains responsive on mobile");
     await vernierPage.close();
 
+    // Screw Gauge calculator: pitch, least count, signed zero error and all three NCERT measurement uses.
+    const screwPage = await browser.newPage({viewport:{width:1280,height:900}});
+    screwPage.on("pageerror", error => errors.push(error.message));
+    screwPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await screwPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await screwPage.locator(".subject-card.violet").click();
+    await screwPage.locator(".class-select select").selectOption("XI");
+    const screwPracticalCard = screwPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-02"});
+    await screwPracticalCard.getByRole("button", {name:/Inspect mapped items/}).click();
+    await screwPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await screwPage.getByRole("heading", {name:"Screw Gauge Calculator"}).waitFor();
+    assert.equal(await screwPage.locator("#screw-pitch-distance").inputValue(), "10");
+    assert.equal(await screwPage.locator("#screw-complete-rotations").inputValue(), "10");
+    assert.match(await screwPage.locator(".screw-calibration-summary").innerText(), /1 mm[\s\S]*0\.01 mm[\s\S]*0 mm/);
+    const screwRows = screwPage.locator(".screw-reading-table tbody tr");
+    assert.equal(await screwRows.count(), 8);
+    for (let i=0;i<8;i++) {
+      await screwRows.nth(i).locator('input[aria-label*="linear scale reading"]').fill("0");
+      await screwRows.nth(i).locator('input[aria-label*="circular scale division"]').fill(String(30+i));
+    }
+    assert.match(await screwPage.locator(".screw-mean-result").innerText(), /0\.335 mm/);
+    results.push("Screw Gauge pitch and least count: 10 mm / 10 turns / 100 circular divisions gives 1 mm pitch and 0.01 mm LC; four paired wire positions");
+
+    await screwPage.locator("#screw-zero-direction").selectOption("positive");
+    await screwPage.locator("#screw-zero-division").fill("2");
+    assert.match(await screwPage.locator(".screw-calibration-summary").innerText(), /\+0\.02 mm/);
+    assert.match(await screwPage.locator(".screw-mean-result").innerText(), /0\.315 mm/);
+    results.push("Screw Gauge positive zero error is subtracted from paired wire-diameter readings");
+
+    await screwPage.locator("#screw-zero-direction").selectOption("negative");
+    await screwPage.locator("#screw-zero-division").fill("98");
+    assert.match(await screwPage.locator(".screw-calibration-summary").innerText(), /-0\.02 mm/);
+    assert.match(await screwPage.locator(".screw-mean-result").innerText(), /0\.355 mm/);
+    results.push("Screw Gauge negative zero error uses the wrapped circular division count and is subtracted with its sign");
+
+    await screwPage.locator("#screw-unit").selectOption("cm");
+    assert.equal(await screwPage.locator("#screw-pitch-distance").inputValue(), "1");
+    assert.equal(await screwPage.locator("#screw-linear-division").inputValue(), "0.1");
+    assert.match(await screwPage.locator(".screw-calibration-summary").innerText(), /0\.001 cm/);
+    assert.match(await screwPage.locator(".screw-mean-result").innerText(), /0\.0355 cm/);
+    results.push("Screw Gauge unit conversion preserves physical values and recalculates least count in centimetres");
+    await screwPage.locator("#screw-unit").selectOption("mm");
+
+    await screwPage.locator("#screw-measurement-type").selectOption("sheet");
+    let screwSheetRows = screwPage.locator(".screw-reading-table tbody tr");
+    assert.equal(await screwSheetRows.count(), 5);
+    for (let i=0;i<5;i++) {
+      await screwSheetRows.nth(i).locator('input[aria-label*="linear scale reading"]').fill("1");
+      await screwSheetRows.nth(i).locator('input[aria-label*="circular scale division"]').fill(String(i*10));
+    }
+    assert.match(await screwPage.locator(".screw-mean-result").innerText(), /1\.22 mm/);
+    results.push("Screw Gauge sheet thickness uses five positions and the corrected mean");
+
+    await screwPage.locator("#screw-measurement-type").selectOption("lamina");
+    const screwLaminaRows = screwPage.locator(".screw-reading-table tbody tr");
+    assert.equal(await screwLaminaRows.count(), 5);
+    for (let i=0;i<5;i++) {
+      await screwLaminaRows.nth(i).locator('input[aria-label*="linear scale reading"]').fill("1");
+      await screwLaminaRows.nth(i).locator('input[aria-label*="circular scale division"]').fill(String(i*10));
+    }
+    await screwPage.locator("#screw-lamina-area").fill("250");
+    assert.match(await screwPage.locator(".screw-volume-result").innerText(), /305 mm³/);
+    results.push("Screw Gauge irregular lamina volume multiplies graph-paper area by corrected mean thickness");
+
+    await screwLaminaRows.nth(0).locator('input[aria-label*="circular scale division"]').fill("100");
+    assert.match(await screwLaminaRows.nth(0).innerText(), /circular division must be an integer from 0 to 99/i);
+    await screwLaminaRows.nth(0).locator('input[aria-label*="circular scale division"]').fill("0");
+    await screwPage.setViewportSize({width:390,height:844});
+    assert.equal(await screwPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
+      "Screw Gauge table must scroll internally without page-level mobile overflow");
+    results.push("Screw Gauge rejects invalid circular divisions and remains responsive on a mobile viewport");
+    await screwPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

@@ -1,3 +1,18 @@
+## 2026-12-09 — Physics measurement: Screw Gauge calculator — implemented; exact-head CI pending
+
+Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Component: app/src/ScrewGaugeCalculator.tsx. Calculation contract: app/src/screwGauge.ts. Browser checks: app/tests/smoke.mjs.
+
+- Added a student-facing Screw Gauge calculator for the Class XI practical RBSE-XI-PHY-EXP-02, with dedicated wire-diameter, sheet-thickness and irregular-lamina-volume modes.
+- Pitch is derived from the measured distance moved over complete rotations; least count is derived from pitch and the actual circular-scale division count entered by the learner.
+- Reads linear scale and circular divisions, computes circular contribution, observed reading, signed zero error and corrected reading; rejects invalid/off-scale observations and incomplete entries.
+- Wire mode takes paired d₁/d₂ readings at 90° for at least four positions. Sheet and lamina modes require five valid thickness readings. Lamina volume additionally requires a separately measured graph-paper area.
+- Negative screw-gauge zero error uses wrapped circular divisions; mm↔cm and squared-area conversion preserve physical values.
+- The editable 10 mm / 10-turn / 100-division values are a worked demonstration only. No universal instrument spec, calibration, uncertainty, backlash correction, procurement or physical-use permission is inferred.
+- Official method basis: NCERT Class XI Physics Laboratory Manual, Experiment 2, printed pages 33–41. Candidate apparatus IDs and RBSE task method/model readiness remain unchanged.
+- Exact-head CI verification pending.
+
+---
+
 ## 2026-12-09 — Physics measurement: Vernier caliper calculation tool — implemented; exact-head CI verified
 
 [Implementation and verification report](docs/PHASE_3_VERNIER_CALIPER_CALCULATOR_2026_12_09.md) · Component: `app/src/VernierCaliperCalculator.tsx` · Calculation contract: `app/src/vernierCaliper.ts` · Browser checks: `app/tests/smoke.mjs`.
@@ -39,3 +54,9 @@
 - [ ] More 3D assets and validated phenomena.
 - [ ] Optional AI assistance for explaining already-computed results, strictly grounded in structured evidence and never authoritative over the domain engine.
 - [ ] Additional boards as separately versioned curriculum packs.
+
+## Physics instrument calculation backlog
+
+- [x] Class XI Vernier caliper calculation tool; exact-head app CI verified on 9 December 2026.
+- [x] Class XI Screw Gauge calculation tool covering wire diameter, sheet thickness and irregular-lamina volume; exact-head app CI verification tracked in the dated roadmap entry.
+- [ ] Add a deliberate action to transfer corrected instrument outputs plus instrument settings and zero-error assumptions into saved Observation Notebook records.

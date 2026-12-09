@@ -5,6 +5,7 @@ import stockroomReviewData from "../../dashboard/data/stockroom-review-status.js
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 import ObservationNotebook from "./ObservationNotebook";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
+const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1324,6 +1325,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
                   <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
                     <VernierCaliperCalculator />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-02") && (
+                  <Suspense fallback={<p role="status">Loading Screw Gauge calculator…</p>}>
+                    <ScrewGaugeCalculator />
                   </Suspense>
                 )}
                 <ObservationNotebook
