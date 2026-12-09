@@ -151,7 +151,10 @@ function PendulumGraph({
   const xSpan = maxX > minX ? maxX - minX : 1;
   const x = (value: number) => left + ((value - minX) / xSpan) * innerWidth;
   const y = (value: number) => top + innerHeight - (value / yMax) * innerHeight;
-  const pointString = points.map(point => x(point.x) + "," + y(point.y)).join(" ");
+  const orderedPoints = [...points].sort((a, b) => a.x - b.x);
+  const pointString = orderedPoints.map(point => x(point.x) + "," + y(point.y)).join(" ");
+  const xTicks = [minX, (minX + maxX) / 2, maxX];
+  const yTicks = [0, yMax / 2, yMax];
   const fitPath = fit ? Array.from({length: 51}, (_, index) => {
     const xValue = minX + (xSpan * index) / 50;
     const linearValue = Math.max(0, fit.intercept + fit.slope * xValue);

@@ -774,9 +774,13 @@ async function main() {
       await pendulumPage.getByLabel("Elapsed time trial "+row+" repeat 3 seconds").fill((elapsed+0.02).toFixed(5));
     }
     assert.ok((await pendulumPage.locator(".pendulum-trial-card").first().innerText()).includes("65 cm"));
+    await pendulumPage.getByLabel("String length l centimetres 6").fill("102");
+    assert.match(await pendulumPage.locator(".pendulum-summary-placeholder").innerText(), /six distinct length readings/);
+    assert.equal(await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).isEnabled(),false);
+    await pendulumPage.getByLabel("String length l centimetres 6").fill("112");
     assert.ok((await pendulumPage.locator("#pendulum-second-length").innerText()).includes("99.4"));
     assert.ok((await pendulumPage.locator("#pendulum-fit-gravity").innerText()).includes("9.81"));
-    assert.equal(await pendulumPage.locator(".pendulum-graph-lt circle").count(),6);
+    assert.equal(await pendulumPage.locator(".pendulum-graph-period circle").count(),6);
     assert.equal(await pendulumPage.locator(".pendulum-graph-squared circle").count(),6);
     assert.equal(await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).isEnabled(),false);
     for(const label of [
