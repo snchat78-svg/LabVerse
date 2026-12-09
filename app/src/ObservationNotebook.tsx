@@ -1,0 +1,390 @@
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+
+type SubjectKey = "physics" | "chemistry" | "biology";
+type TaskOption = { id: string; title: string; class: string };
+type ObservationRecord = {
+  id: string;
+  recordedAt: string;
+  taskId: string | null;
+  taskTitle: string | null;
+  taskClass: string | null;
+  label: string;
+  value: string;
+  unit: string;
+  trial: number | null;
+  notes: string;
+};
+type NotebookEnvelope = {
+  schemaVersion: 1;
+  subject: SubjectKey;
+  savedAt: string;
+  records: ObservationRecord[];
+};
+type NotebookStatus =
+  | "empty" | "saved" | "invalid" | "unavailable" | "invalid-entry"
+  | "import-error" | "exported" | "full";
+
+const NOTEBOOK_KEY_PREFIX = "labverse.observation-notebook.v1.";
+const NOTEBOOK_SCHEMA_VERSION = 1;
+const NOTEBOOK_MAX_RECORDS = 1000;
+const NOTEBOOK_MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+const NOTEBOOK_FIELD_LIMITS = { label: 120, value: 120, unit: 32, notes: 2000 };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isNullableString(value: unknown, maxLength: number): value is string | null {
+  return value === null || (typeof value === "string" && value.length <= maxLength);
+}
+
+function parseNotebookEnvelope(value: unknown, subject: SubjectKey): ObservationRecord[] | null {
+  if (!isRecord(value) ||
+      value.schemaVersion !== NOTEBOOK_SCHEMA_VERSION ||
+      value.subject !== subject ||
+      typeof value.savedAt !== "string" ||
+      !Number.isFinite(Date.parse(value.savedAt)) ||
+      !Array.isArray(value.records) ||
+      value.records.length > NOTEBOOK_MAX_RECORDS) return null;
+
+  const seenIds = new Set<string>();
+  const records: ObservationRecord[] = [];
+  for (const candidate of value.records) {
+    if (!isRecord(candidate) ||
+        typeof candidate.id !== "string" ||
+        candidate.id.length < 6 || candidate.id.length > 100 ||
+        seenIds.has(candidate.id) ||
+        typeof candidate.recordedAt !== "string" ||
+        !Number.isFinite(Date.parse(candidate.recordedAt)) ||
+        !isNullableString(candidate.taskId, 200) ||
+        !isNullableString(candidate.taskTitle, 500) ||
+        !isNullableString(candidate.taskClass, 8) ||
+        (candidate.taskClass !== null && candidate.taskClass !== "XI" && candidate.taskClass !== "XII") ||
+        typeof candidate.label !== "string" ||
+        candidate.label.trim().length === 0 ||
+        candidate.label.length > NOTEBOOK_FIELD_LIMITS.label ||
+        typeof candidate.value !== "string" ||
+        candidate.value.trim().length === 0 ||
+        candidate.value.length > NOTEBOOK_FIELD_LIMITS.value ||
+        typeof candidate.unit !== "string" ||
+        candidate.unit.length > NOTEBOOK_FIELD_LIMITS.unit ||
+        (candidate.trial !== null &&
+          (!Number.isSafeInteger(candidate.trial) || (candidate.trial as number) < 1 || (candidate.trial as number) > 1000)) ||
+        typeof candidate.notes !== "string" ||
+        candidate.notes.length > NOTEBOOK_FIELD_LIMITS.notes) return null;
+
+    if ((candidate.taskId === null) !== (candidate.taskTitle === null) ||
+        (candidate.taskId === null) !== (candidate.taskClass === null)) return null;
+
+    seenIds.add(candidate.id);
+    records.push({
+      id: candidate.id,
+      recordedAt: candidate.recordedAt,
+      taskId: candidate.taskId,
+      taskTitle: candidate.taskTitle,
+      taskClass: candidate.taskClass,
+      label: candidate.label,
+      value: candidate.value,
+      unit: candidate.unit,
+      trial: candidate.trial as number | null,
+      notes: candidate.notes
+    });
+  }
+  return records;
+}
+
+function loadNotebook(subject: SubjectKey): { records: ObservationRecord[]; status: NotebookStatus } {
+  try {
+    const raw = window.localStorage.getItem(NOTEBOOK_KEY_PREFIX + subject);
+    if (!raw) return { records: [], status: "empty" };
+    const parsed: unknown = JSON.parse(raw);
+    const records = parseNotebookEnvelope(parsed, subject);
+    return records
+      ? { records, status: records.length ? "saved" : "empty" }
+      : { records: [], status: "invalid" };
+  } catch {
+    return { records: [], status: "unavailable" };
+  }
+}
+
+function createRecordId(): string {
+  const randomId = window.crypto?.randomUUID?.();
+  return randomId ? `observation-${randomId}` : `observation-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function downloadFile(filename: string, content: string, mimeType: string): void {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function csvCell(value: string): string {
+  const isPlainNumber = /^[\\t ]*[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(value);
+  const safeValue = /^[\\t ]*[=+\\-@]/.test(value) && !isPlainNumber ? `'${value}` : value;
+  return `"${safeValue.replaceAll('"', '""')}"`;
+}
+
+export default function ObservationNotebook({
+  subject,
+  tasks,
+  selectedTaskId,
+  onSelectedTaskChange
+}: {
+  subject: SubjectKey;
+  tasks: TaskOption[];
+  selectedTaskId: string | null;
+  onSelectedTaskChange: (taskId: string | null) => void;
+}) {
+  const [initialLoad] = useState(() => loadNotebook(subject));
+  const [records, setRecords] = useState<ObservationRecord[]>(initialLoad.records);
+  const [status, setStatus] = useState<NotebookStatus>(initialLoad.status);
+  const [dirty, setDirty] = useState(false);
+  const [label, setLabel] = useState("");
+  const [value, setValue] = useState("");
+  const [unit, setUnit] = useState("");
+  const [trial, setTrial] = useState("");
+  const [notes, setNotes] = useState("");
+
+  useEffect(() => {
+    if (!dirty) return;
+    const envelope: NotebookEnvelope = {
+      schemaVersion: NOTEBOOK_SCHEMA_VERSION,
+      subject,
+      savedAt: new Date().toISOString(),
+      records
+    };
+    try {
+      window.localStorage.setItem(NOTEBOOK_KEY_PREFIX + subject, JSON.stringify(envelope));
+      setStatus("saved");
+      setDirty(false);
+    } catch {
+      setStatus("unavailable");
+    }
+  }, [dirty, records, subject]);
+
+  const selectedTask = tasks.find(task => task.id === selectedTaskId) ?? null;
+
+  const addObservation = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const cleanLabel = label.trim();
+    const cleanValue = value.trim();
+    const cleanUnit = unit.trim();
+    const cleanNotes = notes.trim();
+    const parsedTrial = trial.trim() ? Number(trial) : null;
+    if (!cleanLabel || !cleanValue ||
+        cleanLabel.length > NOTEBOOK_FIELD_LIMITS.label ||
+        cleanValue.length > NOTEBOOK_FIELD_LIMITS.value ||
+        cleanUnit.length > NOTEBOOK_FIELD_LIMITS.unit ||
+        cleanNotes.length > NOTEBOOK_FIELD_LIMITS.notes ||
+        (parsedTrial !== null && (!Number.isSafeInteger(parsedTrial) || parsedTrial < 1 || parsedTrial > 1000))) {
+      setStatus("invalid-entry");
+      return;
+    }
+    if (records.length >= NOTEBOOK_MAX_RECORDS) {
+      setStatus("full");
+      return;
+    }
+    const record: ObservationRecord = {
+      id: createRecordId(),
+      recordedAt: new Date().toISOString(),
+      taskId: selectedTask?.id ?? null,
+      taskTitle: selectedTask?.title ?? null,
+      taskClass: selectedTask?.class ?? null,
+      label: cleanLabel,
+      value: cleanValue,
+      unit: cleanUnit,
+      trial: parsedTrial,
+      notes: cleanNotes
+    };
+    setRecords(current => [record, ...current]);
+    setDirty(true);
+    setStatus("saved");
+    setLabel("");
+    setValue("");
+    setUnit("");
+    setTrial("");
+    setNotes("");
+  };
+
+  const deleteObservation = (id: string) => {
+    setRecords(current => current.filter(record => record.id !== id));
+    setDirty(true);
+  };
+
+  const exportJson = () => {
+    if (!records.length) return;
+    const envelope: NotebookEnvelope = {
+      schemaVersion: NOTEBOOK_SCHEMA_VERSION,
+      subject,
+      savedAt: new Date().toISOString(),
+      records
+    };
+    downloadFile(
+      `labverse-observations-${subject}-${new Date().toISOString().slice(0, 10)}.json`,
+      JSON.stringify(envelope, null, 2),
+      "application/json"
+    );
+    setStatus("exported");
+  };
+
+  const exportCsv = () => {
+    if (!records.length) return;
+    const rows = [
+      ["Recorded at", "Subject", "Class", "Practical ID", "Practical", "Observation", "Value", "Unit", "Trial", "Notes"],
+      ...records.map(record => [
+        record.recordedAt,
+        subject,
+        record.taskClass ?? "",
+        record.taskId ?? "",
+        record.taskTitle ?? "",
+        record.label,
+        record.value,
+        record.unit,
+        record.trial === null ? "" : String(record.trial),
+        record.notes
+      ])
+    ];
+    const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+    downloadFile(
+      `labverse-observations-${subject}-${new Date().toISOString().slice(0, 10)}.csv`,
+      csv,
+      "text/csv;charset=utf-8"
+    );
+    setStatus("exported");
+  };
+
+  const importJson = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    if (file.size > NOTEBOOK_MAX_IMPORT_BYTES) {
+      setStatus("import-error");
+      return;
+    }
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      const imported = parseNotebookEnvelope(parsed, subject);
+      if (!imported) {
+        setStatus("import-error");
+        return;
+      }
+      setRecords(imported);
+      setDirty(true);
+    } catch {
+      setStatus("import-error");
+    }
+  };
+
+  const statusMessage: Record<NotebookStatus, string> = {
+    empty: "No observations saved for this subject yet.",
+    saved: "Observations saved locally on this device. They are not uploaded or synced.",
+    invalid: "An invalid or unsupported notebook was ignored. Exported backups are not changed.",
+    unavailable: "Browser storage is unavailable. Export a backup before closing this page.",
+    "invalid-entry": "Check the observation fields: label/value are required; trial must be a whole number from 1 to 1,000.",
+    "import-error": "Import rejected. Choose a valid LabVerse notebook JSON for this subject; the current entries were not changed.",
+    exported: "Notebook export prepared. Keep the file as a backup or open the CSV in a spreadsheet.",
+    full: "This notebook reached its 1,000-record limit. Export a backup before removing older entries."
+  };
+
+  return (
+    <section className="observation-notebook" aria-labelledby="observation-notebook-title">
+      <div className="observation-notebook-heading">
+        <div>
+          <div className="eyebrow">REPRODUCIBLE RAW DATA · LOCAL FIRST</div>
+          <h3 id="observation-notebook-title">Observation notebook</h3>
+        </div>
+        <span className="observation-count">{records.length} / {NOTEBOOK_MAX_RECORDS} entries</span>
+      </div>
+      <p className="observation-intro">
+        Record what you actually observed or measured. Each entry keeps its practical link, timestamp, unit and trial details.
+      </p>
+
+      <div className="observation-form-context">
+        <label htmlFor="observation-practical">Link entries to a practical</label>
+        <select
+          id="observation-practical"
+          value={selectedTask?.id ?? ""}
+          onChange={event => onSelectedTaskChange(event.target.value || null)}
+        >
+          <option value="">No practical selected</option>
+          {tasks.map(task => (
+            <option key={task.id} value={task.id}>Class {task.class} · {task.id} · {task.title}</option>
+          ))}
+        </select>
+      </div>
+
+      <form className="observation-entry-form" onSubmit={addObservation}>
+        <div className="observation-form-grid">
+          <label htmlFor="observation-label">Observation / measurement *</label>
+          <input id="observation-label" required maxLength={NOTEBOOK_FIELD_LIMITS.label}
+            value={label} onChange={event => setLabel(event.target.value)}
+            placeholder="Example: Vernier caliper reading" />
+          <label htmlFor="observation-value">Observed value *</label>
+          <input id="observation-value" required maxLength={NOTEBOOK_FIELD_LIMITS.value}
+            value={value} onChange={event => setValue(event.target.value)}
+            placeholder="Example: 12.5 or cloudy" />
+          <label htmlFor="observation-unit">Unit (optional)</label>
+          <input id="observation-unit" maxLength={NOTEBOOK_FIELD_LIMITS.unit}
+            value={unit} onChange={event => setUnit(event.target.value)}
+            placeholder="Example: cm, g, °C" />
+          <label htmlFor="observation-trial">Trial number (optional)</label>
+          <input id="observation-trial" type="number" min="1" max="1000" step="1"
+            value={trial} onChange={event => setTrial(event.target.value)} placeholder="1" />
+          <label htmlFor="observation-notes" className="observation-notes-label">Notes / conditions (optional)</label>
+          <textarea id="observation-notes" maxLength={NOTEBOOK_FIELD_LIMITS.notes}
+            value={notes} onChange={event => setNotes(event.target.value)}
+            placeholder="Instrument range, room conditions, sample notes…" rows={3} />
+        </div>
+        <button type="submit" className="setup-button">Add raw observation</button>
+      </form>
+
+      <div className="observation-toolbar">
+        <p className="observation-storage-status" role="status" aria-live="polite">{statusMessage[status]}</p>
+        <div className="observation-export-actions">
+          <button type="button" className="export-draft-button" onClick={exportJson} disabled={!records.length}>Export JSON</button>
+          <button type="button" className="export-draft-button" onClick={exportCsv} disabled={!records.length}>Export CSV</button>
+          <label className="import-draft-button">
+            Import JSON
+            <input className="observation-import-input" type="file" accept=".json,application/json"
+              aria-label="Import observation notebook JSON" onChange={importJson} />
+          </label>
+        </div>
+      </div>
+
+      {records.length === 0 ? (
+        <p className="observation-empty">No raw observations yet. Add a reading or qualitative observation above.</p>
+      ) : (
+        <div className="observation-record-list" aria-label="Saved raw observations">
+          {records.map(record => (
+            <article className="observation-record" key={record.id} data-observation-id={record.id}>
+              <div className="observation-record-main">
+                <div className="observation-record-meta">
+                  <span>{record.taskTitle ? `Class ${record.taskClass} · ${record.taskId}` : "Standalone observation"}</span>
+                  <time dateTime={record.recordedAt}>{new Date(record.recordedAt).toLocaleString()}</time>
+                </div>
+                <h4>{record.label}</h4>
+                <p className="observation-reading">{record.value}{record.unit ? ` ${record.unit}` : ""}</p>
+                {record.trial !== null && <small>Trial {record.trial}</small>}
+                {record.notes && <p className="observation-record-notes">{record.notes}</p>}
+              </div>
+              <button type="button" className="observation-delete"
+                aria-label={`Delete observation ${record.label}`}
+                onClick={() => deleteObservation(record.id)}>Delete</button>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <p className="observation-boundary">
+        Raw notes only: LabVerse does not calculate, predict, validate or certify these entries. Keep source, method and safety review separate; a saved observation is not proof that a procedure is approved.
+      </p>
+    </section>
+  );
+}
