@@ -301,6 +301,7 @@ async function main() {
     await notebookPage.locator(".subject-card.violet").click();
     await notebookPage.locator(".class-select select").selectOption("XI");
     const notebookTask = notebookPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    const notebookTaskTitle = await notebookTask.locator("strong").innerText();
     await notebookTask.getByRole("button", {name:/Inspect mapped items/}).click();
     await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     await notebookPage.getByRole("heading", {name:"Observation notebook"}).waitFor();
@@ -319,7 +320,7 @@ async function main() {
     assert.equal(notebookEnvelope.subject, "physics");
     assert.equal(notebookEnvelope.records.length, 1);
     assert.equal(notebookEnvelope.records[0].taskId, "RBSE-XI-PHY-EXP-01");
-    assert.equal(notebookEnvelope.records[0].taskTitle, notebookTask.locator("strong").innerText ? await notebookTask.locator("strong").innerText() : "");
+    assert.equal(notebookEnvelope.records[0].taskTitle, notebookTaskTitle);
     assert.equal(notebookEnvelope.records[0].label, "Measured length");
     assert.equal(notebookEnvelope.records[0].value, "12.5");
     assert.equal(notebookEnvelope.records[0].unit, "cm");
