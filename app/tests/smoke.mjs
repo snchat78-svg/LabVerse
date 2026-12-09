@@ -379,6 +379,65 @@ async function main() {
     results.push("Observation notebook delete/import validation and mobile layout; science-model NOT_MODELLED boundary retained");
     await notebookPage.close();
 
+    // Vernier calculator: least count, signed zero error, corrected readings and mean.
+    const vernierPage = await browser.newPage({viewport:{width:1280,height:900}});
+    vernierPage.on("pageerror", error => errors.push(error.message));
+    vernierPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await vernierPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await vernierPage.locator(".subject-card.violet").click();
+    await vernierPage.locator(".class-select select").selectOption("XI");
+    const vernierTask = vernierPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    await vernierTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await vernierPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await vernierPage.getByRole("heading", {name:"Vernier Caliper Calculator"}).waitFor();
+    assert.equal(await vernierPage.locator("#vernier-main-division").inputValue(), "1");
+    assert.equal(await vernierPage.locator("#vernier-division-count").inputValue(), "10");
+    assert.match(await vernierPage.locator(".vernier-calibration-summary").innerText(), /0\.1 mm/);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /0 \/ 3 valid readings/);
+    const vernierRows = vernierPage.locator(".vernier-reading-table tbody tr");
+    assert.equal(await vernierRows.count(), 3);
+    for (const [index, coincidence] of [4,5,6].entries()) {
+      await vernierRows.nth(index).locator('input[aria-label*="main scale reading"]').fill("12");
+      await vernierRows.nth(index).locator('input[aria-label*="coinciding vernier division"]').fill(String(coincidence));
+    }
+    assert.match(await vernierRows.nth(0).innerText(), /0\.4 mm[\s\S]*12\.4 mm[\s\S]*12\.4 mm/);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /12\.5 mm/);
+    results.push("Vernier calculator example configuration: LC, main-scale reading, Vernier fraction and three-reading mean");
+
+    await vernierPage.locator("#vernier-zero-direction").selectOption("positive");
+    await vernierPage.locator("#vernier-zero-coincidence").fill("2");
+    assert.match(await vernierPage.locator(".vernier-calibration-summary").innerText(), /\+0\.2 mm/);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /12\.3 mm/);
+    results.push("Vernier positive zero error is subtracted from every observed reading");
+
+    await vernierPage.locator("#vernier-zero-direction").selectOption("negative");
+    assert.match(await vernierPage.locator(".vernier-calibration-summary").innerText(), /-0\.2 mm/);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /12\.7 mm/);
+    results.push("Vernier negative zero error is subtracted with its sign and increases the corrected value");
+
+    await vernierPage.locator("#vernier-unit").selectOption("cm");
+    assert.equal(await vernierPage.locator("#vernier-main-division").inputValue(), "0.1");
+    assert.equal(await vernierRows.nth(0).locator('input[aria-label*="main scale reading"]').inputValue(), "1.2");
+    assert.match(await vernierPage.locator(".vernier-calibration-summary").innerText(), /0\.01 cm/);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /1\.27 cm/);
+    results.push("Vernier unit switch preserves physical scale values and recalculates in centimetres");
+
+    await vernierRows.nth(0).locator('input[aria-label*="main scale reading"]').fill("1.25");
+    assert.match(await vernierRows.nth(0).innerText(), /must fall on a main-scale division/i);
+    await vernierRows.nth(0).locator('input[aria-label*="main scale reading"]').fill("1.2");
+    await vernierRows.nth(1).locator('input[aria-label*="coinciding vernier division"]').fill("10");
+    assert.match(await vernierRows.nth(1).innerText(), /must be an integer from 0 to 9/i);
+    assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /2 \/ 3 valid readings/);
+    await vernierRows.nth(1).locator('input[aria-label*="coinciding vernier division"]').fill("5");
+    await vernierPage.setViewportSize({width:390,height:844});
+    assert.equal(await vernierPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
+      "Vernier calculator must not create page-level horizontal overflow on a phone viewport");
+    assert.equal(await vernierRows.count(), 3);
+    results.push("Vernier calculator rejects off-scale MSR/coincidence inputs and remains responsive on mobile");
+    await vernierPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
