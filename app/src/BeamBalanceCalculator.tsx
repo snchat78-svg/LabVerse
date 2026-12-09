@@ -180,7 +180,7 @@ export default function BeamBalanceCalculator({onTransfer}:{onTransfer:Instrumen
 
       <div className="beam-balance-principle">
         <strong>Principle of moments</strong>
-        <p>m g x₁ = m₁ g x₂. For a verified equal-arm balance, x₁ = x₂, so the object's mass equals the total standard mass on the opposite pan.</p>
+        <p>m g x₁ = m₁ g x₂. For a verified equal-arm balance, x₁ = x₂, therefore m = m₁: the object's mass equals the total standard mass on the opposite pan.</p>
         <small>Gram and milligram readings are combined as: mass (g) = gram masses + milligram masses ÷ 1000.</small>
       </div>
 
