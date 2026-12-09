@@ -1,16 +1,18 @@
-## 2026-12-09 — Physics measurement: Vernier caliper calculation tool — implemented; exact-head CI pending
+## 2026-12-09 — Physics measurement: Vernier caliper calculation tool — implemented; exact-head CI verified
 
-[Implementation report](docs/PHASE_3_VERNIER_CALIPER_CALCULATOR_2026_12_09.md) · Component: `app/src/VernierCaliperCalculator.tsx` · Calculation contract: `app/src/vernierCaliper.ts` · Browser checks: `app/tests/smoke.mjs`.
+[Implementation and verification report](docs/PHASE_3_VERNIER_CALIPER_CALCULATOR_2026_12_09.md) · Component: `app/src/VernierCaliperCalculator.tsx` · Calculation contract: `app/src/vernierCaliper.ts` · Browser checks: `app/tests/smoke.mjs`.
 
 - Added a student-facing Vernier caliper calculator in Physics Scientific Analysis, tied to the Class XI Vernier practical context (`RBSE-XI-PHY-EXP-01`).
 - Learner enters the actual main-scale division, number of Vernier divisions, zero direction/zero-check coincidence, and each M.S.R./coincidence pair.
 - Calculates least count, Vernier contribution, observed reading, signed zero error, corrected readings and the mean after at least three valid readings. mm↔cm conversion preserves the physical values.
-- Rejects invalid scale/coincidence inputs. It does not assume a universal supplied caliper configuration.
-- Source method: official NCERT Class XI Physics Laboratory Manual, Experiment 1, printed pages 24–27. The manual's 1 mm / 10-division example is only the editable demonstration default. Actual instrument range, calibration and uncertainty remain unknown in the kit schedule.
+- States its direct-Vernier assumption explicitly (`n V.S.D. = (n − 1) M.S.D.`); the 1 mm / 10-division setting is an editable NCERT worked example, not a universal instrument specification.
+- Rejects invalid scale/coincidence inputs. No unknown supplied range, calibration, tolerance or uncertainty budget is inferred.
+- The corrected mean is shown before the raw Observation Notebook, making it easy for a student to transfer the checked result and conditions.
 - Candidate apparatus IDs and RBSE task method/model readiness remain unchanged. This is a calculation tool, not a calibrated result, approved procedure, or running physical simulation.
-- Exact-head React CI verification pending; do not mark this slice complete until the final Actions run passes all required checks.
+- Exact-head app/test commit `5555c7f7343b2c576e6359ed5e81206674c71ccc`: GitHub Actions [#175](https://github.com/snchat78-svg/LabVerse/actions/runs/48258601068) **SUCCESS**. Typecheck, source-data parity, production build, bundle budget, React smoke (**52 groups**), static↔React parity (**16 groups**) and stockroom coverage (**515/515 IDs + 515/515 cabinet memberships**) all passed.
 
 ---
+
 
 
 
