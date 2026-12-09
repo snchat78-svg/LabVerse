@@ -285,7 +285,8 @@ export default function VernierCaliperCalculator() {
           <li><strong>Zero error:</strong> signed zero-check division × LC.</li>
           <li><strong>Corrected reading:</strong> observed reading − signed zero error.</li>
         </ol>
-        <p>A positive zero error is subtracted. A negative zero error is also subtracted with its sign, so it increases the corrected value.</p>
+        <p>Assumption: this tool uses the direct Vernier arrangement described by NCERT, where n V.S.D. = (n − 1) M.S.D. Do not use this least-count formula for a different scale relationship.</p>
+        <p>A positive zero error is subtracted. A negative zero error is also subtracted with its sign, so it increases the corrected value. After checking your instrument and readings, enter the corrected mean in the Observation Notebook below.</p>
       </div>
 
       <div className="vernier-source-note">
