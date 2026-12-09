@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent } from "react";
 import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 import ObservationNotebook from "./ObservationNotebook";
+const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1326,6 +1327,11 @@ export default function App() {
                   selectedTaskId={selectedTaskId}
                   onSelectedTaskChange={setSelectedTaskId}
                 />
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
+                  <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
+                    <VernierCaliperCalculator />
+                  </Suspense>
+                )}
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>
                   <p>No calculated or predicted result is generated in this workspace yet. Model scope, assumptions, units, uncertainty and domain review must be implemented before results are shown.</p>
