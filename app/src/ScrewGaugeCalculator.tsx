@@ -225,7 +225,7 @@ export default function ScrewGaugeCalculator({ onTransfer }: { onTransfer: Instr
     transferNotes.push("Graph-paper outline area: " + laminaArea + " " + unit + "²");
     transferNotes.push("Volume = separately measured graph-paper area × corrected mean thickness.");
   }
-  const notesForTransfer = transferNotes.join("\\n");
+  const notesForTransfer = transferNotes.join("\n");
   const canTransfer = summary?.mean !== null && summary?.mean !== undefined &&
     !anyRowErrors && configValid && (mode !== "lamina" || volume !== null) &&
     notesForTransfer.length <= 1970;

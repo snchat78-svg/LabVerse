@@ -188,6 +188,8 @@ export default function ObservationNotebook({
     const task = tasks.find(candidate => candidate.id === pendingTransfer.taskId);
     const observations = pendingTransfer.observations;
     const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge";
+    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : "Screw Gauge";
+    const transferSourceNote = "\nTransfer source: " + sourceName;
     const validObservations = Array.isArray(observations) &&
       observations.length >= 1 && observations.length <= 3 &&
       observations.every(observation =>
@@ -201,7 +203,7 @@ export default function ObservationNotebook({
         typeof observation.unit === "string" &&
         observation.unit.length <= NOTEBOOK_FIELD_LIMITS.unit &&
         typeof observation.notes === "string" &&
-        observation.notes.length <= NOTEBOOK_FIELD_LIMITS.notes
+        observation.notes.length + transferSourceNote.length <= NOTEBOOK_FIELD_LIMITS.notes
       );
 
     if (!task || (task.class !== "XI" && task.class !== "XII") ||
@@ -219,7 +221,6 @@ export default function ObservationNotebook({
     }
 
     const recordedAt = new Date().toISOString();
-    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : "Screw Gauge";
     const transferredRecords: ObservationRecord[] = observations.map(observation => ({
       id: createRecordId(),
       recordedAt,
@@ -230,7 +231,7 @@ export default function ObservationNotebook({
       value: observation.value.trim(),
       unit: observation.unit.trim(),
       trial: null,
-      notes: observation.notes.trim() + "\\nTransfer source: " + sourceName
+      notes: observation.notes.trim() + transferSourceNote
     }));
     const nextRecords = [...transferredRecords, ...records];
     const envelope: NotebookEnvelope = {

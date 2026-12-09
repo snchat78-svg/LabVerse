@@ -104,9 +104,9 @@ export default function VernierCaliperCalculator({ onTransfer }: { onTransfer: I
         "; observed=" + formatMeasurement(state.result.observedReading) + " " + unit +
         "; corrected=" + formatMeasurement(state.result.correctedReading) + " " + unit];
     })
-  ].join("\\n");
+  ].join("\n");
   const canTransfer = mean !== null && !hasRowErrors && zeroError !== null && leastCount !== null &&
-    validReadings.length >= 3 && transferNotes.length <= 2000;
+    validReadings.length >= 3 && transferNotes.length <= 1970;
   const saveToNotebook = () => {
     if (!canTransfer || mean === null) return;
     onTransfer(createInstrumentTransfer("vernier-caliper", "RBSE-XI-PHY-EXP-01", [{
@@ -303,7 +303,7 @@ export default function VernierCaliperCalculator({ onTransfer }: { onTransfer: I
           onClick={saveToNotebook} disabled={!canTransfer}>
           Save corrected result to Observation Notebook
         </button>
-        {mean !== null && transferNotes.length > 2000 && <small className="instrument-transfer-warning">Reading details exceed the notebook note limit. Export or reduce entries before transfer.</small>}
+        {mean !== null && transferNotes.length > 1970 && <small className="instrument-transfer-warning">Reading details exceed the notebook note limit. Export or reduce entries before transfer.</small>}
       </div>
       {hasRowErrors && (
         <p className="vernier-alert" role="status">
