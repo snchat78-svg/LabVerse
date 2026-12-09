@@ -40,7 +40,6 @@ function evaluateReading(row:ReadingDraft):ReadingState {
 
 function notesForObject(
   name:string,
-  rows:ReadingDraft[],
   states:ReadingState[],
   mean:number,
   checks:SetupChecks
@@ -84,8 +83,8 @@ export default function BeamBalanceCalculator({onTransfer}:{onTransfer:Instrumen
   const firstMean=getMean(firstStates);
   const secondMean=getMean(secondStates);
   const checksReady=Object.values(checks).every(Boolean);
-  const firstNotes=firstMean===null?"":notesForObject(first.name,first.rows,firstStates,firstMean,checks);
-  const secondNotes=secondMean===null?"":notesForObject(second.name,second.rows,secondStates,secondMean,checks);
+  const firstNotes=firstMean===null?"":notesForObject(first.name,firstStates,firstMean,checks);
+  const secondNotes=secondMean===null?"":notesForObject(second.name,secondStates,secondMean,checks);
   const canTransfer=checksReady && firstMean!==null && secondMean!==null &&
     first.name.trim().length>0 && second.name.trim().length>0 &&
     first.name.trim().length<=80 && second.name.trim().length<=80 &&

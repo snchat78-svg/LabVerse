@@ -2,8 +2,6 @@ export type BeamBalanceMassResult =
   | {ok:true; gramMass:number; milligramMass:number; totalGrams:number}
   | {ok:false; error:string};
 
-const EPSILON = 1e-9;
-
 function clean(value:number):number {
   return Math.round((value + Number.EPSILON) * 1_000_000_000) / 1_000_000_000;
 }
