@@ -450,7 +450,29 @@ async function main() {
           };
         })
         .filter(item => item.right > window.innerWidth + 1 || item.left < -1)
-        .slice(-12)
+        .slice(-12),
+      containers: [".main", ".subject-view", ".analysis-workspace", ".vernier-calculator", ".vernier-table-wrap", ".vernier-reading-table"]
+        .map(selector => {
+          const element = document.querySelector(selector);
+          if (!element) return {selector, found:false};
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          return {
+            selector,
+            found:true,
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            scrollWidth: element.scrollWidth,
+            clientWidth: element.clientWidth,
+            cssWidth: style.width,
+            minWidth: style.minWidth,
+            maxWidth: style.maxWidth,
+            overflowX: style.overflowX,
+            display: style.display,
+            position: style.position
+          };
+        })
     }));
     assert.equal(vernierOverflow.pageWidth > vernierOverflow.viewportWidth + 1, false,
       `Vernier calculator must not create page-level horizontal overflow on a phone viewport: ${JSON.stringify(vernierOverflow)}`);
