@@ -3,6 +3,7 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
+import ObservationNotebook from "./ObservationNotebook";
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1319,6 +1320,12 @@ export default function App() {
                 ) : (
                   <p>Select an item from the inventory to inspect its evidence and review state.</p>
                 )}
+                <ObservationNotebook
+                  subject={activeSubject}
+                  tasks={activeData.tasks.map(task => ({id: task.id, title: task.title, class: task.class}))}
+                  selectedTaskId={selectedTaskId}
+                  onSelectedTaskChange={setSelectedTaskId}
+                />
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>
                   <p>No calculated or predicted result is generated in this workspace yet. Model scope, assumptions, units, uncertainty and domain review must be implemented before results are shown.</p>
