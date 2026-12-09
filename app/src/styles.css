@@ -365,3 +365,21 @@
   .vernier-config-grid{grid-template-columns:1fr}
   .vernier-heading{flex-direction:column}
 }
+ 
+/* Keep the instrument entry panels shrinkable; the wide observation table scrolls inside its own frame. */
+.vernier-calculator{width:100%;max-width:100%;min-width:0}
+.vernier-heading>div{flex:1 1 0;min-width:0}
+.vernier-config-grid>*{min-width:0}
+.vernier-config-grid label{overflow-wrap:anywhere}
+.vernier-table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.vernier-reading-table{width:100%;min-width:760px}
+.vernier-formula-panel,.vernier-source-note,.vernier-mean-result{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.vernier-mean-result>div{min-width:0}
+.vernier-mean-result p{min-width:0}
+@media(max-width:760px){
+  .vernier-calculator{width:100%;min-width:0}
+  .vernier-config-grid{width:100%;min-width:0}
+  .vernier-calibration-summary{width:100%;min-width:0}
+  .vernier-calibration-summary>div{min-width:0}
+  .vernier-table-wrap{width:100%;max-width:100%;min-width:0;contain:inline-size}
+}
