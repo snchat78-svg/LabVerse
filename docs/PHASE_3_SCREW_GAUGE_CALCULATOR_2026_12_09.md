@@ -2,7 +2,7 @@
 
 **Date:** 9 December 2026  
 **Scope:** Class XI Physics, RBSE practical RBSE-XI-PHY-EXP-02 — wire diameter, sheet thickness and irregular-lamina volume.  
-**Implementation state:** Code and browser checks added; exact-head GitHub Actions verification pending.
+**Implementation state:** Implemented; exact-head GitHub Actions verification passed.
 
 ## Scientific basis
 
@@ -38,4 +38,4 @@ This is a manual-observation calculator, not a physical screw-gauge simulator or
 
 Browser checks cover pitch/least-count calculation, paired wire diameter at four positions, positive and negative zero correction, unit conversion, five-position sheet thickness, graph-paper-area × corrected-thickness lamina volume, invalid circular division rejection and mobile page overflow.
 
-Exact-head Actions verification: pending.
+Exact-head app/test commit d33cf612ead877a8ad7cfd5bb6eb80e6415a69d7: GitHub Actions run #176 (https://github.com/snchat78-svg/LabVerse/actions/runs/48260350433) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (59 groups), static↔React parity (16 groups) and complete stockroom coverage (515 unique IDs plus 515 cabinet memberships) all passed.

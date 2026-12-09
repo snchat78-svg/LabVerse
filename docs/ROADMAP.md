@@ -1,4 +1,4 @@
-## 2026-12-09 — Physics measurement: Screw Gauge calculator — implemented; exact-head CI pending
+## 2026-12-09 — Physics measurement: Screw Gauge calculator — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Component: app/src/ScrewGaugeCalculator.tsx. Calculation contract: app/src/screwGauge.ts. Browser checks: app/tests/smoke.mjs.
 
@@ -9,7 +9,7 @@ Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Compon
 - Negative screw-gauge zero error uses wrapped circular divisions; mm↔cm and squared-area conversion preserve physical values.
 - The editable 10 mm / 10-turn / 100-division values are a worked demonstration only. No universal instrument spec, calibration, uncertainty, backlash correction, procurement or physical-use permission is inferred.
 - Official method basis: NCERT Class XI Physics Laboratory Manual, Experiment 2, printed pages 33–41. Candidate apparatus IDs and RBSE task method/model readiness remain unchanged.
-- Exact-head CI verification pending.
+- Exact-head app/test commit d33cf612ead877a8ad7cfd5bb6eb80e6415a69d7: GitHub Actions run #176 (https://github.com/snchat78-svg/LabVerse/actions/runs/48260350433) SUCCESS. TypeScript, generated-data verification, production build, bundle budget, React browser smoke (59 groups), static↔React parity (16 groups) and complete stockroom coverage (515 unique IDs plus 515 cabinet memberships) all passed.
 
 ---
 
