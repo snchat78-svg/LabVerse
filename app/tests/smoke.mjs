@@ -432,8 +432,28 @@ async function main() {
     assert.match(await vernierPage.locator(".vernier-mean-result").innerText(), /2 \/ 3 valid readings/);
     await vernierRows.nth(1).locator('input[aria-label*="coinciding vernier division"]').fill("5");
     await vernierPage.setViewportSize({width:390,height:844});
-    assert.equal(await vernierPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
-      "Vernier calculator must not create page-level horizontal overflow on a phone viewport");
+    const vernierOverflow = await vernierPage.evaluate(() => ({
+      pageWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+      elements: Array.from(document.querySelectorAll("body *"))
+        .map(element => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName,
+            className: typeof element.className === "string" ? element.className : "",
+            id: element.id,
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            scrollWidth: element.scrollWidth,
+            clientWidth: element.clientWidth
+          };
+        })
+        .filter(item => item.right > window.innerWidth + 1 || item.left < -1)
+        .slice(-12)
+    }));
+    assert.equal(vernierOverflow.pageWidth > vernierOverflow.viewportWidth + 1, false,
+      `Vernier calculator must not create page-level horizontal overflow on a phone viewport: ${JSON.stringify(vernierOverflow)}`);
     assert.equal(await vernierRows.count(), 3);
     results.push("Vernier calculator rejects off-scale MSR/coincidence inputs and remains responsive on mobile");
     await vernierPage.close();
