@@ -98,7 +98,10 @@ function buildNotes(
 ): string {
   if (!summary) return "";
   const setup = [
-    "Setup confirmed: angular displacement <=15 deg; single-plane/no-spin/no-vertical motion; firm stand/split cork; free swing clear of table/floor."
+    "Setup confirmations: small angle <=15 deg=" + (checks.smallAngle ? "yes" : "no") +
+      "; planar/no spin=" + (checks.planarMotion ? "yes" : "no") +
+      "; stand/split cork secure=" + (checks.standSecure ? "yes" : "no") +
+      "; free clear swing=" + (checks.freeClearSwing ? "yes" : "no") + "."
   ];
   const observations = states.flatMap((state, index) => state.kind === "valid" ? [
     (index + 1) + ": l=" + state.stringLengthRaw + " cm; L=" +
