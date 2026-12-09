@@ -1,16 +1,17 @@
-## 2026-12-09 — Phase 3: subject-linked raw observation notebook — implemented; exact-head CI verified
+## 2026-12-09 — Physics measurement: Vernier caliper calculation tool — implemented; exact-head CI pending
 
-[Implementation and verification report](docs/PHASE_3_RAW_OBSERVATION_NOTEBOOK_2026_12_09.md) · Component: `app/src/ObservationNotebook.tsx` · Browser coverage: `app/tests/smoke.mjs`.
+[Implementation report](docs/PHASE_3_VERNIER_CALIPER_CALCULATOR_2026_12_09.md) · Component: `app/src/VernierCaliperCalculator.tsx` · Calculation contract: `app/src/vernierCaliper.ts` · Browser checks: `app/tests/smoke.mjs`.
 
-- Added a local-first observation notebook to the React Scientific Analysis workspace for Physics, Chemistry and Biology. Students can record manually observed raw qualitative data or measured values, units, trial number, notes/conditions and timestamp, linked to an existing Class XI/XII practical.
-- Added per-subject browser persistence and reload restore, individual deletion, subject-matched versioned JSON import, JSON backup export and spreadsheet-ready CSV export. Import schema, field sizes, record counts and record IDs are validated; formula-like CSV text is guarded.
-- The notebook is a raw-data recorder only. The existing NOT_MODELLED state remains. No solver, predicted result, executable method, safety approval, cloud sync or physical-stock claim is added.
-- Exact app/test head `1fddc5e00f4d312921d995df8e7b33b625114ea5`: GitHub Actions [#161](https://github.com/snchat78-svg/LabVerse/actions/runs/48228837503) **SUCCESS**. Typecheck, generated subject-data parity, production build, bundle budget, React browser smoke, static↔React parity and complete item-level stockroom coverage all passed.
-- Notebook-specific browser checks: capture + practical provenance + timestamp; JSON/CSV export; delete/import validation + mobile layout + preservation of NOT_MODELLED all passed. Static↔React parity **16/16 groups PASS**; stockroom coverage **515/515 IDs and 515/515 cabinet memberships PASS**.
-- Phase 3 raw notebook slice: **DONE / CI VERIFIED**. This does not complete all of Phase 3 or start the scientific execution engine.
-- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS with four qualified expert decisions pending; Phase 5/6 NOT STARTED.
+- Added a student-facing Vernier caliper calculator in Physics Scientific Analysis, tied to the Class XI Vernier practical context (`RBSE-XI-PHY-EXP-01`).
+- Learner enters the actual main-scale division, number of Vernier divisions, zero direction/zero-check coincidence, and each M.S.R./coincidence pair.
+- Calculates least count, Vernier contribution, observed reading, signed zero error, corrected readings and the mean after at least three valid readings. mm↔cm conversion preserves the physical values.
+- Rejects invalid scale/coincidence inputs. It does not assume a universal supplied caliper configuration.
+- Source method: official NCERT Class XI Physics Laboratory Manual, Experiment 1, printed pages 24–27. The manual's 1 mm / 10-division example is only the editable demonstration default. Actual instrument range, calibration and uncertainty remain unknown in the kit schedule.
+- Candidate apparatus IDs and RBSE task method/model readiness remain unchanged. This is a calculation tool, not a calibrated result, approved procedure, or running physical simulation.
+- Exact-head React CI verification pending; do not mark this slice complete until the final Actions run passes all required checks.
 
 ---
+
 
 
 ## 2026-12-08 — Phase 4.1: source-backed recommendations for four category conflicts — implemented; CI verified
