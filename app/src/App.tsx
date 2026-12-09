@@ -4,6 +4,7 @@ import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 import ObservationNotebook from "./ObservationNotebook";
+import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
 
@@ -381,6 +382,7 @@ export default function App() {
   const [taskGroupFilter, setTaskGroupFilter] = useState("all");
   const [selectedItem, setSelectedItem] = useState<CatalogueItem | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [pendingInstrumentTransfer, setPendingInstrumentTransfer] = useState<InstrumentTransfer | null>(null);
   const [initialRecentPracticalHistory] = useState<RecentPracticalLoad>(loadRecentPracticalHistory);
   const [recentPracticals, setRecentPracticals] = useState<RecentPracticalEntry[]>(initialRecentPracticalHistory.entries);
   const [recentPracticalStatus, setRecentPracticalStatus] = useState<RecentPracticalLoad["status"]>(initialRecentPracticalHistory.status);
@@ -390,6 +392,12 @@ export default function App() {
   const [mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
   const toggleMobileSheet = (sheet: "inventory" | "analysis") => {
     setMobileOpenSheet(current => current === sheet ? null : sheet);
+  };
+
+  const handleInstrumentTransfer = (transfer: InstrumentTransfer) => {
+    if (activeSubject !== "physics" || !activeData?.tasks.some(task => task.id === transfer.taskId)) return;
+    setSelectedTaskId(transfer.taskId);
+    setPendingInstrumentTransfer(transfer);
   };
 
   useEffect(() => {
@@ -1324,12 +1332,12 @@ export default function App() {
                 )}
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
                   <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
-                    <VernierCaliperCalculator />
+                    <VernierCaliperCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-02") && (
                   <Suspense fallback={<p role="status">Loading Screw Gauge calculator…</p>}>
-                    <ScrewGaugeCalculator />
+                    <ScrewGaugeCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
@@ -1337,6 +1345,8 @@ export default function App() {
                   tasks={activeData.tasks.map(task => ({id: task.id, title: task.title, class: task.class}))}
                   selectedTaskId={selectedTaskId}
                   onSelectedTaskChange={setSelectedTaskId}
+                  pendingTransfer={pendingInstrumentTransfer}
+                  onTransferConsumed={() => setPendingInstrumentTransfer(null)}
                 />
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>

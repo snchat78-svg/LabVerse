@@ -11,6 +11,7 @@ import {
   type VernierReadingResult,
   type ZeroErrorDirection
 } from "./vernierCaliper";
+import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
 type ReadingDraft = {
   id: number;
@@ -31,7 +32,7 @@ function withUnit(value: number, unit: MeasurementUnit): string {
   return `${formatMeasurement(value)} ${unit}`;
 }
 
-export default function VernierCaliperCalculator() {
+export default function VernierCaliperCalculator({ onTransfer }: { onTransfer: InstrumentTransferHandler }) {
   const [unit, setUnit] = useState<MeasurementUnit>("mm");
   const [mainScaleDivision, setMainScaleDivision] = useState("1");
   const [vernierDivisionCount, setVernierDivisionCount] = useState("10");
@@ -86,6 +87,35 @@ export default function VernierCaliperCalculator() {
   );
   const mean = meanCorrectedReading(validReadings.map(state => state.result.correctedReading));
   const hasRowErrors = rowStates.some(state => state.kind === "incomplete" || state.kind === "invalid");
+  const transferNotes = [
+    "Instrument: Vernier caliper",
+    "Main-scale division: " + formatMeasurement(mainDivision) + " " + unit,
+    "Vernier divisions: " + divisionCount,
+    "Zero check: " + zeroErrorDirection + "; aligned division " + zeroErrorDivision +
+      "; signed zero error " + (zeroError === null ? "invalid" : formatMeasurement(zeroError) + " " + unit),
+    "Least count: " + (leastCount === null ? "invalid" : formatMeasurement(leastCount) + " " + unit),
+    "Formula: corrected = MSR + (coinciding division × LC) − signed zero error.",
+    "Entered readings:",
+    ...readings.flatMap((reading, index) => {
+      const state = rowStates[index];
+      if (state.kind !== "valid") return [];
+      return [(index + 1) + ". MSR=" + reading.mainScaleReading + " " + unit +
+        "; V.S. division=" + reading.vernierCoincidence +
+        "; observed=" + formatMeasurement(state.result.observedReading) + " " + unit +
+        "; corrected=" + formatMeasurement(state.result.correctedReading) + " " + unit];
+    })
+  ].join("\\n");
+  const canTransfer = mean !== null && !hasRowErrors && zeroError !== null && leastCount !== null &&
+    validReadings.length >= 3 && transferNotes.length <= 2000;
+  const saveToNotebook = () => {
+    if (!canTransfer || mean === null) return;
+    onTransfer(createInstrumentTransfer("vernier-caliper", "RBSE-XI-PHY-EXP-01", [{
+      label: "Mean corrected dimension (Vernier caliper)",
+      value: formatMeasurement(mean),
+      unit,
+      notes: transferNotes
+    }]));
+  };
 
   const updateReading = (id: number, field: "mainScaleReading" | "vernierCoincidence", value: string) => {
     setReadings(current => current.map(reading =>
@@ -269,6 +299,11 @@ export default function VernierCaliperCalculator() {
             ? `Arithmetic mean of ${validReadings.length} valid corrected readings.`
             : "Record at least three complete, valid readings to show the mean, as described in the NCERT practical method."}
         </p>
+        <button type="button" className="setup-button instrument-transfer-button"
+          onClick={saveToNotebook} disabled={!canTransfer}>
+          Save corrected result to Observation Notebook
+        </button>
+        {mean !== null && transferNotes.length > 2000 && <small className="instrument-transfer-warning">Reading details exceed the notebook note limit. Export or reduce entries before transfer.</small>}
       </div>
       {hasRowErrors && (
         <p className="vernier-alert" role="status">

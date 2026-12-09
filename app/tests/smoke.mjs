@@ -478,6 +478,20 @@ async function main() {
       `Vernier calculator must not create page-level horizontal overflow on a phone viewport: ${JSON.stringify(vernierOverflow)}`);
     assert.equal(await vernierRows.count(), 3);
     results.push("Vernier calculator rejects off-scale MSR/coincidence inputs and remains responsive on mobile");
+
+    await vernierPage.getByRole("button", {name:"Save corrected result to Observation Notebook"}).click();
+    await vernierPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor();
+    const transferredVernier = await vernierPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(transferredVernier.records.length, 1);
+    assert.equal(transferredVernier.records[0].taskId, "RBSE-XI-PHY-EXP-01");
+    assert.equal(transferredVernier.records[0].taskClass, "XI");
+    assert.equal(transferredVernier.records[0].value, "1.27");
+    assert.equal(transferredVernier.records[0].unit, "cm");
+    assert.match(transferredVernier.records[0].notes, /Main-scale division: 0.1 cm/);
+    assert.match(transferredVernier.records[0].notes, /signed zero error -0.02 cm/);
+    assert.match(transferredVernier.records[0].notes, /MSR=1.2 cm/);
+    results.push("Vernier corrected mean transfers to the XI practical notebook with scale setup, zero correction and individual readings");
     await vernierPage.close();
 
     // Screw Gauge calculator: pitch, least count, signed zero error and all three NCERT measurement uses.
@@ -553,6 +567,21 @@ async function main() {
     assert.equal(await screwPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
       "Screw Gauge table must scroll internally without page-level mobile overflow");
     results.push("Screw Gauge rejects invalid circular divisions and remains responsive on a mobile viewport");
+
+    await screwPage.getByRole("button", {name:"Save corrected result to Observation Notebook"}).click();
+    await screwPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor();
+    const transferredScrew = await screwPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(transferredScrew.records.length, 2);
+    assert.deepEqual(transferredScrew.records.map(record => record.taskId), ["RBSE-XI-PHY-EXP-02","RBSE-XI-PHY-EXP-02"]);
+    assert.deepEqual(transferredScrew.records.map(record => record.value), ["1.22","305"]);
+    assert.equal(transferredScrew.records[0].unit, "mm");
+    assert.equal(transferredScrew.records[1].unit, "mm³");
+    assert.match(transferredScrew.records[0].notes, /Pitch distance: 10 mm over 10 complete rotations/);
+    assert.match(transferredScrew.records[0].notes, /signed zero error: -0.02 mm/);
+    assert.match(transferredScrew.records[0].notes, /Graph-paper outline area: 250 mm²/);
+    assert.match(transferredScrew.records[0].notes, /circular division=40/);
+    results.push("Screw Gauge lamina transfer saves corrected thickness and volume with pitch, divisions, zero error, area and raw readings");
     await screwPage.close();
 
     // Research Studio makes a structured, session-local draft only.

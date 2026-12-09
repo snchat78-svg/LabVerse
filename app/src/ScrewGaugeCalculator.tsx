@@ -12,6 +12,7 @@ import {
   type ScrewZeroDirection,
   type ScrewGaugeReadingResult
 } from "./screwGauge";
+import { createInstrumentTransfer, type InstrumentTransferHandler, type InstrumentTransferObservation } from "./instrumentTransfer";
 
 type MeasurementMode = "wire" | "sheet" | "lamina";
 type WireAxis = "d1" | "d2";
@@ -51,7 +52,7 @@ function withUnit(value: number, unit: ScrewMeasurementUnit): string {
   return formatScrewMeasurement(value) + " " + unit;
 }
 
-export default function ScrewGaugeCalculator() {
+export default function ScrewGaugeCalculator({ onTransfer }: { onTransfer: InstrumentTransferHandler }) {
   const [unit, setUnit] = useState<ScrewMeasurementUnit>("mm");
   const [mode, setMode] = useState<MeasurementMode>("wire");
   const [smallestLinearDivision, setSmallestLinearDivision] = useState("1");
@@ -198,6 +199,58 @@ export default function ScrewGaugeCalculator() {
     Number.isFinite(areaValue) && areaValue > 0
       ? summary.mean * areaValue
       : null;
+  const transferNotes = [
+    "Instrument: Screw gauge",
+    "Measurement mode: " + (mode === "wire" ? "wire diameter" : mode === "sheet" ? "sheet thickness" : "irregular lamina"),
+    "Smallest linear-scale division: " + formatScrewMeasurement(Number(smallestLinearDivision)) + " " + unit,
+    "Pitch distance: " + distanceMoved + " " + unit + " over " + completeRotations +
+      " complete rotations; calculated pitch: " + (pitch === null ? "invalid" : formatScrewMeasurement(pitch) + " " + unit),
+    "Circular-scale divisions: " + divisions + "; least count: " +
+      (leastCount === null ? "invalid" : formatScrewMeasurement(leastCount) + " " + unit),
+    "Zero check: " + zeroDirection + "; aligned circular division: " + zeroAlignedDivision +
+      "; signed zero error: " + (zeroError === null ? "invalid" : formatScrewMeasurement(zeroError) + " " + unit),
+    "Formula: corrected = linear scale + (circular division × LC) − signed zero error.",
+    "Entered readings:",
+    ...validRows.map(item => mode === "wire"
+      ? "Position " + item.row.point + " " + item.row.axis + ": linear=" + item.row.linearScaleReading + " " + unit +
+        "; circular division=" + item.row.circularScaleDivision +
+        "; observed=" + formatScrewMeasurement(item.result.observedReading) + " " + unit +
+        "; corrected=" + formatScrewMeasurement(item.result.correctedReading) + " " + unit
+      : "Position " + item.row.point + ": linear=" + item.row.linearScaleReading + " " + unit +
+        "; circular division=" + item.row.circularScaleDivision +
+        "; observed=" + formatScrewMeasurement(item.result.observedReading) + " " + unit +
+        "; corrected=" + formatScrewMeasurement(item.result.correctedReading) + " " + unit)
+  ];
+  if (mode === "lamina") {
+    transferNotes.push("Graph-paper outline area: " + laminaArea + " " + unit + "²");
+    transferNotes.push("Volume = separately measured graph-paper area × corrected mean thickness.");
+  }
+  const notesForTransfer = transferNotes.join("\\n");
+  const canTransfer = summary?.mean !== null && summary?.mean !== undefined &&
+    !anyRowErrors && configValid && (mode !== "lamina" || volume !== null) &&
+    notesForTransfer.length <= 1970;
+  const transferObservations: InstrumentTransferObservation[] = summary?.mean === null || summary?.mean === undefined
+    ? []
+    : [{
+        label: mode === "wire" ? "Mean corrected wire diameter (Screw Gauge)" :
+          mode === "sheet" ? "Mean corrected sheet thickness (Screw Gauge)" :
+            "Mean corrected lamina thickness (Screw Gauge)",
+        value: formatScrewMeasurement(summary.mean),
+        unit,
+        notes: notesForTransfer
+      }];
+  if (mode === "lamina" && volume !== null) {
+    transferObservations.push({
+      label: "Calculated irregular lamina volume (Screw Gauge)",
+      value: formatScrewMeasurement(volume),
+      unit: unit + "³",
+      notes: notesForTransfer
+    });
+  }
+  const saveToNotebook = () => {
+    if (!canTransfer) return;
+    onTransfer(createInstrumentTransfer("screw-gauge", "RBSE-XI-PHY-EXP-02", transferObservations));
+  };
 
   return (
     <section className="panel screw-gauge-calculator" aria-labelledby="screw-gauge-title">
@@ -360,6 +413,12 @@ export default function ScrewGaugeCalculator() {
           : anyRowErrors ? "Resolve incomplete or invalid rows before using a mean."
             : mode === "wire" ? "Complete d₁ and d₂ at four positions to calculate a mean diameter."
               : "Enter at least five complete valid readings to calculate a mean thickness."}</p>
+        <button type="button" className="setup-button instrument-transfer-button"
+          onClick={saveToNotebook} disabled={!canTransfer}>
+          Save corrected result to Observation Notebook
+        </button>
+        {summary?.mean !== null && summary?.mean !== undefined && notesForTransfer.length > 1970 &&
+          <small className="instrument-transfer-warning">Instrument details exceed the notebook note limit. Export or reduce entries before transfer.</small>}
       </div>
 
       {mode === "lamina" && (

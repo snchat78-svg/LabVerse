@@ -1,4 +1,5 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import type { InstrumentTransfer } from "./instrumentTransfer";
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type TaskOption = { id: string; title: string; class: string };
@@ -22,7 +23,7 @@ type NotebookEnvelope = {
 };
 type NotebookStatus =
   | "empty" | "saved" | "invalid" | "unavailable" | "invalid-entry"
-  | "import-error" | "exported" | "full";
+  | "import-error" | "exported" | "full" | "transfer-saved" | "transfer-error";
 
 const NOTEBOOK_KEY_PREFIX = "labverse.observation-notebook.v1.";
 const NOTEBOOK_SCHEMA_VERSION = 1;
@@ -136,12 +137,16 @@ export default function ObservationNotebook({
   subject,
   tasks,
   selectedTaskId,
-  onSelectedTaskChange
+  onSelectedTaskChange,
+  pendingTransfer,
+  onTransferConsumed
 }: {
   subject: SubjectKey;
   tasks: TaskOption[];
   selectedTaskId: string | null;
   onSelectedTaskChange: (taskId: string | null) => void;
+  pendingTransfer: InstrumentTransfer | null;
+  onTransferConsumed: () => void;
 }) {
   const [initialLoad] = useState(() => loadNotebook(subject));
   const [records, setRecords] = useState<ObservationRecord[]>(initialLoad.records);
@@ -169,6 +174,84 @@ export default function ObservationNotebook({
       setStatus("unavailable");
     }
   }, [dirty, records, subject]);
+
+  const processedTransferRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingTransfer) return;
+    if (processedTransferRef.current === pendingTransfer.id) {
+      onTransferConsumed();
+      return;
+    }
+    processedTransferRef.current = pendingTransfer.id;
+
+    const task = tasks.find(candidate => candidate.id === pendingTransfer.taskId);
+    const observations = pendingTransfer.observations;
+    const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge";
+    const validObservations = Array.isArray(observations) &&
+      observations.length >= 1 && observations.length <= 3 &&
+      observations.every(observation =>
+        isRecord(observation) &&
+        typeof observation.label === "string" &&
+        observation.label.trim().length > 0 &&
+        observation.label.length <= NOTEBOOK_FIELD_LIMITS.label &&
+        typeof observation.value === "string" &&
+        observation.value.trim().length > 0 &&
+        observation.value.length <= NOTEBOOK_FIELD_LIMITS.value &&
+        typeof observation.unit === "string" &&
+        observation.unit.length <= NOTEBOOK_FIELD_LIMITS.unit &&
+        typeof observation.notes === "string" &&
+        observation.notes.length <= NOTEBOOK_FIELD_LIMITS.notes
+      );
+
+    if (!task || (task.class !== "XI" && task.class !== "XII") ||
+        typeof pendingTransfer.id !== "string" ||
+        pendingTransfer.id.length < 6 || pendingTransfer.id.length > 120 ||
+        !validSource || !validObservations) {
+      setStatus("transfer-error");
+      onTransferConsumed();
+      return;
+    }
+    if (records.length + observations.length > NOTEBOOK_MAX_RECORDS) {
+      setStatus("full");
+      onTransferConsumed();
+      return;
+    }
+
+    const recordedAt = new Date().toISOString();
+    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : "Screw Gauge";
+    const transferredRecords: ObservationRecord[] = observations.map(observation => ({
+      id: createRecordId(),
+      recordedAt,
+      taskId: task.id,
+      taskTitle: task.title,
+      taskClass: task.class,
+      label: observation.label.trim(),
+      value: observation.value.trim(),
+      unit: observation.unit.trim(),
+      trial: null,
+      notes: observation.notes.trim() + "\\nTransfer source: " + sourceName
+    }));
+    const nextRecords = [...transferredRecords, ...records];
+    const envelope: NotebookEnvelope = {
+      schemaVersion: NOTEBOOK_SCHEMA_VERSION,
+      subject,
+      savedAt: recordedAt,
+      records: nextRecords
+    };
+
+    try {
+      // Persist the complete transfer before updating the visible notebook.
+      // A storage failure never presents an unsaved result as successful.
+      window.localStorage.setItem(NOTEBOOK_KEY_PREFIX + subject, JSON.stringify(envelope));
+      setRecords(nextRecords);
+      setDirty(false);
+      setStatus("transfer-saved");
+    } catch {
+      setStatus("unavailable");
+    }
+    onTransferConsumed();
+  }, [pendingTransfer, tasks, records, subject, onTransferConsumed]);
 
   const selectedTask = tasks.find(task => task.id === selectedTaskId) ?? null;
 
@@ -292,7 +375,9 @@ export default function ObservationNotebook({
     "invalid-entry": "Check the observation fields: label/value are required; trial must be a whole number from 1 to 1,000.",
     "import-error": "Import rejected. Choose a valid LabVerse notebook JSON for this subject; the current entries were not changed.",
     exported: "Notebook export prepared. Keep the file as a backup or open the CSV in a spreadsheet.",
-    full: "This notebook reached its 1,000-record limit. Export a backup before removing older entries."
+    full: "This notebook reached its 1,000-record limit. Export a backup before removing older entries.",
+    "transfer-saved": "Calculated result and instrument settings saved locally with the practical link. They are not uploaded or synced.",
+    "transfer-error": "Instrument result was not saved. Check its practical link and notebook field limits, then try again."
   };
 
   return (
@@ -305,7 +390,7 @@ export default function ObservationNotebook({
         <span className="observation-count">{records.length} / {NOTEBOOK_MAX_RECORDS} entries</span>
       </div>
       <p className="observation-intro">
-        Record what you actually observed or measured. Each entry keeps its practical link, timestamp, unit and trial details.
+        Record raw observations or explicitly transferred instrument calculations. Transferred results retain calculator settings, scale readings, zero correction and the practical link.
       </p>
 
       <div className="observation-form-context">
@@ -385,7 +470,7 @@ export default function ObservationNotebook({
       )}
 
       <p className="observation-boundary">
-        Raw notes only: LabVerse does not calculate, predict, validate or certify these entries. Keep source, method and safety review separate; a saved observation is not proof that a procedure is approved.
+        The notebook does not calculate, predict, validate or certify entries. Transferred instrument results keep entered scale readings and settings for review; a saved record is not proof that an instrument is calibrated or a practical is approved.
       </p>
     </section>
   );

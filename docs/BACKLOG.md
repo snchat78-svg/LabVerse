@@ -1,3 +1,17 @@
+## 2026-12-09 — Physics instrument result transfer to Observation Notebook — implemented; exact-head CI pending
+
+Implementation report: docs/PHASE_3_INSTRUMENT_RESULT_TRANSFER_2026_12_09.md. Shared transfer contract: app/src/instrumentTransfer.ts. Notebook persistence: app/src/ObservationNotebook.tsx.
+
+- Added an explicit Save corrected result to Observation Notebook action to the Vernier caliper and Screw Gauge calculators.
+- Calculator transfers retain result value/unit, instrument setup, least count or pitch, signed zero-check settings and all entered scale-reading pairs in the saved record notes.
+- Transfers are linked to the registered practicals RBSE-XI-PHY-EXP-01 and RBSE-XI-PHY-EXP-02. The app selects the matching practical automatically.
+- Screw Gauge irregular-lamina mode saves both the corrected mean thickness and the derived volume as separate linked notebook records, retaining graph-paper area.
+- Kept the existing notebook schema version 1. Transfers validate all records and capacity before writing; they are persisted as one local-storage update before the UI reports success. Duplicate pending actions are guarded.
+- Updated notebook wording to distinguish manually entered observations from explicitly transferred calculation outputs. The local-only / no-cloud-sync boundary is preserved.
+- Exact-head CI verification pending.
+
+---
+
 ## 2026-12-09 — Physics measurement: Screw Gauge calculator — implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Component: app/src/ScrewGaugeCalculator.tsx. Calculation contract: app/src/screwGauge.ts. Browser checks: app/tests/smoke.mjs.
@@ -59,4 +73,4 @@ Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Compon
 
 - [x] Class XI Vernier caliper calculation tool; exact-head app CI verified on 9 December 2026.
 - [x] Class XI Screw Gauge calculation tool covering wire diameter, sheet thickness and irregular-lamina volume; exact-head app CI verified by Actions run #176.
-- [ ] Add a deliberate action to transfer corrected instrument outputs plus instrument settings and zero-error assumptions into saved Observation Notebook records.
+- [x] Add a deliberate action to transfer corrected instrument outputs plus instrument settings and zero-error assumptions into saved Observation Notebook records (exact-head CI verification tracked in the dated roadmap entry).
