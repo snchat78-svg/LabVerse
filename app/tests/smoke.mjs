@@ -291,6 +291,93 @@ async function main() {
     assert.equal(await page.locator(".bench-panel").count(), 0);
     results.push("Scientific Analysis NOT_MODELLED boundary");
 
+    // Raw observations must be recorded as student-entered data, not model output.
+    const notebookPage = await browser.newPage({viewport:{width:1280,height:900}});
+    notebookPage.on("pageerror", error => errors.push(error.message));
+    notebookPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await notebookPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await notebookPage.locator(".subject-card.violet").click();
+    await notebookPage.locator(".class-select select").selectOption("XI");
+    const notebookTask = notebookPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-01"});
+    await notebookTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await notebookPage.getByRole("heading", {name:"Observation notebook"}).waitFor();
+    assert.equal(await notebookPage.locator("#observation-practical").inputValue(), "RBSE-XI-PHY-EXP-01");
+    await notebookPage.locator("#observation-label").fill("Measured length");
+    await notebookPage.locator("#observation-value").fill("12.5");
+    await notebookPage.locator("#observation-unit").fill("cm");
+    await notebookPage.locator("#observation-trial").fill("2");
+    await notebookPage.locator("#observation-notes").fill("Room temperature; instrument zero checked by student.");
+    await notebookPage.getByRole("button", {name:"Add raw observation"}).click();
+    await notebookPage.locator(".observation-record").waitFor();
+    await notebookPage.getByText(/Observations saved locally on this device/i).waitFor();
+    const notebookEnvelope = await notebookPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(notebookEnvelope.schemaVersion, 1);
+    assert.equal(notebookEnvelope.subject, "physics");
+    assert.equal(notebookEnvelope.records.length, 1);
+    assert.equal(notebookEnvelope.records[0].taskId, "RBSE-XI-PHY-EXP-01");
+    assert.equal(notebookEnvelope.records[0].taskTitle, notebookTask.locator("strong").innerText ? await notebookTask.locator("strong").innerText() : "");
+    assert.equal(notebookEnvelope.records[0].label, "Measured length");
+    assert.equal(notebookEnvelope.records[0].value, "12.5");
+    assert.equal(notebookEnvelope.records[0].unit, "cm");
+    assert.equal(notebookEnvelope.records[0].trial, 2);
+    assert.equal(Number.isFinite(Date.parse(notebookEnvelope.records[0].recordedAt)), true);
+    assert.match(await notebookPage.locator(".observation-boundary").innerText(), /does not calculate, predict, validate or certify/i);
+    results.push("Observation notebook adds timestamped, subject/practical-linked raw readings without generating results");
+
+    await notebookPage.reload({waitUntil:"networkidle"});
+    await notebookPage.locator(".subject-card.violet").click();
+    await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await notebookPage.locator(".observation-record").waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1);
+    assert.match(await notebookPage.locator(".observation-record").innerText(), /Measured length[\\s\\S]*12\.5 cm/);
+    const jsonDownloadPromise = notebookPage.waitForEvent("download");
+    await notebookPage.locator(".observation-export-actions").getByRole("button", {name:"Export JSON"}).click();
+    const jsonDownload = await jsonDownloadPromise;
+    assert.match(jsonDownload.suggestedFilename(), /^labverse-observations-physics-\\d{4}-\\d{2}-\\d{2}\\.json$/);
+    const jsonPath = await jsonDownload.path();
+    assert.ok(jsonPath);
+    const exportedNotebook = JSON.parse(await readFile(jsonPath, "utf8"));
+    assert.equal(exportedNotebook.records[0].taskId, "RBSE-XI-PHY-EXP-01");
+    const csvDownloadPromise = notebookPage.waitForEvent("download");
+    await notebookPage.locator(".observation-export-actions").getByRole("button", {name:"Export CSV"}).click();
+    const csvDownload = await csvDownloadPromise;
+    assert.match(csvDownload.suggestedFilename(), /^labverse-observations-physics-\\d{4}-\\d{2}-\\d{2}\\.csv$/);
+    const csvPath = await csvDownload.path();
+    assert.ok(csvPath);
+    const exportedCsv = await readFile(csvPath, "utf8");
+    assert.match(exportedCsv, /Measured length/);
+    assert.match(exportedCsv, /12\.5/);
+    results.push("Observation notebook JSON and spreadsheet-ready CSV exports retain raw readings and practical provenance");
+
+    await notebookPage.locator(".observation-record").getByRole("button", {name:"Delete observation Measured length"}).click();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 0);
+    const observationImport = notebookPage.locator(".observation-import-input");
+    await observationImport.setInputFiles(jsonPath);
+    await notebookPage.locator(".observation-record").waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1);
+    await observationImport.setInputFiles({
+      name:"unsupported-notebook.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({
+        schemaVersion:99, subject:"physics", savedAt:new Date().toISOString(), records:[]
+      }))
+    });
+    await notebookPage.getByText(/Import rejected/i).waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1,
+      "invalid notebook import must not overwrite existing observations");
+    const restoredNotebook = await notebookPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(restoredNotebook.records[0].taskId, "RBSE-XI-PHY-EXP-01");
+    await notebookPage.setViewportSize({width:390,height:844});
+    assert.equal(await notebookPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
+      "the raw observation notebook must remain usable without horizontal overflow on mobile");
+    assert.match(await notebookPage.locator(".analysis-workspace").innerText(), /No validated scientific model connected/);
+    results.push("Observation notebook delete/import validation and mobile layout; science-model NOT_MODELLED boundary retained");
+    await notebookPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
