@@ -1088,6 +1088,17 @@ async function main() {
     assert.match(await boylePage.locator(".boyle-curved-correction .boyle-fit-note").innerText(),/correction r\/3 = 0.0200 cm/);
     await boylePage.getByRole("radio",{name:/Measure P–Q from the scale/}).check();
     assert.match(await boylePage.locator(".boyle-curved-correction .boyle-fit-note").innerText(),/correction r\/3 = 0.2000 cm/);
+    for(const pressure of [82,84]){
+      await boylePage.getByRole("button",{name:"Add observation (maximum 8)"}).click();
+      const index=await boylePage.locator(".boyle-reading-card").count();
+      const correctedLength=pvConstant/pressure, measuredLength=correctedLength+correction;
+      const x=topP-measuredLength, y=x+(pressure-atmospheric);
+      await boylePage.getByLabel("Boyle U tube closed X "+index).fill(x.toFixed(7));
+      await boylePage.getByLabel("Boyle U tube open Y "+index).fill(y.toFixed(7));
+    }
+    assert.equal(await boylePage.locator(".boyle-reading-card").count(),8);
+    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),8);
+    assert.equal(await boylePage.getByRole("button",{name:"Add observation (maximum 8)"}).isDisabled(),true);
     for(const label of [
       "Both tubes and the stand are vertical; levelling was checked with the spirit level.",
       "The connected glass/rubber-tube apparatus is intact, secured and inspected; no leaks or breakage are visible.",
@@ -1100,7 +1111,7 @@ async function main() {
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),true);
     const boyleSummary=await boylePage.locator(".boyle-summary-results").innerText();
     assert.match(boyleSummary,/730\.000/);
-    assert.match(boyleSummary,/3 \/ 3/);
+    assert.match(boyleSummary,/5 \/ 3/);
     await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).click();
     await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
     const transferredBoyle=await boylePage.evaluate(()=>
@@ -1108,12 +1119,13 @@ async function main() {
     assert.equal(transferredBoyle.records.length,3);
     assert.equal(transferredBoyle.records[0].taskId,"RBSE-XI-PHY-EXP-11");
     assert.equal(transferredBoyle.records[0].unit,"cmHg·cm");
+    assert.ok(transferredBoyle.records[0].notes.length<=2000);
     assert.match(transferredBoyle.records[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 11 pp.90-93/);
     assert.match(transferredBoyle.records[0].notes,/Pressure P=H\+\(Y-X\) cmHg/);
     assert.match(transferredBoyle.records[0].notes,/Mercury is handled only inside a teacher-inspected controlled apparatus/);
     assert.match(transferredBoyle.records[0].notes,/Transfer source: Boyle’s Law/);
     assert.equal(transferredBoyle.records[1].unit,"%");
-    results.push("EXP-11 tests the NCERT 2025-26 mercury U-tube method, signed H+(Y-X) pressure, both curved-end correction methods, both Boyle graphs, above/below atmosphere readings and notebook transfer");
+    results.push("EXP-11 tests the NCERT 2025-26 mercury U-tube method, signed H+(Y-X) pressure, both curved-end correction methods, both Boyle graphs, six-to-eight readings, above/below atmosphere readings and notebook transfer");
     await boylePage.close();
 
     // Research Studio makes a structured, session-local draft only.
