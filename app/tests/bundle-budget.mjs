@@ -4,7 +4,7 @@ import {gzipSync} from "node:zlib";
 
 const assetsRoot = path.resolve(process.cwd(), "..", "dist", "assets");
 // Eight interactive Class XI Physics calculators now ship as task-scoped lazy-loaded chunks.
-// EXP-08 adds a measured 5,393-byte gzip chunk; aggregate JS is 161,769 bytes and CSS is 10,260 bytes.
+// EXP-08 adds a measured 5,394-byte gzip chunk; aggregate JS is 161,786 bytes and CSS is 10,260 bytes.
 // Set 160 KiB aggregate JS and 11 KiB CSS caps from these measured outputs; retain the 96 KiB per-chunk cap.
 const limits = {
   totalJavaScriptGzip: 160 * 1024,
