@@ -13,6 +13,7 @@ export type StokesViscosityInput = {
   sphereDensitySource: string;
   diameterMethod: string;
   diameterLeastCountMm: number;
+  stopwatchLeastCountSeconds: number;
   liquidTemperatureStartC: number;
   liquidTemperatureEndC: number;
   gravitationalAccelerationMPerS2: number;
@@ -86,7 +87,7 @@ export function calculateStokesViscosity(input: StokesViscosityInput): StokesVis
   }
   const positiveFields = [
     input.liquidDensityKgPerM3,input.sphereDensityKgPerM3,input.diameterLeastCountMm,
-    input.gravitationalAccelerationMPerS2,input.tubeInnerDiameterMm,input.tubeUsableLengthCm,
+    input.stopwatchLeastCountSeconds,input.gravitationalAccelerationMPerS2,input.tubeInnerDiameterMm,input.tubeUsableLengthCm,
     input.releaseToACm,input.distanceABCm,input.distanceBCCm
   ];
   if (!positiveFields.every(positive)) {
@@ -114,6 +115,9 @@ export function calculateStokesViscosity(input: StokesViscosityInput): StokesVis
   if (!diameters.every(positive) || new Set(diameters).size !== 3) {
     return {valid:false,error:"All three ball diameters must be positive, finite and distinct; enter measured diameters, not nominal catalogue values."};
   }
+  if (diameters.some(diameter => input.diameterLeastCountMm >= diameter)) {
+    return {valid:false,error:"The diameter instrument least count must be smaller than every measured sphere diameter."};
+  }
   if (diameters.some(diameter => diameter > input.tubeInnerDiameterMm)) {
     return {valid:false,error:"A ball diameter cannot be as large as or larger than the measured tube bore."};
   }
@@ -122,8 +126,9 @@ export function calculateStokesViscosity(input: StokesViscosityInput): StokesVis
   for (const [index,row] of input.readings.entries()) {
     const rowNo = index + 1;
     if (row.abTimesSeconds.length !== 3 || row.acTimesSeconds.length !== 3 ||
-        !row.abTimesSeconds.every(positive) || !row.acTimesSeconds.every(positive)) {
-      return {valid:false,error:"Enter three positive A–B and A–C timing repeats for sphere row " + rowNo + "."};
+        !row.abTimesSeconds.every(time=>positive(time)&&time>input.stopwatchLeastCountSeconds) ||
+        !row.acTimesSeconds.every(time=>positive(time)&&time>input.stopwatchLeastCountSeconds)) {
+      return {valid:false,error:"Enter three positive A–B and A–C timing repeats, each greater than the stopwatch least count, for sphere row " + rowNo + "."};
     }
     const invalidPairIndex = row.acTimesSeconds.findIndex((time,index)=>time<=row.abTimesSeconds[index]);
     if (invalidPairIndex >= 0) {
