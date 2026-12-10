@@ -1244,7 +1244,7 @@ async function main() {
     assert.match(await stokesPage.locator(".pendulum-summary-results").innerText(),/Pa·s/);
     assert.equal(await stokesPage.getByRole("button",{name:"Save viscosity, graph and readings to Observation Notebook"}).isEnabled(),false);
     await stokesPage.getByLabel("Sphere 1 drop 1 A-C seconds").fill("50");
-    assert.match(await stokesPage.getByRole("alert").innerText(),/A–C time must be greater than the mean A–B time/i);
+    assert.match(await stokesPage.getByRole("alert").innerText(),/A–C elapsed time must be greater than its paired A–B time/i);
     assert.equal(await stokesPage.locator(".stokes-graph circle").count(),0);
     await stokesPage.getByLabel("Sphere 1 drop 1 A-C seconds").fill("150.4");
     for(const label of [
