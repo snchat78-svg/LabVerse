@@ -1377,8 +1377,8 @@
             "NCERT-PHY-KIT-007",
             "NCERT-PHY-KIT-071"
           ],
-          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "evidence": "RBSE_PAGE_117_TASK_TITLE; NCERT_XI_LAB_MANUAL_2025_26_EXP12_PP95_97_METHOD_READ; PHASE_3_EXP12_SOURCE_AUDIT",
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED"
         },
         {
           "id": "RBSE-XI-PHY-EXP-13",
