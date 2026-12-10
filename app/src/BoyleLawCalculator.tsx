@@ -31,6 +31,7 @@ function numeric(value:string):number{
 export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTransferHandler}){
   const [syringeDescription,setSyringeDescription]=useState("");
   const [areaM2,setAreaM2]=useState("");
+  const [deadVolumeMl,setDeadVolumeMl]=useState("");
   const [pistonMassKg,setPistonMassKg]=useState("");
   const [discMassKg,setDiscMassKg]=useState("");
   const [atmosphericPressurePa,setAtmosphericPressurePa]=useState("");
@@ -47,7 +48,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
   });
 
   const common=[
-    syringeDescription,areaM2,pistonMassKg,discMassKg,atmosphericPressurePa,localGravity,
+    syringeDescription,areaM2,deadVolumeMl,pistonMassKg,discMassKg,atmosphericPressurePa,localGravity,
     initialHeightCm,approvedMaxLoadKg,positionLeastCountCm,roomTemperatureC
   ];
   const commonFilled=common.every(value=>value.trim()!=="");
@@ -66,6 +67,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
     }));
     const result=calculateBoyleLaw({
       syringeAreaM2:numeric(areaM2),
+      ancillaryDeadVolumeM3:numeric(deadVolumeMl)/1e6,
       pistonMassKg:numeric(pistonMassKg),
       discMassKg:numeric(discMassKg),
       atmosphericPressurePa:numeric(atmosphericPressurePa),
@@ -75,15 +77,15 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
       observations
     });
     return result.valid?{valid:true,kind:"ready",result:result.result}:{valid:false,kind:"invalid",error:result.error};
-  },[commonFilled,syringeDescription,areaM2,pistonMassKg,discMassKg,atmosphericPressurePa,localGravity,
+  },[commonFilled,syringeDescription,areaM2,deadVolumeMl,pistonMassKg,discMassKg,atmosphericPressurePa,localGravity,
     initialHeightCm,approvedMaxLoadKg,positionLeastCountCm,roomTemperatureC,massMeasurementNote,readings]);
 
   const result=parsed.valid?parsed.result:null;
   const checksReady=Object.values(checks).every(Boolean);
   const notes=result?[
     "RBSE-XI-PHY-EXP-11 student-entered Boyle worksheet; comparable NCERT Secondary Stage Physics Laboratory Kit Experiment 10, printed pp.37-40; not RBSE approval.",
-    "Syringe="+syringeDescription.trim()+"; A="+areaM2+" m2; piston="+pistonMassKg+" kg; top disc="+discMassKg+" kg; PA="+atmosphericPressurePa+" Pa; g="+localGravity+" m/s2; initial l="+initialHeightCm+" cm; scale LC="+positionLeastCountCm+" cm; room temperature="+roomTemperatureC+" C; mass measurement="+(massMeasurementNote.trim()||"not supplied")+".",
-    "Pressure is calculated, not sensor-measured: Pabs=PA+(mp+mw+m)g/A. Volume is actual compressed air volume V=A*lmean, where lmean=(xloading+xunloading)/2. Initial baseline V0=A*l and P0=PA+(mp+mw)g/A.",
+    "Syringe="+syringeDescription.trim()+"; A="+areaM2+" m2; measured/approved dead volume="+deadVolumeMl+" mL; piston="+pistonMassKg+" kg; top disc="+discMassKg+" kg; PA="+atmosphericPressurePa+" Pa; g="+localGravity+" m/s2; initial l="+initialHeightCm+" cm; scale LC="+positionLeastCountCm+" cm; room temperature="+roomTemperatureC+" C; mass measurement="+(massMeasurementNote.trim()||"not supplied")+".",
+    "Pressure is calculated, not sensor-measured: Pabs=PA+(mp+mw+m)g/A. Volume V=A*lmean+Vdead, where lmean=(xloading+xunloading)/2. Initial V0=A*l+Vdead and P0=PA+(mp+mw)g/A. Vdead is measured/approved trapped tubing/nozzle volume; enter zero only when confirmed negligible.",
     ...result.rows.map((row,index)=>
       (index+1)+": m="+formatBoyleValue(row.addedLoadKg,4)+" kg; x1/x2="+formatBoyleValue(row.loadingRimHeightCm,3)+"/"+formatBoyleValue(row.unloadingRimHeightCm,3)+
       " cm; mean="+formatBoyleValue(row.meanRimHeightCm,3)+" cm; wait="+formatBoyleValue(row.settlingTimeSeconds,1)+" s; P="+
@@ -147,13 +149,14 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
 
       <div className="pendulum-principle">
         <strong>Principle and calculation</strong>
-        <p>For the sealed air column, Pabs = PA + (mp + mw + m)g/A. The compressed volume is V = A × lmean, with lmean = (x₁ + x₂)/2 from loading and unloading rim readings. Compare PV values and plot P against V and 1/V.</p>
+        <p>For the sealed air column, Pabs = PA + (mp + mw + m)g/A. The compressed volume is V = A × lmean + Vdead, with lmean = (x₁ + x₂)/2 from loading and unloading rim readings. Vdead is the measured/approved trapped nozzle/tube volume. Compare PV values and plot P against V and 1/V.</p>
         <small>Comparable source: NCERT Physics Laboratory Kit Experiment 10, printed pp.37–40. It uses a 60 mL syringe of known internal area and known piston/disc masses, a wooden holder, sealed tubing, grease and added loads. Source method is not RBSE procedure approval.</small>
       </div>
 
       <div className="pendulum-common-inputs boyle-common-inputs">
         <label>Syringe / apparatus identification<input aria-label="Boyle syringe description" type="text" maxLength={120} value={syringeDescription} onChange={event=>setSyringeDescription(event.target.value)} placeholder="Record actual syringe model/capacity" /></label>
         <label>Known internal cross-section area A (m²)<input aria-label="Boyle syringe area m2" type="number" min="0" step="any" value={areaM2} onChange={event=>setAreaM2(event.target.value)} /></label>
+        <label>Measured/approved trapped nozzle + tube volume Vdead (mL)<input aria-label="Boyle ancillary dead volume mL" type="number" min="0" step="any" value={deadVolumeMl} onChange={event=>setDeadVolumeMl(event.target.value)} /></label>
         <label>Measured piston mass mp (kg)<input aria-label="Boyle piston mass kg" type="number" min="0" step="any" value={pistonMassKg} onChange={event=>setPistonMassKg(event.target.value)} /></label>
         <label>Measured top disc mass mw (kg)<input aria-label="Boyle top disc mass kg" type="number" min="0" step="any" value={discMassKg} onChange={event=>setDiscMassKg(event.target.value)} /></label>
         <label>Local atmospheric pressure PA (Pa)<input aria-label="Boyle atmospheric pressure Pa" type="number" min="0" step="any" value={atmosphericPressurePa} onChange={event=>setAtmosphericPressurePa(event.target.value)} /></label>

@@ -1054,6 +1054,7 @@ async function main() {
     await boylePage.getByRole("heading", {name:"Boyle’s Law — P–V and P–1/V graphs"}).waitFor();
     await boylePage.getByLabel("Boyle syringe description").fill("60 mL syringe with measured internal area, piston and top disc");
     await boylePage.getByLabel("Boyle syringe area m2").fill("0.000634");
+    await boylePage.getByLabel("Boyle ancillary dead volume mL").fill("0");
     await boylePage.getByLabel("Boyle piston mass kg").fill("0.018");
     await boylePage.getByLabel("Boyle top disc mass kg").fill("0.020");
     await boylePage.getByLabel("Boyle atmospheric pressure Pa").fill("101000");
@@ -1115,6 +1116,7 @@ async function main() {
     assert.equal(transferredBoyle.records[0].taskId,"RBSE-XI-PHY-EXP-11");
     assert.equal(transferredBoyle.records[0].unit,"Pa·m³");
     assert.match(transferredBoyle.records[0].notes,/Pressure is calculated, not sensor-measured/);
+    assert.match(transferredBoyle.records[0].notes,/Vdead is measured\/approved trapped tubing\/nozzle volume/);
     assert.match(transferredBoyle.records[0].notes,/Transfer source: Boyle’s Law/);
     assert.equal(transferredBoyle.records[1].unit,"%");
     results.push("EXP-11 validates known syringe/piston/disc inputs, loading and unloading rim readings, mass limit, absolute P and actual V, both graphs, PV consistency and notebook transfer");

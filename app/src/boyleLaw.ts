@@ -7,6 +7,7 @@ export type BoyleObservation = {
 
 export type BoyleInput = {
   syringeAreaM2: number;
+  ancillaryDeadVolumeM3: number;
   pistonMassKg: number;
   discMassKg: number;
   atmosphericPressurePa: number;
@@ -71,11 +72,11 @@ function sampleStandardDeviation(values:number[]):number {
 
 export function calculateBoyleLaw(input:BoyleInput):BoyleCalculation {
   const common=[
-    input.syringeAreaM2,input.pistonMassKg,input.discMassKg,input.atmosphericPressurePa,
+    input.syringeAreaM2,input.ancillaryDeadVolumeM3,input.pistonMassKg,input.discMassKg,input.atmosphericPressurePa,
     input.localGravityMps2,input.initialAirColumnHeightCm,input.teacherApprovedMaxAddedLoadKg
   ];
   if(!common.every(Number.isFinite)||
-    input.syringeAreaM2<=0||input.pistonMassKg<0||input.discMassKg<0||
+    input.syringeAreaM2<=0||input.ancillaryDeadVolumeM3<0||input.pistonMassKg<0||input.discMassKg<0||
     input.atmosphericPressurePa<=0||input.localGravityMps2<=0||
     input.initialAirColumnHeightCm<=0||input.teacherApprovedMaxAddedLoadKg<=0){
     return {valid:false,error:"Enter a known positive syringe area, atmospheric pressure, local g, initial air-column height and approved load limit. Piston and disc masses may be zero only when that is the measured apparatus value."};
@@ -84,7 +85,7 @@ export function calculateBoyleLaw(input:BoyleInput):BoyleCalculation {
     return {valid:false,error:"Enter 3 to 8 measured load observations, each with loading and unloading piston-rim readings."};
   }
   const initialHeightM=input.initialAirColumnHeightCm/100;
-  const initialVolumeM3=input.syringeAreaM2*initialHeightM;
+  const initialVolumeM3=input.syringeAreaM2*initialHeightM+input.ancillaryDeadVolumeM3;
   const initialPressurePa=input.atmosphericPressurePa+
     ((input.pistonMassKg+input.discMassKg)*input.localGravityMps2)/input.syringeAreaM2;
   if(!Number.isFinite(initialVolumeM3)||initialVolumeM3<=0||!Number.isFinite(initialPressurePa)||initialPressurePa<=0){
@@ -107,7 +108,7 @@ export function calculateBoyleLaw(input:BoyleInput):BoyleCalculation {
       return {valid:false,error:"Mean piston-rim position in row "+number+" must be below the initial no-added-load air-column height."};
     }
     const compressionCm=input.initialAirColumnHeightCm-meanRimHeightCm;
-    const volumeM3=input.syringeAreaM2*(meanRimHeightCm/100);
+    const volumeM3=input.syringeAreaM2*(meanRimHeightCm/100)+input.ancillaryDeadVolumeM3;
     const absolutePressurePa=input.atmosphericPressurePa+
       ((input.pistonMassKg+input.discMassKg+row.addedLoadKg)*input.localGravityMps2)/input.syringeAreaM2;
     const inverseVolumePerM3=1/volumeM3;
