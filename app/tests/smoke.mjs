@@ -1217,6 +1217,7 @@ async function main() {
       ["Sphere density source/reference","Certified material data sheet"],
       ["Diameter measurement method / instrument","Verified micrometer; three actual balls measured"],
       ["Diameter instrument least count mm","0.01"],
+      ["Stopwatch least count seconds","0.1"],
       ["Liquid temperature before °C","25"],
       ["Liquid temperature after °C","25"],
       ["Local gravitational acceleration m/s²","9.81"],
