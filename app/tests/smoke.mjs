@@ -910,6 +910,71 @@ async function main() {
     results.push("EXP-08 converts learner-entered roller/pan masses to tension, fits W versus sin(theta), validates angle and threshold-pair readings, and transfers graph results plus raw measurements to the XI notebook");
     await inclinePage.close();
 
+    // EXP-09: Searle's apparatus paired wires, zero-corrected gauge readings, loading/unloading graph and notebook transfer.
+    const searlePage = await browser.newPage({viewport:{width:1440,height:1000}});
+    searlePage.on("pageerror", error => errors.push(error.message));
+    searlePage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await searlePage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await searlePage.locator(".subject-card.violet").click();
+    await searlePage.locator(".class-select select").selectOption("XI");
+    const searleTask = searlePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-09"});
+    await searleTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await searlePage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await searlePage.getByRole("heading", {name:"Young's Modulus — Searle's Apparatus"}).waitFor();
+    await searlePage.getByLabel("Experimental wire material grade").fill("steel (recorded sample grade)");
+    await searlePage.getByLabel("Experimental wire length metres").fill("2");
+    await searlePage.getByLabel("Searle local gravity").fill("9.81");
+    await searlePage.getByLabel("Teacher approved maximum load kg").fill("4");
+    await searlePage.getByLabel("Searle mass measurement note").fill("calibrated physical balance, recorded least count");
+    await searlePage.getByLabel("Diameter gauge pitch mm").fill("0.5");
+    await searlePage.getByLabel("Diameter gauge divisions").fill("50");
+    await searlePage.getByLabel("Diameter gauge zero error mm").fill("0");
+    await searlePage.getByLabel("Extension micrometer pitch mm").fill("0.5");
+    await searlePage.getByLabel("Extension micrometer divisions").fill("100");
+    await searlePage.getByLabel("Extension micrometer zero error mm").fill("0");
+    for(let i=1;i<=5;i++){
+      for(const direction of ["A","B"]){
+        await searlePage.getByLabel("Wire diameter position "+i+" direction "+direction+" main scale mm").fill("1.8");
+        await searlePage.getByLabel("Wire diameter position "+i+" direction "+direction+" circular division").fill("20");
+      }
+    }
+    const extensionDivisions=[3,6,10,13,16,19,22,25];
+    for(let i=1;i<=8;i++){
+      await searlePage.getByLabel("Searle applied load mass kg "+i).fill(String(i*0.5));
+      await searlePage.getByLabel("Searle loading main scale mm "+i).fill("2");
+      await searlePage.getByLabel("Searle loading circular division "+i).fill(String(extensionDivisions[i-1]));
+      await searlePage.getByLabel("Searle unloading main scale mm "+i).fill("2");
+      await searlePage.getByLabel("Searle unloading circular division "+i).fill(String(extensionDivisions[i-1]));
+    }
+    assert.match(await searlePage.locator(".searle-summary-results").innerText(), /GPa/);
+    assert.equal(await searlePage.locator(".searle-graph .searle-measured-point").count(),8);
+    assert.equal(await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).isEnabled(),false);
+    await searlePage.getByLabel("Searle applied load mass kg 8").fill("4.5");
+    assert.match(await searlePage.locator(".pendulum-summary-placeholder").innerText(), /teacher-approved maximum/);
+    assert.equal(await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).isEnabled(),false);
+    await searlePage.getByLabel("Searle applied load mass kg 8").fill("4");
+    for(const label of [
+      "Reference and experimental wires are the same material and suitable matched lengths; both are free of kinks.",
+      "The actual Searle frame, crossbar, spirit level, reference-wire constant load and micrometer comparator are correctly set up.",
+      "A qualified teacher/lab supervisor confirmed the wire, clamps, frame and approved maximum load for this exact apparatus.",
+      "Micrometer backlash was controlled; loading and unloading readings were taken consistently.",
+      "The wire was allowed to settle after each change and remained within its elastic limit with no slip or permanent set."
+    ]) await searlePage.getByLabel(label).check();
+    assert.equal(await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).isEnabled(),true);
+    await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).click();
+    await searlePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredSearle=await searlePage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredSearle.records.length,3);
+    assert.equal(transferredSearle.records[0].taskId,"RBSE-XI-PHY-EXP-09");
+    assert.equal(transferredSearle.records[0].unit,"Pa");
+    assert.ok(Number(transferredSearle.records[0].value)>1e11);
+    assert.ok(Number(transferredSearle.records[0].value)<3e11);
+    assert.match(transferredSearle.records[0].notes,/NCERT Class XI Physics Laboratory Manual 2025-26 Experiment 9/);
+    assert.match(transferredSearle.records[0].notes,/Transfer source: Searle’s Apparatus/);
+    results.push("EXP-09 corrects ten perpendicular screw-gauge diameter readings and sixteen paired Searle micrometer readings, fits loading force against mean reading, gates the load by teacher-approved capacity and transfers Young's modulus with raw observations to the XI notebook");
+    await searlePage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
