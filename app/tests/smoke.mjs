@@ -1253,6 +1253,7 @@ async function main() {
       "Release position and tube length allow each sphere to reach terminal velocity before it crosses band A.",
       "For every sphere size, A–B and B–C interval speeds were compared using repeated drops; bands were adjusted and timings repeated where terminal motion was not established.",
       "The liquid is homogeneous, free of visible bubbles/flow; its temperature was recorded before and after and density matches the mean temperature.",
+      "A qualified teacher has confirmed this liquid is suitable for the Newtonian-fluid/Stokes-law model; the Reynolds number is shown as a diagnostic, not an automatic pass threshold.",
       "A qualified teacher has approved this liquid, sphere material, apparatus condition and measurement plan; this checkbox is not a substitute for institutional safety review."
     ]) await stokesPage.getByLabel(label).check();
     assert.equal(await stokesPage.getByRole("button",{name:"Save viscosity, graph and readings to Observation Notebook"}).isEnabled(),true);
