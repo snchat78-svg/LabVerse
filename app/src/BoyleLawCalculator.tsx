@@ -23,7 +23,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
   const [vernierLC,setVernierLC]=useState("0.01");
   const [temperature,setTemperature]=useState("");
   const [apparatusNote,setApparatusNote]=useState("");
-  const [readings,setReadings]=useState<ReadingDraft[]>([blankReading(),blankReading(),blankReading(),blankReading()]);
+  const [readings,setReadings]=useState<ReadingDraft[]>([blankReading(),blankReading(),blankReading(),blankReading(),blankReading(),blankReading()]);
   const [checks,setChecks]=useState<SetupChecks>({
     apparatusVertical:false,sealedApparatus:false,meniscusTangential:false,
     openTubeMovesSlowly:false,aboveAndBelowAtmosphere:false,temperatureMonitored:false,
@@ -35,7 +35,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
   const parsed=useMemo(()=>{
     if(!commonFilled)return {valid:false as const,kind:"incomplete" as const,error:"Record atmospheric pressure H, closed-tube top P, the curved-end measurement, both instrument least counts, room temperature and the sealed apparatus identification."};
     if(apparatusNote.trim().length>120)return {valid:false as const,kind:"invalid" as const,error:"Keep the apparatus identification within 120 characters."};
-    if(readings.some(row=>row.x.trim()===""||row.y.trim()===""))return {valid:false as const,kind:"incomplete" as const,error:"Complete at least four pairs of mercury level readings X (closed tube AB) and Y (open tube CD)."};
+    if(readings.some(row=>row.x.trim()===""||row.y.trim()===""))return {valid:false as const,kind:"incomplete" as const,error:"Complete six or more pairs of mercury level readings X (closed tube AB) and Y (open tube CD)."};
     const observations:BoyleHgObservation[]=readings.map(row=>({closedTubeLevelXcm:numberOf(row.x),openTubeLevelYcm:numberOf(row.y)}));
     const calculation=calculateBoyleHg({
       atmosphericPressureCmHg:numberOf(barometerH),
@@ -67,7 +67,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
   const updateReading=(index:number,key:"x"|"y",value:string)=>setReadings(current=>current.map((row,rowIndex)=>rowIndex===index?{...row,[key]:value}:row));
   const updateCheck=(key:keyof SetupChecks,value:boolean)=>setChecks(current=>({...current,[key]:value}));
   const addReading=()=>{if(readings.length<8)setReadings(current=>[...current,blankReading()]);};
-  const removeReading=(index:number)=>{if(readings.length>4)setReadings(current=>current.filter((_,rowIndex)=>rowIndex!==index));};
+  const removeReading=(index:number)=>{if(readings.length>6)setReadings(current=>current.filter((_,rowIndex)=>rowIndex!==index));};
   const save=()=>{
     if(!result||!canTransfer)return;
     onTransfer(createInstrumentTransfer("boyle-law","RBSE-XI-PHY-EXP-11",[
@@ -143,13 +143,13 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
       <div className="spring-observation-section boyle-observation-section">
         <div className="searle-section-heading">
           <h3>Mercury levels in the two arms</h3>
-          <small>Read X at the upper mercury meniscus in closed tube AB and Y at the upper mercury meniscus in open tube CD, from the same vertical scale datum. Move the open tube slowly and take observations both above and below atmospheric pressure.</small>
+          <small>Take at least six distinct X/Y pairs from the same vertical scale datum. Read the upper mercury meniscus with a set square at eye level. Move the open tube slowly and include pressures both above and below atmospheric pressure.</small>
         </div>
         {readings.map((row,index)=>(
           <section className="spring-reading-card boyle-reading-card" key={index} aria-label={"Boyle U tube observation "+(index+1)}>
             <div className="boyle-row-heading">
               <h4>Observation {index+1}</h4>
-              {readings.length>4&&<button type="button" className="secondary-button" onClick={()=>removeReading(index)} aria-label={"Remove Boyle U tube observation "+(index+1)}>Remove</button>}
+              {readings.length>6&&<button type="button" className="secondary-button" onClick={()=>removeReading(index)} aria-label={"Remove Boyle U tube observation "+(index+1)}>Remove</button>}
             </div>
             <div className="spring-reading-grid boyle-reading-grid">
               <label>Closed tube AB meniscus X (cm)<input aria-label={"Boyle U tube closed X "+(index+1)} type="number" step="any" value={row.x} onChange={event=>updateReading(index,"x",event.target.value)}/></label>
@@ -222,7 +222,7 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
       <div className="pendulum-actions boyle-save-actions">
         <button type="button" onClick={save} disabled={!canTransfer}>Save Boyle’s law readings and graphs to Observation Notebook</button>
         {!checksReady&&<p>Complete all seven apparatus and safety confirmations before saving.</p>}
-        {!result&&<p className="spring-save-hint">Enter H, P, the curved-end correction and at least four X/Y pairs. Move the open arm slowly and record both above- and below-atmosphere pressures. Mercury must never be handled by students.</p>}
+        {!result&&<p className="spring-save-hint">Enter H, P, the curved-end correction and six or more X/Y pairs. Move the open arm slowly and record both above- and below-atmosphere pressures. Mercury must never be handled by students.</p>}
       </div>
     </section>
   );
