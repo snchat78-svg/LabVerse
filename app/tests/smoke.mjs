@@ -1081,7 +1081,7 @@ async function main() {
     await boylePage.getByLabel("Boyle U tube open Y 6").fill("60");
     assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/Corrected trapped-air length must decrease as pressure increases/i);
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
-    await boylePage.getByLabel("Boyle U tube open Y 6").fill((topP-(pvConstant/78+correction)+(78-atmospheric)).toFixed(7));
+    await boylePage.getByLabel("Boyle U tube open Y 6").fill((topP-(pvConstant/80+correction)+(80-atmospheric)).toFixed(7));
     await boylePage.getByRole("radio",{name:/Measure tube diameter with Vernier calipers/}).check();
     await boylePage.getByLabel("Boyle tube diameter 1 cm").fill("0.12");
     await boylePage.getByLabel("Boyle tube diameter 2 cm").fill("0.12");
