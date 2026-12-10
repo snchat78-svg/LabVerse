@@ -1,3 +1,14 @@
+## 2026-12-10 — Phase 3 Physics EXP-07 — limiting-friction worksheet
+
+- Implemented task-scoped learner-input calculation for \`RBSE-XI-PHY-EXP-07\`: mass-to-force conversion using entered local \(g\), \(\mu_L=F_L/R\), table mean and least-squares \(F_L\)-versus-\(R\) fit.
+- Added a minimum-five-observation browser test with distinct block loads, setup gating and three-value local Notebook transfer.
+- Comparable source: official NCERT Class XI Physics Laboratory Manual, Experiment 7, academic session 2025–26, printed pp.68–71. Screenshot retrieval failed; no visual review is claimed. NCERT is not RBSE approval.
+- Equipment candidates remain NOT_PROMOTED; physical sensing, calibrated apparatus, procurement, rights and qualified Physics review are not claimed.
+- Exact-head CI: pending until the new commit's run is found and its head SHA is verified.
+- **Next:** RBSE-XI-PHY-EXP-08 inclined-plane force versus \(\sin\theta\).
+
+---
+
 ## 2026-12-09 — Phase 3 Physics EXP-06: Simple pendulum calculator implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_SIMPLE_PENDULUM_CALCULATOR_2026_12_09.md.

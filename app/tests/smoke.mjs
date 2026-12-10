@@ -806,6 +806,52 @@ async function main() {
     results.push("Simple Pendulum calculates L=l+r+e and mean T from repeated timings, fits L–T and L–T² graphs, estimates the T²=4 s² effective length, and transfers graph results plus raw timing inputs to the XI notebook");
     await pendulumPage.close();
 
+    // EXP-07: five distinct block loads, mass-to-force conversion, graph fit and notebook transfer.
+    const frictionPage = await browser.newPage({viewport:{width:1280,height:900}});
+    frictionPage.on("pageerror", error => errors.push(error.message));
+    frictionPage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await frictionPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await frictionPage.locator(".subject-card.violet").click();
+    await frictionPage.locator(".class-select select").selectOption("XI");
+    const frictionTask = frictionPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-07"});
+    await frictionTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await frictionPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await frictionPage.getByRole("heading", {name:"Limiting Friction — Fₗ versus R"}).waitFor();
+    await frictionPage.getByLabel("Block mass M grams").fill("200");
+    await frictionPage.getByLabel("Pan mass m grams").fill("50");
+    await frictionPage.getByLabel("Local gravity metres per second squared").fill("9.8");
+    await frictionPage.getByLabel("Spring balance maximum range grams").fill("250");
+    await frictionPage.getByLabel("Spring balance least count grams").fill("1");
+    await frictionPage.getByLabel("Surface pair condition").fill("wooden block / dry laminated plane");
+    const blockLoads=[0,50,100,150,200], panLoads=[10,25,40,55,70];
+    for(let i=0;i<5;i++){
+      await frictionPage.getByLabel("Block added mass p grams "+(i+1)).fill(String(blockLoads[i]));
+      await frictionPage.getByLabel("Pan added mass q grams "+(i+1)).fill(String(panLoads[i]));
+    }
+    assert.ok((await frictionPage.locator(".pendulum-trial-card").first().innerText()).includes("1.9600 N"));
+    assert.ok((await frictionPage.locator(".pendulum-summary-results").innerText()).includes("0.30000"));
+    assert.equal(await frictionPage.locator(".pendulum-graph circle").count(),5);
+    assert.equal(await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).isEnabled(),false);
+    for(const label of [
+      "Contact surfaces are clean, dry and the plane is horizontal.",
+      "The string between the pulley and block hook is horizontal.",
+      "Pulley movement was checked and residual friction was reduced where possible.",
+      "Added block load is centred; gentle tapping was used to identify the point just before sliding."
+    ]) await frictionPage.getByLabel(label).check();
+    assert.equal(await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).isEnabled(),true);
+    await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).click();
+    await frictionPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredFriction=await frictionPage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredFriction.records.length,3);
+    assert.equal(transferredFriction.records[0].taskId,"RBSE-XI-PHY-EXP-07");
+    assert.equal(transferredFriction.records[0].unit,"1");
+    assert.equal(transferredFriction.records[0].value,"0.300000");
+    assert.match(transferredFriction.records[0].notes,/wooden block \\/ dry laminated plane/);
+    assert.match(transferredFriction.records[0].notes,/Transfer source: Limiting Friction/);
+    results.push("Limiting friction calculates five learner-entered observations, fits the FL–R graph and transfers three outputs plus raw readings to the XI notebook");
+    await frictionPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

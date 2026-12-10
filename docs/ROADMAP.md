@@ -1,3 +1,19 @@
+## 2026-12-10 — Phase 3 Physics EXP-07: limiting-friction observation calculator implemented
+
+Implementation report: docs/PHASE_3_LIMITING_FRICTION_CALCULATOR_2026_12_10.md.
+
+- Added \`app/src/friction.ts\` for mass-to-force conversion, per-reading \(\mu_L\), and least-squares \(F_L\)-versus-\(R\) slope/intercept/R².
+- Added \`app/src/LimitingFrictionCalculator.tsx\`, shown only for \`RBSE-XI-PHY-EXP-07\`. Learners enter measured block mass \(M\), pan mass \(m\), local \(g\), spring-balance range/least count, actual surface note, and at least five distinct added block-load \(p\)/pan-load \(q\) observations.
+- It calculates \(R=(M+p)g/1000\), \(F_L=(m+q)g/1000\), \(\mu_L=F_L/R\), the table mean and an ordinary least-squares graph slope. Intercept and R² are diagnostics; no automatic pass/fail threshold is invented.
+- Requires four setup confirmations and transfers three results plus raw readings/instrument settings to the local Observation Notebook. Notebook schema v1 is retained.
+- Existing equipment candidate IDs are unchanged and NOT_PROMOTED. RBSE method equivalence, procurement accuracy, surface finish, pulley/string effects, rights and qualified Physics/teacher review remain open. This is not a physical or 3D friction simulation and does not sense apparatus.
+- Comparable source: official NCERT Class XI Physics Laboratory Manual, Experiment 7, academic session 2025–26, printed pp.68–71: https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm103.pdf#page=10. PDF text was inspected; screenshot retrieval failed, so no image-based page inspection is claimed.
+- Browser smoke coverage added for five readings, force conversions, graph points, save gating and the three-record Notebook transfer. Exact-head CI status is to be reported only after GitHub Actions matches the final commit SHA.
+- **Phase status unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact task:** \`RBSE-XI-PHY-EXP-08\` — inclined-plane force versus \(\sin\theta\); no candidate equipment promotion.
+
+---
+
 ## 2026-12-09 — Phase 3 Physics EXP-06: Simple pendulum calculator implemented; exact-head CI verified
 
 Implementation report: docs/PHASE_3_SIMPLE_PENDULUM_CALCULATOR_2026_12_09.md.
@@ -10,7 +26,7 @@ Implementation report: docs/PHASE_3_SIMPLE_PENDULUM_CALCULATOR_2026_12_09.md.
 - The measured aggregate JS gzip is 151,386 bytes under the 152 KiB budget; the 96 KiB per-chunk and 10 KiB CSS caps remain unchanged.
 - Dashboard/source-data Actions [#250](https://github.com/snchat78-svg/LabVerse/actions/runs/48323348423) **SUCCESS** at documentation/traceability sync head `971d917f22e76153a9a16e4d4d2987560f1a2c00`: dashboard JavaScript syntax, canonical source catalogue read model and JSON schema validation PASS.
 - **Phase status remains:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
-- **Next exact task:** RBSE-XI-PHY-EXP-07 — limiting friction versus normal reaction and coefficient of friction. Do not promote candidate equipment IDs.
+- **Next exact task:** RBSE-XI-PHY-EXP-08 — inclined-plane force versus \(\sin(\theta)\). Preserve candidate-equipment and scientific-review gates.
 
 ---
 
