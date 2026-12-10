@@ -1395,7 +1395,7 @@ export default function App() {
                     <BoyleLawCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === "RBSE-XI-PHY-EXP-12") && (
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-12") && (
                   <Suspense fallback={<p role="status">Loading capillary-rise worksheet…</p>}>
                     <CapillaryRiseCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
