@@ -1,3 +1,20 @@
+## 2026-12-10 — Phase 3 Physics EXP-08: inclined-plane worksheet implemented; exact-head CI pending
+
+Implementation report: `docs/PHASE_3_INCLINED_PLANE_CALCULATOR_2026_12_10.md`.
+
+- Added `app/src/inclinedPlane.ts` and `app/src/InclinedPlaneCalculator.tsx` for `RBSE-XI-PHY-EXP-08`.
+- The student enters roller mass M1, empty pan mass M2, local g, actual surface pair and angle-wise added pan mass. Three or more distinct angles are required; up to eight readings are supported.
+- Supports the NCERT manual's constant-velocity mass reading and optional down/up threshold-pair average. Calculates measured hanging tension W=(M2+M3)g separately from the roller's gravity component M1g sin(theta), then plots W vs sin(theta) with a least-squares fit and M1g reference line.
+- Rolling-resistance difference and fit offset remain diagnostics, not calibrated friction measurements. Five setup confirmations gate transfer of graph outputs and raw entries to the local Observation Notebook.
+- Task-only lazy view, responsive styling, notebook transfer source and Playwright coverage were added. The task/inventory status is implementation present, student-input only, domain review pending.
+- Comparable method source: NCERT Class XI Physics Laboratory Manual, Experiment 8, 2025–26, printed pp.74–76: https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm104.pdf. This is not proof of RBSE method equivalence.
+- Existing candidate IDs NCERT-PHY-KIT-010/011/012/024/090 remain NOT_PROMOTED. No procurement, physical stock, safety, rights, equipment equivalence or expert approval is asserted. This is not a 3D physical apparatus simulation.
+- Initial CI attempts exposed TypeScript defects; both were corrected. The latest React app workflow is running against the updated inventory/traceability head. Do not mark EXP-08 CI-verified until the exact latest main-head Actions conclusion is SUCCESS.
+- Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact coding task after verification:** `RBSE-XI-PHY-EXP-09` — Young's modulus using Searle's apparatus. Inspect the existing method/gap evidence first; do not infer an apparatus specification or wire/comparator dimensions.
+
+---
+
 ## 2026-12-10 — Phase 3 Physics EXP-07: limiting-friction observation calculator implemented
 
 Implementation report: docs/PHASE_3_LIMITING_FRICTION_CALCULATOR_2026_12_10.md.
