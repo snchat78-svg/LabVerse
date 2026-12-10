@@ -5,7 +5,7 @@ import { createInstrumentTransfer, type InstrumentTransferHandler } from "./inst
 type CommonDraft = {
   liquidName:string; liquidDensity:string; liquidDensitySource:string;
   sphereMaterial:string; sphereDensity:string; sphereDensitySource:string;
-  diameterMethod:string; diameterLeastCount:string;
+  diameterMethod:string; diameterLeastCount:string; stopwatchLeastCount:string;
   temperatureStart:string; temperatureEnd:string; gravity:string;
   tubeBore:string; tubeLength:string; releaseToA:string; distanceAB:string; distanceBC:string;
 };
@@ -22,7 +22,7 @@ type SetupChecks = {
 const blankCommon:CommonDraft = {
   liquidName:"",liquidDensity:"",liquidDensitySource:"",
   sphereMaterial:"",sphereDensity:"",sphereDensitySource:"",
-  diameterMethod:"",diameterLeastCount:"",
+  diameterMethod:"",diameterLeastCount:"",stopwatchLeastCount:"",
   temperatureStart:"",temperatureEnd:"",gravity:"",
   tubeBore:"",tubeLength:"",releaseToA:"",distanceAB:"",distanceBC:""
 };
@@ -71,6 +71,7 @@ export default function StokesViscosityCalculator({onTransfer}:{onTransfer:Instr
       sphereDensitySource:common.sphereDensitySource.trim(),
       diameterMethod:common.diameterMethod.trim(),
       diameterLeastCountMm:numberOf(common.diameterLeastCount),
+      stopwatchLeastCountSeconds:numberOf(common.stopwatchLeastCount),
       liquidTemperatureStartC:numberOf(common.temperatureStart),
       liquidTemperatureEndC:numberOf(common.temperatureEnd),
       gravitationalAccelerationMPerS2:numberOf(common.gravity),
@@ -146,6 +147,7 @@ export default function StokesViscosityCalculator({onTransfer}:{onTransfer:Instr
         <Field label="Sphere density source/reference" value={common.sphereDensitySource} onChange={v=>setCommonField("sphereDensitySource",v)} type="text" />
         <Field label="Diameter measurement method / instrument" value={common.diameterMethod} onChange={v=>setCommonField("diameterMethod",v)} type="text" />
         <Field label="Diameter instrument least count mm" value={common.diameterLeastCount} onChange={v=>setCommonField("diameterLeastCount",v)} />
+        <Field label="Stopwatch least count seconds" value={common.stopwatchLeastCount} onChange={v=>setCommonField("stopwatchLeastCount",v)} />
         <Field label="Liquid temperature before °C" value={common.temperatureStart} onChange={v=>setCommonField("temperatureStart",v)} />
         <Field label="Liquid temperature after °C" value={common.temperatureEnd} onChange={v=>setCommonField("temperatureEnd",v)} />
         <Field label="Local gravitational acceleration m/s²" value={common.gravity} onChange={v=>setCommonField("gravity",v)} />
