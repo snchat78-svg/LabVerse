@@ -174,10 +174,18 @@ export function calculateStokesViscosity(input: StokesViscosityInput): StokesVis
   if (!positive(viscosityPaSeconds)) {
     return {valid:false,error:"The Stokes-law viscosity calculation did not produce a finite positive result."};
   }
+  const pointsWithReynolds = points.map(point => ({
+    ...point,
+    reynoldsNumberDiagnostic:2*input.liquidDensityKgPerM3*point.radiusM*
+      point.terminalVelocityMPerS/viscosityPaSeconds
+  }));
+  if (!pointsWithReynolds.every(point=>positive(point.reynoldsNumberDiagnostic))) {
+    return {valid:false,error:"The Reynolds-number diagnostic is not finite and positive."};
+  }
   return {
     valid:true,
     result:{
-      points,
+      points:pointsWithReynolds,
       meanTemperatureC:(input.liquidTemperatureStartC+input.liquidTemperatureEndC)/2,
       temperatureChangeC:Math.abs(input.liquidTemperatureEndC-input.liquidTemperatureStartC),
       tubeToLargestSphereDiameterRatio,
