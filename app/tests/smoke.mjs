@@ -852,6 +852,64 @@ async function main() {
     results.push("Limiting friction calculates five learner-entered observations, fits the FL–R graph and transfers three outputs plus raw readings to the XI notebook");
     await frictionPage.close();
 
+    // EXP-08: inclined-plane W vs sin(theta), including threshold bracketing and notebook transfer.
+    const inclinePage = await browser.newPage({viewport:{width:1280,height:900}});
+    inclinePage.on("pageerror", error => errors.push(error.message));
+    inclinePage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await inclinePage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await inclinePage.locator(".subject-card.violet").click();
+    await inclinePage.locator(".class-select select").selectOption("XI");
+    const inclineTask = inclinePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-08"});
+    await inclineTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await inclinePage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await inclinePage.getByRole("heading", {name:"Inclined Plane — W versus sin θ"}).waitFor();
+    await inclinePage.getByLabel("Roller mass M1 grams").fill("200");
+    await inclinePage.getByLabel("Empty pan mass M2 grams").fill("50");
+    await inclinePage.getByLabel("Local gravity metres per second squared").fill("9.8");
+    await inclinePage.getByLabel("Roller and plane surface pair").fill("steel roller / smooth inclined plane");
+    await inclinePage.getByLabel("Mass measurement note").fill("physical balance, 1 g least count");
+    const inclineRows = [
+      { angle:"20", mass:"8.17" },
+      { angle:"30", mass:"39.80" }
+    ];
+    for(let i=0;i<inclineRows.length;i++){
+      await inclinePage.getByLabel("Inclination theta degrees "+(i+1)).fill(inclineRows[i].angle);
+      await inclinePage.getByLabel("Added pan mass M3 grams "+(i+1)).fill(inclineRows[i].mass);
+    }
+    await inclinePage.getByLabel("Inclination theta degrees 3").fill("40");
+    await inclinePage.getByLabel("Mass reading method 3").selectOption("bracket");
+    await inclinePage.getByLabel("Added pan mass M3 down grams 3").fill("66.35");
+    await inclinePage.getByLabel("Added pan mass M3 up grams 3").fill("70.35");
+    assert.match(await inclinePage.locator(".incline-trial-card").first().innerText(), /0.34202/);
+    assert.match(await inclinePage.locator(".incline-trial-card").first().innerText(), /0.570/);
+    await inclinePage.getByLabel("Inclination theta degrees 1").fill("91");
+    assert.match(await inclinePage.locator(".incline-trial-card").first().innerText(), /between 0° and 90°/);
+    assert.equal(await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).isEnabled(),false);
+    await inclinePage.getByLabel("Inclination theta degrees 1").fill("20");
+    assert.equal(await inclinePage.locator(".incline-graph .incline-measured-point").count(),3);
+    assert.match(await inclinePage.locator(".incline-summary-results").innerText(), /1\.9/);
+    assert.equal(await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).isEnabled(),false);
+    for(const label of [
+      "The horizontal base is level (checked with a spirit level).",
+      "The pulley turns freely; residual pulley and string friction was checked.",
+      "The string is taut, aligned along the plane and does not rub against an edge.",
+      "The hanging pan is free and does not touch the table or other objects.",
+      "The roller rolls smoothly without slipping; constant velocity was judged carefully."
+    ]) await inclinePage.getByLabel(label).check();
+    assert.equal(await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).isEnabled(),true);
+    await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).click();
+    await inclinePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredIncline=await inclinePage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredIncline.records.length,3);
+    assert.equal(transferredIncline.records[0].taskId,"RBSE-XI-PHY-EXP-08");
+    assert.equal(transferredIncline.records[0].unit,"N");
+    assert.ok(transferredIncline.records[0].notes.includes("steel roller / smooth inclined plane"));
+    assert.match(transferredIncline.records[0].notes,/M3-down=66\.35 g, M3-up=70\.35 g; average used/);
+    assert.match(transferredIncline.records[0].notes,/Transfer source: Inclined Plane/);
+    results.push("EXP-08 converts learner-entered roller/pan masses to tension, fits W versus sin(theta), validates angle and threshold-pair readings, and transfers graph results plus raw measurements to the XI notebook");
+    await inclinePage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
