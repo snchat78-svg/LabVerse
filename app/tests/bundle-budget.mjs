@@ -3,13 +3,18 @@ import path from "node:path";
 import {gzipSync} from "node:zlib";
 
 const assetsRoot = path.resolve(process.cwd(), "..", "dist", "assets");
-// Eight interactive Class XI Physics calculators now ship as task-scoped lazy-loaded chunks.
-// EXP-08 adds a measured 5,394-byte gzip chunk; aggregate JS is 161,786 bytes and CSS is 10,260 bytes.
-// Set 160 KiB aggregate JS and 11 KiB CSS caps from these measured outputs; retain the 96 KiB per-chunk cap.
+const KiB = 1024;
+
+// Budget the JS actually needed to open one subject and one experiment, rather
+// than adding every lazy-loaded subject/calculator chunk as if all were sent
+// on the first screen. Keep a strict ceiling for each chunk family as well.
 const limits = {
-  totalJavaScriptGzip: 160 * 1024,
-  largestJavaScriptGzip: 96 * 1024,
-  totalCssGzip: 11 * 1024
+  entryGzip: 96 * KiB,
+  subjectGzip: 16 * KiB,
+  calculatorGzip: 8 * KiB,
+  sharedGzip: 4 * KiB,
+  worstCaseTaskPathGzip: 120 * KiB,
+  totalCssGzip: 11 * KiB
 };
 
 async function main() {
@@ -19,6 +24,7 @@ async function main() {
   if (jsFiles.length === 0 || cssFiles.length === 0) {
     throw new Error("Production build must contain JavaScript and CSS assets before bundle budgets can be checked.");
   }
+
   const measure = async names => Promise.all(names.map(async name => {
     const bytes = await readFile(path.join(assetsRoot, name));
     return {name, raw: bytes.length, gzip: gzipSync(bytes, {level: 9}).length};
@@ -26,19 +32,45 @@ async function main() {
   const [javascript, stylesheets] = await Promise.all([measure(jsFiles), measure(cssFiles)]);
   const totalJsGzip = javascript.reduce((sum, item) => sum + item.gzip, 0);
   const totalCssGzip = stylesheets.reduce((sum, item) => sum + item.gzip, 0);
-  const largestJs = javascript.reduce((largest, item) => item.gzip > largest.gzip ? item : largest, javascript[0]);
-  console.log("JavaScript chunks: " + javascript.length + "; raw " +
-    javascript.reduce((sum, item) => sum + item.raw, 0) + " bytes; gzip " + totalJsGzip + " bytes.");
-  console.log("Largest JavaScript chunk: " + largestJs.name + " — " + largestJs.gzip + " gzip bytes.");
+
+  const entry = javascript.filter(item => /^index-[^.]+\.js$/.test(item.name));
+  const subjects = javascript.filter(item => /^(physics|chemistry|biology)-[^.]+\.js$/.test(item.name));
+  const calculators = javascript.filter(item => /Calculator-[^.]+\.js$/.test(item.name));
+  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item));
+  const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
+  const largestEntry = largest(entry);
+  const largestSubject = largest(subjects);
+  const largestCalculator = largest(calculators);
+  const largestShared = largest(shared);
+  const failures = [];
+
+  if (entry.length !== 1) failures.push("expected exactly one initial index entry chunk, found " + entry.length);
+  if (subjects.length !== 3) failures.push("expected exactly three lazy subject catalogue chunks, found " + subjects.length);
+  if (calculators.length < 1) failures.push("no task-scoped calculator chunks were emitted");
+  if (largestEntry && largestEntry.gzip > limits.entryGzip) failures.push("entry gzip " + largestEntry.gzip + " exceeds " + limits.entryGzip);
+  for (const item of subjects) if (item.gzip > limits.subjectGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds subject cap " + limits.subjectGzip);
+  for (const item of calculators) if (item.gzip > limits.calculatorGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds calculator cap " + limits.calculatorGzip);
+  for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
+
+  const warmTaskPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
+    (largestCalculator?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+  if (warmTaskPath > limits.worstCaseTaskPathGzip) {
+    failures.push("worst-case initial + subject + task path gzip " + warmTaskPath + " exceeds " + limits.worstCaseTaskPathGzip);
+  }
+  if (totalCssGzip > limits.totalCssGzip) failures.push("total CSS gzip " + totalCssGzip + " exceeds " + limits.totalCssGzip);
+
+  console.log("All emitted JS chunks: " + javascript.length + "; aggregate gzip " + totalJsGzip + " bytes (informational; includes unvisited lazy chunks).");
+  console.log("Initial entry: " + (largestEntry ? largestEntry.name + " — " + largestEntry.gzip : "missing") + " gzip bytes.");
+  console.log("Largest subject chunk: " + (largestSubject ? largestSubject.name + " — " + largestSubject.gzip : "missing") + " gzip bytes.");
+  console.log("Largest task calculator: " + (largestCalculator ? largestCalculator.name + " — " + largestCalculator.gzip : "missing") + " gzip bytes.");
+  console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
+  console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");
   for (const item of javascript) console.log("JS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
   for (const item of stylesheets) console.log("CSS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
-  const failures = [];
-  if (totalJsGzip > limits.totalJavaScriptGzip) failures.push("total JS gzip " + totalJsGzip + " exceeds " + limits.totalJavaScriptGzip);
-  if (largestJs.gzip > limits.largestJavaScriptGzip) failures.push("largest JS chunk gzip " + largestJs.gzip + " exceeds " + limits.largestJavaScriptGzip);
-  if (totalCssGzip > limits.totalCssGzip) failures.push("total CSS gzip " + totalCssGzip + " exceeds " + limits.totalCssGzip);
+
   if (failures.length) throw new Error("Bundle budget failed: " + failures.join("; "));
-  console.log("Production bundle budget: PASS.");
+  console.log("Production entry, subject, calculator and CSS budgets: PASS.");
 }
 main().catch(error => {
   console.error(error);
