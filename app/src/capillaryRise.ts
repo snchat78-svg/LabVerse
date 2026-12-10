@@ -55,7 +55,7 @@ export type CapillaryRiseCalculation =
 const EPSILON = 1e-9;
 
 function clean(value: number): number {
-  return Math.round((value + Number.EPSILON) * 1e_000_000_000) / 1_000_000_000;
+  return Math.round((value + Number.EPSILON) * 1000000000) / 1_000_000_000;
 }
 
 function isFinitePositive(value: number): boolean {
