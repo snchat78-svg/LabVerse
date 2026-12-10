@@ -16,7 +16,7 @@ type SphereDraft = {
 };
 type SetupChecks = {
   sameMaterial:boolean; tubeVerticalAndWide:boolean; terminalZone:boolean;
-  terminalVelocityChecked:boolean; liquidStable:boolean; teacherApproval:boolean;
+  terminalVelocityChecked:boolean; liquidStable:boolean; newtonianFluid:boolean; teacherApproval:boolean;
 };
 
 const blankCommon:CommonDraft = {
@@ -31,7 +31,7 @@ const blankSphere = ():SphereDraft => ({
 });
 const initialChecks:SetupChecks = {
   sameMaterial:false,tubeVerticalAndWide:false,terminalZone:false,
-  terminalVelocityChecked:false,liquidStable:false,teacherApproval:false
+  terminalVelocityChecked:false,liquidStable:false,newtonianFluid:false,teacherApproval:false
 };
 const numberOf = (value:string):number => value.trim()===""?Number.NaN:Number(value);
 
@@ -93,12 +93,12 @@ export default function StokesViscosityCalculator({onTransfer}:{onTransfer:Instr
     "Liquid="+common.liquidName+"; rho="+common.liquidDensity+" kg/m3 (source: "+common.liquidDensitySource+"); ball="+common.sphereMaterial+"; sigma="+common.sphereDensity+" kg/m3 (source: "+common.sphereDensitySource+").",
     "Mean liquid temperature="+formatStokesValue(result.meanTemperatureC,2)+" C; start/end="+common.temperatureStart+"/"+common.temperatureEnd+" C; g="+common.gravity+" m/s2; diameter method="+common.diameterMethod+"; diameter least count="+common.diameterLeastCount+" mm.",
     "Tube bore="+common.tubeBore+" mm; usable length="+common.tubeLength+" cm; release-to-A="+common.releaseToA+" cm; AB/BC="+common.distanceAB+"/"+common.distanceBC+" cm.",
-    "Rows: diameter mm; mean A-B/A-C/B-C times s; vAB/vBC/mean terminal v m/s; r2 m2. "+
-      result.points.map((p)=>[formatStokesValue(p.diameterMm,4),formatStokesValue(p.meanABTimeSeconds,4),formatStokesValue(p.meanACTimeSeconds,4),formatStokesValue(p.meanBCTimeSeconds,4),formatStokesValue(p.velocityABMPerS,7),formatStokesValue(p.velocityBCMPerS,7),formatStokesValue(p.terminalVelocityMPerS,7),formatStokesValue(p.radiusSquaredM2,10)].join("/")).join("; "),
+    "Rows: diameter mm; raw AB times/AC times s; mean AB/AC/BC times s; vAB/vBC/mean terminal v m/s; r2 m2. "+
+      result.points.map((p)=>[formatStokesValue(p.diameterMm,4),p.abTimesSeconds.join("/"),p.acTimesSeconds.join("/"),formatStokesValue(p.meanABTimeSeconds,4),formatStokesValue(p.meanACTimeSeconds,4),formatStokesValue(p.meanBCTimeSeconds,4),formatStokesValue(p.velocityABMPerS,7),formatStokesValue(p.velocityBCMPerS,7),formatStokesValue(p.terminalVelocityMPerS,7),formatStokesValue(p.radiusSquaredM2,10)].join("/")).join("; "),
     "Terminal-speed interval difference % by radius: "+result.points.map(p=>formatStokesValue(p.intervalVelocityDifferencePercent,2)).join(", ")+".",
     "v versus r2 slope through origin="+formatStokesValue(result.slopeMPerSPerM2,8)+" (1/(m s)); free-intercept diagnostic="+formatStokesValue(result.interceptMPerS,8)+" m/s; R2="+(result.rSquared===null?"not defined":formatStokesValue(result.rSquared,5))+".",
     "eta=2(sigma-rho)g/(9*slope)="+formatStokesValue(result.viscosityPaSeconds,6)+" Pa.s; Reynolds diagnostic per ball="+result.points.map(p=>formatStokesValue(p.reynoldsNumberDiagnostic,5)).join(", ")+".",
-    "Student-entered observations only; no live sensor, measured physical stock, wall-correction model, uncertainty propagation or RBSE approval is claimed. Tube wall effects, terminal regime, actual material/liquid density, temperature correction, rights and qualified Physics review remain open."
+    "Setup review: Newtonian/Stokes-flow suitability confirmed="+(checks.newtonianFluid?"yes":"no")+"; teacher-approved apparatus="+(checks.teacherApproval?"yes":"no")+". Student-entered only; no live sensor, physical-stock verification, wall-correction model, uncertainty propagation or RBSE approval is claimed. Tube wall effects, terminal regime, actual material/liquid density, temperature correction, rights and qualified Physics review remain open."
   ].join("\n") : "";
   const canTransfer = Boolean(result) && allChecks && notes.length<=1900;
 
@@ -228,6 +228,7 @@ export default function StokesViscosityCalculator({onTransfer}:{onTransfer:Instr
           ["terminalZone","Release position and tube length allow each sphere to reach terminal velocity before it crosses band A."],
           ["terminalVelocityChecked","For every sphere size, A–B and B–C interval speeds were compared using repeated drops; bands were adjusted and timings repeated where terminal motion was not established."],
           ["liquidStable","The liquid is homogeneous, free of visible bubbles/flow; its temperature was recorded before and after and density matches the mean temperature."],
+          ["newtonianFluid","A qualified teacher has confirmed this liquid is suitable for the Newtonian-fluid/Stokes-law model; the Reynolds number is shown as a diagnostic, not an automatic pass threshold."],
           ["teacherApproval","A qualified teacher has approved this liquid, sphere material, apparatus condition and measurement plan; this checkbox is not a substitute for institutional safety review."]
         ] as const).map(([key,label])=>(
           <label key={key}><input type="checkbox" checked={checks[key]} onChange={event=>setCheck(key,event.target.checked)} />{label}</label>
