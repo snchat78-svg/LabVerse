@@ -187,8 +187,8 @@ export default function ObservationNotebook({
 
     const task = tasks.find(candidate => candidate.id === pendingTransfer.taskId);
     const observations = pendingTransfer.observations;
-    const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge" || pendingTransfer.source === "spherometer" || pendingTransfer.source === "beam-balance" || pendingTransfer.source === "parallelogram-law" || pendingTransfer.source === "simple-pendulum" || pendingTransfer.source === "limiting-friction";
-    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : pendingTransfer.source === "screw-gauge" ? "Screw Gauge" : pendingTransfer.source === "spherometer" ? "Spherometer" : pendingTransfer.source === "beam-balance" ? "Beam Balance" : pendingTransfer.source === "parallelogram-law" ? "Parallelogram Law" : pendingTransfer.source === "simple-pendulum" ? "Simple Pendulum" : "Limiting Friction";
+    const validSource = pendingTransfer.source === "vernier-caliper" || pendingTransfer.source === "screw-gauge" || pendingTransfer.source === "spherometer" || pendingTransfer.source === "beam-balance" || pendingTransfer.source === "parallelogram-law" || pendingTransfer.source === "simple-pendulum" || pendingTransfer.source === "limiting-friction" || pendingTransfer.source === "inclined-plane";
+    const sourceName = pendingTransfer.source === "vernier-caliper" ? "Vernier Caliper" : pendingTransfer.source === "screw-gauge" ? "Screw Gauge" : pendingTransfer.source === "spherometer" ? "Spherometer" : pendingTransfer.source === "beam-balance" ? "Beam Balance" : pendingTransfer.source === "parallelogram-law" ? "Parallelogram Law" : pendingTransfer.source === "simple-pendulum" ? "Simple Pendulum" : pendingTransfer.source === "limiting-friction" ? "Limiting Friction" : "Inclined Plane";
     const transferSourceNote = "\nTransfer source: " + sourceName;
     const validObservations = Array.isArray(observations) &&
       observations.length >= 1 && observations.length <= 3 &&
