@@ -43,12 +43,6 @@ export type BoyleHgCalculation =
   | { valid: true; result: BoyleHgResult }
   | { valid: false; error: string };
 
-function sampleStandardDeviation(values:number[]):number{
-  if(values.length<2)return 0;
-  const mean=values.reduce((sum,value)=>sum+value,0)/values.length;
-  return Math.sqrt(values.reduce((sum,value)=>sum+(value-mean)**2,0)/(values.length-1));
-}
-
 function fitLine(points:Array<{x:number;y:number}>):{slope:number;intercept:number;rSquared:number|null}|null{
   if(points.length<3||!points.every(point=>Number.isFinite(point.x)&&Number.isFinite(point.y)))return null;
   const meanX=points.reduce((sum,point)=>sum+point.x,0)/points.length;
@@ -95,8 +89,8 @@ export function calculateBoyleHg(input:BoyleHgInput):BoyleHgCalculation{
   if(!Number.isFinite(curvedEndCorrectionCm)||curvedEndCorrectionCm<=0){
     return {valid:false,error:"The curved-end correction must be a finite positive measured value."};
   }
-  if(!Array.isArray(input.observations)||input.observations.length<4||input.observations.length>8){
-    return {valid:false,error:"Enter 4 to 8 pairs of mercury levels X and Y, including readings both above and below atmospheric pressure."};
+  if(!Array.isArray(input.observations)||input.observations.length<6||input.observations.length>8){
+    return {valid:false,error:"Enter 6 to 8 pairs of mercury levels X and Y, including readings both above and below atmospheric pressure."};
   }
 
   const rows:BoyleHgRow[]=[];
