@@ -34,7 +34,6 @@ const initialChecks:SetupChecks = {
   terminalVelocityChecked:false,liquidStable:false,teacherApproval:false
 };
 const numberOf = (value:string):number => value.trim()===""?Number.NaN:Number(value);
-const timeKeys = ["ab1","ab2","ab3","ac1","ac2","ac3"] as const;
 
 function Field({label,value,onChange,unit,type="number",hint}:{label:string;value:string;onChange:(value:string)=>void;unit?:string;type?:"number"|"text";hint?:string}){
   return <label>{label}<input aria-label={label} type={type} min={type==="number"?"0":undefined} step={type==="number"?"any":undefined} value={value} onChange={event=>onChange(event.target.value)} />{unit&&<small>{unit}</small>}{hint&&<small>{hint}</small>}</label>;
