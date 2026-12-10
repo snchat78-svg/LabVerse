@@ -786,3 +786,14 @@
   .boyle-summary-results{grid-template-columns:1fr 1fr}
   .boyle-save-actions{align-items:flex-start;flex-direction:column}
 }
+
+
+/* NCERT 2025-26 Experiment 11 mercury U-tube Boyle worksheet. */
+.boyle-curved-correction{margin:12px 0;padding:12px;border:1px solid #e5ebf2;border-radius:9px;background:#fbfcfe}
+.boyle-curved-correction h3{margin:0 0 7px;color:#29415b;font-size:11px}
+.boyle-curved-correction p{color:#718398;font-size:9px;line-height:1.5}
+.boyle-method-choice{display:flex;gap:14px;flex-wrap:wrap;margin:9px 0}
+.boyle-method-choice label{display:flex;align-items:center;gap:6px;color:#586f87;font-size:9px}
+.boyle-diameter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.boyle-curved-correction input[type="number"]{width:100%;min-width:0;border:1px solid #dfe7ee;border-radius:7px;padding:8px;background:#fff;color:#334a64;font:inherit;font-size:10px}
+@media(max-width:760px){.boyle-diameter-grid{grid-template-columns:1fr}.boyle-method-choice{flex-direction:column;align-items:flex-start}}

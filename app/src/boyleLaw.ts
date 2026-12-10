@@ -1,62 +1,66 @@
-export type BoyleObservation = {
-  addedLoadKg: number;
-  loadingRimHeightCm: number;
-  unloadingRimHeightCm: number;
-  settlingTimeSeconds: number;
+export type BoyleHgObservation = {
+  closedTubeLevelXcm: number;
+  openTubeLevelYcm: number;
 };
 
-export type BoyleInput = {
-  syringeAreaM2: number;
-  ancillaryDeadVolumeM3: number;
-  pistonMassKg: number;
-  discMassKg: number;
-  atmosphericPressurePa: number;
-  localGravityMps2: number;
-  initialAirColumnHeightCm: number;
-  teacherApprovedMaxAddedLoadKg: number;
-  observations: BoyleObservation[];
+export type BoyleHgInput = {
+  atmosphericPressureCmHg: number;
+  closedTubeTopPReadingCm: number;
+  curvedEndReferenceQReadingCm?: number;
+  closedTubeDiameterReading1Cm?: number;
+  closedTubeDiameterReading2Cm?: number;
+  curvedCorrectionMethod: "PQ" | "DIAMETER";
+  metreScaleLeastCountCm: number;
+  vernierLeastCountCm: number;
+  roomTemperatureC: number;
+  observations: BoyleHgObservation[];
 };
 
-export type BoyleObservationResult = BoyleObservation & {
-  meanRimHeightCm: number;
-  compressionCm: number;
-  volumeM3: number;
-  inverseVolumePerM3: number;
-  absolutePressurePa: number;
-  pressureVolumePaM3: number;
+export type BoyleHgRow = BoyleHgObservation & {
+  pressureDifferenceCmHg: number;
+  absolutePressureCmHg: number;
+  measuredAirLengthCm: number;
+  correctedAirLengthCm: number;
+  inverseCorrectedLengthPerCm: number;
+  pressureLengthProductCmHgCm: number;
 };
 
-export type BoyleResult = {
-  rows: BoyleObservationResult[];
-  initialPressurePa: number;
-  initialVolumeM3: number;
-  meanPressureVolumePaM3: number;
-  maximumPvDeviationPercent: number;
-  pvSampleStandardDeviationPaM3: number;
-  inverseVolumeFitSlopePaM3: number;
-  inverseVolumeFitInterceptPa: number;
-  inverseVolumeFitRSquared: number | null;
-  pressureVolumeProductVariationPercent: number;
+export type BoyleHgResult = {
+  curvedEndRadiusCm: number;
+  curvedEndCorrectionCm: number;
+  rows: BoyleHgRow[];
+  meanPressureLengthProductCmHgCm: number;
+  maximumProductDeviationPercent: number;
+  productRangePercent: number;
+  pressureVsInverseLengthSlopeCmHgCm: number;
+  pressureVsInverseLengthInterceptCmHg: number;
+  pressureVsInverseLengthRSquared: number | null;
+  pressureAboveAtmosphereCount: number;
+  pressureBelowAtmosphereCount: number;
 };
 
-export type BoyleCalculation =
-  | { valid: true; result: BoyleResult }
+export type BoyleHgCalculation =
+  | { valid: true; result: BoyleHgResult }
   | { valid: false; error: string };
 
-function fitPressureAgainstInverseVolume(points: Array<{x:number;y:number}>): {
-  slope:number; intercept:number; rSquared:number|null
-} | null {
-  if(points.length<3 || !points.every(point=>Number.isFinite(point.x)&&Number.isFinite(point.y))) return null;
-  const meanX=points.reduce((sum,p)=>sum+p.x,0)/points.length;
-  const meanY=points.reduce((sum,p)=>sum+p.y,0)/points.length;
-  const spread=points.reduce((sum,p)=>sum+(p.x-meanX)**2,0);
-  if(!Number.isFinite(spread)||spread<=Number.EPSILON) return null;
-  const covariance=points.reduce((sum,p)=>sum+(p.x-meanX)*(p.y-meanY),0);
+function sampleStandardDeviation(values:number[]):number{
+  if(values.length<2)return 0;
+  const mean=values.reduce((sum,value)=>sum+value,0)/values.length;
+  return Math.sqrt(values.reduce((sum,value)=>sum+(value-mean)**2,0)/(values.length-1));
+}
+
+function fitLine(points:Array<{x:number;y:number}>):{slope:number;intercept:number;rSquared:number|null}|null{
+  if(points.length<3||!points.every(point=>Number.isFinite(point.x)&&Number.isFinite(point.y)))return null;
+  const meanX=points.reduce((sum,point)=>sum+point.x,0)/points.length;
+  const meanY=points.reduce((sum,point)=>sum+point.y,0)/points.length;
+  const spread=points.reduce((sum,point)=>sum+(point.x-meanX)**2,0);
+  if(!Number.isFinite(spread)||spread<=Number.EPSILON)return null;
+  const covariance=points.reduce((sum,point)=>sum+(point.x-meanX)*(point.y-meanY),0);
   const slope=covariance/spread;
   const intercept=meanY-slope*meanX;
-  const total=points.reduce((sum,p)=>sum+(p.y-meanY)**2,0);
-  const residual=points.reduce((sum,p)=>{
-    const error=p.y-(intercept+slope*p.x);
+  const total=points.reduce((sum,point)=>sum+(point.y-meanY)**2,0);
+  const residual=points.reduce((sum,point)=>{
+    const error=point.y-(intercept+slope*point.x);
     return sum+error*error;
   },0);
   const rSquared=total<=Number.EPSILON?null:Math.max(0,Math.min(1,1-residual/total));
@@ -64,86 +68,96 @@ function fitPressureAgainstInverseVolume(points: Array<{x:number;y:number}>): {
   return {slope,intercept,rSquared};
 }
 
-function sampleStandardDeviation(values:number[]):number {
-  if(values.length<2)return 0;
-  const mean=values.reduce((sum,v)=>sum+v,0)/values.length;
-  return Math.sqrt(values.reduce((sum,v)=>sum+(v-mean)**2,0)/(values.length-1));
-}
-
-export function calculateBoyleLaw(input:BoyleInput):BoyleCalculation {
-  const common=[
-    input.syringeAreaM2,input.ancillaryDeadVolumeM3,input.pistonMassKg,input.discMassKg,input.atmosphericPressurePa,
-    input.localGravityMps2,input.initialAirColumnHeightCm,input.teacherApprovedMaxAddedLoadKg
-  ];
-  if(!common.every(Number.isFinite)||
-    input.syringeAreaM2<=0||input.ancillaryDeadVolumeM3<0||input.pistonMassKg<0||input.discMassKg<0||
-    input.atmosphericPressurePa<=0||input.localGravityMps2<=0||
-    input.initialAirColumnHeightCm<=0||input.teacherApprovedMaxAddedLoadKg<=0){
-    return {valid:false,error:"Enter a known positive syringe area, atmospheric pressure, local g, initial air-column height and approved load limit. Piston and disc masses may be zero only when that is the measured apparatus value."};
-  }
-  if(!Array.isArray(input.observations)||input.observations.length<3||input.observations.length>8){
-    return {valid:false,error:"Enter 3 to 8 measured load observations, each with loading and unloading piston-rim readings."};
-  }
-  const initialHeightM=input.initialAirColumnHeightCm/100;
-  const initialVolumeM3=input.syringeAreaM2*initialHeightM+input.ancillaryDeadVolumeM3;
-  const initialPressurePa=input.atmosphericPressurePa+
-    ((input.pistonMassKg+input.discMassKg)*input.localGravityMps2)/input.syringeAreaM2;
-  if(!Number.isFinite(initialVolumeM3)||initialVolumeM3<=0||!Number.isFinite(initialPressurePa)||initialPressurePa<=0){
-    return {valid:false,error:"The baseline pressure or volume is not finite and positive."};
+export function calculateBoyleHg(input:BoyleHgInput):BoyleHgCalculation{
+  if(![
+    input.atmosphericPressureCmHg,input.closedTubeTopPReadingCm,
+    input.metreScaleLeastCountCm,input.vernierLeastCountCm,input.roomTemperatureC
+  ].every(Number.isFinite)||input.atmosphericPressureCmHg<=0||
+    input.metreScaleLeastCountCm<=0||input.vernierLeastCountCm<=0||input.roomTemperatureC<=-273.15){
+    return {valid:false,error:"Enter positive Fortin-barometer pressure and instrument least counts; room temperature must be above absolute zero."};
   }
 
-  let previousLoad=0;
-  const rows:BoyleObservationResult[]=[];
-  for(const [index,row] of input.observations.entries()){
-    const number=index+1;
-    if(![row.addedLoadKg,row.loadingRimHeightCm,row.unloadingRimHeightCm,row.settlingTimeSeconds].every(Number.isFinite)||
-      row.addedLoadKg<=previousLoad||row.loadingRimHeightCm<=0||row.unloadingRimHeightCm<=0||row.settlingTimeSeconds<=0){
-      return {valid:false,error:"Row "+number+" needs an increasing positive added load, positive rim positions and a positive settling wait."};
+  let curvedEndRadiusCm:number;
+  if(input.curvedCorrectionMethod==="PQ"){
+    const q=input.curvedEndReferenceQReadingCm;
+    if(!Number.isFinite(q)){
+      return {valid:false,error:"Enter the scale reading Q where the curved closed end becomes uniform."};
     }
-    if(row.addedLoadKg>input.teacherApprovedMaxAddedLoadKg){
-      return {valid:false,error:"Added load in row "+number+" exceeds the teacher-approved maximum. Do not exceed the limit for the actual syringe, piston and stand."};
+    curvedEndRadiusCm=Math.abs(input.closedTubeTopPReadingCm-(q as number));
+  }else{
+    const d1=input.closedTubeDiameterReading1Cm,d2=input.closedTubeDiameterReading2Cm;
+    if(!Number.isFinite(d1)||!Number.isFinite(d2)||(d1 as number)<=0||(d2 as number)<=0){
+      return {valid:false,error:"Enter two positive perpendicular diameter readings from the closed tube."};
     }
-    const meanRimHeightCm=(row.loadingRimHeightCm+row.unloadingRimHeightCm)/2;
-    if(!Number.isFinite(meanRimHeightCm)||meanRimHeightCm>=input.initialAirColumnHeightCm){
-      return {valid:false,error:"Mean piston-rim position in row "+number+" must be below the initial no-added-load air-column height."};
-    }
-    const compressionCm=input.initialAirColumnHeightCm-meanRimHeightCm;
-    const volumeM3=input.syringeAreaM2*(meanRimHeightCm/100)+input.ancillaryDeadVolumeM3;
-    const absolutePressurePa=input.atmosphericPressurePa+
-      ((input.pistonMassKg+input.discMassKg+row.addedLoadKg)*input.localGravityMps2)/input.syringeAreaM2;
-    const inverseVolumePerM3=1/volumeM3;
-    const pressureVolumePaM3=absolutePressurePa*volumeM3;
-    if(![compressionCm,volumeM3,absolutePressurePa,inverseVolumePerM3,pressureVolumePaM3].every(Number.isFinite)||
-      compressionCm<=0||volumeM3<=0||absolutePressurePa<=0||inverseVolumePerM3<=0||pressureVolumePaM3<=0){
-      return {valid:false,error:"Row "+number+" does not produce finite positive pressure, volume and PV values."};
-    }
-    rows.push({...row,meanRimHeightCm,compressionCm,volumeM3,inverseVolumePerM3,absolutePressurePa,pressureVolumePaM3});
-    previousLoad=row.addedLoadKg;
+    curvedEndRadiusCm=((d1 as number)+(d2 as number))/4;
+  }
+  const curvedEndCorrectionCm=curvedEndRadiusCm/3;
+  if(!Number.isFinite(curvedEndCorrectionCm)||curvedEndCorrectionCm<=0){
+    return {valid:false,error:"The curved-end correction must be a finite positive measured value."};
+  }
+  if(!Array.isArray(input.observations)||input.observations.length<4||input.observations.length>8){
+    return {valid:false,error:"Enter 4 to 8 pairs of mercury levels X and Y, including readings both above and below atmospheric pressure."};
   }
 
-  for(let i=1;i<rows.length;i++){
-    if(rows[i].meanRimHeightCm>=rows[i-1].meanRimHeightCm){
-      return {valid:false,error:"Mean piston position should decrease as added load increases. Recheck the increasing/decreasing readings and mass order."};
+  const rows:BoyleHgRow[]=[];
+  for(const [index,observation] of input.observations.entries()){
+    const row=index+1;
+    const x=observation.closedTubeLevelXcm;
+    const y=observation.openTubeLevelYcm;
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0){
+      return {valid:false,error:"Enter valid non-negative closed/open mercury level readings X and Y (row "+row+")."};
+    }
+    const pressureDifferenceCmHg=y-x;
+    const absolutePressureCmHg=input.atmosphericPressureCmHg+pressureDifferenceCmHg;
+    const measuredAirLengthCm=Math.abs(input.closedTubeTopPReadingCm-x);
+    const correctedAirLengthCm=measuredAirLengthCm-curvedEndCorrectionCm;
+    const inverseCorrectedLengthPerCm=1/correctedAirLengthCm;
+    const pressureLengthProductCmHgCm=absolutePressureCmHg*correctedAirLengthCm;
+    if(![
+      pressureDifferenceCmHg,absolutePressureCmHg,measuredAirLengthCm,
+      correctedAirLengthCm,inverseCorrectedLengthPerCm,pressureLengthProductCmHgCm
+    ].every(Number.isFinite)||absolutePressureCmHg<=0||measuredAirLengthCm<=0||correctedAirLengthCm<=0){
+      return {valid:false,error:"Row "+row+" produces non-positive absolute pressure or corrected trapped-air length. Recheck H, X, Y, P and the curved-end correction."};
+    }
+    rows.push({...observation,pressureDifferenceCmHg,absolutePressureCmHg,measuredAirLengthCm,
+      correctedAirLengthCm,inverseCorrectedLengthPerCm,pressureLengthProductCmHgCm});
+  }
+
+  const sorted=[...rows].sort((a,b)=>a.absolutePressureCmHg-b.absolutePressureCmHg);
+  for(let index=1;index<sorted.length;index++){
+    if(sorted[index].absolutePressureCmHg<=sorted[index-1].absolutePressureCmHg){
+      return {valid:false,error:"Each observation must produce a distinct pressure. Recheck X and Y readings."};
+    }
+    if(sorted[index].correctedAirLengthCm>=sorted[index-1].correctedAirLengthCm){
+      return {valid:false,error:"Corrected trapped-air length must decrease as pressure increases. Recheck scale direction and meniscus readings."};
     }
   }
-  const fit=fitPressureAgainstInverseVolume(rows.map(row=>({x:row.inverseVolumePerM3,y:row.absolutePressurePa})));
-  if(!fit)return {valid:false,error:"The measured pressure versus inverse-volume points do not produce a positive finite straight-line fit."};
-  const products=rows.map(row=>row.pressureVolumePaM3);
-  const meanPressureVolumePaM3=products.reduce((sum,value)=>sum+value,0)/products.length;
-  const maximumPvDeviationPercent=Math.max(...products.map(value=>Math.abs(value-meanPressureVolumePaM3)/meanPressureVolumePaM3*100));
-  const pvSampleStandardDeviationPaM3=sampleStandardDeviation(products);
-  const pressureVolumeProductVariationPercent=(Math.max(...products)-Math.min(...products))/meanPressureVolumePaM3*100;
-  if(![meanPressureVolumePaM3,maximumPvDeviationPercent,pvSampleStandardDeviationPaM3,pressureVolumeProductVariationPercent].every(Number.isFinite)){
-    return {valid:false,error:"The PV consistency statistics are not finite."};
+  const pressureAboveAtmosphereCount=rows.filter(row=>row.absolutePressureCmHg>input.atmosphericPressureCmHg).length;
+  const pressureBelowAtmosphereCount=rows.filter(row=>row.absolutePressureCmHg<input.atmosphericPressureCmHg).length;
+  if(pressureAboveAtmosphereCount===0||pressureBelowAtmosphereCount===0){
+    return {valid:false,error:"Include readings above and below atmospheric pressure, as described in the manual, by moving the open tube slowly in both directions."};
   }
+
+  const products=rows.map(row=>row.pressureLengthProductCmHgCm);
+  const meanPressureLengthProductCmHgCm=products.reduce((sum,value)=>sum+value,0)/products.length;
+  const maximumProductDeviationPercent=Math.max(...products.map(value=>
+    Math.abs(value-meanPressureLengthProductCmHgCm)/meanPressureLengthProductCmHgCm*100));
+  const productRangePercent=(Math.max(...products)-Math.min(...products))/meanPressureLengthProductCmHgCm*100;
+  const fit=fitLine(rows.map(row=>({x:row.inverseCorrectedLengthPerCm,y:row.absolutePressureCmHg})));
+  if(!fit||![meanPressureLengthProductCmHgCm,maximumProductDeviationPercent,productRangePercent].every(Number.isFinite)){
+    return {valid:false,error:"The pressure versus inverse corrected air length points do not produce a valid positive linear fit."};
+  }
+
   return {valid:true,result:{
-    rows,initialPressurePa,initialVolumeM3,meanPressureVolumePaM3,maximumPvDeviationPercent,
-    pvSampleStandardDeviationPaM3,inverseVolumeFitSlopePaM3:fit.slope,
-    inverseVolumeFitInterceptPa:fit.intercept,inverseVolumeFitRSquared:fit.rSquared,
-    pressureVolumeProductVariationPercent
+    curvedEndRadiusCm,curvedEndCorrectionCm,rows,meanPressureLengthProductCmHgCm,
+    maximumProductDeviationPercent,productRangePercent,
+    pressureVsInverseLengthSlopeCmHgCm:fit.slope,
+    pressureVsInverseLengthInterceptCmHg:fit.intercept,
+    pressureVsInverseLengthRSquared:fit.rSquared,
+    pressureAboveAtmosphereCount,pressureBelowAtmosphereCount
   }};
 }
 
-export function formatBoyleValue(value:number,decimals=6):string{
+export function formatBoyleHgValue(value:number,decimals=4):string{
   return Number.isFinite(value)?value.toFixed(decimals):"—";
 }
