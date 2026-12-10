@@ -1361,8 +1361,8 @@
             "NCERT-PHY-KIT-008",
             "NCERT-PHY-KIT-007"
           ],
-          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; student-input worksheet computes absolute pressure from entered local atmospheric pressure, piston/disc/added load masses, local g and known syringe internal area; uses mean of loading/unloading piston-rim readings for actual air-column volume; plots P-V and P-1/V, checks PV constancy, shows regression without forcing zero intercept and gates local notebook transfer on seven apparatus confirmations. Comparable NCERT Physics Laboratory Kit Experiment 10 pp.37-40; not RBSE method approval, not a calibrated pressure-sensor simulation.",
-          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
+          "evidence": "Worksheet now follows NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 11 pp.90-93: interconnected mercury U-tube, Fortin barometer pressure H, paired mercury meniscus levels X/Y, P=H+(Y-X), trapped-air length from top reference P to X, and curved closed-end correction r/3 using P-Q or measured tube diameter. It calculates corrected volume-proportional length, P·V consistency, P-V and P-1/V graphs. Earlier separate kit-manual 60mL syringe/added-weight method is retained only as alternate-source evidence and is not the method implemented here. Student-input only; mercury stays inside teacher-inspected controlled apparatus; no live pressure sensor or physical simulation. Qualified Physics review, RBSE equivalence, physical stock, mercury apparatus safety/maintenance and reuse rights remain open.",
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; METHOD_RECONCILED_TO_2025_26_NCERT; CI_PENDING"
         },
         {
           "id": "RBSE-XI-PHY-EXP-12",

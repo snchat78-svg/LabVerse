@@ -1041,7 +1041,7 @@ async function main() {
     results.push("EXP-10 validates three measured load/timing sets and >10 s repeats for a 0.1 s stopwatch, calculates pairwise and graph K plus effective spring mass, and transfers results to the XI notebook");
     await springPage.close();
 
-    // EXP-11: Boyle's law, measured piston loading/unloading positions, pressure-volume and pressure-inverse-volume graphs.
+    // EXP-11: NCERT 2025-26 Boyle's mercury U-tube, Fortin barometer and curved-end correction.
     const boylePage = await browser.newPage({viewport:{width:1440,height:1000}});
     boylePage.on("pageerror", error => errors.push(error.message));
     boylePage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
@@ -1051,76 +1051,63 @@ async function main() {
     const boyleTask = boylePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-11"});
     await boyleTask.getByRole("button", {name:/Inspect mapped items/}).click();
     await boylePage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
-    await boylePage.getByRole("heading", {name:"Boyle’s Law — P–V and P–1/V graphs"}).waitFor();
-    await boylePage.getByLabel("Boyle syringe description").fill("60 mL syringe with measured internal area, piston and top disc");
-    await boylePage.getByLabel("Boyle syringe area m2").fill("0.000634");
-    await boylePage.getByLabel("Boyle ancillary dead volume mL").fill("0");
-    await boylePage.getByLabel("Boyle piston mass kg").fill("0.018");
-    await boylePage.getByLabel("Boyle top disc mass kg").fill("0.020");
-    await boylePage.getByLabel("Boyle atmospheric pressure Pa").fill("101000");
-    await boylePage.getByLabel("Boyle local gravity").fill("9.81");
-    await boylePage.getByLabel("Boyle initial air height cm").fill("6");
-    await boylePage.getByLabel("Boyle approved maximum added load kg").fill("1.5");
-    await boylePage.getByLabel("Boyle position scale least count cm").fill("0.01");
+    await boylePage.getByRole("heading", {name:"Boyle’s Law — Mercury U-tube method"}).waitFor();
+    await boylePage.getByLabel("Boyle Fortin barometer H cmHg").fill("76");
+    await boylePage.getByLabel("Boyle closed tube top P cm").fill("80");
     await boylePage.getByLabel("Boyle room temperature C").fill("25");
-    await boylePage.getByLabel("Boyle mass measurement note").fill("balance, 0.001 kg least count");
-    const area=0.000634, piston=0.018, disc=0.020, pa=101000, gravity=9.81, initialHeight=0.06;
-    const constant=(pa+(piston+disc)*gravity/area)*area*initialHeight;
-    const boyleLoads=[0.5,1.0,1.5];
-    for(let i=0;i<boyleLoads.length;i++){
-      const mass=boyleLoads[i], pressure=pa+(piston+disc+mass)*gravity/area;
-      const heightCm=(constant/pressure/area)*100;
-      const index=i+1;
-      await boylePage.getByLabel("Boyle added load kg "+index).fill(String(mass));
-      await boylePage.getByLabel("Boyle loading rim height cm "+index).fill((heightCm+0.01).toFixed(6));
-      await boylePage.getByLabel("Boyle unloading rim height cm "+index).fill((heightCm-0.01).toFixed(6));
-      await boylePage.getByLabel("Boyle settling seconds "+index).fill("5");
+    await boylePage.getByLabel("Boyle metre scale least count cm").fill("0.1");
+    await boylePage.getByLabel("Boyle Vernier least count cm").fill("0.01");
+    await boylePage.getByLabel("Boyle U tube apparatus note").fill("teacher-inspected sealed mercury U-tube Boyle apparatus");
+    await boylePage.getByLabel("Boyle curved Q reference cm").fill("79.4");
+    const pressurePoints=[74,75,77,78], pvConstant=730, topP=80, correction=0.2, atmospheric=76;
+    for(let i=0;i<pressurePoints.length;i++){
+      const pressure=pressurePoints[i], correctedLength=pvConstant/pressure;
+      const measuredLength=correctedLength+correction;
+      const x=topP-measuredLength, y=x+(pressure-atmospheric), index=i+1;
+      await boylePage.getByLabel("Boyle U tube closed X "+index).fill(x.toFixed(7));
+      await boylePage.getByLabel("Boyle U tube open Y "+index).fill(y.toFixed(7));
     }
-    assert.match(await boylePage.locator(".boyle-summary-results").innerText(),/Pa·m³/);
-    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),3);
-    assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),3);
-    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).isEnabled(),false);
-    await boylePage.getByLabel("Boyle added load kg 3").fill("2");
-    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/exceeds the teacher-approved maximum/i);
+    assert.match(await boylePage.locator(".boyle-summary-results").innerText(),/cmHg·cm/);
+    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),4);
+    assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),4);
+    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
+    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),false);
+    await boylePage.getByLabel("Boyle U tube open Y 4").fill("80");
+    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/Corrected trapped-air length must decrease as pressure increases/i);
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
-    await boylePage.getByLabel("Boyle added load kg 3").fill("1.5");
-    await boylePage.getByLabel("Boyle loading rim height cm 3").fill("7");
-    await boylePage.getByLabel("Boyle unloading rim height cm 3").fill("7");
-    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/below the initial no-added-load/i);
-    assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
-    const expectedBoyleRows=[];
-    for(let i=0;i<boyleLoads.length;i++){
-      const mass=boyleLoads[i], pressure=pa+(piston+disc+mass)*gravity/area;
-      const heightCm=(constant/pressure/area)*100, index=i+1;
-      expectedBoyleRows.push({mass,heightCm});
-      await boylePage.getByLabel("Boyle loading rim height cm "+index).fill((heightCm+0.01).toFixed(6));
-      await boylePage.getByLabel("Boyle unloading rim height cm "+index).fill((heightCm-0.01).toFixed(6));
-    }
+    await boylePage.getByLabel("Boyle U tube open Y 4").fill((topP-(pvConstant/78+correction)+(78-atmospheric)).toFixed(7));
+    await boylePage.getByRole("radio",{name:/Measure tube diameter with Vernier calipers/}).check();
+    await boylePage.getByLabel("Boyle tube diameter 1 cm").fill("0.12");
+    await boylePage.getByLabel("Boyle tube diameter 2 cm").fill("0.12");
+    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.0200 cm/);
+    await boylePage.getByRole("radio",{name:/Measure P–Q from the scale/}).check();
+    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
     for(const label of [
-      "Syringe is vertical and nozzle is firmly supported by the wooden block.",
-      "Nozzle/tube is sealed, folded and tied; the enclosed air column is airtight.",
-      "Piston was greased and returns to its initial position after press-and-release check.",
-      "Each added load is centred on the top disc with no sideways force.",
-      "Rim readings were taken with the eye at the level of the lower piston rim.",
-      "Waited after every load change for the piston to settle and temperature to stabilise as far as practicable.",
-      "Initial height was measured after fitting the piston and top disc, before adding external slotted masses."
+      "Both tubes and the stand are vertical; levelling was checked with the spirit level.",
+      "The connected glass/rubber-tube apparatus is intact, secured and inspected; no leaks or breakage are visible.",
+      "X and Y were read at the correct upper mercury meniscus using a set square at eye level.",
+      "The movable open tube was raised/lowered slowly, without jerks, allowing the enclosed gas to settle.",
+      "Readings include pressures above and below atmospheric pressure.",
+      "Room temperature and atmospheric pressure were monitored during the reading sequence.",
+      "Mercury remains in an intact controlled apparatus; only the qualified teacher/lab staff handle inspection, maintenance and any mercury-related work."
     ]) await boylePage.getByLabel(label).check();
-    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).isEnabled(),true);
+    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),true);
     const boyleSummary=await boylePage.locator(".boyle-summary-results").innerText();
-    assert.match(boyleSummary,/3.8/);
-    assert.match(boyleSummary,/1.000000/);
-    await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).click();
+    assert.match(boyleSummary,/730\.000/);
+    assert.match(boyleSummary,/2 \/ 2/);
+    await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).click();
     await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
     const transferredBoyle=await boylePage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredBoyle.records.length,3);
     assert.equal(transferredBoyle.records[0].taskId,"RBSE-XI-PHY-EXP-11");
-    assert.equal(transferredBoyle.records[0].unit,"Pa·m³");
-    assert.match(transferredBoyle.records[0].notes,/Pressure is calculated, not sensor-measured/);
-    assert.match(transferredBoyle.records[0].notes,/Vdead is measured\/approved trapped tubing\/nozzle volume/);
+    assert.equal(transferredBoyle.records[0].unit,"cmHg·cm");
+    assert.match(transferredBoyle.records[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 11 pp.90-93/);
+    assert.match(transferredBoyle.records[0].notes,/Pressure P=H\+\(Y-X\) cmHg/);
+    assert.match(transferredBoyle.records[0].notes,/Mercury is handled only inside a teacher-inspected controlled apparatus/);
     assert.match(transferredBoyle.records[0].notes,/Transfer source: Boyle’s Law/);
     assert.equal(transferredBoyle.records[1].unit,"%");
-    results.push("EXP-11 validates known syringe/piston/disc inputs, loading and unloading rim readings, mass limit, absolute P and actual V, both graphs, PV consistency and notebook transfer");
+    results.push("EXP-11 tests the NCERT 2025-26 mercury U-tube method, signed H+(Y-X) pressure, both curved-end correction methods, both Boyle graphs, above/below atmosphere readings and notebook transfer");
     await boylePage.close();
 
     // Research Studio makes a structured, session-local draft only.
