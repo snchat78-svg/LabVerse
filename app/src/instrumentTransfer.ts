@@ -1,4 +1,4 @@
-export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge" | "spherometer" | "beam-balance" | "parallelogram-law" | "simple-pendulum" | "limiting-friction";
+export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge" | "spherometer" | "beam-balance" | "parallelogram-law" | "simple-pendulum" | "limiting-friction" | "inclined-plane";
 
 export type InstrumentTransferObservation = {
   label: string;
