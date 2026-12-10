@@ -1041,6 +1041,85 @@ async function main() {
     results.push("EXP-10 validates three measured load/timing sets and >10 s repeats for a 0.1 s stopwatch, calculates pairwise and graph K plus effective spring mass, and transfers results to the XI notebook");
     await springPage.close();
 
+    // EXP-11: Boyle's law, measured piston loading/unloading positions, pressure-volume and pressure-inverse-volume graphs.
+    const boylePage = await browser.newPage({viewport:{width:1440,height:1000}});
+    boylePage.on("pageerror", error => errors.push(error.message));
+    boylePage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await boylePage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await boylePage.locator(".subject-card.violet").click();
+    await boylePage.locator(".class-select select").selectOption("XI");
+    const boyleTask = boylePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-11"});
+    await boyleTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await boylePage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await boylePage.getByRole("heading", {name:"Boyle’s Law — P–V and P–1/V graphs"}).waitFor();
+    await boylePage.getByLabel("Boyle syringe description").fill("60 mL syringe with measured internal area, piston and top disc");
+    await boylePage.getByLabel("Boyle syringe area m2").fill("0.000634");
+    await boylePage.getByLabel("Boyle piston mass kg").fill("0.018");
+    await boylePage.getByLabel("Boyle top disc mass kg").fill("0.020");
+    await boylePage.getByLabel("Boyle atmospheric pressure Pa").fill("101000");
+    await boylePage.getByLabel("Boyle local gravity").fill("9.81");
+    await boylePage.getByLabel("Boyle initial air height cm").fill("6");
+    await boylePage.getByLabel("Boyle approved maximum added load kg").fill("1.5");
+    await boylePage.getByLabel("Boyle position scale least count cm").fill("0.01");
+    await boylePage.getByLabel("Boyle room temperature C").fill("25");
+    await boylePage.getByLabel("Boyle mass measurement note").fill("balance, 0.001 kg least count");
+    const area=0.000634, piston=0.018, disc=0.020, pa=101000, gravity=9.81, initialHeight=0.06;
+    const constant=(pa+(piston+disc)*gravity/area)*area*initialHeight;
+    const boyleLoads=[0.5,1.0,1.5];
+    for(let i=0;i<boyleLoads.length;i++){
+      const mass=boyleLoads[i], pressure=pa+(piston+disc+mass)*gravity/area;
+      const heightCm=(constant/pressure/area)*100;
+      const index=i+1;
+      await boylePage.getByLabel("Boyle added load kg "+index).fill(String(mass));
+      await boylePage.getByLabel("Boyle loading rim height cm "+index).fill((heightCm+0.01).toFixed(6));
+      await boylePage.getByLabel("Boyle unloading rim height cm "+index).fill((heightCm-0.01).toFixed(6));
+      await boylePage.getByLabel("Boyle settling seconds "+index).fill("5");
+    }
+    assert.match(await boylePage.locator(".boyle-summary-results").innerText(),/Pa·m³/);
+    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),3);
+    assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),3);
+    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).isEnabled(),false);
+    await boylePage.getByLabel("Boyle added load kg 3").fill("2");
+    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/exceeds the teacher-approved maximum/i);
+    assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
+    await boylePage.getByLabel("Boyle added load kg 3").fill("1.5");
+    await boylePage.getByLabel("Boyle loading rim height cm 3").fill("7");
+    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/below the initial no-added-load/i);
+    assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
+    const expectedBoyleRows=[];
+    for(let i=0;i<boyleLoads.length;i++){
+      const mass=boyleLoads[i], pressure=pa+(piston+disc+mass)*gravity/area;
+      const heightCm=(constant/pressure/area)*100, index=i+1;
+      expectedBoyleRows.push({mass,heightCm});
+      await boylePage.getByLabel("Boyle loading rim height cm "+index).fill((heightCm+0.01).toFixed(6));
+      await boylePage.getByLabel("Boyle unloading rim height cm "+index).fill((heightCm-0.01).toFixed(6));
+    }
+    for(const label of [
+      "Syringe is vertical and nozzle is firmly supported by the wooden block.",
+      "Nozzle/tube is sealed, folded and tied; the enclosed air column is airtight.",
+      "Piston was greased and returns to its initial position after press-and-release check.",
+      "Each added load is centred on the top disc with no sideways force.",
+      "Rim readings were taken with the eye at the level of the lower piston rim.",
+      "Waited after every load change for the piston to settle and temperature to stabilise as far as practicable.",
+      "Initial height was measured after fitting the piston and top disc, before adding external slotted masses."
+    ]) await boylePage.getByLabel(label).check();
+    assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).isEnabled(),true);
+    const boyleSummary=await boylePage.locator(".boyle-summary-results").innerText();
+    assert.match(boyleSummary,/0.0000/);
+    assert.match(boyleSummary,/1.000000/);
+    await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).click();
+    await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredBoyle=await boylePage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredBoyle.records.length,3);
+    assert.equal(transferredBoyle.records[0].taskId,"RBSE-XI-PHY-EXP-11");
+    assert.equal(transferredBoyle.records[0].unit,"Pa·m³");
+    assert.match(transferredBoyle.records[0].notes,/Pressure is calculated, not sensor-measured/);
+    assert.match(transferredBoyle.records[0].notes,/Transfer source: Boyle’s Law/);
+    assert.equal(transferredBoyle.records[1].unit,"%");
+    results.push("EXP-11 validates known syringe/piston/disc inputs, loading and unloading rim readings, mass limit, absolute P and actual V, both graphs, PV consistency and notebook transfer");
+    await boylePage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

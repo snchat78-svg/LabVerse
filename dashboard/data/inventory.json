@@ -1361,8 +1361,8 @@
             "NCERT-PHY-KIT-008",
             "NCERT-PHY-KIT-007"
           ],
-          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; student-input worksheet computes absolute pressure from entered local atmospheric pressure, piston/disc/added load masses, local g and known syringe internal area; uses mean of loading/unloading piston-rim readings for actual air-column volume; plots P-V and P-1/V, checks PV constancy, shows regression without forcing zero intercept and gates local notebook transfer on seven apparatus confirmations. Comparable NCERT Physics Laboratory Kit Experiment 10 pp.37-40; not RBSE method approval, not a calibrated pressure-sensor simulation.",
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
         },
         {
           "id": "RBSE-XI-PHY-EXP-12",

@@ -757,3 +757,32 @@
   .spring-summary-results{grid-template-columns:1fr 1fr}
   .spring-save-actions{align-items:flex-start;flex-direction:column}
 }
+
+
+/* EXP-11 Boyle's law syringe worksheet and absolute-pressure graphs. */
+.boyle-common-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.boyle-observation-section{display:grid;gap:10px;margin:14px 0}
+.boyle-row-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.boyle-row-heading h4{margin:0 0 9px;color:#304a64;font-size:11px}
+.boyle-row-heading .secondary-button,.boyle-observation-section>.secondary-button{padding:6px 10px;border:1px solid #d7e1ec;border-radius:7px;background:#fff;color:#506a85;font-size:9px;font-weight:800}
+.boyle-reading-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.boyle-common-inputs input{width:100%;min-width:0}
+.boyle-summary-results{grid-template-columns:repeat(4,minmax(0,1fr))}
+.boyle-fit-note{margin:8px 0;padding:10px;border-left:2px solid #7c8fa7;background:#f6f8fb;color:#64788f;font-size:9px;line-height:1.55}
+.boyle-pv-line{fill:none;stroke:#d18b36;stroke-width:2}
+.boyle-fit-line{fill:none;stroke:#159b88;stroke-width:2.5}
+.boyle-measured-point{fill:#6d5ac8;stroke:#fff;stroke-width:1.5}
+.boyle-reading-table{margin-top:12px}
+.boyle-setup-checks{margin-top:13px}
+.boyle-save-actions{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:12px}
+.boyle-save-actions p{color:#8191a2;font-size:8px;line-height:1.5}
+@media(max-width:900px){
+  .boyle-common-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boyle-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boyle-summary-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .boyle-common-inputs,.boyle-reading-grid{grid-template-columns:1fr}
+  .boyle-summary-results{grid-template-columns:1fr 1fr}
+  .boyle-save-actions{align-items:flex-start;flex-direction:column}
+}
