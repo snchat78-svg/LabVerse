@@ -1197,6 +1197,79 @@ async function main() {
     results.push("EXP-12 validates signed capillary rise and perpendicular diameters, reports approximate and corrected surface tension, and transfers the teacher-checked three-trial record");
     await capillaryPage.close();
 
+    // EXP-13: three sphere sizes, repeated A-B/A-C timing, terminal-speed comparison and Stokes graph transfer.
+    const stokesPage = await browser.newPage({viewport:{width:1440,height:1000}});
+    stokesPage.on("pageerror", error => errors.push(error.message));
+    stokesPage.on("console", message => { if(message.type()==="error") errors.push(message.text()); });
+    await stokesPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await stokesPage.locator(".subject-card.violet").click();
+    await stokesPage.locator(".class-select select").selectOption("XI");
+    const stokesTask=stokesPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-13"});
+    await stokesTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await stokesPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await stokesPage.getByRole("heading",{name:"Liquid Viscosity — Terminal Velocity of Spheres"}).waitFor();
+    const commonValues=[
+      ["Teacher-approved viscous liquid identity","glycerine (documented sample)"],
+      ["Liquid density kg/m³ at mean temperature","1260"],
+      ["Liquid density source/reference","Teacher-approved density table at 25 C"],
+      ["Sphere material / grade","steel, documented sample grade"],
+      ["Sphere material density kg/m³","7850"],
+      ["Sphere density source/reference","Certified material data sheet"],
+      ["Diameter measurement method / instrument","Verified micrometer; three actual balls measured"],
+      ["Diameter instrument least count mm","0.01"],
+      ["Liquid temperature before °C","25"],
+      ["Liquid temperature after °C","25"],
+      ["Local gravitational acceleration m/s²","9.81"],
+      ["Tube internal bore mm","40"],
+      ["Tube usable length cm","125"],
+      ["Release point to band A cm","40"],
+      ["Measured band distance A–B cm","30"],
+      ["Measured band distance B–C cm","30"]
+    ];
+    for(const [label,value] of commonValues) await stokesPage.getByLabel(label).fill(value);
+    const sphereRows=[
+      {diameter:"1",ab:["75.2","75.1","75.3"],ac:["150.4","150.2","150.6"]},
+      {diameter:"2",ab:["18.8","18.7","18.9"],ac:["37.6","37.4","37.8"]},
+      {diameter:"3",ab:["8.36","8.35","8.37"],ac:["16.72","16.70","16.74"]}
+    ];
+    for(let row=0;row<sphereRows.length;row++){
+      const item=sphereRows[row];
+      await stokesPage.getByLabel("Sphere "+(row+1)+" measured diameter mm").fill(item.diameter);
+      for(let drop=1;drop<=3;drop++){
+        await stokesPage.getByLabel("Sphere "+(row+1)+" drop "+drop+" A-B seconds").fill(item.ab[drop-1]);
+        await stokesPage.getByLabel("Sphere "+(row+1)+" drop "+drop+" A-C seconds").fill(item.ac[drop-1]);
+      }
+    }
+    assert.equal(await stokesPage.locator(".stokes-graph circle").count(),3);
+    assert.match(await stokesPage.locator(".pendulum-summary-results").innerText(),/Pa·s/);
+    assert.equal(await stokesPage.getByRole("button",{name:"Save viscosity, graph and readings to Observation Notebook"}).isEnabled(),false);
+    await stokesPage.getByLabel("Sphere 1 drop 1 A-C seconds").fill("50");
+    assert.match(await stokesPage.getByRole("alert").innerText(),/A–C time must be greater than the mean A–B time/i);
+    assert.equal(await stokesPage.locator(".stokes-graph circle").count(),0);
+    await stokesPage.getByLabel("Sphere 1 drop 1 A-C seconds").fill("150.4");
+    for(const label of [
+      "All three measured sphere sizes are from the same documented material/grade; diameters and both densities have traceable measurement/reference sources.",
+      "The tube is vertical and sufficiently wide compared with the largest sphere; each sphere falls centrally without touching the tube wall.",
+      "Release position and tube length allow each sphere to reach terminal velocity before it crosses band A.",
+      "For every sphere size, A–B and B–C interval speeds were compared using repeated drops; bands were adjusted and timings repeated where terminal motion was not established.",
+      "The liquid is homogeneous, free of visible bubbles/flow; its temperature was recorded before and after and density matches the mean temperature.",
+      "A qualified teacher has approved this liquid, sphere material, apparatus condition and measurement plan; this checkbox is not a substitute for institutional safety review."
+    ]) await stokesPage.getByLabel(label).check();
+    assert.equal(await stokesPage.getByRole("button",{name:"Save viscosity, graph and readings to Observation Notebook"}).isEnabled(),true);
+    await stokesPage.getByRole("button",{name:"Save viscosity, graph and readings to Observation Notebook"}).click();
+    await stokesPage.getByText(/Calculated viscosity, graph and measurements saved locally/i).waitFor({timeout:3000});
+    const transferredStokes=await stokesPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const stokesRecords=transferredStokes.records.filter(record=>record.taskId==="RBSE-XI-PHY-EXP-13");
+    assert.equal(stokesRecords.length,3);
+    assert.equal(stokesRecords[0].unit,"Pa·s");
+    assert.ok(Number(stokesRecords[0].value)>0.7&&Number(stokesRecords[0].value)<1.1);
+    assert.match(stokesRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 13 pp.99-102/);
+    assert.match(stokesRecords[0].notes,/Terminal-speed interval difference/);
+    assert.match(stokesRecords[0].notes,/not RBSE method approval/);
+    assert.match(stokesRecords[0].notes,/Transfer source: Stokes’ Viscosity — Terminal Velocity/);
+    results.push("EXP-13 validates three distinct sphere diameters and repeated A-B/A-C timings, compares terminal interval speeds, fits v versus r² and transfers viscosity plus graph evidence to Observation Notebook");
+    await stokesPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
