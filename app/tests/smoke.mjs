@@ -1128,6 +1128,75 @@ async function main() {
     results.push("EXP-11 tests the NCERT 2025-26 mercury U-tube method, signed H+(Y-X) pressure, both curved-end correction methods, both Boyle graphs, six-to-eight readings, above/below atmosphere readings and notebook transfer");
     await boylePage.close();
 
+    // EXP-12: NCERT 2025-26 capillary rise, travelling microscope, two-direction internal diameter and notebook transfer.
+    const capillaryPage = await browser.newPage({viewport:{width:1440,height:1000}});
+    capillaryPage.on("pageerror", error => errors.push(error.message));
+    capillaryPage.on("console", message => { if(message.type()==="error") errors.push(message.text()); });
+    await capillaryPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await capillaryPage.locator(".subject-card.violet").click();
+    await capillaryPage.locator(".class-select select").selectOption("XI");
+    const capillaryTask=capillaryPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-12"});
+    await capillaryTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await capillaryPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await capillaryPage.getByRole("heading",{name:"Surface Tension — Capillary Rise"}).waitFor();
+    await capillaryPage.getByLabel("Water density at mean temperature").fill("997");
+    await capillaryPage.getByLabel("Density reference/source").fill("Teacher-approved water density table at 25 C");
+    await capillaryPage.getByLabel("Water temperature before").fill("25");
+    await capillaryPage.getByLabel("Water temperature after").fill("25");
+    const hRows=[
+      ["7.20","5","3.50","8"],
+      ["7.30","2","3.60","5"],
+      ["7.25","7","3.55","0"]
+    ];
+    for(let i=0;i<hRows.length;i++){
+      const labels=["meniscus main scale","meniscus Vernier division","water-surface main scale","water-surface Vernier division"];
+      for(let j=0;j<labels.length;j++)await capillaryPage.getByLabel("Capillary "+labels[j]+" "+(i+1)).fill(hRows[i][j]);
+    }
+    const dRows=[
+      ["1.00","1.08","2.00","2.08"],
+      ["1.10","1.18","2.10","2.18"],
+      ["1.20","1.28","2.20","2.28"]
+    ];
+    for(let i=0;i<dRows.length;i++){
+      const labels=["X first edge","X second edge","Y first edge","Y second edge"];
+      for(let j=0;j<labels.length;j++)await capillaryPage.getByLabel("Capillary diameter "+labels[j]+" "+(i+1)).fill(dRows[i][j]);
+    }
+    assert.equal(await capillaryPage.locator(".capillary-results").count(),1);
+    const capillaryResultText=await capillaryPage.locator(".capillary-results").innerText();
+    assert.match(capillaryResultText,/Mean rise h/);
+    assert.match(capillaryResultText,/Meniscus-corrected surface tension/);
+    assert.match(capillaryResultText,/N\/m/);
+    assert.equal(await capillaryPage.getByRole("button",{name:"Save surface-tension result and readings to Observation Notebook"}).isEnabled(),false);
+    await capillaryPage.getByLabel("Capillary meniscus main scale 1").fill("3.00");
+    assert.match(await capillaryPage.locator(".capillary-alert").innerText(),/must be above the pin-tip water-surface reading/i);
+    assert.equal(await capillaryPage.locator(".capillary-results").count(),0);
+    await capillaryPage.getByLabel("Capillary meniscus main scale 1").fill("7.20");
+    await capillaryPage.getByLabel("Capillary diameter X second edge 1").fill("0.90");
+    assert.match(await capillaryPage.locator(".capillary-alert").innerText(),/second edge reading must be greater/i);
+    await capillaryPage.getByLabel("Capillary diameter X second edge 1").fill("1.08");
+    for(const label of [
+      "The capillary tube and beaker were cleaned and rinsed by qualified staff; students did not handle caustic soda or nitric acid.",
+      "The capillary was wetted internally and held vertical while immersed.",
+      "Vertical alignment was checked with a plumb line.",
+      "The pin tip just touched the water surface and did not touch the capillary tube.",
+      "The microscope crosswire was tangential to the lowest point of the concave meniscus.",
+      "Water temperature was recorded both before and after the measurements.",
+      "Capillary removal, cutting at the marked level and internal-diameter measurement were completed only by qualified staff.",
+      "The entered water-density reference is appropriate for the mean measured temperature."
+    ]) await capillaryPage.getByLabel(label).check();
+    assert.equal(await capillaryPage.getByRole("button",{name:"Save surface-tension result and readings to Observation Notebook"}).isEnabled(),true);
+    await capillaryPage.getByRole("button",{name:"Save surface-tension result and readings to Observation Notebook"}).click();
+    await capillaryPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredCapillary=await capillaryPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredCapillary.records.some(record=>record.taskId==="RBSE-XI-PHY-EXP-12"&&record.unit==="N/m"));
+    const capillaryRecord=transferredCapillary.records.find(record=>record.taskId==="RBSE-XI-PHY-EXP-12");
+    assert.ok(capillaryRecord.notes.length<=2000);
+    assert.match(capillaryRecord.notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 12 pp.95-97/);
+    assert.match(capillaryRecord.notes,/Meniscus-corrected T/);
+    assert.match(capillaryRecord.notes,/students do not handle caustic soda\/nitric acid or cut glass/);
+    results.push("EXP-12 validates signed capillary rise and perpendicular diameters, reports approximate and corrected surface tension, and transfers the teacher-checked three-trial record");
+    await capillaryPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
