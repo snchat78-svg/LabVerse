@@ -77,7 +77,10 @@ export function calculateBoyleHg(input:BoyleHgInput):BoyleHgCalculation{
     if(!Number.isFinite(q)){
       return {valid:false,error:"Enter the scale reading Q where the curved closed end becomes uniform."};
     }
-    curvedEndRadiusCm=Math.abs(input.closedTubeTopPReadingCm-(q as number));
+    curvedEndRadiusCm=input.closedTubeTopPReadingCm-(q as number);
+    if(!Number.isFinite(curvedEndRadiusCm)||curvedEndRadiusCm<=0){
+      return {valid:false,error:"The closed-tube top reading P must be greater than Q, where the rounded end becomes uniform (P − Q = r)."};
+    }
   }else{
     const d1=input.closedTubeDiameterReading1Cm,d2=input.closedTubeDiameterReading2Cm;
     if(!Number.isFinite(d1)||!Number.isFinite(d2)||(d1 as number)<=0||(d2 as number)<=0){
@@ -103,7 +106,7 @@ export function calculateBoyleHg(input:BoyleHgInput):BoyleHgCalculation{
     }
     const pressureDifferenceCmHg=y-x;
     const absolutePressureCmHg=input.atmosphericPressureCmHg+pressureDifferenceCmHg;
-    const measuredAirLengthCm=Math.abs(input.closedTubeTopPReadingCm-x);
+    const measuredAirLengthCm=input.closedTubeTopPReadingCm-x;
     const correctedAirLengthCm=measuredAirLengthCm-curvedEndCorrectionCm;
     const inverseCorrectedLengthPerCm=1/correctedAirLengthCm;
     const pressureLengthProductCmHgCm=absolutePressureCmHg*correctedAirLengthCm;
@@ -111,7 +114,7 @@ export function calculateBoyleHg(input:BoyleHgInput):BoyleHgCalculation{
       pressureDifferenceCmHg,absolutePressureCmHg,measuredAirLengthCm,
       correctedAirLengthCm,inverseCorrectedLengthPerCm,pressureLengthProductCmHgCm
     ].every(Number.isFinite)||absolutePressureCmHg<=0||measuredAirLengthCm<=0||correctedAirLengthCm<=0){
-      return {valid:false,error:"Row "+row+" produces non-positive absolute pressure or corrected trapped-air length. Recheck H, X, Y, P and the curved-end correction."};
+      return {valid:false,error:"Row "+row+" produces non-positive absolute pressure or corrected trapped-air length; the trapped-air meniscus X must be below the closed-tube top reference P. Recheck H, X, Y, P and the curved-end correction."};
     }
     rows.push({...observation,pressureDifferenceCmHg,absolutePressureCmHg,measuredAirLengthCm,
       correctedAirLengthCm,inverseCorrectedLengthPerCm,pressureLengthProductCmHgCm});
