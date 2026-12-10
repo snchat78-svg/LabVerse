@@ -847,7 +847,7 @@ async function main() {
     assert.equal(transferredFriction.records[0].taskId,"RBSE-XI-PHY-EXP-07");
     assert.equal(transferredFriction.records[0].unit,"1");
     assert.equal(transferredFriction.records[0].value,"0.300000");
-    assert.match(transferredFriction.records[0].notes,/wooden block \\/ dry laminated plane/);
+    assert.ok(transferredFriction.records[0].notes.includes("wooden block / dry laminated plane"));
     assert.match(transferredFriction.records[0].notes,/Transfer source: Limiting Friction/);
     results.push("Limiting friction calculates five learner-entered observations, fits the FL–R graph and transfers three outputs plus raw readings to the XI notebook");
     await frictionPage.close();
