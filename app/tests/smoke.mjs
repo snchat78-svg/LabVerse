@@ -1072,6 +1072,12 @@ async function main() {
     assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),6);
     assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),false);
+    await boylePage.getByLabel("Boyle curved Q reference cm").fill("80.2");
+    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/P must be greater than Q/i);
+    await boylePage.getByLabel("Boyle curved Q reference cm").fill("79.4");
+    await boylePage.getByLabel("Boyle U tube closed X 6").fill("81");
+    assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/meniscus X must be below.*P/i);
+    await boylePage.getByLabel("Boyle U tube closed X 6").fill((topP-(pvConstant/80+correction)).toFixed(7));
     await boylePage.getByLabel("Boyle U tube open Y 6").fill("60");
     assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/Corrected trapped-air length must decrease as pressure increases/i);
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
