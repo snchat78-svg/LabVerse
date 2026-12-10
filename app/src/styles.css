@@ -680,3 +680,42 @@
   .incline-summary-results{grid-template-columns:1fr}
   .incline-graphs{grid-template-columns:1fr}
 }
+
+
+/* EXP-09 Searle worksheet: two instrument scales, ten diameter values and paired load readings. */
+.searle-common-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.searle-gauge-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.searle-gauge-card{border:1px solid #e5ebf2;border-radius:10px;padding:12px;background:#fbfcfe}
+.searle-gauge-card h3,.searle-section-heading h3{margin:0 0 8px;color:#29415b;font-size:11px}
+.searle-gauge-card p,.searle-section-heading small{color:#718398;font-size:9px;line-height:1.55}
+.searle-gauge-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.searle-gauge-fields label{display:grid;gap:5px;color:#718398;font-size:8px;font-weight:800}
+.searle-gauge-fields input,.searle-data-table input{width:100%;min-width:0;border:1px solid #dfe7ee;border-radius:6px;padding:7px;background:#fff;color:#334a64;font:inherit;font-size:10px}
+.searle-data-section{margin:14px 0}
+.searle-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.searle-table-wrap{overflow-x:auto;border:1px solid #e5ebf2;border-radius:9px}
+.searle-data-table{border-collapse:collapse;width:100%;min-width:760px;font-size:9px}
+.searle-data-table th,.searle-data-table td{padding:6px;border-bottom:1px solid #e9eef4;text-align:left}
+.searle-data-table thead th{background:#f1f5f9;color:#718398;font-size:8px;white-space:nowrap}
+.searle-data-table tbody th{width:34px;color:#52677f}
+.searle-load-table{min-width:850px}
+.searle-setup-checks label{align-items:flex-start;line-height:1.5}
+.searle-summary-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+.searle-fit-note{margin:8px 0;padding:10px;border-left:2px solid #7c8fa7;background:#f6f8fb;color:#64788f;font-size:9px;line-height:1.55}
+.searle-fit-line{fill:none;stroke:#159b88;stroke-width:2.5}
+.searle-measured-point{fill:#6d5ac8;stroke:#fff;stroke-width:1.5}
+.searle-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;color:#72849a;font-size:8px}
+.searle-legend span{display:flex;align-items:center;gap:5px}
+.searle-legend i{width:12px;height:3px;display:inline-block;border-radius:2px}
+.searle-legend-data{background:#6d5ac8}
+.searle-legend-fit{background:#159b88}
+@media(max-width:1050px){
+  .searle-common-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .searle-gauge-settings{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .searle-common-inputs,.searle-gauge-settings,.searle-gauge-fields{grid-template-columns:1fr}
+  .searle-section-heading{display:block}
+  .searle-summary-results{grid-template-columns:1fr}
+  .searle-graph-card{padding:8px}
+}
