@@ -27,4 +27,4 @@ The initial CI attempts exposed two TypeScript defects and were used to correct 
 
 ## Next
 
-After exact-head CI passes, continue in canonical Physics experiment order with `RBSE-XI-PHY-EXP-09` (Young's modulus using Searle's apparatus). First inspect its current gap/method evidence; do not infer dimensions, extension comparator, supplied wire or procedure from generic catalogue candidates.
+Next work unit: begin the source/method gate for `RBSE-XI-PHY-EXP-09` (Young’s modulus using Searle’s apparatus), not a calculator yet. The current gap review says there is no equivalent NCERT method; the Searle apparatus and extension comparator are not confirmed in the kit procurement evidence, and existing linked wires/weights/stand remain unpromoted candidates. Inspect RBSE source pages 114–119 for the actual procedure and measurement requirements, then seek an authoritative method/specification and qualified Physics review. Do not invent wire dimensions, comparator resolution, loads, apparatus components or results; keep the scientific model blocked until those method and safety gates are resolved.
