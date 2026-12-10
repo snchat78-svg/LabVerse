@@ -1310,7 +1310,7 @@
             "NCERT-PHY-KIT-090"
           ],
           "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; comparable NCERT Class XI Physics Laboratory Manual Experiment 8 (2025-26), printed pp.74-76; RBSE equivalence not established",
-          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED"
         },
         {
           "id": "RBSE-XI-PHY-EXP-09",
