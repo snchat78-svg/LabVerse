@@ -1856,3 +1856,11 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - **Separate Phase 1.1 evidence lane remains:** Class XII Biology ZN-01 detail-page inspection for SPEC-047 and SPEC-125, then adjudicate only the five recovered candidate IDs. Do not mark the Phase 1.1 lane complete from the app calculator CI.
 - Phase 3 PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D/scientific runtime NOT STARTED.
 
+## 2026-12-10 — EXP-10 verified; next Physics task is EXP-11 Boyle's law
+
+- EXP-10 helical-spring worksheet is on `main`; React app workflow [48476150016](https://github.com/snchat78-svg/LabVerse/actions/runs/48476150016), source-data workflow [48475549805](https://github.com/snchat78-svg/LabVerse/actions/runs/48475549805) and dashboard integrity workflow [48475549806](https://github.com/snchat78-svg/LabVerse/actions/runs/48475549806) PASS. Evidence report: `docs/PHASE_3_HELICAL_SPRING_CALCULATOR_2026_12_10.md`.
+- The test harness uses synthetic values; it is not validation of a real spring or real apparatus. The worksheet includes hanger mass in entered total suspended mass. NCERT's observation table does not explicitly clarify hanger inclusion, so Physics subject review must confirm before treating the intercept/slope as spring-only effective mass.
+- **Next exact coding task:** `RBSE-XI-PHY-EXP-11` — Boyle's law for air at constant temperature, P–V and P–1/V graphs. Inspect the RBSE page-117 task, NCERT Physics Laboratory Kit Experiment 10 (printed p.37 onward), the current equipment-gap review and task/item audit first. NCERT method infers applied pressure as supported mass divided by known syringe piston area; a calibrated pressure sensor is not established by the source index. Do not infer piston area, piston/disc mass, air-tightness, safe load or temperature tolerance. Do not promote candidates or claim live sensors.
+- Separate Phase 1.1 pointer remains ZN-01 detail-page visual inspection for SPEC-047 and SPEC-125 followed by five-ID adjudication. Phase 4.1 still needs Physics/Biology category desk reviews and qualified subject approval.
+- Phase 3 PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D/scientific runtime NOT STARTED.
+

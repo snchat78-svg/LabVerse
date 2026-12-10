@@ -2355,3 +2355,13 @@ Inspected the live BM-05 pointer, RBSE official audit, Biology 177-row index aud
 - Phase 3 remains PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 real 3D and scientific runtime NOT STARTED.
 - **Next exact app task:** `RBSE-XI-PHY-EXP-10` — inspect the RBSE page-117 and NCERT Experiment 9 (printed page 33) helical-spring method/equipment evidence before implementation. Keep spring rate, safe extension/load and effective-mass convention unfilled until source/expert review.
 
+## 2026-12-10 — EXP-10 helical-spring worksheet verified
+
+- Implemented the RBSE-XI-PHY-EXP-10 helical-spring oscillation worksheet with three increasing total suspended masses, three repeat timings per load, mean pointer position, T²–mass least-squares fit, three pairwise K estimates, graph-derived K, effective-mass estimate, timing least-count gate, teacher-approved total-load ceiling and six setup confirmations.
+- Added notebook transfer of three result records and task-scoped lazy loading. The explicit mass-convention caveat is recorded: worksheet m includes the hanger; NCERT's table does not clearly state hanger inclusion, so Physics expert review remains required before accepting b/a as spring-only effective mass.
+- React app CI [run 48476150016](https://github.com/snchat78-svg/LabVerse/actions/runs/48476150016) PASS: TypeScript, generated-data verification, production build, task-path bundle budget, browser smoke, static dashboard parity and 515-item stockroom coverage.
+- Source-data integrity [run 48475549805](https://github.com/snchat78-svg/LabVerse/actions/runs/48475549805) PASS; dashboard integrity [run 48475549806](https://github.com/snchat78-svg/LabVerse/actions/runs/48475549806) PASS for the implementation.
+- Updated EXP-10 dashboard inventory and traceability to `CI_BROWSER_TESTED`; it remains student-input only and awaiting domain review, RBSE equivalence, physical source/procurement, rights, spring/load specifications and the hanger-mass convention check.
+- Phase 3 remains PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D and scientific runtime NOT STARTED.
+- **Next exact Physics app task:** `RBSE-XI-PHY-EXP-11` Boyle's law — inspect RBSE page-117 title and comparable NCERT Physics Laboratory Kit Experiment 10 (printed p.37 onward) alongside the existing equipment-gap row; keep piston area, piston/disc mass, air leak, temperature stability and safe loading evidence-based. The NCERT analogue derives applied pressure from supported mass divided by a known piston area; do not invent a calibrated pressure sensor.
+

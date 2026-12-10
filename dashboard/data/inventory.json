@@ -1346,8 +1346,8 @@
             "NCERT-PHY-KIT-046",
             "NCERT-PHY-KIT-071"
           ],
-          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; three increasing total suspended masses with three repeated timing values per mass, mean pointer positions, T²-versus-mass fit, pairwise and graph spring constants, positive-y-intercept effective mass, time least-count validation and teacher-approved maximum-load gate; comparable NCERT XI kit Experiment 9 printed pp.33-36, not RBSE procedure approval.",
-          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
+          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; three increasing total suspended masses with three repeated timing values per mass, mean pointer positions, T²-versus-mass fit, pairwise and graph spring constants, positive-y-intercept effective mass, time least-count validation and teacher-approved maximum-load gate; comparable NCERT XI kit Experiment 9 printed pp.33-36, not RBSE procedure approval.; React app CI run 48476150016 passed: TypeScript, generated inventory verification, production build, task-path bundle budget, EXP-10 browser smoke (three-load repeated timing, invalid total-mass and timing rejection, fitted K/m-effective outputs, and three Observation Notebook transfers), static parity and complete 515-item stockroom coverage. Source-data run 48475549805 and dashboard integrity run 48475549806 passed for the implementation commit.",
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED"
         },
         {
           "id": "RBSE-XI-PHY-EXP-11",
