@@ -1059,7 +1059,7 @@ async function main() {
     await boylePage.getByLabel("Boyle Vernier least count cm").fill("0.01");
     await boylePage.getByLabel("Boyle U tube apparatus note").fill("teacher-inspected sealed mercury U-tube Boyle apparatus");
     await boylePage.getByLabel("Boyle curved Q reference cm").fill("79.4");
-    const pressurePoints=[74,75,77,78], pvConstant=730, topP=80, correction=0.2, atmospheric=76;
+    const pressurePoints=[72,74,75,77,78,80], pvConstant=730, topP=80, correction=0.2, atmospheric=76;
     for(let i=0;i<pressurePoints.length;i++){
       const pressure=pressurePoints[i], correctedLength=pvConstant/pressure;
       const measuredLength=correctedLength+correction;
@@ -1068,14 +1068,14 @@ async function main() {
       await boylePage.getByLabel("Boyle U tube open Y "+index).fill(y.toFixed(7));
     }
     assert.match(await boylePage.locator(".boyle-summary-results").innerText(),/cmHg·cm/);
-    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),4);
-    assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),4);
+    assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),6);
+    assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),6);
     assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),false);
-    await boylePage.getByLabel("Boyle U tube open Y 4").fill("80");
+    await boylePage.getByLabel("Boyle U tube open Y 6").fill("60");
     assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/Corrected trapped-air length must decrease as pressure increases/i);
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
-    await boylePage.getByLabel("Boyle U tube open Y 4").fill((topP-(pvConstant/78+correction)+(78-atmospheric)).toFixed(7));
+    await boylePage.getByLabel("Boyle U tube open Y 6").fill((topP-(pvConstant/78+correction)+(78-atmospheric)).toFixed(7));
     await boylePage.getByRole("radio",{name:/Measure tube diameter with Vernier calipers/}).check();
     await boylePage.getByLabel("Boyle tube diameter 1 cm").fill("0.12");
     await boylePage.getByLabel("Boyle tube diameter 2 cm").fill("0.12");
@@ -1094,7 +1094,7 @@ async function main() {
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),true);
     const boyleSummary=await boylePage.locator(".boyle-summary-results").innerText();
     assert.match(boyleSummary,/730\.000/);
-    assert.match(boyleSummary,/2 \/ 2/);
+    assert.match(boyleSummary,/3 \/ 3/);
     await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).click();
     await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
     const transferredBoyle=await boylePage.evaluate(()=>
