@@ -125,6 +125,10 @@ export function calculateStokesViscosity(input: StokesViscosityInput): StokesVis
         !row.abTimesSeconds.every(positive) || !row.acTimesSeconds.every(positive)) {
       return {valid:false,error:"Enter three positive A–B and A–C timing repeats for sphere row " + rowNo + "."};
     }
+    const invalidPairIndex = row.acTimesSeconds.findIndex((time,index)=>time<=row.abTimesSeconds[index]);
+    if (invalidPairIndex >= 0) {
+      return {valid:false,error:"Each A–C elapsed time must be greater than its paired A–B time (sphere row " + rowNo + ", drop " + (invalidPairIndex+1) + ")."};
+    }
     const meanABTimeSeconds = mean(row.abTimesSeconds);
     const meanACTimeSeconds = mean(row.acTimesSeconds);
     const meanBCTimeSeconds = meanACTimeSeconds - meanABTimeSeconds;
