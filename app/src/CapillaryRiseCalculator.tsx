@@ -59,7 +59,7 @@ export default function CapillaryRiseCalculator({onTransfer}:{onTransfer:Instrum
     const calculation=calculateCapillaryRise({
       microscopeLeastCountMm:numberOf(leastCountMm),
       waterDensityKgPerM3:numberOf(density),
-      waterDensitySource,
+      waterDensitySource:densitySource,
       waterTemperatureStartC:numberOf(temperatureStart),
       waterTemperatureEndC:numberOf(temperatureEnd),
       gravitationalAccelerationMPerS2:numberOf(gravity),
