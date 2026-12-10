@@ -371,7 +371,7 @@ for (const row of itemAdjudication) {
     assert.equal(false, true, 'No-ID row must be unresolved or explicit no-equivalent');
   }
   if (row.curriculum_record_id === 'RBSE-XI-PHY-EXP-09') {
-    assert.equal(row.analogue_strength, 'NO_METHOD_EQUIVALENT');
+    assert.equal(row.analogue_strength, 'DIRECT_ANALOGUE');
   }
   assert.equal(row.physical_procurement_status, 'UNKNOWN_NOT_ESTABLISHED_BY_MANUAL');
   assert.equal(row.safety_status, 'NOT_REVIEWED_NO_EXECUTION_APPROVAL');
