@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10  
 **Task:** `RBSE-XI-PHY-EXP-12` — Surface tension of water by capillary rise.  
-**Status:** Source-method audit completed; a student-entered calculator is implemented on `main`; CI verification and qualified subject review remain pending.
+**Status:** Source-method audit and student-entered calculator implemented on `main`; exact-head React app CI passed on 2026-12-10; qualified subject review remains pending.
 
 ## Source alignment
 
@@ -37,7 +37,7 @@ No candidate kit ID is promoted by this audit. A qualified Physics subject exper
 
 Safety gate: the NCERT source describes caustic-soda/nitric-acid cleaning and cutting the capillary at the marked level to measure its internal diameter. The worksheet requires qualified staff to have performed/approved cleaning, rinsing, removal/cutting and diameter measurement; it explicitly states that students do not handle those cleaning chemicals or cut glass. No chemical concentrations or student chemical-handling procedure are supplied.
 
-The app component and its browser regression test have been pushed to `main`, but the TypeScript/browser workflow must pass before the task is marked CI-verified. No live 3D/sensor simulation, physical stock, safety sign-off, rights clearance or RBSE equivalence is claimed.
+The app component and browser regression test are on `main`. Exact-head React app CI [run 48522176867](https://github.com/snchat78-svg/LabVerse/actions/runs/48522176867) passed for commit `730b41a182b9826e3eba3894426b06314f92df40`: TypeScript, generated subject data, production build, bundle budget, React browser smoke, static-dashboard parity and complete 515-item stockroom coverage. The canonical dashboard inventory and task traceability now record `CI_BROWSER_TESTED`. No live 3D/sensor simulation, physical stock, safety sign-off, rights clearance or RBSE equivalence is claimed.
 
 ## Verification sources
 
