@@ -1033,7 +1033,7 @@ async function main() {
     assert.equal(transferredSpring.records.length,3);
     assert.equal(transferredSpring.records[0].taskId,"RBSE-XI-PHY-EXP-10");
     assert.equal(transferredSpring.records[0].unit,"N/m");
-    assert.match(transferredSpring.records[0].notes,/T² versus m fit/);
+    assert.match(transferredSpring.records[0].notes,/T²-vs-m fit/);
     assert.match(transferredSpring.records[0].notes,/NCERT's table does not specify hanger inclusion/);
     assert.match(transferredSpring.records[0].notes,/Transfer source: Helical Spring/);
     assert.equal(transferredSpring.records[1].unit,"kg");
