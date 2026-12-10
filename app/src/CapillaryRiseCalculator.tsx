@@ -80,7 +80,7 @@ export default function CapillaryRiseCalculator({onTransfer}:{onTransfer:Instrum
 
   const notes=result?[
     "RBSE-XI-PHY-EXP-12 student-entered calculation. Method: NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 12 pp.95-97; comparable evidence, RBSE equivalence pending.",
-    "Microscope LC="+leastCountMm+" mm; h1=MSR+n*LC, h2=MSR'+n'*LC, h=h1-h2. Three h trials: "+result.heightRows.map(row=>formatCapillaryValue(row.riseCm,4)+" cm").join(", ")+".",
+    "Microscope LC="+leastCountMm+" mm; apparatus="+apparatusNote+"; h1=MSR+n*LC, h2=MSR'+n'*LC, h=h1-h2. Three h trials: "+result.heightRows.map(row=>formatCapillaryValue(row.riseCm,4)+" cm").join(", ")+".",
     "Internal diameter from two perpendicular directions: "+result.diameterRows.map(row=>formatCapillaryValue(row.xDiameterCm,4)+"×"+formatCapillaryValue(row.yDiameterCm,4)+" cm").join("; ")+". Mean d="+formatCapillaryValue(result.meanDiameterCm,4)+" cm; mean r="+formatCapillaryValue(result.meanRadiusCm,4)+" cm.",
     "Mean h="+formatCapillaryValue(result.meanRiseCm,4)+" cm; water temperature start/end="+temperatureStart+"/"+temperatureEnd+" °C (mean "+formatCapillaryValue(result.meanWaterTemperatureC,2)+" °C; change "+formatCapillaryValue(result.temperatureChangeC,2)+" °C); density="+density+" kg/m³; density reference="+densitySource+"; g="+gravity+" m/s².",
     "T approx = rho*g*r*h/2 = "+formatCapillaryValue(result.approximateSurfaceTensionNm,6)+" N/m. Meniscus-corrected T = rho*g*r/2*(h+r/3) = "+formatCapillaryValue(result.correctedSurfaceTensionNm,6)+" N/m. h and r converted to metres; correction is the NCERT more-precise expression.",
