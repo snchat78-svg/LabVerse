@@ -109,7 +109,7 @@ export default function SearlesYoungsModulusCalculator({onTransfer}: {onTransfer
   const result = parsed.valid ? parsed.result : null;
   const notes = result ? [
     "RBSE-XI-PHY-EXP-09 student-entered Searle worksheet; comparable NCERT Class XI Physics Laboratory Manual 2025-26 Experiment 9, printed pp.77-82; not RBSE procedure approval.",
-    "Wire material/grade entered: "+wireMaterial.trim()+"; measured wire length L="+wireLength+" m; local g="+gravity+" m/s2; teacher-confirmed safe maximum load="+approvedMaxLoad+" kg.",
+    "Wire material/grade entered: "+wireMaterial.trim()+"; measured wire length L="+wireLength+" m; local g="+gravity+" m/s2; mass calibration note="+(measurementNote.trim()||"not supplied")+"; teacher-confirmed safe maximum load="+approvedMaxLoad+" kg.",
     "Screw gauge pitch="+diameterPitch+" mm; divisions="+diameterDivisions+"; signed zero error="+diameterZero+" mm; least count="+formatSearleValue(result.diameterLeastCountMm,6)+" mm.",
     "Experimental-wire micrometer pitch="+extensionPitch+" mm; divisions="+extensionDivisions+"; signed zero error="+extensionZero+" mm; least count="+formatSearleValue(result.extensionLeastCountMm,6)+" mm.",
     "Corrected wire diameters (five positions, A/B perpendicular) mm: "+result.correctedDiametersMm.map(value=>formatSearleValue(value,5)).join(", ")+". Mean d="+formatSearleValue(result.meanDiameterMm,6)+" mm; radius="+formatSearleValue(result.radiusM,9)+" m.",
