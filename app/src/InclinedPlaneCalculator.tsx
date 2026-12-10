@@ -127,7 +127,7 @@ export default function InclinedPlaneCalculator({ onTransfer }: { onTransfer: In
     : !commonValid
       ? "Use positive roller/pan masses and local g; keep surface and measurement notes within 120 characters."
       : "";
-  const canTransfer = Boolean(fit) && checksReady;
+  const canTransfer = Boolean(fit) && checksReady && notes.length <= 1900;
   const notes = fit ? [
     "RBSE-XI-PHY-EXP-08 inclined-plane worksheet; all readings were entered by the learner.",
     "Comparable source: NCERT Class XI Physics Laboratory Manual 2025-26, Experiment 8, printed pp.74-76; not RBSE method approval.",
