@@ -1070,7 +1070,7 @@ async function main() {
     assert.match(await boylePage.locator(".boyle-summary-results").innerText(),/cmHg·cm/);
     assert.equal(await boylePage.locator(".boyle-pv-graph .boyle-measured-point").count(),6);
     assert.equal(await boylePage.locator(".boyle-inverse-graph .boyle-measured-point").count(),6);
-    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
+    assert.match(await boylePage.locator(".boyle-curved-correction .boyle-fit-note").innerText(),/correction = 0.2000 cm/);
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).isEnabled(),false);
     await boylePage.getByLabel("Boyle curved Q reference cm").fill("80.2");
     assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/P must be greater than Q/i);
@@ -1085,9 +1085,9 @@ async function main() {
     await boylePage.getByRole("radio",{name:/Measure tube diameter with Vernier calipers/}).check();
     await boylePage.getByLabel("Boyle tube diameter 1 cm").fill("0.12");
     await boylePage.getByLabel("Boyle tube diameter 2 cm").fill("0.12");
-    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.0200 cm/);
+    assert.match(await boylePage.locator(".boyle-curved-correction .boyle-fit-note").innerText(),/correction = 0.0200 cm/);
     await boylePage.getByRole("radio",{name:/Measure P–Q from the scale/}).check();
-    assert.match(await boylePage.locator(".boyle-fit-note").innerText(),/correction = 0.2000 cm/);
+    assert.match(await boylePage.locator(".boyle-curved-correction .boyle-fit-note").innerText(),/correction = 0.2000 cm/);
     for(const label of [
       "Both tubes and the stand are vertical; levelling was checked with the spirit level.",
       "The connected glass/rubber-tube apparatus is intact, secured and inspected; no leaks or breakage are visible.",
