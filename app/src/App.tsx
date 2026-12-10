@@ -13,6 +13,7 @@ const ParallelogramLawCalculator = lazy(() => import("./ParallelogramLawCalculat
 const SimplePendulumCalculator = lazy(() => import("./SimplePendulumCalculator"));
 const LimitingFrictionCalculator = lazy(() => import("./LimitingFrictionCalculator"));
 const InclinedPlaneCalculator = lazy(() => import("./InclinedPlaneCalculator"));
+const SearlesYoungsModulusCalculator = lazy(() => import("./SearlesYoungsModulusCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1374,6 +1375,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-08") && (
                   <Suspense fallback={<p role="status">Loading Inclined Plane calculator…</p>}>
                     <InclinedPlaneCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-09") && (
+                  <Suspense fallback={<p role="status">Loading Searle's apparatus worksheet…</p>}>
+                    <SearlesYoungsModulusCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
