@@ -73,21 +73,21 @@ export default function HelicalSpringCalculator({onTransfer}: {onTransfer: Instr
   const result = parsed.valid ? parsed.result : null;
   const checksReady = Object.values(checks).every(Boolean);
   const notes = result ? [
-    "RBSE-XI-PHY-EXP-10 student-entered helical-spring oscillation worksheet. Comparable source: NCERT Manual of Secondary Stage Physics Laboratory Kit, Grade XI Experiment 9, printed pp.33-36; not RBSE method approval. Mass convention: this worksheet includes the hanger in the measured suspended total; the NCERT table does not explicitly state hanger inclusion, so a Physics reviewer must confirm before interpreting m0 as the spring effective mass.",
-    "Spring as used: "+springDescription.trim()+"; stopwatch least count="+stopwatchLeastCount+" s; scale least count="+scaleLeastCount+" cm; mass measurement="+(massMeasurementNote.trim()||"not supplied")+"; teacher-approved maximum total suspended mass="+approvedMaxMass+" kg.",
-    "Each mass entered is the measured total suspended mass including hanger. Three loads with mean pointer positions, n oscillations and three times per load are preserved. Minimum time per repeat for the manual's 1% timing target = "+formatSpringValue(result.minimumTimingSeconds,3)+" s.",
+    "RBSE-XI-PHY-EXP-10 student-entered spring worksheet; comparable NCERT Grade XI Physics Laboratory Kit Experiment 9, pp.33-36; not RBSE approval. This worksheet includes the hanger in total mass; NCERT's table does not specify hanger inclusion. A Physics reviewer must confirm this convention before m0 is treated as the spring's effective mass.",
+    "Spring: "+springDescription.trim()+"; stopwatch LC="+stopwatchLeastCount+" s; scale LC="+scaleLeastCount+" cm; mass instrument="+(massMeasurementNote.trim()||"not supplied")+"; teacher-approved total-mass limit="+approvedMaxMass+" kg.",
+    "Mass values include hanger; three loads, pointer positions, n and three times per load are preserved. Minimum time for the manual's 1% timing target = "+formatSpringValue(result.minimumTimingSeconds,3)+" s.",
     ...result.points.map((point,index)=>
       "Load "+(index+1)+": m="+formatSpringValue(point.totalSuspendedMassKg,5)+" kg; x="+formatSpringValue(point.meanPointerPositionCm,4)+" cm; n="+point.oscillationCount+
       "; t1/t2/t3="+point.timesSeconds.map(time=>formatSpringValue(time,3)).join("/")+" s; mean t="+formatSpringValue(point.meanTimeSeconds,4)+" s; T="+
       formatSpringValue(point.periodSeconds,6)+" s; T²="+formatSpringValue(point.periodSquaredSeconds2,7)+" s²."
     ),
-    "T² versus m fit: slope a="+formatSpringValue(result.slopeSeconds2PerKg,7)+" s²/kg; intercept b="+formatSpringValue(result.interceptSeconds2,7)+" s²; R²="+
+    "T²-vs-m fit: slope a="+formatSpringValue(result.slopeSeconds2PerKg,7)+" s²/kg; intercept b="+formatSpringValue(result.interceptSeconds2,7)+" s²; R²="+
       (result.rSquared===null?"not defined":formatSpringValue(result.rSquared,6))+". Graph K=4π²/a="+formatSpringValue(result.graphForceConstantNPerM,4)+" N/m.",
-    "Pairwise K values (three mass pairs)="+result.pairResults.map(pair=>formatSpringValue(pair.forceConstantNPerM,4)).join(", ")+" N/m; mean pairwise K="+
-      formatSpringValue(result.meanPairForceConstantNPerM,4)+" N/m; pair-vs-graph difference="+formatSpringValue(result.pairVsGraphDifferencePercent,3)+"%.",
+    "Pairwise K values="+result.pairResults.map(pair=>formatSpringValue(pair.forceConstantNPerM,4)).join(", ")+" N/m; mean K="+
+      formatSpringValue(result.meanPairForceConstantNPerM,4)+" N/m; pair/graph difference="+formatSpringValue(result.pairVsGraphDifferencePercent,3)+"%.",
     "Effective spring mass m0=b/a="+(result.effectiveMassKg===null?"not physically supported by a positive y-intercept":formatSpringValue(result.effectiveMassKg,6)+" kg")+
       "; negative x-intercept="+(result.negativeMassInterceptKg===null?"not available":formatSpringValue(result.negativeMassInterceptKg,6)+" kg")+".",
-    "The worksheet calculates from learner-entered measurements only. No spring stiffness, spring mass, safe load or live apparatus response is assumed. No uncertainty propagation, rights clearance, physical stock check, elastic-limit certification or RBSE-equivalence approval is claimed."
+    "Student-entered measurements only. No spring stiffness, spring mass, safe load or live response is assumed. No uncertainty propagation, rights clearance, stock check, elastic-limit certification or RBSE approval is claimed."
   ].join("\n") : "";
   const canTransfer = Boolean(result && result.effectiveMassKg!==null && result.effectiveMassKg>0) && checksReady && notes.length<=1900;
 
