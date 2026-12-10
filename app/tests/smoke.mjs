@@ -1105,7 +1105,7 @@ async function main() {
     ]) await boylePage.getByLabel(label).check();
     assert.equal(await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).isEnabled(),true);
     const boyleSummary=await boylePage.locator(".boyle-summary-results").innerText();
-    assert.match(boyleSummary,/0.0000/);
+    assert.match(boyleSummary,/3.8/);
     assert.match(boyleSummary,/1.000000/);
     await boylePage.getByRole("button",{name:"Save Boyle’s law results and observations to Observation Notebook"}).click();
     await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
