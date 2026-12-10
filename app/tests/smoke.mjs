@@ -1007,11 +1007,11 @@ async function main() {
     assert.equal(await springPage.locator(".spring-graph .spring-measured-point").count(),3);
     assert.equal(await springPage.getByRole("button",{name:"Save spring constant, effective mass and readings to Observation Notebook"}).isEnabled(),false);
     await springPage.getByLabel("Spring total suspended mass kg 3").fill("0.20");
-    assert.match(await springPage.getByRole("status").innerText(),/exceeds the teacher-approved maximum/i);
+    assert.match(await springPage.locator(".helical-spring-calculator .pendulum-inline-warning").innerText(),/exceeds the teacher-approved maximum/i);
     assert.equal(await springPage.locator(".spring-summary-results").count(),0);
     await springPage.getByLabel("Spring total suspended mass kg 3").fill("0.15");
     await springPage.getByLabel("Spring time 1 seconds 1").fill("9.9");
-    assert.match(await springPage.getByRole("status").innerText(),/greater than 10.00 s/i);
+    assert.match(await springPage.locator(".helical-spring-calculator .pendulum-inline-warning").innerText(),/greater than 10.00 s/i);
     assert.equal(await springPage.locator(".spring-summary-results").count(),0);
     await springPage.getByLabel("Spring time 1 seconds 1").fill(springRows[0].time);
     for(const label of [
@@ -1034,6 +1034,7 @@ async function main() {
     assert.equal(transferredSpring.records[0].taskId,"RBSE-XI-PHY-EXP-10");
     assert.equal(transferredSpring.records[0].unit,"N/m");
     assert.match(transferredSpring.records[0].notes,/T² versus m fit/);
+    assert.match(transferredSpring.records[0].notes,/NCERT table does not explicitly state hanger inclusion/);
     assert.match(transferredSpring.records[0].notes,/Transfer source: Helical Spring/);
     assert.equal(transferredSpring.records[1].unit,"kg");
     assert.equal(transferredSpring.records[2].unit,"N/m");

@@ -73,7 +73,7 @@ export default function HelicalSpringCalculator({onTransfer}: {onTransfer: Instr
   const result = parsed.valid ? parsed.result : null;
   const checksReady = Object.values(checks).every(Boolean);
   const notes = result ? [
-    "RBSE-XI-PHY-EXP-10 student-entered helical-spring oscillation worksheet. Comparable source: NCERT Manual of Secondary Stage Physics Laboratory Kit, Grade XI Experiment 9, printed pp.33-36; not RBSE method approval.",
+    "RBSE-XI-PHY-EXP-10 student-entered helical-spring oscillation worksheet. Comparable source: NCERT Manual of Secondary Stage Physics Laboratory Kit, Grade XI Experiment 9, printed pp.33-36; not RBSE method approval. Mass convention: this worksheet includes the hanger in the measured suspended total; the NCERT table does not explicitly state hanger inclusion, so a Physics reviewer must confirm before interpreting m0 as the spring effective mass.",
     "Spring as used: "+springDescription.trim()+"; stopwatch least count="+stopwatchLeastCount+" s; scale least count="+scaleLeastCount+" cm; mass measurement="+(massMeasurementNote.trim()||"not supplied")+"; teacher-approved maximum total suspended mass="+approvedMaxMass+" kg.",
     "Each mass entered is the measured total suspended mass including hanger. Three loads with mean pointer positions, n oscillations and three times per load are preserved. Minimum time per repeat for the manual's 1% timing target = "+formatSpringValue(result.minimumTimingSeconds,3)+" s.",
     ...result.points.map((point,index)=>
@@ -129,7 +129,7 @@ export default function HelicalSpringCalculator({onTransfer}: {onTransfer: Instr
       <div className="pendulum-principle">
         <strong>Principle and calculation</strong>
         <p>For a spring carrying total suspended mass m, the measured period is obtained from T = mean time / n. Plot T² (vertical axis) against m (horizontal axis). The fitted line is T² = a m + b; K = 4π²/a and effective spring mass m₀ = b/a.</p>
-        <small>Comparable method: NCERT Manual of Secondary Stage Physics Laboratory Kit, Grade XI Experiment 9, printed pp.33–36. Its procedure repeats each time measurement three times and describes three load settings. This is not confirmation that RBSE uses the same detailed apparatus or procedure.</small>
+        <small>Comparable method: NCERT Manual of Secondary Stage Physics Laboratory Kit, Grade XI Experiment 9, printed pp.33–36. It repeats each time measurement three times and describes three load settings. The source table does not explicitly clarify whether the hanger is included in m; this worksheet defines m as the complete suspended mass including hanger. A qualified Physics reviewer must confirm that convention before accepting m₀ as spring-only effective mass. This is not RBSE procedure approval.</small>
       </div>
 
       <div className="pendulum-common-inputs spring-common-inputs">
