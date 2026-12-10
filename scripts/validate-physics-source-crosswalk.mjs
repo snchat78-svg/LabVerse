@@ -329,8 +329,11 @@ for (const row of itemAdjudication) {
       assert.match(row.ncert_method_evidence, /five weights, each 200g/i);
       assert.match(row.ncert_item_evidence, /no item label.*200g/i);
     } else if (row.curriculum_record_id === 'RBSE-XI-PHY-EXP-09') {
-      assert.match(row.ncert_method_evidence, /Searle's apparatus/i);
-      assert.match(row.ncert_item_evidence, /No equivalent Searle's apparatus/i);
+      // The manual describes the assembly as paired-wire Searle frames;
+      // the item-index evidence separately records the absence of a dedicated kit row.
+      assert.match(row.ncert_method_evidence, /paired reference\/experimental wires/i);
+      assert.match(row.ncert_method_evidence, /Searle frames/i);
+      assert.match(row.ncert_item_evidence, /No complete Searle apparatus.*105-row NCERT 13164 Physics kit item index/i);
     } else if (row.curriculum_record_id === 'RBSE-XI-PHY-EXP-14') {
       assert.match(row.ncert_method_evidence, /double-walled apparatus/i);
       assert.match(row.ncert_item_evidence, /No separate outer vessel/i);
