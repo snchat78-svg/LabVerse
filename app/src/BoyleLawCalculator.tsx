@@ -53,7 +53,10 @@ export default function BoyleLawCalculator({onTransfer}:{onTransfer:InstrumentTr
   ];
   const commonFilled=common.every(value=>value.trim()!=="");
   const parsed=useMemo<ParsedState>(()=>{
-    if(!commonFilled)return {valid:false,kind:"incomplete",error:"Enter the actual syringe identity, known internal area, piston/disc masses, local atmospheric pressure, local g, initial air-column height, position-scale least count, room temperature and teacher-approved added-load limit."};
+    if(!commonFilled)return {valid:false,kind:"incomplete",error:"Enter the actual syringe identity, known internal area, measured/approved trapped dead volume, piston/disc masses, local atmospheric pressure, local g, initial air-column height, position-scale least count, room temperature and teacher-approved added-load limit."};
+    if(!Number.isFinite(numeric(positionLeastCountCm))||numeric(positionLeastCountCm)<=0||!Number.isFinite(numeric(roomTemperatureC))||numeric(roomTemperatureC)<=-273.15){
+      return {valid:false,kind:"invalid",error:"Piston-rim scale least count must be positive and room temperature must be above absolute zero."};
+    }
     if(syringeDescription.trim().length>120||massMeasurementNote.trim().length>120){
       return {valid:false,kind:"invalid",error:"Keep the apparatus and mass-instrument notes within 120 characters."};
     }

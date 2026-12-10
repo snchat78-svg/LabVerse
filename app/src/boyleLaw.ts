@@ -97,8 +97,8 @@ export function calculateBoyleLaw(input:BoyleInput):BoyleCalculation {
   for(const [index,row] of input.observations.entries()){
     const number=index+1;
     if(![row.addedLoadKg,row.loadingRimHeightCm,row.unloadingRimHeightCm,row.settlingTimeSeconds].every(Number.isFinite)||
-      row.addedLoadKg<=previousLoad||row.loadingRimHeightCm<=0||row.unloadingRimHeightCm<=0||row.settlingTimeSeconds<0){
-      return {valid:false,error:"Row "+number+" needs an increasing positive added load, positive rim positions and a non-negative settling time."};
+      row.addedLoadKg<=previousLoad||row.loadingRimHeightCm<=0||row.unloadingRimHeightCm<=0||row.settlingTimeSeconds<=0){
+      return {valid:false,error:"Row "+number+" needs an increasing positive added load, positive rim positions and a positive settling wait."};
     }
     if(row.addedLoadKg>input.teacherApprovedMaxAddedLoadKg){
       return {valid:false,error:"Added load in row "+number+" exceeds the teacher-approved maximum. Do not exceed the limit for the actual syringe, piston and stand."};

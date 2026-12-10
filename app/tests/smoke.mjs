@@ -1085,6 +1085,7 @@ async function main() {
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
     await boylePage.getByLabel("Boyle added load kg 3").fill("1.5");
     await boylePage.getByLabel("Boyle loading rim height cm 3").fill("7");
+    await boylePage.getByLabel("Boyle unloading rim height cm 3").fill("7");
     assert.match(await boylePage.locator(".boyle-law-calculator .pendulum-inline-warning").innerText(),/below the initial no-added-load/i);
     assert.equal(await boylePage.locator(".boyle-summary-results").count(),0);
     const expectedBoyleRows=[];
