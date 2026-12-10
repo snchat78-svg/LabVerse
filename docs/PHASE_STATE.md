@@ -3432,3 +3432,14 @@ The next task remains RBSE-XII-BIO-BM-05, row ordinal 18. This run confirmed the
 - Added [ZN-01 next-task evidence audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MINOR_ZN01_NEXT_TASK_EVIDENCE_AUDIT_2026_12_04.md), commit [796597c](https://github.com/snchat78-svg/LabVerse/commit/796597cec1cbe16893639bbdf9b684c8259b1959). This is a source-backed task recovery/audit, not candidate adjudication or a phase exit. No app code, validator or CI changed; no CI result claimed.
 - **Next exact action:** visually inspect individual detail pages for SPEC-047 and SPEC-125, then adjudicate only the five recovered IDs against the detail queue, index audit, provenance manifest and task-gap register. Do not invent a species, embryo stage series, method, result, permission or specimen.
 - Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified review conflicts); real 3D assets/runtime NOT STARTED.
+
+## 2026-12-10 — EXP-09 Searle worksheet CI hardening and verification
+
+- Reconciled the EXP-09 source-data validator with its actual evidence: the comparable NCERT manual describes paired reference/experimental wires and Searle frames; the separate 105-row NCERT 13164 kit index has no dedicated complete Searle apparatus/comparator row. The validator now asserts those exact distinctions instead of requiring an absent phrase.
+- Reworked the production bundle test to measure the first-screen entry, one lazy subject catalogue, one task calculator and shared chunks as the student's actual navigation path. It retains per-family ceilings and a CSS ceiling; aggregate all-JS gzip is informational because most task chunks are not loaded together.
+- React app CI [run 48474435004](https://github.com/snchat78-svg/LabVerse/actions/runs/48474435004) PASS: TypeScript, generated-data verification, production build, bundle budget, React browser smoke, static dashboard parity and 515-item stockroom coverage.
+- Scientific source-data CI [run 48474447219](https://github.com/snchat78-svg/LabVerse/actions/runs/48474447219) PASS, including Physics item/task crosswalks and the EXP-09 correction.
+- Updated the EXP-09 dashboard inventory and traceability status to `CI_BROWSER_TESTED`. The calculator is still student-input only; Physics review, procurement, rights, actual safe-load data and RBSE equivalence remain unverified.
+- Phase 3 remains PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; Phase 5/6 real 3D and scientific runtime NOT STARTED.
+- **Next exact app task:** `RBSE-XI-PHY-EXP-10` — inspect the RBSE page-117 and NCERT Experiment 9 (printed page 33) helical-spring method/equipment evidence before implementation. Keep spring rate, safe extension/load and effective-mass convention unfilled until source/expert review.
+

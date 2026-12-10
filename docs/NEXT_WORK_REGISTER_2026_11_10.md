@@ -1847,3 +1847,12 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - Added [ZN-01 next-task evidence audit](docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MINOR_ZN01_NEXT_TASK_EVIDENCE_AUDIT_2026_12_04.md), commit [796597c](https://github.com/snchat78-svg/LabVerse/commit/796597cec1cbe16893639bbdf9b684c8259b1959). This is a source-backed task recovery/audit, not candidate adjudication or a phase exit. No app code, validator or CI changed; no CI result claimed.
 - **Next exact action:** visually inspect individual detail pages for SPEC-047 and SPEC-125, then adjudicate only the five recovered IDs against the detail queue, index audit, provenance manifest and task-gap register. Do not invent a species, embryo stage series, method, result, permission or specimen.
 - Phase 1.1 remains IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS (four qualified review conflicts); real 3D assets/runtime NOT STARTED.
+
+## 2026-12-10 — Verified EXP-09; next Physics practical is EXP-10
+
+- EXP-09 Searle's Young's-modulus worksheet is implemented on `main` and its current React app test suite plus scientific source-data validators pass. Evidence report: `docs/PHASE_3_SEARLE_YOUNGS_MODULUS_CALCULATOR_2026_12_10.md`.
+- Completed verification includes TypeScript, canonical generated-data checks, production build, lazy task-path bundle budget, React browser smoke, static dashboard parity and all-515-item stockroom coverage. Do not repeat EXP-09 implementation or bundle-budget work unless a new regression appears.
+- **Next exact Physics app task:** `RBSE-XI-PHY-EXP-10` — helical-spring force constant and effective mass using oscillation and the (T^2\)-versus-mass graph. Read the existing method/equipment-gap register and NCERT comparable Experiment 9 (printed p.33) first; preserve the evidence that candidate equipment is provisional and RBSE equivalence is not established. Do not invent spring rate, safe extension/load or effective-mass convention.
+- **Separate Phase 1.1 evidence lane remains:** Class XII Biology ZN-01 detail-page inspection for SPEC-047 and SPEC-125, then adjudicate only the five recovered candidate IDs. Do not mark the Phase 1.1 lane complete from the app calculator CI.
+- Phase 3 PARTIAL; Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4.1 IN PROGRESS; real 3D/scientific runtime NOT STARTED.
+
