@@ -16,6 +16,7 @@ const InclinedPlaneCalculator = lazy(() => import("./InclinedPlaneCalculator"));
 const SearlesYoungsModulusCalculator = lazy(() => import("./SearlesYoungsModulusCalculator"));
 const HelicalSpringCalculator = lazy(() => import("./HelicalSpringCalculator"));
 const BoyleLawCalculator = lazy(() => import("./BoyleLawCalculator"));
+const CapillaryRiseCalculator = lazy(() => import("./CapillaryRiseCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1392,6 +1393,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-11") && (
                   <Suspense fallback={<p role="status">Loading Boyle’s law worksheet…</p>}>
                     <BoyleLawCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && (selectedTaskId === "RBSE-XI-PHY-EXP-12") && (
+                  <Suspense fallback={<p role="status">Loading capillary-rise worksheet…</p>}>
+                    <CapillaryRiseCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
