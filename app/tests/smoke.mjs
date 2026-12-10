@@ -835,8 +835,8 @@ async function main() {
     for(const label of [
       "Contact surfaces are clean, dry and the plane is horizontal.",
       "The string between the pulley and block hook is horizontal.",
-      "Pulley movement was checked and residual friction was reduced where possible.",
-      "Added block load is centred; gentle tapping was used to identify the point just before sliding."
+      "Pulley movement was checked and friction reduced where possible.",
+      "Added block load is centred; gentle tapping was used to identify the onset of sliding."
     ]) await frictionPage.getByLabel(label).check();
     assert.equal(await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).isEnabled(),true);
     await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).click();
