@@ -975,6 +975,71 @@ async function main() {
     results.push("EXP-09 corrects ten perpendicular screw-gauge diameter readings and sixteen paired Searle micrometer readings, fits loading force against mean reading, gates the load by teacher-approved capacity and transfers Young's modulus with raw observations to the XI notebook");
     await searlePage.close();
 
+    // EXP-10: helical-spring oscillation, three repeated timings per load, T²–m fit and notebook transfer.
+    const springPage = await browser.newPage({viewport:{width:1440,height:1000}});
+    springPage.on("pageerror", error => errors.push(error.message));
+    springPage.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await springPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await springPage.locator(".subject-card.violet").click();
+    await springPage.locator(".class-select select").selectOption("XI");
+    const springTask = springPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-10"});
+    await springTask.getByRole("button", {name:/Inspect mapped items/}).click();
+    await springPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await springPage.getByRole("heading", {name:"Helical Spring — T² versus mass"}).waitFor();
+    await springPage.getByLabel("Helical spring description").fill("lightweight helical spring with horizontal pointer and hanger");
+    await springPage.getByLabel("Spring stopwatch least count seconds").fill("0.1");
+    await springPage.getByLabel("Spring scale least count cm").fill("0.1");
+    await springPage.getByLabel("Spring approved maximum total mass kg").fill("0.18");
+    await springPage.getByLabel("Spring mass measurement note").fill("physical balance, 0.001 kg least count");
+    const springRows=[
+      {mass:"0.05",position:"12.1",n:"30",time:"11.1515476708"},
+      {mass:"0.10",position:"14.3",n:"30",time:"14.6008032335"},
+      {mass:"0.15",position:"16.5",n:"30",time:"17.3784318819"}
+    ];
+    for(let i=0;i<springRows.length;i++){
+      const row=springRows[i], index=i+1;
+      await springPage.getByLabel("Spring total suspended mass kg "+index).fill(row.mass);
+      await springPage.getByLabel("Spring mean pointer position cm "+index).fill(row.position);
+      await springPage.getByLabel("Spring oscillation count "+index).fill(row.n);
+      for(const timeIndex of [1,2,3]) await springPage.getByLabel("Spring time "+timeIndex+" seconds "+index).fill(row.time);
+    }
+    assert.match(await springPage.locator(".spring-summary-results").innerText(),/N\/m/);
+    assert.equal(await springPage.locator(".spring-graph .spring-measured-point").count(),3);
+    assert.equal(await springPage.getByRole("button",{name:"Save spring constant, effective mass and readings to Observation Notebook"}).isEnabled(),false);
+    await springPage.getByLabel("Spring total suspended mass kg 3").fill("0.20");
+    assert.match(await springPage.getByRole("status").innerText(),/exceeds the teacher-approved maximum/i);
+    assert.equal(await springPage.locator(".spring-summary-results").count(),0);
+    await springPage.getByLabel("Spring total suspended mass kg 3").fill("0.15");
+    await springPage.getByLabel("Spring time 1 seconds 1").fill("9.9");
+    assert.match(await springPage.getByRole("status").innerText(),/greater than 10.00 s/i);
+    assert.equal(await springPage.locator(".spring-summary-results").count(),0);
+    await springPage.getByLabel("Spring time 1 seconds 1").fill(springRows[0].time);
+    for(const label of [
+      "The spring hangs vertically and is not touching nearby objects.",
+      "The pointer is light, horizontal and moves freely without touching the scale.",
+      "The measuring scale is vertical and its least count was checked.",
+      "The clamp/support is rigid and the stand has a stable, heavy base.",
+      "The load was displaced slightly and released gently for vertical oscillations; timings use same-direction mean-position crossings.",
+      "A qualified teacher/lab supervisor approved the actual spring, hanger and maximum total load entered above."
+    ]) await springPage.getByLabel(label).check();
+    assert.equal(await springPage.getByRole("button",{name:"Save spring constant, effective mass and readings to Observation Notebook"}).isEnabled(),true);
+    const springResults=await springPage.locator(".spring-summary-results").innerText();
+    assert.match(springResults,/20\.000/);
+    assert.match(springResults,/0\.020000/);
+    await springPage.getByRole("button",{name:"Save spring constant, effective mass and readings to Observation Notebook"}).click();
+    await springPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    const transferredSpring=await springPage.evaluate(()=>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.equal(transferredSpring.records.length,3);
+    assert.equal(transferredSpring.records[0].taskId,"RBSE-XI-PHY-EXP-10");
+    assert.equal(transferredSpring.records[0].unit,"N/m");
+    assert.match(transferredSpring.records[0].notes,/T² versus m fit/);
+    assert.match(transferredSpring.records[0].notes,/Transfer source: Helical Spring/);
+    assert.equal(transferredSpring.records[1].unit,"kg");
+    assert.equal(transferredSpring.records[2].unit,"N/m");
+    results.push("EXP-10 validates three measured load/timing sets and >10 s repeats for a 0.1 s stopwatch, calculates pairwise and graph K plus effective spring mass, and transfers results to the XI notebook");
+    await springPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

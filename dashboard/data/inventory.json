@@ -1346,8 +1346,8 @@
             "NCERT-PHY-KIT-046",
             "NCERT-PHY-KIT-071"
           ],
-          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved; three increasing total suspended masses with three repeated timing values per mass, mean pointer positions, T²-versus-mass fit, pairwise and graph spring constants, positive-y-intercept effective mass, time least-count validation and teacher-approved maximum-load gate; comparable NCERT XI kit Experiment 9 printed pp.33-36, not RBSE procedure approval.",
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
         },
         {
           "id": "RBSE-XI-PHY-EXP-11",
