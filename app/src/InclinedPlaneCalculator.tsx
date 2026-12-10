@@ -127,7 +127,6 @@ export default function InclinedPlaneCalculator({ onTransfer }: { onTransfer: In
     : !commonValid
       ? "Use positive roller/pan masses and local g; keep surface and measurement notes within 120 characters."
       : "";
-  const canTransfer = Boolean(fit) && checksReady && notes.length <= 1900;
   const notes = fit ? [
     "RBSE-XI-PHY-EXP-08 inclined-plane worksheet; all readings were entered by the learner.",
     "Comparable source: NCERT Class XI Physics Laboratory Manual 2025-26, Experiment 8, printed pp.74-76; not RBSE method approval.",
@@ -153,6 +152,7 @@ export default function InclinedPlaneCalculator({ onTransfer }: { onTransfer: In
       "; slope deviation=" + (slopeDeviationPercent === null ? "not available" : formatInclinedPlaneValue(slopeDeviationPercent, 3) + "%") + ".",
     "Intercept and M1g sin(theta)-W differences are diagnostics, not calibrated rolling-friction measurements. Pulley drag, roller slip, non-uniform surface and uncertain constant velocity affect readings. Apparatus is not sensed."
   ].join("\n") : "";
+  const canTransfer = Boolean(fit) && checksReady && notes.length <= 1900;
 
   const updateTrial = (id: number, field: keyof Omit<TrialDraft, "id">, value: string) =>
     setTrials(current => current.map(trial => trial.id === id ? { ...trial, [field]: value } : trial));
