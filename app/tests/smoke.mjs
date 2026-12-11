@@ -1857,7 +1857,6 @@ async function main() {
     for(let i=0;i<waterJetRanges.length;i++){
       await waterJetRoot.getByLabel("Water-jet horizontal range cm "+(i+1)).fill(waterJetRanges[i]);
     }
-    assert.equal(await waterJetRoot.locator(".wj-point circle").count(),5);
     assert.match(await waterJetRoot.getByRole("alert").innerText(),/must confirm that range ends at the centre of the impact area/i);
     assert.equal(await waterJetSave.isEnabled(),false);
 
@@ -1874,6 +1873,7 @@ async function main() {
     for(let i=0;i<waterJetRanges.length;i++){
       await waterJetRoot.getByLabel("Water-jet impact centre confirmed "+(i+1)).check();
     }
+    assert.equal(await waterJetRoot.locator(".wj-point circle").count(),5);
     assert.match(await waterJetRoot.getByRole("status").innerText(),/40 cm at 45°/);
     for(const label of [
       "I recorded how the water pressure was kept steady or noted its variation.",
