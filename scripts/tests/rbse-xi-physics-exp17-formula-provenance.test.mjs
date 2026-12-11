@@ -70,3 +70,18 @@ test("validator rejects any claim that the RBSE title page approves the NCERT me
   altered.ledger.find(row => row.record_id === "EXP17-RBSE-BOUNDARY").consistency_status = "RBSE_METHOD_APPROVED";
   assert.throws(() => validateExp17Provenance(altered), /source audit must not convert candidate evidence into an approval/);
 });
+
+
+test("EXP-17 canonical state is browser-tested but remains student-input and expert-review pending", async () => {
+  const data = await fixtures();
+  const inventoryTask = data.inventory.subjects.physics.tasks.find(row => row.id === "RBSE-XI-PHY-EXP-17");
+  const trace = data.traceability.find(row => row.rbse_task_id === "RBSE-XI-PHY-EXP-17");
+  assert.equal(inventoryTask.status, "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED");
+  assert.equal(trace.implementation_status, "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED");
+  assert.equal(trace.expert_review_status, "NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW");
+  assert.deepEqual(inventoryTask.sourceItemIds, [
+    "NCERT-PHY-KIT-032", "NCERT-PHY-KIT-031", "NCERT-PHY-KIT-006",
+    "NCERT-PHY-KIT-029", "NCERT-PHY-KIT-034", "NCERT-PHY-KIT-035",
+    "NCERT-PHY-KIT-049", "NCERT-PHY-KIT-014", "NCERT-PHY-KIT-015"
+  ]);
+});

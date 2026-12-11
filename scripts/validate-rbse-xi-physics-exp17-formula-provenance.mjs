@@ -148,7 +148,7 @@ export function validateExp17Provenance({ ledger, gaps, traceability, pageAdjudi
   assert.deepEqual(splitIds(trace.candidate_ncert_source_item_ids), EXPECTED_CANDIDATES,
     "EXP-17 traceability candidate IDs changed");
   assert.equal(trace.candidate_match_status, "CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
-  assert.equal(trace.implementation_status, "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN");
+  assert.equal(trace.implementation_status, "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED");
   assert.equal(trace.expert_review_status, "NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW");
 
   const boardPage = pageAdjudication.find(row => row.curriculum_record_id === "RBSE-XI-PHY-EXP-17");
@@ -161,7 +161,7 @@ export function validateExp17Provenance({ ledger, gaps, traceability, pageAdjudi
   assert.ok(inventoryTask, "Canonical EXP-17 inventory task missing");
   assert.deepEqual(inventoryTask.sourceItemIds, EXPECTED_CANDIDATES,
     "Canonical EXP-17 inventory item relationships changed");
-  assert.equal(inventoryTask.status, "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN");
+  assert.equal(inventoryTask.status, "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED");
 
   return true;
 }
