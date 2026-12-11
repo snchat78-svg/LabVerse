@@ -17,6 +17,10 @@ on:
       - "docs/NEXT_WORK_REGISTER_2026_11_10.md"
       - "docs/WORK_LOG.md"
       - "docs/PHASE_3_RESONANCE_TUBE_CALCULATOR_2026_12_11.md"
+      - "data/curriculum/rbse_xi_physics_exp17_formula_provenance_2026_12_11.csv"
+      - "scripts/validate-rbse-xi-physics-exp17-formula-provenance.mjs"
+      - "scripts/tests/rbse-xi-physics-exp17-formula-provenance.test.mjs"
+      - "docs/PHASE_3_EXP17_FORMULA_PROVENANCE_AUDIT_2026_12_11.md"
   pull_request:
     paths:
       - "app/**"
