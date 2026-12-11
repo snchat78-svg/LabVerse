@@ -1488,7 +1488,7 @@
             "NCERT-PHY-KIT-083"
           ],
           "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved",
-          "status": "WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_PENDING"
+          "status": "WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED"
         },
         {
           "id": "RBSE-XI-PHY-ACT-A02",
