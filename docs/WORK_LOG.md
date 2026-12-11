@@ -1,15 +1,16 @@
-## 2026-12-11 — Phase 3 Physics ACT-A01: paper-scale worksheet implemented; exact-head CI pending
+## 2026-12-11 — Phase 3 Physics ACT-A01: paper-scale worksheet implemented; exact-head CI verified
 
 Implementation report: `docs/PHASE_3_PAPER_SCALE_ACTIVITY_2026_12_11.md`.
 
-- Added `app/src/paperScale.ts` and `app/src/PaperScaleActivity.tsx` for `RBSE-XI-PHY-ACT-A01`.
-- The source-backed guide covers both the 0.2 cm and 0.5 cm construction methods using a paraphrase of NCERT 2025–26 Class XI Physics Laboratory Manual Activity 1. RBSE 2026–27 upload page 118 supplies only the task title and target least counts; comparable NCERT method is not board approval.
-- Student enters both readings and both physical five-centimetre segment checks. Expected fine-interval counts are 25 for 0.2 cm and 10 for 0.5 cm. Wrong counts block saving. Mean interval comparison is reported without an invented pass/fail tolerance.
-- Added task-only lazy view, typed transfer source, three-record local Notebook transfer and Playwright browser regression coverage.
-- This is student-input-only; no sensing, certified calibration, procurement/stock confirmation, candidate-item promotion or teacher/Physics approval is claimed. Domain/rights review remains pending.
-- Code/test head: `c96565a039e10ceb6df5bcacb8f5737a7849a65f`; React app Actions run #306 was in progress at checkpoint time. `CI_BROWSER_TESTED` must wait for SUCCESS at this exact head.
-- Phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
-- **Next exact action:** verify run #306 at the exact code/test head. If it fails, fix ACT-A01 in place. Following successful CI and metadata update, continue to `RBSE-XI-PHY-ACT-A02`; do not re-open EXP-17 or repeat ACT-A01.
+- Added `app/src/paperScale.ts` and `app/src/PaperScaleActivity.tsx` for `RBSE-XI-PHY-ACT-A01`, routed only for this Class XI Physics activity in Scientific Analysis.
+- RBSE 2026–27 uploaded PDF page 118 confirms the two target least counts (0.2 cm and 0.5 cm), but does not specify a detailed construction method. A paraphrase of NCERT 2025–26 Class XI Physics Laboratory Manual Activity 1 is used only as comparable construction guidance, not RBSE method approval.
+- Learners enter readings from both physical paper scales plus their measured 0–5 cm segment spans, observed small-interval counts and the identity/least count of a separate reference ruler. Expected counts are 25 (0.2 cm) and 10 (0.5 cm); a wrong count blocks Notebook transfer. The tool computes readings and reports mean-spacing differences without inventing an acceptance tolerance.
+- Added the typed `paper-scale` transfer source and three local Observation Notebook records (0.2 cm result, 0.5 cm result, comparison/provenance). Browser test covers the actual calculation path, wrong-count rejection and persistence.
+- React app Actions [run #314](https://github.com/snchat78-svg/LabVerse/actions/runs/48740570994) **SUCCESS** at exact implementation/test head `eb99de981bced0702b239d60bb7f61e8bdba15c4`: TypeScript PASS; canonical generated-data verification PASS; production build PASS; bundle budget PASS; React browser smoke **77/77 groups PASS**; static ↔ React parity **16/16 groups PASS**; item-level stockroom coverage PASS with **515 cabinet-route memberships across 3 subjects**.
+- The bundle budget retains its original thresholds. The task-only `PaperScaleActivity` lazy chunk is correctly grouped with calculator/activity tools under the existing 8 KiB task-tool cap. Three integer input regexes were fixed after smoke testing exposed an over-escaped pattern.
+- Canonical inventory and Physics traceability mark ACT-A01 `WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`. Candidate links `NCERT-PHY-KIT-071/065/082/083` remain unverified and unpromoted. Procurement/stock, rights and qualified Physics/teacher review remain open. This is not a calibrated instrument, camera measurement or physical/3D apparatus simulation.
+- Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact task:** `RBSE-XI-PHY-ACT-A02` — **Determine mass using a metre scale and moments**. Begin with RBSE source wording plus the existing crosswalk/gap evidence; audit comparable method, apparatus relevance and unknowns before coding. Do not invent masses, support geometry, calibration, stock or approval. Do not repeat ACT-A01 or EXP-17 Part A; keep EXP-17 Part B blocked.
 
 ---
 
