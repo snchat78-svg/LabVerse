@@ -11,6 +11,12 @@ on:
       - "dashboard/data/stockroom-review-status.json"
       - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
+      - "data/catalogues/rbse_xi_physics_traceability.csv"
+      - "docs/PHASE_STATE.md"
+      - "docs/ROADMAP.md"
+      - "docs/NEXT_WORK_REGISTER_2026_11_10.md"
+      - "docs/WORK_LOG.md"
+      - "docs/PHASE_3_RESONANCE_TUBE_CALCULATOR_2026_12_11.md"
   pull_request:
     paths:
       - "app/**"
