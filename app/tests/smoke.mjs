@@ -1649,6 +1649,89 @@ async function main() {
     results.push("ACT-A02 validates three distinct standard loads, moment-ratio mass estimates, opposite-side scale geometry, invalid end-position rejection and three-record Notebook transfer with source/approval boundaries");
     await momentsPage.close();
 
+    // ACT-A03: supplied observations, instrument precision, graph scale and visible uncertainty bars.
+    const graphPage=await browser.newPage({viewport:{width:1440,height:1100}});
+    graphPage.on("pageerror",error=>errors.push(error.message));
+    graphPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await graphPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await graphPage.locator(".subject-card.violet").click();
+    await graphPage.locator(".class-select select").selectOption("XI");
+    await graphPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const graphTask=graphPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A03"});
+    await graphTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await graphPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await graphPage.getByRole("heading",{name:"Plot Data with Suitable Scale and Error Bars"}).waitFor();
+    const graphRoot=graphPage.locator(".activity-graph");
+    assert.match(await graphRoot.innerText(),/not separate RBSE method approval/i);
+    assert.match(await graphRoot.innerText(),/No practice readings are pre-filled/i);
+    const graphSave=graphRoot.getByRole("button",{name:"Save graph and raw data to Observation Notebook"});
+    assert.equal(await graphSave.isEnabled(),false,"an incomplete data set must not be saved");
+
+    await graphRoot.getByLabel("Graph title").fill("Synthetic test fixture: period against length");
+    await graphRoot.getByLabel("Data source or practical record").fill("Synthetic browser regression fixture only");
+    await graphRoot.getByLabel("x-axis measuring instrument").fill("Metre scale");
+    await graphRoot.getByLabel("x-axis instrument least count").fill("0.1");
+    await graphRoot.getByLabel("y-axis measuring instrument").fill("Stopwatch");
+    await graphRoot.getByLabel("y-axis instrument least count").fill("0.1");
+    for(const [axis,label,unit,min,max,step] of [
+      ["x","Length","cm","0","4","1"],
+      ["y","Period","s","0","8","2"]
+    ]){
+      await graphRoot.getByLabel(axis+" axis quantity name").fill(label);
+      await graphRoot.getByLabel(axis+" axis unit").fill(unit);
+      await graphRoot.getByLabel(axis+" axis minimum").fill(min);
+      await graphRoot.getByLabel(axis+" axis maximum").fill(max);
+      await graphRoot.getByLabel(axis+" axis major square value").fill(step);
+    }
+    const graphRows=[
+      ["1","0.1","2","0.2"],
+      ["2","0.1","4","0.2"],
+      ["3","0.1","6","0.2"]
+    ];
+    for(let i=0;i<graphRows.length;i++){
+      const prefix="Reading "+(i+1)+": ";
+      await graphRoot.getByLabel(prefix+"x value").fill(graphRows[i][0]);
+      await graphRoot.getByLabel(prefix+"x uncertainty").fill(graphRows[i][1]);
+      await graphRoot.getByLabel(prefix+"y value").fill(graphRows[i][2]);
+      await graphRoot.getByLabel(prefix+"y uncertainty").fill(graphRows[i][3]);
+    }
+    assert.equal(await graphRoot.locator(".ag-plot .ag-point-dot").count(),3);
+    assert.equal(await graphRoot.locator(".ag-plot .ag-error-bar").count(),6);
+    assert.equal(await graphSave.isEnabled(),false,"provenance and precision confirmations must gate transfer");
+
+    // Test that a poorly chosen grid can hide the uncertainty and that the worksheet warns.
+    await graphRoot.getByLabel("Reading 1: x uncertainty").fill("0.05");
+    assert.match(await graphRoot.getByRole("status").allInnerTexts().then(values=>values.join(" ")),/smaller than one smallest graph division/i);
+    await graphRoot.getByLabel("Reading 1: x uncertainty").fill("0.1");
+
+    // Axis limits must contain both the central value and its full uncertainty interval.
+    await graphRoot.getByLabel("x axis maximum").fill("3");
+    assert.match(await graphRoot.getByRole("alert").innerText(),/x error bar extends beyond the selected axis limits/i);
+    assert.equal(await graphSave.isEnabled(),false);
+    await graphRoot.getByLabel("x axis maximum").fill("4");
+    await graphRoot.getByLabel("The data set is copied from a real practical record or a teacher-provided source; it is not represented as measured by this app.").check();
+    await graphRoot.getByLabel("I checked both instrument names, their least counts and the source of every ± uncertainty.").check();
+    await graphRoot.getByLabel("I checked quantity names, units, axis limits and selected graph scales.").check();
+    assert.equal(await graphSave.isEnabled(),true);
+    await graphSave.click();
+    await graphPage.getByText(/Graph title, raw data, instrument precision and selected graph scales sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    await graphPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally on this device."
+    }).waitFor({timeout:3000});
+    const transferredGraph=await graphPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredGraph,"Observation Notebook must persist ACT-A03 records before the test reads storage");
+    const graphRecords=transferredGraph.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A03");
+    assert.equal(graphRecords.length,3);
+    assert.equal(graphRecords[0].value,"Synthetic test fixture: period against length");
+    assert.match(graphRecords[0].notes,/NCERT Class XI Physics Laboratory Manual 2025-26 Activity 3/);
+    assert.match(graphRecords[0].notes,/not RBSE method approval/i);
+    assert.match(graphRecords[0].notes,/Metre scale/);
+    assert.match(graphRecords[0].notes,/Stopwatch/);
+    assert.match(graphRecords[1].notes,/x=1 ± 0.1 cm; y=2 ± 0.2 s/);
+    assert.match(graphRecords[2].notes,/smallest graph division/);
+    results.push("ACT-A03 plots teacher/record-supplied values with declared x/y instrument uncertainties; warns when bars are sub-division, rejects clipped intervals and preserves scale/provenance in three Notebook records");
+    await graphPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
