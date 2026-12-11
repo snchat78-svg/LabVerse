@@ -1386,6 +1386,65 @@ async function main() {
     results.push("EXP-15 validates six-fork and four-load relations, plots reciprocal-length and l²–tension graphs, rejects non-increasing load and transfers all raw repeats");
     await sonometerPage.close();
 
+    // EXP-16: two forks, first/second resonance, rising/falling means and Notebook transfer.
+    const resonancePage=await browser.newPage({viewport:{width:1440,height:1000}});
+    resonancePage.on("pageerror",error=>errors.push(error.message));
+    resonancePage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await resonancePage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await resonancePage.locator(".subject-card.violet").click();
+    await resonancePage.locator(".class-select select").selectOption("XI");
+    const resonanceTask=resonancePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-16"});
+    await resonanceTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await resonancePage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await resonancePage.getByRole("heading",{name:"Resonance Tube — Speed of Sound in Air"}).waitFor();
+    for(const [label,value] of [
+      ["Room/air-column temperature at start","25.0"],
+      ["Room/air-column temperature at end","25.2"],
+      ["Length-scale least count","1"],
+      ["Frequency evidence / source","Synthetic CI fixture; not physical readings"]
+    ])await resonancePage.getByLabel(label).fill(value);
+    const forkData=[
+      {frequency:"480",rows:[["17.8","17.6","53.5","53.3"],["17.9","17.7","53.7","53.5"]]},
+      {frequency:"512",rows:[["16.7","16.5","50.2","50.0"],["16.8","16.6","50.3","50.1"]]}
+    ];
+    for(let fork=0;fork<2;fork++){
+      await resonancePage.getByLabel("Tuning fork "+(fork+1)+" frequency").fill(forkData[fork].frequency);
+      for(let row=0;row<2;row++){
+        const values=forkData[fork].rows[row],prefix="Fork "+(fork+1)+" observation "+(row+1)+" ";
+        for(let col=0;col<4;col++)await resonancePage.getByLabel(prefix+["first resonance falling","first resonance rising","second resonance falling","second resonance rising"][col]).fill(values[col]);
+      }
+    }
+    assert.equal(await resonancePage.locator(".rt-table tbody tr").count(),2);
+    assert.match(await resonancePage.locator(".rt-summary").innerText(),/343\.1\d m\/s/);
+    const resonanceSave=resonancePage.getByRole("button",{name:"Save resonance-tube readings to Observation Notebook"});
+    assert.equal(await resonanceSave.isEnabled(),false);
+    await resonancePage.getByLabel("Fork 1 observation 1 second resonance rising").fill("10");
+    assert.match(await resonancePage.getByRole("alert").innerText(),/second resonance length must exceed the first/);
+    assert.equal(await resonancePage.locator(".rt-results").count(),0);
+    await resonancePage.getByLabel("Fork 1 observation 1 second resonance rising").fill("53.3");
+    for(const label of [
+      "The resonance tube was checked vertical using the spirit level and levelling arrangement.",
+      "Air/room temperature was measured at the start and end with the actual thermometer.",
+      "Both tuning-fork frequencies were read from their markings or verified source.",
+      "The resonance positions were identified in a sufficiently quiet environment.",
+      "Water-level movement and pinch-cock condition were checked; readings were taken slowly in both directions.",
+      "A qualified Physics teacher reviewed the apparatus, readings and method scope; this is not an approval."
+    ])await resonancePage.getByLabel(label).check();
+    assert.equal(await resonanceSave.isEnabled(),true);
+    await resonanceSave.click();
+    await resonancePage.getByText(/Both fork results and all rising\/falling resonance readings sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredResonance=await resonancePage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const resonanceRecords=transferredResonance.records.filter(record=>record.taskId==="RBSE-XI-PHY-EXP-16");
+    assert.equal(resonanceRecords.length,3);
+    assert.equal(resonanceRecords[0].unit,"m/s");
+    assert.ok(Number(resonanceRecords[0].value)>340&&Number(resonanceRecords[0].value)<346);
+    assert.match(resonanceRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 16, pp.114-117/);
+    assert.match(resonanceRecords[0].notes,/end correction cancels/);
+    assert.match(resonanceRecords[0].notes,/Not RBSE method approval/);
+    assert.match(resonanceRecords[0].notes,/Transfer source: Resonance Tube — Speed of Sound in Air/);
+    results.push("EXP-16 validates two distinct forks, rising/falling first and second resonance means, λ=2(l2−l1), invalid resonance order and raw Notebook transfer");
+    await resonancePage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
