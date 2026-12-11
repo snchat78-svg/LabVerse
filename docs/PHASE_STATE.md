@@ -1,3 +1,18 @@
+## 2026-12-11 — Phase 3 Physics ACT-A01: paper-scale worksheet implemented; exact-head CI pending
+
+Implementation report: `docs/PHASE_3_PAPER_SCALE_ACTIVITY_2026_12_11.md`.
+
+- Added `app/src/paperScale.ts` and `app/src/PaperScaleActivity.tsx` for `RBSE-XI-PHY-ACT-A01`.
+- The source-backed guide covers both the 0.2 cm and 0.5 cm construction methods using a paraphrase of NCERT 2025–26 Class XI Physics Laboratory Manual Activity 1. RBSE 2026–27 upload page 118 supplies only the task title and target least counts; comparable NCERT method is not board approval.
+- Student enters both readings and both physical five-centimetre segment checks. Expected fine-interval counts are 25 for 0.2 cm and 10 for 0.5 cm. Wrong counts block saving. Mean interval comparison is reported without an invented pass/fail tolerance.
+- Added task-only lazy view, typed transfer source, three-record local Notebook transfer and Playwright browser regression coverage.
+- This is student-input-only; no sensing, certified calibration, procurement/stock confirmation, candidate-item promotion or teacher/Physics approval is claimed. Domain/rights review remains pending.
+- Code/test head: `c96565a039e10ceb6df5bcacb8f5737a7849a65f`; React app Actions run #306 was in progress at checkpoint time. `CI_BROWSER_TESTED` must wait for SUCCESS at this exact head.
+- Phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact action:** verify run #306 at the exact code/test head. If it fails, fix ACT-A01 in place. Following successful CI and metadata update, continue to `RBSE-XI-PHY-ACT-A02`; do not re-open EXP-17 or repeat ACT-A01.
+
+---
+
 ## 2026-12-10 — Phase 3 Physics EXP-08: inclined-plane worksheet implemented; exact-head CI pending
 
 Implementation report: `docs/PHASE_3_INCLINED_PLANE_CALCULATOR_2026_12_10.md`.
