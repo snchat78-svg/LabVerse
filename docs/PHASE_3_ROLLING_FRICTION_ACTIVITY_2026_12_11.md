@@ -40,7 +40,9 @@ That separate kit description uses cylindrical pencils as rollers. It differs fr
 
 ## Verification status
 
-The task is implemented and browser tests have been added. Keep the canonical inventory/traceability status at `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING` until exact-head CI passes TypeScript, canonical data generation, production build, bundle budget, browser smoke, parity and item-level stockroom coverage. Only then record `CI_BROWSER_TESTED`.
+React app Actions [run #372](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413) **SUCCESS** at exact code/test head `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`. TypeScript, canonical generated-data validation, production build, bundle budget, React browser smoke **80 groups**, static↔React parity **16 groups**, and stockroom coverage (**515/515 unique IDs + 515/515 cabinet memberships across three subjects**) all passed. The canonical activity CSV status is `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`.
+
+The passing CI verifies the browser worksheet and data transfer only. Scientific source equivalence, physical stock/procurement, rights, safety, calibration and qualified Physics/teacher review remain open; no candidate asset was promoted and no physical or 3D simulation is claimed.
 
 ## Next action
 

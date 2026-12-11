@@ -31,7 +31,7 @@ This is learner-entered observation and graphing, not a live water simulation, p
 
 ## Verification
 
-Tests and exact-head GitHub Actions status are pending at implementation checkpoint. Keep the inventory/traceability status at `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING` until TypeScript, generated-data, build, bundle-budget, browser smoke, parity and stockroom coverage all pass at the exact implementation/test head.
+React app Actions [run #381](https://github.com/snchat78-svg/LabVerse/actions/runs/48761174838) **SUCCESS** at exact code/test head `74f5d34448b4e3d083c0b605f78d80254c570daa`. TypeScript, canonical generated-data validation, production build, bundle budget, React browser smoke **81 groups**, static↔React parity **16 groups**, and stockroom coverage (**515/515 unique IDs + 515/515 cabinet memberships across three subjects**) passed. The ACT-A05 browser group verifies editable angle/range observations, rejection of duplicate/non-increasing angles, impact-centre confirmation, the measured-point graph, largest-observed-point summary and three-record local Notebook transfer. The canonical CSV status is `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`.
 
 ## Next action
 
