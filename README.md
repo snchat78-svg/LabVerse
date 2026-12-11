@@ -3,6 +3,17 @@
 ## Current build and next-session handoff — 2026-12-11
 
 - Main branch only. Before continuing, read `docs/PHASE_STATE.md`, `docs/ROADMAP.md`, `docs/WORK_LOG.md` and `docs/NEXT_WORK_REGISTER_2026_11_10.md`.
+- ACT-A04 rolling-friction worksheet: [report](docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md), exact-head [CI run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413), 80 browser groups.
+- ACT-A05 water-jet range worksheet: [source audit and implementation report](docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md), exact-head [CI run #381 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48761174838), 81 browser groups.
+- Next source-order activity: ACT-A06 — energy conservation on a double-inclined plane. Read the next-work register and phase state first. Do not repeat ACT-A01–A05.
+- Phase state: Phase 1.1 IN PROGRESS, Phase 2 BLOCKED, Phase 3 PARTIAL, Phase 4 bounded navigation DONE, Phase 4.1 IN PROGRESS, Phases 5–6 NOT STARTED. A04/A05 remain student-input worksheets, not real-time 3D simulations or scientific-review approvals.
+
+**Older dated status sections below are historical snapshots; the live handoff above and the phase trackers are authoritative.**
+
+
+## Current build and next-session handoff — 2026-12-11
+
+- Main branch only. Before continuing, read `docs/PHASE_STATE.md`, `docs/ROADMAP.md`, `docs/WORK_LOG.md` and `docs/NEXT_WORK_REGISTER_2026_11_10.md`.
 - ACT-A04 rolling-friction worksheet: [report](docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md), exact-head [CI run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413).
 - ACT-A05 water-jet range worksheet: [source audit and implementation report](docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md); exact-head CI verification is pending after a browser-test-order correction.
 - Immediate next step: finish ACT-A05 exact-head CI, then proceed to ACT-A06. Do not repeat ACT-A01–A04 or skip source-order activities.

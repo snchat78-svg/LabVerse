@@ -6,7 +6,7 @@ Status: PARTIAL TRACEABILITY DESIGN — not scientifically validated and not rea
 ## Implementation checkpoint — 2026-12-11
 
 - ACT-A01/A02/A03 are implemented and exact-head browser-tested. ACT-A04 is verified by Actions run #372 at `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab` (80 browser groups; parity 16; stockroom 515/515 IDs and cabinet memberships).
-- ACT-A05 has a student-input angle/range worksheet and browser coverage. Exact-head CI after the graph/impact-centre assertion-order correction at `74f5d34448b4e3d083c0b605f78d80254c570daa` is pending.
+- ACT-A05 is CI verified by Actions run #381 SUCCESS at exact code/test head `74f5d34448b4e3d083c0b605f78d80254c570daa` (81 browser groups, parity 16, stockroom 515/515 IDs and memberships).
 - These are application implementation statuses only. Candidate NCERT item matches remain unverified; no procurement, 3D asset, RBSE method approval, rights approval, safety review or subject-expert validation is implied.
 
 RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. The current task IDs/descriptions follow docs/PHASE_1_RBSE_ALL_PRACTICAL_COVERAGE_REGISTER.md. Per-task page numbers are not separately available in that transcription and are not invented.
@@ -84,7 +84,7 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 
 **Proposed model:** PHY-FLUID-WATER-JET-PROJECTILE-001. For a jet launched and landing at equal height with constant exit speed, ideal range R = u² sin(2θ)/g. A real outlet jet also depends on water head, nozzle geometry and losses; these must not be silently ignored.
 
-**Implemented browser coverage; exact-head CI pending:** measured angle/range input; unique and increasing angle validation; impact-centre confirmation; scatter graph and largest-observed-point label; source/setup capture and three-record Notebook transfer. Head-change and height-difference simulations are not implemented; do not mark those test vectors complete.
+**Executed browser coverage (Actions run #381, PASS):** measured angle/range input; unique and increasing angle validation; impact-centre confirmation; measured-point scatter graph and largest-observed-point label; source/setup capture and three-record Notebook transfer. Head-change and height-difference simulations are not implemented; those test vectors remain open.
 
 **Safety:** Student-input observation worksheet only; it does not operate pressurised hardware or provide instructions to build or operate a pressurised system.
 

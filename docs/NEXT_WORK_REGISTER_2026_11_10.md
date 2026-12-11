@@ -1,6 +1,20 @@
 # Next Work Register — refreshed 2026-12-11
 
 ## Current handoff (main branch)
+- Latest verified application code/test head: `74f5d34448b4e3d083c0b605f78d80254c570daa`.
+- ACT-A04: CI verified by [run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413), browser smoke 80 groups, parity 16, stockroom 515/515 IDs and memberships.
+- ACT-A05: CI verified by [run #381 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48761174838), browser smoke 81 groups, parity 16, stockroom 515/515 IDs and memberships. Source audit, student-input worksheet, graph, Notebook transfer and browser regressions completed.
+- Next source-order task: `RBSE-XI-PHY-ACT-A06` — study energy conservation of a ball on a double-inclined plane.
+- Immediate A06 work: verify RBSE scope, compare official NCERT method, audit exact ball/track/height/time items and method gaps, define energy accounting (potential + translational + rotational kinetic energy; dissipative losses only if measured/declared), define input validation and tests before coding.
+- Do not repeat ACT-A01–A05. Do not claim physical kit matches, stock, RBSE method equivalence, scientific approval or 3D simulation without evidence.
+
+Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
+# Next Work Register — refreshed 2026-12-11
+
+## Current handoff (main branch)
 - Latest implementation/test head before the docs checkpoint: `74f5d34448b4e3d083c0b605f78d80254c570daa`.
 - ACT-A04 is CI verified: [Actions run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413), 80 browser smoke groups, 16 parity groups and 515/515 stockroom IDs + memberships.
 - ACT-A05 water-jet range worksheet is implemented and routed; browser regression assertion order was corrected after run #380. Exact-head CI after commit `74f5d344...` remains pending.
