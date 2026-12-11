@@ -2419,3 +2419,18 @@ Inspected the live BM-05 pointer, RBSE official audit, Biology 177-row index aud
 - Wire, fork frequencies, hanger/weight calibration, pulley friction, physical stock, load limits, rights, safety and expert review remain unresolved. Wire-set candidate NCERT-PHY-KIT-026 is not promoted.
 - Inventory/traceability status: CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING. Exact-head CI pending.
 - **Next exact sequential task after EXP-15 verification:** RBSE-XI-PHY-EXP-16 — speed of sound using a resonance tube. Audit end correction, tuning-fork frequencies, room-temperature measurement and water-column setup before coding.
+
+## 2026-12-11 — Phase 3 Physics EXP-16: resonance-tube worksheet implemented; exact-head CI pending
+
+Implementation report: `docs/PHASE_3_RESONANCE_TUBE_CALCULATOR_2026_12_11.md`.
+
+- Added `app/src/resonanceTube.ts` and `app/src/ResonanceTubeCalculator.tsx` for `RBSE-XI-PHY-EXP-16`; integrated the lazy-loaded task view in `app/src/App.tsx`.
+- The learner records two distinct tuning-fork frequencies and two observations per fork. Each observation preserves first/second resonance lengths for falling and rising water levels. The calculator averages directional readings, computes `λ = 2(l₂ − l₁)` and `v = νλ`, and reports both fork speeds plus their mean.
+- Room temperature at start/end and the measured length-scale least count are recorded. Temperature is context only; no empirical temperature correction, uncertainty model or pass threshold is invented.
+- Added six setup/review confirmations and transfer of both fork results plus raw observations to the local Observation Notebook. The browser regression uses explicitly synthetic fixture values, checks invalid resonance ordering and verifies Notebook transfer.
+- Comparable source: official NCERT 2025–26 Class XI Physics Laboratory Manual Experiment 16, printed pp.114–117: https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm107.pdf. This is not proof of RBSE method equivalence.
+- The NCERT source register says the resonance tube is about 60 cm long, while the manual procedure describes an apparatus about a metre long. This source-description discrepancy remains unresolved; no tube dimension is hard-coded.
+- Existing candidate IDs NCERT-PHY-KIT-033/028/031/009/007 remain unpromoted. Tube geometry, fork frequency verification, scale/thermometer calibration, physical stock, procurement, rights, safety and qualified Physics/RBSE review remain open.
+- Task traceability: `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING` pending exact-head CI. This is not a resonance simulation, live sensor, calibrated result or 3D apparatus.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact sequential Physics task after EXP-16 verification:** `RBSE-XI-PHY-EXP-17` — specific heat capacity by method of mixtures. First inspect the official method evidence, calorimeter water-equivalent/heat-loss treatment, sample identity and thermometer/balance measurement gaps; do not invent values or corrections.
