@@ -1272,6 +1272,66 @@ async function main() {
     results.push("EXP-13 validates three distinct sphere diameters and repeated A-B/A-C timings, compares terminal interval speeds, fits v versus r² and transfers viscosity plus graph evidence to Observation Notebook");
     await stokesPage.close();
 
+    // EXP-14: time/temperature observations, excess-temperature transform, logarithmic fit and Notebook transfer.
+    const coolingPage=await browser.newPage({viewport:{width:1440,height:1000}});
+    coolingPage.on("pageerror",error=>errors.push(error.message));
+    coolingPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await coolingPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await coolingPage.locator(".subject-card.violet").click();
+    await coolingPage.locator(".class-select select").selectOption("XI");
+    const coolingTask=coolingPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-14"});
+    await coolingTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await coolingPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await coolingPage.getByRole("heading",{name:"Cooling Curve — Newton’s Law of Cooling"}).waitFor();
+    const coolingInputs=[
+      ["Enclosure-water temperature at start","25"],
+      ["Enclosure-water temperature at end","25.2"],
+      ["Hot-body thermometer least count","0.1"],
+      ["Enclosure thermometer least count","0.1"],
+      ["Stopwatch least count","0.1"],
+      ["Hot-body thermometer range / scale reference","0–100 °C; marking checked by teacher"]
+    ];
+    for(const [label,value] of coolingInputs)await coolingPage.getByLabel(label).fill(value);
+    const coolingRows=[
+      ["0","55"],["30","50"],["60","46"],["90","42.5"],
+      ["120","39.5"],["150","37"],["180","34.5"],["240","31.5"]
+    ];
+    for(let row=0;row<coolingRows.length;row++){
+      await coolingPage.getByLabel("Elapsed time "+(row+1)).fill(coolingRows[row][0]);
+      await coolingPage.getByLabel("Hot-body temperature "+(row+1)).fill(coolingRows[row][1]);
+    }
+    assert.equal(await coolingPage.locator(".cooling-graphs .cooling-graph").count(),2);
+    assert.equal(await coolingPage.locator(".cooling-graph circle").count(),16);
+    assert.match(await coolingPage.locator(".cooling-summary-grid").innerText(),/s⁻¹/);
+    const coolingSave=coolingPage.getByRole("button",{name:"Save cooling curve and raw readings to Observation Notebook"});
+    assert.equal(await coolingSave.isEnabled(),false);
+    await coolingPage.getByLabel("Elapsed time 2").fill("0");
+    assert.match(await coolingPage.getByRole("alert").innerText(),/Elapsed times must increase strictly/);
+    assert.equal(await coolingPage.locator(".cooling-graphs").count(),0);
+    await coolingPage.getByLabel("Elapsed time 2").fill("30");
+    for(const label of [
+      "The enclosure-water temperature was measured at the start and end; its drift has been reviewed.",
+      "The actual range and least count of both thermometers were read from the instruments and checked by the teacher.",
+      "Each elapsed-time reading and hot-body temperature reading were taken together and recorded from the real apparatus.",
+      "The enclosure / surrounding-water condition and apparatus setup were checked by qualified lab staff.",
+      "Heating, hot-water transfer and heater/burner handling were performed by qualified lab staff; the learner only observes the approved setup.",
+      "A qualified Physics teacher reviewed the measurement plan, sample and cooling conditions; this checkbox is not a safety or method certification."
+    ])await coolingPage.getByLabel(label).check();
+    assert.equal(await coolingSave.isEnabled(),true);
+    await coolingSave.click();
+    await coolingPage.getByText(/Cooling-curve fit and all measured time–temperature rows sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredCooling=await coolingPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const coolingRecords=transferredCooling.records.filter(record=>record.taskId==="RBSE-XI-PHY-EXP-14");
+    assert.equal(coolingRecords.length,3);
+    assert.equal(coolingRecords[0].unit,"s⁻¹");
+    assert.ok(Number(coolingRecords[0].value)>0);
+    assert.match(coolingRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 14, printed pp.104-107/);
+    assert.match(coolingRecords[0].notes,/t\(s\):T1\(°C\):excess/);
+    assert.match(coolingRecords[0].notes,/not live sensor/);
+    assert.match(coolingRecords[0].notes,/Transfer source: Cooling Curve — Newton’s Law of Cooling/);
+    results.push("EXP-14 validates increasing time and positive excess temperature, plots both cooling graphs, derives the logarithmic cooling constant and transfers all raw observations");
+    await coolingPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

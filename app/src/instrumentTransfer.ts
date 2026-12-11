@@ -1,4 +1,4 @@
-export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge" | "spherometer" | "beam-balance" | "parallelogram-law" | "simple-pendulum" | "limiting-friction" | "inclined-plane" | "searle-youngs-modulus" | "helical-spring" | "boyle-law" | "capillary-rise" | "stokes-viscosity";
+export type InstrumentTransferSource = "vernier-caliper" | "screw-gauge" | "spherometer" | "beam-balance" | "parallelogram-law" | "simple-pendulum" | "limiting-friction" | "inclined-plane" | "searle-youngs-modulus" | "helical-spring" | "boyle-law" | "capillary-rise" | "stokes-viscosity" | "cooling-curve";
 
 export type InstrumentTransferObservation = {
   label: string;
