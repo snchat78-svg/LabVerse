@@ -1577,6 +1577,73 @@ async function main() {
     results.push("ACT-A01 guides both least-count constructions, calculates 3.4/3.5 cm learner readings, rejects a wrong division count and transfers source-bounded physical comparison notes to Observation Notebook");
     await paperScalePage.close();
 
+    // ACT-A02: moment balance with actual G position, opposite arms, varied known loads and Notebook transfer.
+    const momentsPage=await browser.newPage({viewport:{width:1440,height:1100}});
+    momentsPage.on("pageerror",error=>errors.push(error.message));
+    momentsPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await momentsPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await momentsPage.locator(".subject-card.violet").click();
+    await momentsPage.locator(".class-select select").selectOption("XI");
+    await momentsPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const momentsTask=momentsPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A02"});
+    await momentsTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await momentsPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await momentsPage.getByRole("heading",{name:"Determine Mass Using a Metre Scale and Moments"}).waitFor();
+    assert.match(await momentsPage.locator(".moments-mass").innerText(),/not separate RBSE method approval/i);
+    assert.match(await momentsPage.locator(".moments-mass").innerText(),/M2 = \(M1 × l1\) \/ l2/);
+    const momentsSave=momentsPage.getByRole("button",{name:"Save mass estimate and raw readings to Observation Notebook"});
+    assert.equal(await momentsSave.isEnabled(),false);
+    await momentsPage.getByLabel("Unknown object for moments").fill("Metal block");
+    await momentsPage.getByLabel("Centre of gravity G position on metre scale").fill("50");
+    await momentsPage.getByLabel("Unknown body side").selectOption("left");
+    await momentsPage.getByLabel("Known suspended load description").fill("Known slotted masses recorded from the weight box; no unmeasured hanger tare");
+    const momentsRows=[
+      ["40","30","20"],
+      ["50","24","20"],
+      ["60","20","20"]
+    ];
+    for(let i=0;i<3;i++){
+      const prefix="Reading "+(i+1)+": ";
+      await momentsPage.getByLabel(prefix+"known suspended mass").fill(momentsRows[i][0]);
+      await momentsPage.getByLabel(prefix+"known mass arm").fill(momentsRows[i][1]);
+      await momentsPage.getByLabel(prefix+"unknown body arm").fill(momentsRows[i][2]);
+    }
+    assert.match(await momentsPage.locator(".moments-mass").innerText(),/Mean estimated mass[\s\S]*60 g/);
+    assert.match(await momentsPage.locator(".moments-mass").innerText(),/40 × 30 = 1200 g·cm/);
+    assert.equal(await momentsSave.isEnabled(),false,"setup confirmations must gate the Notebook transfer");
+    // A loop distance extending beyond the scale must invalidate that trial.
+    await momentsPage.getByLabel("Reading 1: known mass arm").fill("60");
+    assert.match(await momentsPage.getByRole("alert").innerText(),/loop position lies beyond the metre-scale end/i);
+    assert.equal(await momentsSave.isEnabled(),false);
+    await momentsPage.getByLabel("Reading 1: known mass arm").fill("30");
+    await momentsPage.getByLabel("Reading 2: known suspended mass").fill("40");
+    assert.match(await momentsPage.locator(".moments-mass").innerText(),/at least three different known suspended masses/i);
+    await momentsPage.getByLabel("Reading 2: known suspended mass").fill("50");
+    for(const label of [
+      "मैंने खाली मीटर स्केल को wedge पर संतुलित करके उसका centre-of-gravity स्थान चिन्हित किया है।",
+      "शिक्षक ने मजबूत raised support, wedge की स्थिरता और spirit level से क्षैतिज स्थिति जाँच ली है।",
+      "अज्ञात वस्तु और ज्ञात standard load को pivot के विपरीत ओर हल्के, मजबूत धागे से लटकाया है।",
+      "हर reading में metre scale क्षैतिज है और चिन्हित centre-of-gravity line ठीक wedge के ऊपर है।",
+      "ज्ञात तरफ के सभी प्रभावी लटकते standard masses का कुल द्रव्यमान दर्ज किया है; अज्ञात tare को अनुमान से नहीं जोड़ा।",
+      "शिक्षक ने apparatus arrangement और वास्तविक observations देखे हैं।"
+    ]) await momentsPage.getByLabel(label).check();
+    assert.equal(await momentsSave.isEnabled(),true);
+    await momentsSave.click();
+    await momentsPage.getByText(/Mass estimate, individual readings and setup\/source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredMoments=await momentsPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const momentsRecords=transferredMoments.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A02");
+    assert.equal(momentsRecords.length,3);
+    assert.equal(momentsRecords[0].value,"60");
+    assert.equal(momentsRecords[0].unit,"g");
+    assert.match(momentsRecords[0].notes,/M2 = \(M1 × l1\) \/ l2/);
+    assert.match(momentsRecords[0].notes,/NCERT Class XI Physics Laboratory Manual 2025-26, Activity 2/);
+    assert.match(momentsRecords[0].notes,/not RBSE method approval/);
+    assert.match(momentsRecords[0].notes,/Trial 1: known mass M1=40 g; known arm l1=30 cm; unknown arm l2=20 cm; estimated M2=60 g/);
+    assert.match(momentsRecords[2].notes,/centre-of-gravity mark: 50 cm/);
+    assert.match(momentsRecords[2].notes,/not promoted/i);
+    results.push("ACT-A02 validates three distinct standard loads, moment-ratio mass estimates, opposite-side scale geometry, invalid end-position rejection and three-record Notebook transfer with source/approval boundaries");
+    await momentsPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
