@@ -24,6 +24,7 @@ const ResonanceTubeCalculator = lazy(() => import("./ResonanceTubeCalculator"));
 const SpecificHeatSolidCalculator = lazy(() => import("./SpecificHeatSolidCalculator"));
 const PaperScaleActivity = lazy(() => import("./PaperScaleActivity"));
 const MomentsMassCalculator = lazy(() => import("./MomentsMassCalculator"));
+const ActivityGraphCalculator = lazy(() => import("./ActivityGraphCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1440,6 +1441,11 @@ export default function App() {
                 {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A02" && (
                   <Suspense fallback={<p role="status">Loading metre-scale moments worksheet…</p>}>
                     <MomentsMassCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A03" && (
+                  <Suspense fallback={<p role="status">Loading graph and error-bar worksheet…</p>}>
+                    <ActivityGraphCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
