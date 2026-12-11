@@ -1732,6 +1732,101 @@ async function main() {
     results.push("ACT-A03 plots teacher/record-supplied values with declared x/y instrument uncertainties; warns when bars are sub-division, rejects clipped intervals and preserves scale/provenance in three Notebook records");
     await graphPage.close();
 
+    // ACT-A04: threshold force for a block just beginning to roll over the declared rolling medium.
+    const rollingPage=await browser.newPage({viewport:{width:1440,height:1100}});
+    rollingPage.on("pageerror",error=>errors.push(error.message));
+    rollingPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await rollingPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await rollingPage.locator(".subject-card.violet").click();
+    await rollingPage.locator(".class-select select").selectOption("XI");
+    await rollingPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const rollingTask=rollingPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A04"});
+    await rollingTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await rollingPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await rollingPage.getByRole("heading",{name:"Measure Limiting Rolling Friction"}).waitFor();
+    const rollingRoot=rollingPage.locator(".rolling-friction");
+    assert.match(await rollingRoot.innerText(),/does not specify its detailed apparatus or method/i);
+    assert.match(await rollingRoot.innerText(),/lead shots/i);
+    assert.match(await rollingRoot.innerText(),/cylindrical pencils/i);
+    assert.match(await rollingRoot.innerText(),/Do not confuse with sliding friction/i);
+    const rollingSave=rollingRoot.getByRole("button",{name:"Save rolling-friction observations to Notebook"});
+    assert.equal(await rollingSave.isEnabled(),false,"an unmeasured apparatus and threshold dataset must not be saved");
+    assert.equal(await rollingRoot.getByLabel("Rolling added block mass grams 1").inputValue(),"");
+    assert.equal(await rollingRoot.getByLabel("Rolling added pan mass grams 1").inputValue(),"");
+
+    await rollingRoot.getByLabel("Rolling friction data source").fill("Synthetic browser regression fixture only");
+    await rollingRoot.getByLabel("Rolling block mass grams").fill("500");
+    await rollingRoot.getByLabel("Rolling pan mass grams").fill("50");
+    await rollingRoot.getByLabel("Rolling mass instrument").fill("Beam balance");
+    await rollingRoot.getByLabel("Rolling mass instrument least count grams").fill("0.1");
+    await rollingRoot.getByLabel("Rolling medium").selectOption({label:"Lead shots"});
+    await rollingRoot.getByLabel("Rolling block surface").fill("Wooden block");
+    await rollingRoot.getByLabel("Rolling plane surface").fill("Clean glass-topped horizontal plane");
+
+    const rollingRows=[
+      ["0","20"],
+      ["100","25"],
+      ["200","30"],
+      ["300","35"]
+    ];
+    for(let i=0;i<rollingRows.length;i++){
+      await rollingRoot.getByLabel("Rolling added block mass grams "+(i+1)).fill(rollingRows[i][0]);
+      await rollingRoot.getByLabel("Rolling added pan mass grams "+(i+1)).fill(rollingRows[i][1]);
+    }
+    assert.match(await rollingRoot.locator(".rf-row").nth(0).innerText(),/4.9 N/);
+    assert.match(await rollingRoot.locator(".rf-row").nth(0).innerText(),/0.686 N/);
+    assert.match(await rollingRoot.locator(".rf-row").nth(3).innerText(),/7.84 N/);
+    assert.match(await rollingRoot.locator(".rf-row").nth(3).innerText(),/0.833 N/);
+    assert.equal(await rollingSave.isEnabled(),false,"the onset-of-rolling observation and apparatus checks must be confirmed");
+
+    const onsetLabel="I observed that the block just began rolling at this threshold; it was not merely sliding or already accelerating.";
+    await rollingRoot.getByLabel(onsetLabel).first().check();
+    assert.match(await rollingRoot.getByRole("alert").innerText(),/Observation 2 must confirm that the block just began to roll/i);
+    assert.equal(await rollingSave.isEnabled(),false);
+    for(let i=1;i<rollingRows.length;i++)await rollingRoot.getByLabel(onsetLabel).nth(i).check();
+
+    // Identical block loads are not independent normal-reaction readings.
+    await rollingRoot.getByLabel("Rolling added block mass grams 2").fill("0");
+    assert.match(await rollingRoot.getByRole("alert").innerText(),/Each observation must use a different added mass on the block/i);
+    assert.equal(await rollingSave.isEnabled(),false);
+    await rollingRoot.getByLabel("Rolling added block mass grams 2").fill("100");
+
+    // The procedural series must increase block load in order.
+    await rollingRoot.getByLabel("Rolling added block mass grams 3").fill("50");
+    assert.match(await rollingRoot.getByRole("alert").innerText(),/Increase the added block load from one observation to the next/i);
+    await rollingRoot.getByLabel("Rolling added block mass grams 3").fill("200");
+
+    for(const label of [
+      "The plane/table has been checked horizontal with a spirit level.",
+      "The rolling elements and both contact surfaces are clean and dry; the rollers are arranged parallel.",
+      "Pulley movement and friction have been checked; the pulley moves freely.",
+      "The thread from the wooden block hook to the pulley is horizontal.",
+      "The hanging pan is free and does not touch the floor or any other object.",
+      "The added load on the block is centred and masses are added gently to the pan."
+    ]) await rollingRoot.getByLabel(label).check();
+
+    assert.equal(await rollingSave.isEnabled(),true);
+    await rollingSave.click();
+    await rollingPage.getByText(/Rolling-friction observations, threshold forces, apparatus details and source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    await rollingPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
+    }).waitFor({timeout:3000});
+    const transferredRolling=await rollingPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredRolling,"Observation Notebook must persist ACT-A04 records before the test reads storage");
+    const rollingRecords=transferredRolling.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A04");
+    assert.equal(rollingRecords.length,3);
+    assert.equal(rollingRecords[0].value,"Lead shots");
+    assert.match(rollingRecords[0].notes,/not RBSE method approval/i);
+    assert.match(rollingRecords[0].notes,/cylindrical pencils as rollers/i);
+    assert.match(rollingRecords[0].notes,/Synthetic browser regression fixture only/);
+    assert.match(rollingRecords[1].notes,/added block load=0 g; added pan load=20 g/);
+    assert.match(rollingRecords[1].notes,/R=4.9 N; onset pull F_LR=0.686 N/);
+    assert.match(rollingRecords[1].notes,/block just began rolling/);
+    assert.match(rollingRecords[2].notes,/F_LR=(m_pan+m_hanging)g and R=(m_block+m_top)g/);
+    assert.match(rollingRecords[2].notes,/pulley low-friction=confirmed/);
+    results.push("ACT-A04 distinguishes RBSE title from NCERT/kit roller variants, calculates threshold pull and normal reaction from four increasing learner-entered loads, rejects missing onset/duplicate/non-increasing readings, and transfers source-bound raw observations to Notebook");
+    await rollingPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
