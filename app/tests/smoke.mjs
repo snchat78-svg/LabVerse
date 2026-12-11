@@ -1327,7 +1327,7 @@ async function main() {
     assert.ok(Number(coolingRecords[0].value)>0);
     assert.match(coolingRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 14, printed pp.104-107/);
     assert.match(coolingRecords[0].notes,/t\(s\):T1\(°C\):excess/);
-    assert.match(coolingRecords[0].notes,/not live sensor/);
+    assert.match(coolingRecords[0].notes,/no live sensor/);
     assert.match(coolingRecords[0].notes,/Transfer source: Cooling Curve — Newton’s Law of Cooling/);
     results.push("EXP-14 validates increasing time and positive excess temperature, plots both cooling graphs, derives the logarithmic cooling constant and transfers all raw observations");
     await coolingPage.close();
