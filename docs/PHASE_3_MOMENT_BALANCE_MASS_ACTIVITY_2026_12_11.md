@@ -8,7 +8,7 @@ Implementation and regression-test head: `e22515e6e9e49016486b1da9c7cd23eaaa2572
 
 - The user-supplied RBSE Class XI 2026–27 syllabus PDF, Activity Section A, page 118, lists ACT-A02: determine the mass of a given body using a metre scale by the principle of moments. The activity entry gives the title, not a detailed procedure.
 - Comparable method: NCERT, *Class XI Physics Laboratory Manual*, 2025–26, Activity 2, printed pages 128–131. The manual describes a uniform wooden metre scale, unknown load, sharp-edged wooden/metal wedge, weight box, light thread loops (about 30 cm), spirit level and a sturdy raised platform. It instructs learners to balance the bare scale on the wedge to mark its centre of gravity G, suspend known and unknown loads on opposite sides, adjust the known-load loop to restore horizontal balance, measure both arms from G and repeat with lighter/heavier known loads.
-- The principle is (M_1 l_1 = M_2 l_2), hence unknown mass (M_2 = M_1 l_1/l_2), where (M_1) is the known suspended mass, (l_1) its lever arm and (l_2) the unknown body's opposite lever arm.
+- The principle is M1 × l1 = M2 × l2, hence unknown mass M2 = (M1 × l1) / l2, where M1 is the known suspended mass, l1 its lever arm and l2 the unknown body's opposite lever arm.
 - NCERT is a comparable method reference only; this is not separate RBSE method approval. The activity and procedure in the app are paraphrased; no NCERT figure or extended passage has been copied.
 
 ## Existing crosswalk and equipment-gap audit
@@ -25,7 +25,7 @@ Implementation and regression-test head: `e22515e6e9e49016486b1da9c7cd23eaaa2572
 - Added `app/src/momentsMass.ts` with moment-ratio calculation, per-trial validation, opposite-side metre-scale geometry checks and mean mass summary.
 - Added `app/src/MomentsMassCalculator.tsx`, lazy-loaded only for `RBSE-XI-PHY-ACT-A02` in Scientific Analysis.
 - Learners enter the actual centre-of-gravity mark from the scale's zero end, choose which side holds the unknown object, describe the known suspended load, then enter at least three and up to five distinct known masses and both measured lever arms for each balanced reading.
-- The calculator derives (M_2=M_1l_1/l_2) per trial and the mean, minimum and maximum trial estimates. It rejects non-positive inputs, repeated known loads, and loop distances that would place either load beyond the 0–100 cm scale ends given the entered pivot position and unknown-mass side.
+- The calculator derives M2 = (M1 × l1) / l2 per trial and the mean, minimum and maximum trial estimates. It rejects non-positive inputs, repeated known loads, and loop distances that would place either load beyond the 0–100 cm scale ends given the entered pivot position and unknown-mass side.
 - Setup confirmations cover balancing the bare scale to locate G, stable/horizontal teacher-checked support, opposite hanging loads, re-alignment of G over the wedge at balance, correct accounting of known-side suspended components and teacher observation.
 - Added typed `moments-mass` transfer support and three local Observation Notebook records: mean mass, individual trial results and centre-of-gravity/setup/source details.
 - No automatic correction, experimental tolerance or certified uncertainty is invented. The result remains learner-input calculation only: the app does not sense the balance, certify standard masses, calibrate the metre scale, verify wedge friction or certify measurement accuracy.
