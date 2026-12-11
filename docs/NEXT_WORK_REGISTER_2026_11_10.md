@@ -1,3 +1,18 @@
+# Next Work Register — refreshed 2026-12-11 (ACT-A06 implementation / CI pending)
+
+## Current handoff (main branch)
+- Inspect the live main-branch head and ACT-A06 Actions run before continuing.
+- ACT-A01–A05 are complete and must not be repeated. ACT-A05 exact-head CI passed at 74f5d34448b4e3d083c0b605f78d80254c570daa (run #381).
+- ACT-A06 is implemented as a student-input release/return-height worksheet with three repeats per setting, mean return height, endpoint height difference, equal-height-reference graph and three local Notebook records. Report: docs/PHASE_3_DOUBLE_INCLINED_BALL_ENERGY_ACTIVITY_2026_12_11.md.
+- First action in a new session: inspect the live main head and ACT-A06 Actions run. If the run failed, read failed job logs and fix only the failure. If successful, verify the exact head and synchronize CI_BROWSER_TESTED status in the report, phase state, roadmap, work log, register and canonical traceability. Do not repeat implementation.
+- ACT-A06 remains STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING. Do not claim RBSE method approval, a verified ball/track match, actual school stock, procurement, calibration, source rights, qualified subject review, physical sensing, joule measurement, friction-loss measurement or real-time 3D simulation. Candidate IDs remain NOT_PROMOTED.
+- The endpoint height ratio is only a gravitational-potential-energy proxy for the same ball at rest at both endpoints and a common datum. No full mgh + ½mv² + ½Iω² energy balance is calculated.
+- After exact-head ACT-A06 CI passes, next source-order task is RBSE-XI-PHY-ACT-A07 — study energy dissipation of a simple pendulum over time. Start with an independent source/method/equipment audit. Do not begin A07 before ACT-A06 closes.
+
+Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 # Next Work Register — refreshed 2026-12-11
 
 ## Current handoff (main branch)

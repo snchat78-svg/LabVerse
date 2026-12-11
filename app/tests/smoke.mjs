@@ -1904,6 +1904,77 @@ async function main() {
     results.push("ACT-A05 records actual water-jet setup and pressure conditions, validates distinct increasing angles and impact-centre ranges, plots student-entered data only, and transfers the observed maximum plus raw data to the local Notebook");
     await waterJetPage.close();
 
+    // ACT-A06: student-entered rolling-ball endpoint-height comparison.
+    const rollingBallPage=await browser.newPage({viewport:{width:1440,height:1100}});
+    rollingBallPage.on("pageerror",error=>errors.push(error.message));
+    rollingBallPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await rollingBallPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await rollingBallPage.locator(".subject-card.violet").click();
+    await rollingBallPage.locator(".class-select select").selectOption("XI");
+    await rollingBallPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const rollingBallTask=rollingBallPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A06"});
+    await rollingBallTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await rollingBallPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await rollingBallPage.getByRole("heading",{name:"Study Energy Conservation of a Ball on a Double-Inclined Plane"}).waitFor();
+    const rollingBallRoot=rollingBallPage.locator(".rolling-ball-energy");
+    assert.match(await rollingBallRoot.innerText(),/title only/i);
+    assert.match(await rollingBallRoot.innerText(),/not an RBSE-prescribed procedure/i);
+    const rollingBallSave=rollingBallRoot.getByRole("button",{name:"Save ACT-A06 observations to Notebook"});
+    assert.equal(await rollingBallSave.isEnabled(),false,"empty ACT-A06 observations must not be saved");
+    assert.equal(await rollingBallRoot.getByLabel("Initial vertical height cm 1").inputValue(),"");
+    assert.equal(await rollingBallRoot.getByLabel("Return height cm 1 repeat 1").inputValue(),"");
+
+    await rollingBallRoot.getByLabel("Rolling-ball data source").fill("Synthetic browser regression fixture only");
+    await rollingBallRoot.getByLabel("Actual double-inclined track description").fill("Synthetic two-arm track fixture; not a physical stock claim");
+    await rollingBallRoot.getByLabel("Actual rolling ball description").fill("Synthetic steel-ball fixture; not a physical stock claim");
+    await rollingBallRoot.getByLabel("Rolling-ball height instrument").fill("Declared height scale for synthetic test");
+    await rollingBallRoot.getByLabel("Height instrument least count cm").fill("0.1");
+    await rollingBallRoot.getByLabel("Release mark or position 1").fill("A");
+    await rollingBallRoot.getByLabel("Opposite-arm slope condition 1").fill("Synthetic opposite-arm configuration 1");
+    await rollingBallRoot.getByLabel("Initial vertical height cm 1").fill("30");
+    await rollingBallRoot.getByLabel("Return height cm 1 repeat 1").fill("28");
+    await rollingBallRoot.getByLabel("Return height cm 1 repeat 2").fill("27");
+    await rollingBallRoot.getByLabel("Return height cm 1 repeat 3").fill("29");
+    await rollingBallRoot.getByRole("button",{name:"Add track configuration"}).click();
+    await rollingBallRoot.getByLabel("Release mark or position 2").fill("B");
+    await rollingBallRoot.getByLabel("Opposite-arm slope condition 2").fill("Synthetic opposite-arm configuration 2");
+    await rollingBallRoot.getByLabel("Initial vertical height cm 2").fill("25");
+    await rollingBallRoot.getByLabel("Return height cm 2 repeat 1").fill("20");
+    await rollingBallRoot.getByLabel("Return height cm 2 repeat 2").fill("21");
+    await rollingBallRoot.getByLabel("Return height cm 2 repeat 3").fill("19");
+    assert.equal(await rollingBallRoot.locator(".rbe-point circle").count(),2);
+    assert.match(await rollingBallRoot.getByRole("status").innerText(),/28 cm/);
+    assert.match(await rollingBallRoot.getByRole("status").innerText(),/93\.3333%/);
+    assert.match(await rollingBallRoot.getByRole("status").innerText(),/5 cm/);
+    assert.equal(await rollingBallSave.isEnabled(),false,"setup confirmations are required before local transfer");
+    for(const label of [
+      "The release and return heights use the same horizontal reference datum.",
+      "The supporting surface / table levelling condition was checked and recorded.",
+      "The track was secured and did not move between the readings.",
+      "The ball and track contact path were checked and their condition recorded.",
+      "Each return height was read at the observed highest point (turning point)."
+    ]) await rollingBallRoot.getByLabel(label).check();
+    assert.equal(await rollingBallSave.isEnabled(),true);
+    await rollingBallSave.click();
+    await rollingBallPage.getByText(/Measured height observations, endpoint calculations and source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    await rollingBallPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
+    }).waitFor({timeout:3000});
+    const transferredRollingBall=await rollingBallPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredRollingBall,"Observation Notebook must persist ACT-A06 records before the test reads storage");
+    const rollingBallRecords=transferredRollingBall.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A06");
+    assert.equal(rollingBallRecords.length,3);
+    assert.equal(rollingBallRecords[0].value,"2 settings");
+    assert.match(rollingBallRecords[0].notes,/endpoint GPE height-ratio proxy/i);
+    assert.match(rollingBallRecords[0].notes,/not RBSE method approval/i);
+    assert.match(rollingBallRecords[0].notes,/93\.3333%/);
+    assert.match(rollingBallRecords[1].notes,/return repeats=28, 27, 29 cm; mean=28 cm/);
+    assert.match(rollingBallRecords[2].notes,/Synthetic two-arm track fixture/);
+    assert.match(rollingBallRecords[2].notes,/Synthetic browser regression fixture only/);
+    assert.match(rollingBallRecords[2].notes,/not a construction or safety approval/i);
+    results.push("ACT-A06 validates learner-entered initial and repeated return heights, computes mean/endpoint-height comparison only, plots entered settings, gates local Notebook transfer and preserves source/setup provenance");
+    await rollingBallPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
