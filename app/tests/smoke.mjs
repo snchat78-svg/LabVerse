@@ -1728,7 +1728,7 @@ async function main() {
     assert.match(graphRecords[0].notes,/Metre scale/);
     assert.match(graphRecords[0].notes,/Stopwatch/);
     assert.match(graphRecords[1].notes,/x=1 ± 0.1 cm; y=2 ± 0.2 s/);
-    assert.match(graphRecords[2].notes,/smallest graph division/);
+    assert.match(graphRecords[2].notes,/smallest grid division/);
     results.push("ACT-A03 plots teacher/record-supplied values with declared x/y instrument uncertainties; warns when bars are sub-division, rejects clipped intervals and preserves scale/provenance in three Notebook records");
     await graphPage.close();
 
