@@ -1630,7 +1630,12 @@ async function main() {
     assert.equal(await momentsSave.isEnabled(),true);
     await momentsSave.click();
     await momentsPage.getByText(/Mass estimate, individual readings and setup\/source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    // The calculator queues a React state transfer; wait for the Notebook effect to persist it.
+    await momentsPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally on this device."
+    }).waitFor({timeout:3000});
     const transferredMoments=await momentsPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredMoments,"Observation Notebook must persist ACT-A02 records before the test reads storage");
     const momentsRecords=transferredMoments.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A02");
     assert.equal(momentsRecords.length,3);
     assert.equal(momentsRecords[0].value,"60");
