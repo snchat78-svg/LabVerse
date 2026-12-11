@@ -1418,9 +1418,11 @@ async function main() {
     assert.match(await resonancePage.locator(".rt-summary").innerText(),/343\.120 m\/s/,"synthetic fixture must preserve the expected Hz × wavelength unit conversion and two-fork mean");
     const resonanceSave=resonancePage.getByRole("button",{name:"Save resonance-tube readings to Observation Notebook"});
     assert.equal(await resonanceSave.isEnabled(),false);
+    await resonancePage.getByLabel("Fork 1 observation 1 second resonance falling").fill("20");
     await resonancePage.getByLabel("Fork 1 observation 1 second resonance rising").fill("10");
     assert.match(await resonancePage.getByRole("alert").innerText(),/second resonance length must exceed the first/);
     assert.equal(await resonancePage.locator(".rt-results").count(),0);
+    await resonancePage.getByLabel("Fork 1 observation 1 second resonance falling").fill("53.5");
     await resonancePage.getByLabel("Fork 1 observation 1 second resonance rising").fill("53.3");
     for(const label of [
       "The resonance tube was checked vertical using the spirit level and levelling arrangement.",
