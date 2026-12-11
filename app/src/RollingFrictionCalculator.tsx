@@ -15,7 +15,7 @@ type SetupChecks = {
   loadCentred: boolean;
 };
 
-const SOURCE_NOTE = "RBSE Class XI Physics 2026-27 syllabus copy page 118 lists ACT-A04 by title only and does not specify its detailed apparatus or method. Comparable NCERT Class XI Physics Laboratory Manual 2025-26 Activity 4, printed pp.136-139, uses a wooden block on a layer of lead-shot rollers on a horizontal plane and a hanging pan over a low-friction pulley. A separate NCERT Secondary Stage Physics Laboratory Kit Activity 4 describes 10-11 cylindrical pencils as rollers. Record the medium actually used; these versions are not assumed identical and neither is RBSE method approval.";
+const SOURCE_NOTE = "RBSE Class XI Physics 2026-27 syllabus copy page 118 lists ACT-A04 by title only and does not specify its detailed apparatus or method. Comparable NCERT Class XI Physics Laboratory Manual 2025-26 Activity 4, printed pp.136-139, uses a wooden block on a layer of lead-shot rollers on a horizontal plane and a hanging pan over a low-friction pulley. A separate NCERT Secondary Stage Physics Laboratory Kit Activity 4 describes 10-11 cylindrical pencils as rollers. Record the medium actually used; these are comparable references only, not RBSE method approval, and the versions are not assumed identical.";
 
 function blankReading(id: number): RollingFrictionDraft {
   return {id, addedBlockMassG:"", addedPanMassG:"", onsetConfirmed:false};
