@@ -2493,3 +2493,20 @@ Implementation report: `docs/PHASE_3_PAPER_SCALE_ACTIVITY_2026_12_11.md`.
 
 ---
 
+
+
+---
+
+## 2026-12-11 — Phase 3 Physics ACT-A02: moments mass calculator implemented; exact-head CI verified
+
+Implementation report: `docs/PHASE_3_MOMENT_BALANCE_MASS_ACTIVITY_2026_12_11.md`.
+
+- Added `app/src/momentsMass.ts` and lazy-loaded `app/src/MomentsMassCalculator.tsx` for `RBSE-XI-PHY-ACT-A02`, plus typed `moments-mass` transfer and three-record local Observation Notebook persistence.
+- RBSE 2026–27 uploaded syllabus page 118 confirms the activity title only. Comparable method is NCERT Class XI Physics Laboratory Manual 2025–26, Activity 2, printed pp.128–131: balance the bare uniform metre scale at its centre of gravity G on a level sharp wedge; suspend known and unknown masses on opposite sides; use (M_2=M_1l_1/l_2); repeat with at least three different known loads. This is not RBSE approval.
+- Learners enter the real G position, unknown-load side, known suspended mass and both lever arms for 3–5 readings. Invalid/out-of-scale arm positions and repeated known masses are blocked; trial estimates and mean/minimum/maximum are displayed and saved with setup/source notes.
+- Equipment audit found a real gap: the current manual item register does not separately identify the sharp-edge wedge. Stand assembly `KIT-007` does not establish wedge inclusion; spirit level `KIT-038` remains a separate **NOT_PROMOTED** candidate; folding metre scale `KIT-071` is not verified as the uniform wooden scale described in Activity 2. Existing task sourceItemIds are unchanged.
+- React app Actions [run #329](https://github.com/snchat78-svg/LabVerse/actions/runs/48744266321) **SUCCESS** at exact implementation/test head `e22515e6e9e49016486b1da9c7cd23eaaa2572a3`: TypeScript PASS; generated-data check PASS; production build PASS; bundle budget PASS; React browser smoke **78/78 groups PASS**; static ↔ React parity **16/16 groups PASS**; item-level stockroom coverage PASS (**515** cabinet-route memberships across **3** subjects).
+- Inventory/traceability status: `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`. Teacher/Physics review, RBSE method equivalence, exact equipment procurement/stock, calibration/standard-mass accuracy, rights and safety review remain open. No physical sensing or 3D simulation is claimed.
+- Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact task:** `RBSE-XI-PHY-ACT-A03` — **Plot data using a suitable scale and show error bars due to instrument precision**. Start with RBSE page-118 wording and the existing source/gap crosswalk, then define uncertainty inputs and graph-scale validation before coding. Do not repeat ACT-A01 or ACT-A02.
+
