@@ -1516,6 +1516,67 @@ async function main() {
     results.push("EXP-17 Part A validates solid energy balance, blocks missing calorimeter capacity, rejects reversed temperature order and transfers raw measurements plus t2/Ccal provenance; liquid branch remains blocked");
     await specificHeatPage.close();
 
+    // RBSE-XI-PHY-ACT-A01: guided construction, observed division counts and Notebook transfer.
+    const paperScalePage=await browser.newPage({viewport:{width:1440,height:1100}});
+    paperScalePage.on("pageerror",error=>errors.push(error.message));
+    paperScalePage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await paperScalePage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await paperScalePage.locator(".subject-card.violet").click();
+    await paperScalePage.locator(".class-select select").selectOption("XI");
+    await paperScalePage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const paperScaleTask=paperScalePage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A01"});
+    await paperScaleTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await paperScalePage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await paperScalePage.getByRole("heading",{name:"Make a Paper Scale — 0.2 cm and 0.5 cm"}).waitFor();
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/not a separate RBSE approval/i);
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/five parallel guide lines/);
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/two parallel guides/);
+    const paperScaleSave=paperScalePage.getByRole("button",{name:"Save both readings and comparison to Observation Notebook"});
+    assert.equal(await paperScaleSave.isEnabled(),false,"no observation may be saved before real readings and reference checks are entered");
+    await paperScalePage.getByLabel("Object measured").fill("Pencil");
+    await paperScalePage.getByLabel("0.2 cm scale: full-centimetre mark").fill("3");
+    await paperScalePage.getByLabel("0.2 cm scale: fractional divisions beyond that mark").fill("2");
+    await paperScalePage.getByLabel("0.5 cm scale: full-centimetre mark").fill("3");
+    await paperScalePage.getByLabel("0.5 cm scale: fractional divisions beyond that mark").fill("1");
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/3 \+ \(2 × 0\.2\) = 3\.4 cm/);
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/3 \+ \(1 × 0\.5\) = 3\.5 cm/);
+    await paperScalePage.getByLabel("Reference ruler identity / description").fill("School metre ruler #1");
+    await paperScalePage.getByLabel("Reference ruler least count").fill("0.1");
+    await paperScalePage.getByLabel("0.2 cm scale: small intervals counted across 5 cm").fill("24");
+    await paperScalePage.getByLabel("0.2 cm scale: measured 5 cm segment length").fill("5");
+    await paperScalePage.getByLabel("0.5 cm scale: small intervals counted across 5 cm").fill("10");
+    await paperScalePage.getByLabel("0.5 cm scale: measured 5 cm segment length").fill("5");
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/Division-count check does not match/);
+    assert.equal(await paperScaleSave.isEnabled(),false,"a 24-division result must not pass the 25-division construction check");
+    await paperScalePage.getByLabel("0.2 cm scale: small intervals counted across 5 cm").fill("25");
+    assert.match(await paperScalePage.locator(".paper-scale-activity").innerText(),/Observed 25 intervals; expected 25/);
+    assert.equal(await paperScalePage.locator(".paper-scale-activity").getByText(/not an automatic pass\/fail tolerance/).count(),2);
+    for(const label of [
+      "I physically drew the 0.2 cm paper scale and can identify its full-centimetre and fine graduations.",
+      "I physically drew the 0.5 cm paper scale and can identify its full-centimetre and half-centimetre graduations.",
+      "I counted the fine intervals on each 5 cm segment and measured both paper segments against the separate reference ruler.",
+      "I measured the same real object with both paper scales and entered my own readings.",
+      "I aligned one end with a full-centimetre mark and viewed the other end directly from above to reduce parallax."
+    ]) await paperScalePage.getByLabel(label).check();
+    assert.equal(await paperScaleSave.isEnabled(),true);
+    await paperScaleSave.click();
+    await paperScalePage.getByText(/Both paper-scale readings and the reference-comparison record were sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredPaperScale=await paperScalePage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const paperScaleRecords=transferredPaperScale.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A01");
+    assert.equal(paperScaleRecords.length,3);
+    assert.equal(paperScaleRecords[0].value,"3.4");
+    assert.equal(paperScaleRecords[0].unit,"cm");
+    assert.match(paperScaleRecords[0].notes,/NCERT Class XI Physics Laboratory Manual 2025-26/);
+    assert.match(paperScaleRecords[0].notes,/not an RBSE method approval/);
+    assert.match(paperScaleRecords[0].notes,/full-centimetre mark=3 cm/);
+    assert.equal(paperScaleRecords[1].value,"3.5");
+    assert.equal(paperScaleRecords[1].unit,"cm");
+    assert.match(paperScaleRecords[2].notes,/comparison only/i);
+    assert.match(paperScaleRecords[2].notes,/do not certify traceable calibration/i);
+    assert.match(paperScaleRecords[2].notes,/Reference ruler least count=0.1 cm/);
+    results.push("ACT-A01 guides both least-count constructions, calculates 3.4/3.5 cm learner readings, rejects a wrong division count and transfers source-bounded physical comparison notes to Observation Notebook");
+    await paperScalePage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
