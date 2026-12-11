@@ -1381,7 +1381,7 @@ async function main() {
     assert.match(sonometerRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 15, pp.108-113/);
     assert.match(sonometerRecords[0].notes,/Part A/);
     assert.match(sonometerRecords[0].notes,/Part B/);
-    assert.match(sonometerRecords[0].notes,/not RBSE method approval/);
+    assert.match(sonometerRecords[0].notes,/Not RBSE method approval/);
     assert.match(sonometerRecords[0].notes,/Transfer source: Sonometer — Frequency, Length and Tension/);
     results.push("EXP-15 validates six-fork and four-load relations, plots reciprocal-length and l²–tension graphs, rejects non-increasing load and transfers all raw repeats");
     await sonometerPage.close();
