@@ -1822,7 +1822,7 @@ async function main() {
     assert.match(rollingRecords[1].notes,/added block load=0 g; added pan load=20 g/);
     assert.match(rollingRecords[1].notes,/R=4.9 N; onset pull F_LR=0.686 N/);
     assert.match(rollingRecords[1].notes,/block just began rolling/);
-    assert.match(rollingRecords[2].notes,/F_LR=(m_pan+m_hanging)g and R=(m_block+m_top)g/);
+    assert.match(rollingRecords[2].notes,/F_LR=\(m_pan\+m_hanging\)g and R=\(m_block\+m_top\)g/);
     assert.match(rollingRecords[2].notes,/pulley low-friction=confirmed/);
     results.push("ACT-A04 distinguishes RBSE title from NCERT/kit roller variants, calculates threshold pull and normal reaction from four increasing learner-entered loads, rejects missing onset/duplicate/non-increasing readings, and transfers source-bound raw observations to Notebook");
     await rollingPage.close();
