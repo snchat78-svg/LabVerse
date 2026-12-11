@@ -1757,8 +1757,8 @@ async function main() {
     await rollingRoot.getByLabel("Rolling friction data source").fill("Synthetic browser regression fixture only");
     await rollingRoot.getByLabel("Rolling block mass grams").fill("500");
     await rollingRoot.getByLabel("Rolling pan mass grams").fill("50");
-    await rollingRoot.getByLabel("Rolling mass instrument").fill("Beam balance");
-    await rollingRoot.getByLabel("Rolling mass instrument least count grams").fill("0.1");
+    await rollingRoot.getByRole("textbox",{name:"Rolling mass instrument"}).fill("Beam balance");
+    await rollingRoot.getByRole("spinbutton",{name:"Rolling mass instrument least count grams"}).fill("0.1");
     await rollingRoot.getByLabel("Rolling medium").selectOption({label:"Lead shots"});
     await rollingRoot.getByLabel("Rolling block surface").fill("Wooden block");
     await rollingRoot.getByLabel("Rolling plane surface").fill("Clean glass-topped horizontal plane");
