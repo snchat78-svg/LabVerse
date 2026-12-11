@@ -144,10 +144,9 @@ export default function MomentsMassCalculator({ onTransfer }: { onTransfer: Inst
   const save = () => {
     if (!ready || !summary.ok) return;
     const sourceNote = [
-      "Practical: RBSE-XI-PHY-ACT-A02 — determine mass with a metre scale by moments.",
-      "RBSE 2026–27 uploaded syllabus, page 118: activity title only; the page does not specify the detailed method.",
-      "Comparable method: NCERT Class XI Physics Laboratory Manual 2025–26, Activity 2, printed pp.128–131 / PDF pages 4–6, https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm108.pdf. Comparable method only; not RBSE method approval.",
-      "Principle: clockwise moment = anticlockwise moment; M2 = (M1 × l1) / l2. M1 is the known suspended mass at arm l1; M2 is the unknown object at opposite arm l2."
+      "RBSE Class XI 2026-27 syllabus, page 118: ACT-A02 title only; detailed method is not given there.",
+      "Comparable method only (not RBSE approval): NCERT Class XI Physics Laboratory Manual 2025-26, Activity 2, printed pp.128-131: https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm108.pdf.",
+      "Principle: M1 × l1 = M2 × l2; unknown mass M2 = M1 × l1 / l2. M1 is the known suspended mass; l1 and l2 are distances from G on opposite sides."
     ].join(" ");
     const trialLines = validStates.map((state, index) =>
       "Trial " + (index + 1) + ": known mass M1=" + formatMomentMass(state.knownMassG) +
@@ -157,16 +156,14 @@ export default function MomentsMassCalculator({ onTransfer }: { onTransfer: Inst
     );
     const setupNotes = [
       "Unknown object: " + objectName.trim() + ".",
-      "Centre-of-gravity mark: " + formatMomentMass(centre) + " cm from the zero end of the metre scale.",
-      "Unknown object side: " + unknownSide + "; known standard load is on the opposite side.",
-      "Known-side load description: " + knownLoadDescription.trim() + ".",
-      "Setup confirmations: bare scale balanced to find G; teacher checked stable raised support and horizontal wedge; loads hang on opposite sides; G line remains above wedge and scale horizontal; all known suspended components included only when their mass is known; teacher checked setup.",
-      "Mean experimental estimate = " + formatMomentMass(summary.meanMassG) + " g across " + summary.trialCount +
-        " trials; trial minimum=" + formatMomentMass(summary.minimumMassG) + " g; trial maximum=" + formatMomentMass(summary.maximumMassG) + " g.",
-      "Distances are measured from the marked centre-of-gravity line, not from the metre-scale end.",
-      "The scale's own weight is excluded from the moment equation only when its centre of gravity is directly over the pivot line.",
-      "Learner-entered observations only. LabVerse does not sense the physical balance, verify certified standard masses, calibrate the ruler or certify accuracy. Wedge/pivot identity and kit procurement remain unverified.",
-      "Existing candidate IDs remain not promoted; spirit-level item NCERT-PHY-KIT-038 is an existing review-only candidate, not an approved RBSE link."
+      "Centre-of-gravity mark G=" + formatMomentMass(centre) + " cm from the zero end.",
+      "Unknown mass side: " + unknownSide + "; known standard load is opposite. Known load description: " + knownLoadDescription.trim() + ".",
+      "Setup checks recorded: bare scale balanced to mark G; teacher checked stable support/wedge and horizontal level; loads hang on opposite sides; G stays above the wedge and scale is horizontal at balance; known-side hanger/pan is included only when its mass is known.",
+      "Mean experimental estimate=" + formatMomentMass(summary.meanMassG) + " g across " + summary.trialCount +
+        " trials (range " + formatMomentMass(summary.minimumMassG) + "–" + formatMomentMass(summary.maximumMassG) + " g).",
+      "Both arms are measured from G, not from the scale end. The scale's own weight has no moment only when its centre of gravity is over the pivot.",
+      "Learner-entered values only: no physical sensing, standard-mass certification, scale calibration or accuracy certification. Wedge/pivot procurement is unverified.",
+      "NCERT-PHY-KIT-038 spirit level is an existing review-only candidate, not an approved RBSE task link."
     ];
     const commonNotes = [sourceNote, ...trialLines, ...setupNotes].join("\n");
     onTransfer(createInstrumentTransfer("moments-mass", "RBSE-XI-PHY-ACT-A02", [
