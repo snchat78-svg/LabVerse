@@ -1,3 +1,15 @@
+## 2026-12-11 — Phase 3 checkpoint: ACT-A04 verified; ACT-A05 in progress
+
+- ACT-A01, ACT-A02 and ACT-A03 are already implemented and exact-head browser-tested; do not repeat them.
+- ACT-A04 — limiting rolling friction: the student-input worksheet, task-only lazy route and three-record Notebook transfer are implemented. GitHub Actions [run #372](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413) **SUCCESS** at exact code/test head `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`: TypeScript, generated-data validation, production build, bundle budget, browser smoke **80 groups**, static↔React parity **16 groups**, and stockroom coverage **515/515 IDs + 515/515 cabinet memberships** passed. Source, stock, rights, safety and expert-review gates remain open.
+- ACT-A05 — water-jet range versus projection angle: source audit, validation module, student-input worksheet, task-only lazy route, Notebook transfer and Playwright coverage have been added. See `app/src/waterJetRange.ts`, `app/src/WaterJetRangeActivity.tsx` and `docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md`. Editable 15°–75° starter angles are comparable NCERT 2025–26 Activity 5 guidance only; RBSE syllabus page 118 gives the title only. No observations, launch speed, live pressure sensing, continuous optimum or 3D simulation are invented.
+- First ACT-A05 browser run #380 reached the worksheet but the test asserted graph points before impact-centre confirmations. Assertion order was corrected at `74f5d34448b4e3d083c0b605f78d80254c570daa`; exact-head recheck is pending. Do not mark ACT-A05 CI-tested until all gates pass on one exact head.
+- Current implementation/test head before this documentation checkpoint: `74f5d34448b4e3d083c0b605f78d80254c570daa`.
+
+**Phase status:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** finish ACT-A05 exact-head CI (typecheck, generated data, build, bundle budget, browser smoke, parity and stockroom). Only after exact-head success, proceed in source order to `RBSE-XI-PHY-ACT-A06`. Do not start A06 early, repeat A01–A04, or promote candidate inventory IDs.
+
 ## 2026-12-10 — Phase 3 Physics EXP-08: inclined-plane worksheet implemented; exact-head CI pending
 
 Implementation report: `docs/PHASE_3_INCLINED_PLANE_CALCULATOR_2026_12_10.md`.
