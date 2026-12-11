@@ -68,5 +68,5 @@ test("validator rejects any claim that the RBSE title page approves the NCERT me
   const data = await fixtures();
   const altered = clone(data);
   altered.ledger.find(row => row.record_id === "EXP17-RBSE-BOUNDARY").consistency_status = "RBSE_METHOD_APPROVED";
-  assert.throws(() => validateExp17Provenance(altered), /RBSE_TITLE_ONLY_NO_METHOD_EQUIVALENCE/);
+  assert.throws(() => validateExp17Provenance(altered), /source audit must not convert candidate evidence into an approval/);
 });
