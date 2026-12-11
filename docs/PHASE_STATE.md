@@ -3582,3 +3582,21 @@ Implementation report: `docs/PHASE_3_EXP17_SOLID_SPECIFIC_HEAT_WORKSHEET_2026_12
 - Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This student-input worksheet does not close Phase 3.
 - **Next exact task for a fresh conversation:** `RBSE-XI-PHY-ACT-A01` — make a paper scale with least count 0.2 cm or 0.5 cm. Begin with the RBSE curriculum source and Activity-A01 crosswalk/gap records; establish source-backed construction and actual least-count verification before implementing. Do not repeat EXP-17 Part A or its completed formula audit. Keep Part B blocked pending authoritative correction/adjudication.
 
+
+
+## 2026-12-11 — Phase 3 Physics ACT-A03 graph/error-bar worksheet implemented; exact-head CI in progress
+
+Implementation report: `docs/PHASE_3_GRAPH_ERROR_BAR_ACTIVITY_2026_12_11.md`.
+
+- Implemented `app/src/activityGraph.ts` and lazy-loaded `app/src/ActivityGraphCalculator.tsx` for `RBSE-XI-PHY-ACT-A03`; integrated the Scientific Analysis task route, typed transfer source and local Observation Notebook persistence.
+- The learner supplies a sourced dataset, both axis quantities/units, measuring instruments and least counts, and explicit ±Δx/±Δy for 2–20 paired points. No default measurements or inferred half-least-count uncertainties are pre-filled.
+- Axis validation requires finite bounds, 2–10 complete major intervals and 2–10 minor divisions per major interval. The plot renders central points plus horizontal and vertical declared error bars. It rejects missing/invalid uncertainty and bars outside axis limits; it warns when a declared uncertainty is smaller than a graph's smallest division or the instrument's stated least count.
+- Notebook transfer preserves the data source, instrument names/least counts, raw paired data, declared uncertainties, axis limits and scale. Save is gated by source, precision and graph-labelling/scale confirmations.
+- Scientific boundary: only declared instrument intervals are shown. No statistical error, standard deviation, regression, slope, R², automatic best-fit curve or calibration claim is generated. The RBSE 2026–27 page-118 task is title-only; NCERT 2025–26 Class XI Physics Laboratory Manual Activity 3, printed pp.132–136, is comparable method evidence, not RBSE method approval.
+- Existing candidate item IDs `NCERT-PHY-KIT-065/071/082/083` remain unchanged and unpromoted. Physical graph-paper/stock verification, rights review and qualified Physics/teacher review remain open.
+- Canonical inventory and both Physics activity/full traceability rows now say `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING`. This is an implementation checkpoint only; do not mark `CI_BROWSER_TESTED` until all exact-head checks pass.
+- App smoke commit/test head: `ce6225969a5165faa93c4951c7d406cadac4d8e6`. GitHub Actions [run #345](https://github.com/snchat78-svg/LabVerse/actions/runs/48755493175) is in progress. TypeScript typecheck, canonical generated subject-data validation, production build and bundle-budget checks have passed; browser smoke and later parity/stockroom checks have not yet been confirmed.
+- The ACT-A02 browser test now waits for the Observation Notebook's explicit local-save status before inspecting localStorage; this addresses the earlier asynchronous assertion race. The already-recorded ACT-A02 exact-head CI run #329 remains successful.
+- Overall project gates are unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This worksheet does not close Phase 3.
+- **Next exact action:** verify ACT-A03's complete exact-head CI. Only after that, begin the next sequential activity `RBSE-XI-PHY-ACT-A04` with a source/definition/equipment audit; do not start a later task or repeat ACT-A01/A02/A03.
+
