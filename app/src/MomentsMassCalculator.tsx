@@ -156,7 +156,7 @@ export default function MomentsMassCalculator({ onTransfer }: { onTransfer: Inst
     );
     const setupNotes = [
       "Unknown object: " + objectName.trim() + ".",
-      "Centre-of-gravity mark: " + formatMomentMass(centre) + " cm from the zero end.",
+      "centre-of-gravity mark: " + formatMomentMass(centre) + " cm from the zero end.",
       "Unknown mass side: " + unknownSide + "; known standard load is opposite. Known load description: " + knownLoadDescription.trim() + ".",
       "Setup checks recorded: bare scale balanced to mark G; teacher checked stable support/wedge and horizontal level; loads hang on opposite sides; G stays above the wedge and scale is horizontal at balance; known-side hanger/pan is included only when its mass is known.",
       "Mean experimental estimate=" + formatMomentMass(summary.meanMassG) + " g across " + summary.trialCount +
