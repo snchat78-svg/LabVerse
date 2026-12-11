@@ -35,7 +35,10 @@ async function main() {
 
   const entry = javascript.filter(item => /^index-[^.]+\.js$/.test(item.name));
   const subjects = javascript.filter(item => /^(physics|chemistry|biology)-[^.]+\.js$/.test(item.name));
-  const calculators = javascript.filter(item => /Calculator-[^.]+\.js$/.test(item.name));
+  // Task-specific activity worksheets are lazy-loaded only for their own
+  // practical, so they use the same per-task cap as calculator tools rather
+  // than the smaller shared-library cap.
+  const calculators = javascript.filter(item => /(?:Calculator|Activity)-[^.]+\\.js$/.test(item.name));
   const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
@@ -62,7 +65,7 @@ async function main() {
   console.log("All emitted JS chunks: " + javascript.length + "; aggregate gzip " + totalJsGzip + " bytes (informational; includes unvisited lazy chunks).");
   console.log("Initial entry: " + (largestEntry ? largestEntry.name + " — " + largestEntry.gzip : "missing") + " gzip bytes.");
   console.log("Largest subject chunk: " + (largestSubject ? largestSubject.name + " — " + largestSubject.gzip : "missing") + " gzip bytes.");
-  console.log("Largest task calculator: " + (largestCalculator ? largestCalculator.name + " — " + largestCalculator.gzip : "missing") + " gzip bytes.");
+  console.log("Largest task-scoped worksheet/calculator: " + (largestCalculator ? largestCalculator.name + " — " + largestCalculator.gzip : "missing") + " gzip bytes.");
   console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");
@@ -70,7 +73,7 @@ async function main() {
   for (const item of stylesheets) console.log("CSS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
 
   if (failures.length) throw new Error("Bundle budget failed: " + failures.join("; "));
-  console.log("Production entry, subject, calculator and CSS budgets: PASS.");
+  console.log("Production entry, subject, task-scoped tool and CSS budgets: PASS.");
 }
 main().catch(error => {
   console.error(error);
