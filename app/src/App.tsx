@@ -26,6 +26,7 @@ const PaperScaleActivity = lazy(() => import("./PaperScaleActivity"));
 const MomentsMassCalculator = lazy(() => import("./MomentsMassCalculator"));
 const ActivityGraphCalculator = lazy(() => import("./ActivityGraphCalculator"));
 const RollingFrictionCalculator = lazy(() => import("./RollingFrictionCalculator"));
+const WaterJetRangeActivity = lazy(() => import("./WaterJetRangeActivity"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1452,6 +1453,11 @@ export default function App() {
                 {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A04" && (
                   <Suspense fallback={<p role="status">Loading rolling-friction worksheet…</p>}>
                     <RollingFrictionCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A05" && (
+                  <Suspense fallback={<p role="status">Loading water-jet range worksheet…</p>}>
+                    <WaterJetRangeActivity onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
