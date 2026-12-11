@@ -3601,3 +3601,20 @@ Implementation report: `docs/PHASE_3_GRAPH_ERROR_BAR_ACTIVITY_2026_12_11.md`.
 - Overall project gates are unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This worksheet does not close Phase 3.
 - **Next exact task:** `RBSE-XI-PHY-ACT-A04` — measure limiting rolling friction. Begin with a source/definition/equipment audit: the existing crosswalk links a pencil as a candidate but does not resolve the rolling body, surface, force measurement method or operational definition of limiting rolling friction. Do not equate rolling resistance with sliding friction or promote candidate items without evidence. Do not repeat ACT-A01, ACT-A02 or ACT-A03.
 
+
+
+## 2026-12-11 — Phase 3 Physics ACT-A04 rolling-friction worksheet implemented; exact-head CI pending
+
+Implementation report: `docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md`.
+
+- Added `app/src/rollingFriction.ts` and `app/src/RollingFrictionCalculator.tsx` for `RBSE-XI-PHY-ACT-A04`, routed to Class XI Physics Scientific Analysis and connected to the typed `rolling-friction` Observation Notebook source.
+- The source audit preserves the RBSE 2026–27 page-118 title-only boundary. Comparable NCERT Class XI Physics Laboratory Manual 2025–26 Activity 4, printed pp.136–139, uses a wooden block over lead-shot rollers with a thread, low-friction pulley and hanging pan. The separate NCERT Secondary Stage Physics Laboratory Kit Activity 4 uses cylindrical pencils. The UI asks for the actual rolling medium and explicitly does not equate the two sources or claim RBSE approval.
+- Learners enter the actual data source, block and empty-pan masses, mass instrument and least count, local (g), surfaces, and 4–8 threshold observations. Each observation records block-added mass, pan-added mass and confirmation that the block just begins to roll. Repeated/non-increasing block loads and unconfirmed onset readings are rejected.
+- Under the stated idealised setup, calculates (R=(m_{block}+m_{added,block})g) and (F_{LR}=(m_{pan}+m_{added,pan})g), converting gram inputs to kilograms for newtons. Six real-apparatus checks gate Notebook transfer. Saves apparatus/source, raw readings and forces in three Notebook records.
+- Does not confuse rolling with sliding friction. Does not calculate the coefficient or fit an F–R graph: that is a suggested additional NCERT activity, not silently merged into this RBSE task. The worksheet is learner-input only; it is not a sensor, calibrated apparatus or 3D real-time simulation.
+- Candidate item IDs `NCERT-PHY-KIT-082/024/010/011/012` are unchanged and not promoted; actual stock, source/method equivalence, rights, safety and qualified Physics/teacher review remain open.
+- Exact browser/regression source commit: `746c7560a3b1aa2adce9f5984543fbe8f59df71e`. Its first React check [run #365](https://github.com/snchat78-svg/LabVerse/actions/runs/48758053064) failed at TypeScript due to an extra semicolon in the new Notebook source allowlist. Fixed in `ffce8237f3a9de3273323d50133af4b95cc7b08b`. The corrected exact-head React app [run #366](https://github.com/snchat78-svg/LabVerse/actions/runs/48758175793) is pending; its TypeScript and canonical subject-data checks have passed so far. Do not mark `CI_BROWSER_TESTED` until its full run passes (or a corrected later exact-head run does).
+- Current task status remains `CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING`; canonical generated inventory and traceability will be updated only after full exact-head CI success.
+- Global project gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next action:** complete ACT-A04 exact-head React CI, correct any smoke/build regressions, then update canonical inventory/traceability and verify those updates. Do not skip to ACT-A05 before ACT-A04 is closed.
+
