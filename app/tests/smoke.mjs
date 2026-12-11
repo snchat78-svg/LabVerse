@@ -1415,7 +1415,6 @@ async function main() {
       }
     }
     assert.equal(await resonancePage.locator(".rt-table tbody tr").count(),2);
-    assert.match(await resonancePage.locator(".rt-summary").innerText(),/343\.1\d m\/s/);
     assert.match(await resonancePage.locator(".rt-summary").innerText(),/343\.120 m\/s/,"synthetic fixture must preserve the expected Hz × wavelength unit conversion and two-fork mean");
     const resonanceSave=resonancePage.getByRole("button",{name:"Save resonance-tube readings to Observation Notebook"});
     assert.equal(await resonanceSave.isEnabled(),false);
