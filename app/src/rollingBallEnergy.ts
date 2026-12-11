@@ -1,4 +1,4 @@
-export const ROLLING_BALL_MAX_SETTINGS = 6;
+export const ROLLING_BALL_MAX_SETTINGS = 4;
 export const ROLLING_BALL_TRIALS = 3;
 
 export type RollingBallEnergySettingDraft = {

@@ -1971,7 +1971,7 @@ async function main() {
     assert.match(rollingBallRecords[1].notes,/return repeats=28, 27, 29 cm; mean=28 cm/);
     assert.match(rollingBallRecords[2].notes,/Synthetic two-arm track fixture/);
     assert.match(rollingBallRecords[2].notes,/Synthetic browser regression fixture only/);
-    assert.match(rollingBallRecords[2].notes,/not a construction or safety approval/i);
+    assert.match(rollingBallRecords[2].notes,/This worksheet is not a construction or safety approval/i);
     results.push("ACT-A06 validates learner-entered initial and repeated return heights, computes mean/endpoint-height comparison only, plots entered settings, gates local Notebook transfer and preserves source/setup provenance");
     await rollingBallPage.close();
 

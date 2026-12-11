@@ -147,7 +147,7 @@ export default function RollingBallEnergyActivity({onTransfer}: {onTransfer: Ins
       "; clean/dry track and ball=" + checks.cleanTrackBall +
       "; return turning point observed=" + checks.turningPoint +
       ". " + SOURCE_NOTE +
-      " No candidate inventory item, procurement/stock, calibration or RBSE method approval is implied.";
+      " This worksheet is not a construction or safety approval. No candidate inventory item, procurement/stock, calibration or RBSE method approval is implied."
 
     onTransfer(createInstrumentTransfer("rolling-ball-energy","RBSE-XI-PHY-ACT-A06",[
       {
@@ -164,7 +164,7 @@ export default function RollingBallEnergyActivity({onTransfer}: {onTransfer: Ins
       },
       {
         label:"ACT-A06 apparatus, measurement and provenance",
-        value:trackDescription.trim(),
+        value:trackDescription.trim().slice(0,120),
         unit:"setup",
         notes:setupNotes
       }
@@ -191,16 +191,16 @@ export default function RollingBallEnergyActivity({onTransfer}: {onTransfer: Ins
         <h3>1. Identify the actual setup and data source</h3>
         <div className="rbe-fields">
           <label className="rbe-field">Practical record / data source
-            <input aria-label="Rolling-ball data source" maxLength={180} value={dataSource} onChange={event=>setDataSource(event.target.value)} placeholder="Record book, observation ID or teacher-provided data"/>
+            <input aria-label="Rolling-ball data source" maxLength={120} value={dataSource} onChange={event=>setDataSource(event.target.value)} placeholder="Record book, observation ID or teacher-provided data"/>
           </label>
           <label className="rbe-field">Double-inclined track / channel actually used
-            <input aria-label="Actual double-inclined track description" maxLength={180} value={trackDescription} onChange={event=>setTrackDescription(event.target.value)} placeholder="Describe the actual two-arm track; do not infer stock"/>
+            <input aria-label="Actual double-inclined track description" maxLength={120} value={trackDescription} onChange={event=>setTrackDescription(event.target.value)} placeholder="Describe the actual two-arm track; do not infer stock"/>
           </label>
           <label className="rbe-field">Ball actually used
-            <input aria-label="Actual rolling ball description" maxLength={140} value={ballDescription} onChange={event=>setBallDescription(event.target.value)} placeholder="Record material / identity only when known"/>
+            <input aria-label="Actual rolling ball description" maxLength={80} value={ballDescription} onChange={event=>setBallDescription(event.target.value)} placeholder="Record material / identity only when known"/>
           </label>
           <label className="rbe-field">Vertical-height measuring instrument
-            <input aria-label="Rolling-ball height instrument" maxLength={100} value={heightInstrument} onChange={event=>setHeightInstrument(event.target.value)} placeholder="Instrument named in the actual record"/>
+            <input aria-label="Rolling-ball height instrument" maxLength={80} value={heightInstrument} onChange={event=>setHeightInstrument(event.target.value)} placeholder="Instrument named in the actual record"/>
           </label>
           <label className="rbe-field">Instrument least count (cm)
             <input aria-label="Height instrument least count cm" type="number" min="0" step="any" value={heightLeastCountCm} onChange={event=>setHeightLeastCountCm(event.target.value)} placeholder="Declared least count in cm"/>
@@ -218,10 +218,10 @@ export default function RollingBallEnergyActivity({onTransfer}: {onTransfer: Ins
           </div>
           <div className="rbe-fields">
             <label className="rbe-field">Release mark / position
-              <input aria-label={"Release mark or position " + (index+1)} maxLength={80} value={setting.releaseMark} onChange={event=>updateSetting(setting.id,"releaseMark",event.target.value)} placeholder="Actual mark / position"/>
+              <input aria-label={"Release mark or position " + (index+1)} maxLength={40} value={setting.releaseMark} onChange={event=>updateSetting(setting.id,"releaseMark",event.target.value)} placeholder="Actual mark / position"/>
             </label>
             <label className="rbe-field">Opposite-arm slope / setup condition
-              <input aria-label={"Opposite-arm slope condition " + (index+1)} maxLength={140} value={setting.oppositeSlopeCondition} onChange={event=>updateSetting(setting.id,"oppositeSlopeCondition",event.target.value)} placeholder="Describe the actual changed condition"/>
+              <input aria-label={"Opposite-arm slope condition " + (index+1)} maxLength={80} value={setting.oppositeSlopeCondition} onChange={event=>updateSetting(setting.id,"oppositeSlopeCondition",event.target.value)} placeholder="Describe the actual changed condition"/>
             </label>
             <label className="rbe-field">Initial vertical release height (cm)
               <input aria-label={"Initial vertical height cm " + (index+1)} type="number" min="0" step="any" value={setting.initialHeightCm} onChange={event=>updateSetting(setting.id,"initialHeightCm",event.target.value)} placeholder="Observed height above datum"/>
