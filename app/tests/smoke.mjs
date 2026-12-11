@@ -1745,7 +1745,7 @@ async function main() {
     await rollingPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
     await rollingPage.getByRole("heading",{name:"Measure Limiting Rolling Friction"}).waitFor();
     const rollingRoot=rollingPage.locator(".rolling-friction");
-    assert.match(await rollingRoot.innerText(),/does not specify its detailed apparatus or method/i);
+    assert.match(await rollingRoot.innerText(),/but not its detailed apparatus or method/i);
     assert.match(await rollingRoot.innerText(),/lead shots/i);
     assert.match(await rollingRoot.innerText(),/cylindrical pencils/i);
     assert.match(await rollingRoot.innerText(),/Do not confuse with sliding friction/i);
