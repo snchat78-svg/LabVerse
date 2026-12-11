@@ -12,6 +12,9 @@ on:
       - "data/catalogues/stockroom_item_level_audit_2026_11_23.csv"
       - "data/curriculum/rbse_xi_physics_ncert_method_alignment_audit_2026_11_25.csv"
       - "data/curriculum/rbse_xi_physics_method_equipment_gap_review_2026_11_25.csv"
+      - "data/curriculum/rbse_xi_physics_exp17_formula_provenance_2026_12_11.csv"
+      - "scripts/validate-rbse-xi-physics-exp17-formula-provenance.mjs"
+      - "scripts/tests/rbse-xi-physics-exp17-formula-provenance.test.mjs"
       - ".github/workflows/labverse-source-data-check.yml"
       - "dashboard/data/inventory.json"
       - "data/catalogues/rbse_mscl_reagent_crosswalk_reconciliation_2026_11_10.csv"
@@ -297,6 +300,10 @@ jobs:
           node-version: 24
       - name: Validate Physics item and task crosswalks
         run: node scripts/validate-physics-source-crosswalk.mjs
+      - name: Validate EXP-17 specific-heat formula provenance gate
+        run: node scripts/validate-rbse-xi-physics-exp17-formula-provenance.mjs
+      - name: Test EXP-17 specific-heat formula provenance gate
+        run: node --test scripts/tests/rbse-xi-physics-exp17-formula-provenance.test.mjs
       - name: Validate Chemistry Unit 2 apparatus candidates
         run: node scripts/validate-chemistry-unit2-crosswalk.mjs
       - name: Validate Chemistry Unit 3 apparatus and reagent candidates
