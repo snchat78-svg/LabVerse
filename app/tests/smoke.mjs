@@ -1477,6 +1477,7 @@ async function main() {
       "calculation must remain blocked until an effective calorimeter heat capacity is supplied");
     assert.match(await specificHeatPage.locator(".sh-placeholder").innerText(),/effective calorimeter heat capacity/i);
     await specificHeatPage.getByLabel("Effective calorimeter heat capacity Ccal").fill("42");
+    await specificHeatPage.getByLabel("I understand t2 is the measured hot-bath temperature used as a sample-temperature proxy; the sample temperature is not directly sensed and thermal equilibrium is assumed.").check();
     assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/0\.707692 J\/\(g·K\)/);
     assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/2300\.000 J/);
     assert.equal(await specificHeatSave.isEnabled(),false,"Notebook transfer requires the observation/assumption confirmations");
