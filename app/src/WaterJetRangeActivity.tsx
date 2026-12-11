@@ -36,7 +36,7 @@ function WaterJetPlot({readings}: {readings: Array<{id:number; angleDegrees:numb
 
   return (
     <div className="wj-plot-wrap">
-      <svg className="wj-plot" viewBox={\`0 0 \${width} \${height}\`} role="img" aria-label="Scatter graph of measured horizontal water-jet range against projection angle">
+      <svg className="wj-plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Scatter graph of measured horizontal water-jet range against projection angle">
         {Array.from({length:5},(_,index)=>{
           const value = yMaximum * index / 4;
           const y = yPixel(value);
@@ -59,12 +59,12 @@ function WaterJetPlot({readings}: {readings: Array<{id:number; angleDegrees:numb
           const x=xPixel(reading.angleDegrees), y=yPixel(reading.rangeCm);
           return <g key={reading.id} className="wj-point">
             <circle cx={x} cy={y} r="6"/>
-            <title>{\`Observation \${index+1}: \${formatWaterJetRangeNumber(reading.angleDegrees)} degrees, \${formatWaterJetRangeNumber(reading.rangeCm)} cm\`}</title>
+            <title>{`Observation ${index+1}: ${formatWaterJetRangeNumber(reading.angleDegrees)} degrees, ${formatWaterJetRangeNumber(reading.rangeCm)} cm`}</title>
           </g>;
         })}
         <text x={left+plotWidth/2} y={height-18} textAnchor="middle" className="wj-axis-title">Projection angle (degrees)</text>
         <text x="22" y={top+plotHeight/2} textAnchor="middle" className="wj-axis-title"
-          transform={\`rotate(-90 22 \${top+plotHeight/2})\`}>Measured horizontal range (cm)</text>
+          transform={`rotate(-90 22 ${top+plotHeight/2})`}>Measured horizontal range (cm)</text>
       </svg>
       <p className="wj-caption">Measured points only. No interpolated curve, fitted equation, launch speed or ideal-model prediction is generated.</p>
     </div>
@@ -177,10 +177,10 @@ export default function WaterJetRangeActivity({onTransfer}: {onTransfer: Instrum
             <thead><tr><th>Reading</th><th>Projection angle (°)</th><th>Horizontal range (cm)</th><th>Impact centre checked</th><th>Action</th></tr></thead>
             <tbody>{rows.map((row,index)=><tr key={row.id}>
               <th scope="row">{index+1}</th>
-              <td><input aria-label={\`Water-jet angle degrees \${index+1}\`} type="number" min="0.1" max="89.9" step="any" value={row.angleDegrees} onChange={event=>updateRow(row.id,"angleDegrees",event.target.value)} /></td>
-              <td><input aria-label={\`Water-jet horizontal range cm \${index+1}\`} type="number" min="0" step="any" value={row.rangeCm} onChange={event=>updateRow(row.id,"rangeCm",event.target.value)} /></td>
-              <td><input aria-label={\`Water-jet impact centre confirmed \${index+1}\`} type="checkbox" checked={row.centreConfirmed} onChange={event=>updateRow(row.id,"centreConfirmed",event.target.checked)} /></td>
-              <td><button type="button" className="wj-button wj-secondary" aria-label={\`Remove water-jet reading \${index+1}\`} disabled={rows.length<=WATER_JET_MIN_READINGS} onClick={()=>removeRow(row.id)}>Remove</button></td>
+              <td><input aria-label={`Water-jet angle degrees ${index+1}`} type="number" min="0.1" max="89.9" step="any" value={row.angleDegrees} onChange={event=>updateRow(row.id,"angleDegrees",event.target.value)} /></td>
+              <td><input aria-label={`Water-jet horizontal range cm ${index+1}`} type="number" min="0" step="any" value={row.rangeCm} onChange={event=>updateRow(row.id,"rangeCm",event.target.value)} /></td>
+              <td><input aria-label={`Water-jet impact centre confirmed ${index+1}`} type="checkbox" checked={row.centreConfirmed} onChange={event=>updateRow(row.id,"centreConfirmed",event.target.checked)} /></td>
+              <td><button type="button" className="wj-button wj-secondary" aria-label={`Remove water-jet reading ${index+1}`} disabled={rows.length<=WATER_JET_MIN_READINGS} onClick={()=>removeRow(row.id)}>Remove</button></td>
             </tr>)}</tbody>
           </table>
         </div>
