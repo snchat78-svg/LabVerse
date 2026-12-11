@@ -1887,3 +1887,13 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - Comparable source: NCERT 2025–26 Class XI Physics Laboratory Manual Experiment 14, printed pp.104–107. The RBSE register confirms the practical title only; this comparison is not RBSE procedure approval. Actual second-thermometer availability, exact ranges/least counts/calibration, double-walled enclosure and lid, sample identity, heating geometry, school stock/procurement, safety, rights and qualified subject-expert review remain open. Candidate equipment links were not promoted.
 - Task status in canonical inventory and traceability is now CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED. The broader project phases are unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; full real 3D apparatus and deterministic physical simulation NOT STARTED.
 - **Next exact sequential Physics task:** RBSE-XI-PHY-EXP-15 — Sonometer. Audit the RBSE title/method source, wire linear density, tension calibration, tuning-fork frequencies, pulley/wedge geometry, availability and safety before implementation.
+
+## 2026-12-11 — EXP-15 sonometer worksheet implemented; exact-head tests pending
+
+- Started sequential Phase 3 task RBSE-XI-PHY-EXP-15; EXP-14 was not repeated.
+- Added lazy-loaded worksheet and calculation engine for six forks at fixed tension and one fork at four or more increasing loads, with three length repeats per observation.
+- Part A computes n·l and 1/l versus n; Part B calculates T=Mg including hanger mass once, T/l² and l² versus T. Added effective linear-density diagnostic, three graphs, validation and three-record Notebook transfer.
+- Comparable method: NCERT 2025–26 Class XI Physics Laboratory Manual Experiment 15, pp.108–113. Not RBSE method approval.
+- Wire, fork frequencies, hanger/weight calibration, pulley friction, physical stock, load limits, rights, safety and expert review remain unresolved. Wire-set candidate NCERT-PHY-KIT-026 is not promoted.
+- Inventory/traceability status: CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING. Exact-head CI pending.
+- **Next exact sequential task after EXP-15 verification:** RBSE-XI-PHY-EXP-16 — speed of sound using a resonance tube. Audit end correction, tuning-fork frequencies, room-temperature measurement and water-column setup before coding.

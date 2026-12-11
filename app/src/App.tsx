@@ -19,6 +19,7 @@ const BoyleLawCalculator = lazy(() => import("./BoyleLawCalculator"));
 const CapillaryRiseCalculator = lazy(() => import("./CapillaryRiseCalculator"));
 const StokesViscosityCalculator = lazy(() => import("./StokesViscosityCalculator"));
 const CoolingCurveCalculator = lazy(() => import("./CoolingCurveCalculator"));
+const SonometerCalculator = lazy(() => import("./SonometerCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1410,6 +1411,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-14") && (
                   <Suspense fallback={<p role="status">Loading cooling-curve worksheet…</p>}>
                     <CoolingCurveCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-15") && (
+                  <Suspense fallback={<p role="status">Loading sonometer worksheet…</p>}>
+                    <SonometerCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook

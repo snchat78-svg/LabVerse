@@ -1332,6 +1332,60 @@ async function main() {
     results.push("EXP-14 validates increasing time and positive excess temperature, plots both cooling graphs, derives the logarithmic cooling constant and transfers all raw observations");
     await coolingPage.close();
 
+    // EXP-15: both sonometer laws and raw-reading Notebook transfer.
+    const sonometerPage=await browser.newPage({viewport:{width:1440,height:1000}});
+    sonometerPage.on("pageerror",error=>errors.push(error.message));
+    sonometerPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await sonometerPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await sonometerPage.locator(".subject-card.violet").click();
+    await sonometerPage.locator(".class-select select").selectOption("XI");
+    const sonometerTask=sonometerPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-15"});
+    await sonometerTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await sonometerPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await sonometerPage.getByRole("heading",{name:"Sonometer — Frequency, Length and Tension"}).waitFor();
+    const sonometerSetup=[["Wire identity / sample code","SONO-WIRE-A"],["Wire material / condition","Steel wire; straight, no visible kinks"],["Wire material / identity source","Teacher-recorded sample label; source check pending"],["Metre-scale least count","1"],["Hanger mass","0.05"],["Local gravitational acceleration g","9.80665"],["Fixed slotted load mass (excluding hanger)","1.0"],["Selected tuning-fork frequency","256"]];
+    for(const [label,value] of sonometerSetup)await sonometerPage.getByLabel(label).fill(value);
+    const forkRows=[["128","39.6","39.7","39.65"],["160","31.7","31.6","31.8"],["192","26.4","26.5","26.3"],["256","19.8","19.9","19.7"],["320","15.9","15.8","15.85"],["384","13.2","13.25","13.15"]];
+    for(let i=0;i<forkRows.length;i++){const v=forkRows[i];await sonometerPage.getByLabel("Fork "+(i+1)+" known frequency").fill(v[0]);await sonometerPage.getByLabel("Fork "+(i+1)+" resonant length repeat 1").fill(v[1]);await sonometerPage.getByLabel("Fork "+(i+1)+" resonant length repeat 2").fill(v[2]);await sonometerPage.getByLabel("Fork "+(i+1)+" resonant length repeat 3").fill(v[3]);}
+    const loadRows=[["1.0","19.8","19.85","19.75"],["1.5","24.1","24.0","24.2"],["2.0","27.7","27.8","27.6"],["2.5","30.9","31.0","30.8"]];
+    for(let i=0;i<loadRows.length;i++){const v=loadRows[i];await sonometerPage.getByLabel("Load "+(i+1)+" slotted mass").fill(v[0]);await sonometerPage.getByLabel("Load "+(i+1)+" resonant length repeat 1").fill(v[1]);await sonometerPage.getByLabel("Load "+(i+1)+" resonant length repeat 2").fill(v[2]);await sonometerPage.getByLabel("Load "+(i+1)+" resonant length repeat 3").fill(v[3]);}
+    assert.equal(await sonometerPage.locator(".sonometer-graphs .sonometer-graph").count(),3);
+    assert.equal(await sonometerPage.locator(".sonometer-graph circle").count(),16);
+    assert.match(await sonometerPage.locator(".sonometer-summary").innerText(),/Hz·cm/);
+    assert.match(await sonometerPage.locator(".sonometer-summary").innerText(),/kg\/m/);
+    const sonometerSave=sonometerPage.getByRole("button",{name:"Save both sonometer relations and readings to Observation Notebook"});
+    assert.equal(await sonometerSave.isEnabled(),false);
+    await sonometerPage.getByLabel("Load 2 slotted mass").fill("1.0");
+    assert.match(await sonometerPage.getByRole("alert").innerText(),/Slotted-load masses must increase strictly/);
+    assert.equal(await sonometerPage.locator(".sonometer-graphs").count(),0);
+    await sonometerPage.getByLabel("Load 2 slotted mass").fill("1.5");
+    for(const label of [
+      "Same documented wire is used throughout; it is straight and without kinks, with uniform material/cross-section considered.",
+      "A qualified teacher checked pulley movement and minimised friction; actual tension may still differ from ideal Mg.",
+      "Both bridges are sharp, perpendicular to the wire and make stable support contact.",
+      "Each resonant length was identified by paper-rider response and/or teacher-observed resonance.",
+      "Tuning forks were struck only on a soft rubber pad and handled by the shank.",
+      "Loads are within sonometer/hanger/weight-set limits; weights are removed after the session.",
+      "A qualified Physics teacher reviewed the wire, readings, tension calculation and method scope."
+    ])await sonometerPage.getByLabel(label).check();
+    assert.equal(await sonometerSave.isEnabled(),true);
+    await sonometerSave.click();
+    await sonometerPage.getByText(/Both sonometer relations and all measured length\/load observations sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredSonometer=await sonometerPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const sonometerRecords=transferredSonometer.records.filter(record=>record.taskId==="RBSE-XI-PHY-EXP-15");
+    assert.equal(sonometerRecords.length,3);
+    assert.equal(sonometerRecords[0].unit,"Hz·cm");
+    assert.ok(Number(sonometerRecords[0].value)>0);
+    assert.equal(sonometerRecords[1].unit,"kg/m");
+    assert.ok(Number(sonometerRecords[1].value)>0);
+    assert.match(sonometerRecords[0].notes,/NCERT 2025-26 Class XI Physics Laboratory Manual Experiment 15, pp.108-113/);
+    assert.match(sonometerRecords[0].notes,/Part A/);
+    assert.match(sonometerRecords[0].notes,/Part B/);
+    assert.match(sonometerRecords[0].notes,/not RBSE method approval/);
+    assert.match(sonometerRecords[0].notes,/Transfer source: Sonometer — Frequency, Length and Tension/);
+    results.push("EXP-15 validates six-fork and four-load relations, plots reciprocal-length and l²–tension graphs, rejects non-increasing load and transfers all raw repeats");
+    await sonometerPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
