@@ -32,7 +32,7 @@ export function calculatePaperScaleReading(
   wholeCentimetresRaw: string,
   fractionalDivisionsRaw: string
 ): number | null {
-  if (!/^\\d+$/.test(wholeCentimetresRaw.trim()) || !/^\\d+$/.test(fractionalDivisionsRaw.trim())) return null;
+  if (!/^\d+$/.test(wholeCentimetresRaw.trim()) || !/^\d+$/.test(fractionalDivisionsRaw.trim())) return null;
   const wholeCentimetres = Number(wholeCentimetresRaw);
   const fractionalDivisions = Number(fractionalDivisionsRaw);
   const spec = getPaperScaleSpec(kind);
@@ -61,7 +61,7 @@ export function evaluatePaperScaleSegment(
   referenceLeastCountCmRaw: string
 ): PaperScaleSegmentCheck {
   const spec = getPaperScaleSpec(kind);
-  const observedDivisions = /^\\d+$/.test(observedDivisionsRaw.trim()) ? Number(observedDivisionsRaw) : Number.NaN;
+  const observedDivisions = /^\d+$/.test(observedDivisionsRaw.trim()) ? Number(observedDivisionsRaw) : Number.NaN;
   const measuredSpanCm = measuredSpanCmRaw.trim() === "" ? Number.NaN : Number(measuredSpanCmRaw);
   const referenceLeastCountCm = referenceLeastCountCmRaw.trim() === "" ? Number.NaN : Number(referenceLeastCountCmRaw);
   const countValid = Number.isSafeInteger(observedDivisions) && observedDivisions > 0 && observedDivisions <= 5000;
