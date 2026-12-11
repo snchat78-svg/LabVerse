@@ -1,4 +1,20 @@
-## 2026-12-11 — Phase 3 work session: ACT-A04 CI closed; ACT-A05 implemented pending exact-head CI
+## 2026-12-11 — Phase 3 completion checkpoint: ACT-A04 and ACT-A05 CI verified; next ACT-A06
+
+### ACT-A04 — limiting rolling friction
+- Exact-head React app [Actions run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413) at `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`.
+- TypeScript, generated-data validation, production build, bundle budget, React browser smoke **80 groups**, parity **16 groups**, and stockroom **515/515 IDs + 515/515 memberships** passed.
+- Worksheet remains student-input only; RBSE method, actual apparatus match, procurement, rights, safety and Physics-expert review are not closed.
+
+### ACT-A05 — water-jet range versus projection angle
+- Source audit distinguishes the RBSE title-only task from comparable NCERT 2025–26 Lab Manual Activity 5. 15°–75° is editable comparative guidance only, not RBSE method approval.
+- Added `app/src/waterJetRange.ts`, `app/src/WaterJetRangeActivity.tsx`, lazy route, Notebook transfer allowlist, browser smoke coverage and report `docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md`.
+- The learner records source, actual pipe/nozzle, water source, pressure observations, range instrument/least count and measured angle/range pairs. A scatter graph is drawn from the actual entered values; only the largest entered point is reported. No live jet, sensor, launch-speed inference, interpolation or 3D apparatus simulation is claimed.
+- Exact-head React app [Actions run #381 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48761174838) at `74f5d34448b4e3d083c0b605f78d80254c570daa`: TypeScript, canonical generated-data check, production build, bundle budget, browser smoke **81 groups**, parity **16 groups**, stockroom **515/515 IDs + 515/515 memberships** all PASS. The ACT-A05 regression covers data validation, duplicate/non-increasing angles, impact-centre confirmations, graph points, largest observed range and three-record local Notebook transfer.
+- NCERT extracted figure text has a possible inconsistency with the printed projectile-range equation. The page screenshot was unavailable; the worksheet does not use the disputed figure label or infer a maximum-range formula from it.
+- A04/A05 candidate IDs remain unpromoted. RBSE method equivalence, real kit/stock, procurement, source rights, physical safety, calibration and qualified subject review remain open.
+
+### Next exact work
+Proceed to `RBSE-XI-PHY-ACT-A06` — energy conservation of a ball on a double-inclined plane. Start with source/method/equipment audit and a testable model contract. Do not repeat A01–A05. Main branch only; verify exact-head CI before marking each implementation status complete.
 
 ### ACT-A04 verification completed
 - Fixed rolling-friction source-boundary copy and escaped literal mathematical parentheses/operators in the source-note assertion.

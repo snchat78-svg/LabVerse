@@ -1,4 +1,15 @@
-## 2026-12-11 — Phase 3 checkpoint: ACT-A04 verified; ACT-A05 in progress
+## 2026-12-11 — Phase 3 checkpoint: ACT-A04 and ACT-A05 verified; next ACT-A06
+
+- ACT-A01, ACT-A02 and ACT-A03 are already implemented and exact-head browser-tested; do not repeat them.
+- ACT-A04 — limiting rolling friction: CI verified by [Actions run #372](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413), exact code/test head `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`: browser smoke 80 groups, parity 16, stockroom 515/515 unique IDs and 515/515 memberships; TypeScript, generated data, build and bundle budget also PASS.
+- ACT-A05 — water-jet range versus projection angle: student-input angle/range worksheet, measured-point scatter graph, setup/source capture, task-only route and three-record Notebook transfer implemented. [Actions run #381](https://github.com/snchat78-svg/LabVerse/actions/runs/48761174838) **SUCCESS** at exact code/test head `74f5d34448b4e3d083c0b605f78d80254c570daa`: browser smoke **81 groups**, parity **16 groups**, stockroom **515/515 IDs and memberships**, TypeScript, generated data, production build and bundle budget all PASS. Report: `docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md`.
+- ACT-A05 graph uses only student-entered observations and reports the largest recorded point, not a continuous optimum. The 15°–75° starter angles are comparable NCERT 2025–26 Activity 5 guidance only; RBSE syllabus page 118 gives the task title only. Actual nozzle/pressure are recorded by the learner, not sensed. Do not imply RBSE method approval, live simulation, verified equipment or expert review.
+- ACT-A04/A05 physical stock, procurement, source equivalence, rights, safety and qualified subject review remain open. Candidate IDs are not promoted.
+- Current verified code/test head: `74f5d34448b4e3d083c0b605f78d80254c570daa`. Current documentation/CSV sync commit before this update: `e69b0080b5b27851f8615239f54ed517334fc73d`.
+
+**Phase status:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact task:** `RBSE-XI-PHY-ACT-A06` — study energy conservation of a ball on a double-inclined plane. First audit the RBSE title, comparable NCERT method, available source items, model boundaries and tests. Do not repeat A01–A05 or implement an unverified physical setup.
 
 - ACT-A01, ACT-A02 and ACT-A03 are already implemented and exact-head browser-tested; do not repeat them.
 - ACT-A04 — limiting rolling friction: the student-input worksheet, task-only lazy route and three-record Notebook transfer are implemented. GitHub Actions [run #372](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413) **SUCCESS** at exact code/test head `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`: TypeScript, generated-data validation, production build, bundle budget, browser smoke **80 groups**, static↔React parity **16 groups**, and stockroom coverage **515/515 IDs + 515/515 cabinet memberships** passed. Source, stock, rights, safety and expert-review gates remain open.
