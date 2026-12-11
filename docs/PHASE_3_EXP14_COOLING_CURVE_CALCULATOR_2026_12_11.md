@@ -21,7 +21,7 @@ The existing catalogue/gap review identifies a thermometer item type but does no
 
 ## Verification
 
-The React browser smoke test covers EXP-14 task navigation, eight measured rows, two plotted graphs, time-order rejection, setup-check gating, three Notebook outputs and raw observation retention. **GitHub Actions exact-head CI pending** for the implementation commit; do not mark EXP-14 CI_BROWSER_TESTED until the workflow for that commit succeeds.
+The React browser smoke test covers EXP-14 task navigation, eight measured rows, two plotted graphs, time-order rejection, setup-check gating, three Notebook outputs and raw observation retention. **GitHub Actions exact-head CI: SUCCESS** — [run 48712667365](https://github.com/snchat78-svg/LabVerse/actions/runs/48712667365) on code/test commit `865a7a571c3758944deef997e61231048864a0b6`. TypeScript, generated subject-data integrity, production build, bundle budget, browser smoke, dashboard-to-React parity and full 515-item stockroom coverage passed.
 
 ## Remaining gates
 

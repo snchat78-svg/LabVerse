@@ -1876,3 +1876,14 @@ Do not mark Phase 1.1 complete until the remaining join and relevance review is 
 - Overall status remains: Phase 1.1 IN PROGRESS (separate Biology ZN-01 lane); Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4.1 IN PROGRESS; real 3D assets/scientific runtime NOT STARTED.
 - **Next exact Phase 3 app task:** `RBSE-XI-PHY-EXP-12` — surface tension of water by capillary rise. First inspect RBSE wording, NCERT method, equipment-gap rows, microscope measurement, cleaning requirements and qualified-teacher safety controls; do not assume stock, RBSE equivalence or approval.
 
+
+
+## 2026-12-11 — EXP-14 cooling curve calculator verified
+
+- Completed the next sequential Phase 3 Physics task, RBSE-XI-PHY-EXP-14 — Cooling curve of a hot body — without repeating EXP-13.
+- Added a task-scoped lazy-loaded React worksheet, pure cooling-curve calculation, 5–20 measured time/temperature rows, mean enclosure temperature from measured start/end T2 values, signed enclosure drift, excess-temperature and log10 transforms, OLS log-linear fit, effective cooling constant, two graphs and local Observation Notebook transfer of fit outputs plus raw readings.
+- Exact-head React GitHub Actions [run 48712667365](https://github.com/snchat78-svg/LabVerse/actions/runs/48712667365) **SUCCESS** at code/test commit `865a7a571c3758944deef997e61231048864a0b6`: TypeScript, generated subject-data integrity, production build, bundle budget, React browser smoke, static dashboard-to-React parity and complete 515-item stockroom coverage passed.
+- Browser coverage validates task navigation, measured observations, both graph outputs, rejection of non-increasing time, setup/supervision gate and all raw readings/three outputs transferred to the local Observation Notebook.
+- Comparable source: NCERT 2025–26 Class XI Physics Laboratory Manual Experiment 14, printed pp.104–107. The RBSE register confirms the practical title only; this comparison is not RBSE procedure approval. Actual second-thermometer availability, exact ranges/least counts/calibration, double-walled enclosure and lid, sample identity, heating geometry, school stock/procurement, safety, rights and qualified subject-expert review remain open. Candidate equipment links were not promoted.
+- Task status in canonical inventory and traceability is now CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED. The broader project phases are unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; full real 3D apparatus and deterministic physical simulation NOT STARTED.
+- **Next exact sequential Physics task:** RBSE-XI-PHY-EXP-15 — Sonometer. Audit the RBSE title/method source, wire linear density, tension calibration, tuning-fork frequencies, pulley/wedge geometry, availability and safety before implementation.
