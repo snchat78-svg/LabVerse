@@ -25,6 +25,7 @@ const SpecificHeatSolidCalculator = lazy(() => import("./SpecificHeatSolidCalcul
 const PaperScaleActivity = lazy(() => import("./PaperScaleActivity"));
 const MomentsMassCalculator = lazy(() => import("./MomentsMassCalculator"));
 const ActivityGraphCalculator = lazy(() => import("./ActivityGraphCalculator"));
+const RollingFrictionCalculator = lazy(() => import("./RollingFrictionCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1446,6 +1447,11 @@ export default function App() {
                 {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A03" && (
                   <Suspense fallback={<p role="status">Loading graph and error-bar worksheet…</p>}>
                     <ActivityGraphCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A04" && (
+                  <Suspense fallback={<p role="status">Loading rolling-friction worksheet…</p>}>
+                    <RollingFrictionCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
