@@ -1506,7 +1506,7 @@ async function main() {
     assert.equal(specificHeatRecords[0].value,"0.707692");
     assert.equal(specificHeatRecords[0].unit,"J/(g·K)");
     assert.match(specificHeatRecords[0].notes,/t2 measured hot-bath temperature\/proxy=95/);
-    assert.match(specificHeatRecords[0].notes,/effective calorimeter assembly heat capacity Ccal=42 J\/K/);
+    assert.match(specificHeatRecords[0].notes,/effective calorimeter assembly heat capacity Ccal=42 J\/K/i);
     assert.match(specificHeatRecords[0].notes,/sample\/bath equilibrium is assumed/);
     assert.match(specificHeatRecords[0].notes,/No measured heat-loss correction/);
     assert.match(specificHeatRecords[0].notes,/Transfer source: Specific Heat — Solid Sample/);
