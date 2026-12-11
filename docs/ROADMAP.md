@@ -2473,3 +2473,18 @@ Implementation report: `docs/PHASE_3_EXP17_SOLID_SPECIFIC_HEAT_WORKSHEET_2026_12
 - Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This student-input worksheet does not close Phase 3.
 - **Next exact task for a fresh conversation:** `RBSE-XI-PHY-ACT-A01` — make a paper scale with least count 0.2 cm or 0.5 cm. Begin with the RBSE curriculum source and Activity-A01 crosswalk/gap records; establish source-backed construction and actual least-count verification before implementing. Do not repeat EXP-17 Part A or its completed formula audit. Keep Part B blocked pending authoritative correction/adjudication.
 
+
+
+---
+
+## 2026-12-11 — Phase 3 Physics ACT-A01: paper-scale worksheet implemented; exact-head CI pending
+
+Implementation report: `docs/PHASE_3_PAPER_SCALE_ACTIVITY_2026_12_11.md`.
+
+- Exact task: `RBSE-XI-PHY-ACT-A01`; added the task-only guided construction worksheet for both 0.2 cm and 0.5 cm paper scales.
+- RBSE 2026–27 uploaded source page 118 confirms the activity title and target least counts. NCERT 2025–26 Class XI Physics Laboratory Manual Activity 1 is used only as a comparable, paraphrased construction guide; it is not RBSE method approval.
+- Added deterministic reading and interval-check logic, physical comparison inputs for both 5 cm paper segments, source-boundary notes and three-record local Observation Notebook transfer. Wrong interval counts block saving; no arbitrary calibration tolerance is invented.
+- Candidate IDs remain unpromoted. No camera sensing, calibrated physical model, stock/procurement or teacher/subject approval is claimed.
+- Code and browser test head: `c96565a039e10ceb6df5bcacb8f5737a7849a65f`. React app Actions run #306 was IN PROGRESS when recorded. Exact-head CI is the only immediate blocker; do not record verified status before its conclusion.
+- Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact action:** verify React app Actions run #306 at the exact head above. Fix ACT-A01 on the same task if it fails. After a passing exact-head run and documentation/status update, next sequential practical is `RBSE-XI-PHY-ACT-A02`. Do not repeat EXP-17 or ACT-A01.
