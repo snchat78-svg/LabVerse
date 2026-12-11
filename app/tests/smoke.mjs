@@ -1477,8 +1477,8 @@ async function main() {
       "calculation must remain blocked until an effective calorimeter heat capacity is supplied");
     assert.match(await specificHeatPage.locator(".sh-placeholder").innerText(),/effective calorimeter heat capacity/i);
     await specificHeatPage.getByLabel("Effective calorimeter heat capacity Ccal").fill("42");
-    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/0\\.707692 J\\/\\(g·K\\)/);
-    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/2300\\.000 J/);
+    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/0\.707692 J\/\(g·K\)/);
+    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/2300\.000 J/);
     assert.equal(await specificHeatSave.isEnabled(),false,"Notebook transfer requires the observation/assumption confirmations");
 
     await specificHeatPage.getByLabel("Measured hot-bath temperature t2").fill("28");
@@ -1504,9 +1504,9 @@ async function main() {
     assert.equal(specificHeatRecords.length,3);
     assert.equal(specificHeatRecords[0].value,"0.707692");
     assert.equal(specificHeatRecords[0].unit,"J/(g·K)");
-    assert.match(specificHeatRecords[0].notes,/t2 measured hot-bath temperature\\/proxy=95/);
-    assert.match(specificHeatRecords[0].notes,/effective calorimeter assembly heat capacity Ccal=42 J\\/K/);
-    assert.match(specificHeatRecords[0].notes,/sample\\/bath equilibrium is assumed/);
+    assert.match(specificHeatRecords[0].notes,/t2 measured hot-bath temperature\/proxy=95/);
+    assert.match(specificHeatRecords[0].notes,/effective calorimeter assembly heat capacity Ccal=42 J\/K/);
+    assert.match(specificHeatRecords[0].notes,/sample\/bath equilibrium is assumed/);
     assert.match(specificHeatRecords[0].notes,/No measured heat-loss correction/);
     assert.match(specificHeatRecords[0].notes,/Transfer source: Specific Heat — Solid Sample/);
     assert.equal(specificHeatRecords[1].unit,"J");
