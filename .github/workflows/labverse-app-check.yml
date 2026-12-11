@@ -9,7 +9,6 @@ on:
       - "dashboard/assets/**"
       - "dashboard/data/inventory.json"
       - "dashboard/data/stockroom-review-status.json"
-      - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
       - "data/catalogues/rbse_xi_physics_traceability.csv"
       - "docs/PHASE_STATE.md"
