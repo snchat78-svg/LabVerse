@@ -1447,6 +1447,74 @@ async function main() {
     results.push("EXP-16 validates two distinct forks, rising/falling first and second resonance means, λ=2(l2−l1), invalid resonance order and raw Notebook transfer");
     await resonancePage.close();
 
+    // EXP-17 Part A only: solid sample, explicit thermal-capacity provenance and raw Notebook transfer.
+    const specificHeatPage=await browser.newPage({viewport:{width:1440,height:1000}});
+    specificHeatPage.on("pageerror",error=>errors.push(error.message));
+    specificHeatPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await specificHeatPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await specificHeatPage.locator(".subject-card.violet").click();
+    await specificHeatPage.locator(".class-select select").selectOption("XI");
+    const specificHeatTask=specificHeatPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-EXP-17"});
+    await specificHeatTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await specificHeatPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await specificHeatPage.getByRole("heading",{name:"Specific Heat Capacity — Solid Sample"}).waitFor();
+    for(const [label,value] of [
+      ["Solid sample identity / material reference","Synthetic CI fixture; not a physical sample"],
+      ["Solid sample mass ms","50"],
+      ["Initial water mass mw","100"],
+      ["Initial water temperature t1","25"],
+      ["Measured hot-bath temperature t2","95"],
+      ["Final mixture temperature t3","30"],
+      ["Thermometer least count","0.1"],
+      ["Balance least count","0.01"],
+      ["Water specific heat cw","4.18"],
+      ["Water specific-heat evidence / source","Synthetic fixture reference; not an experimental value"],
+      ["Calorimeter capacity evidence / calibration source","Synthetic fixture calibration reference; not an actual calibration"],
+      ["Exact calorimeter assembly included in Ccal","Synthetic cup + lid + stirrer assembly fixture"]
+    ]) await specificHeatPage.getByLabel(label).fill(value);
+    const specificHeatSave=specificHeatPage.getByRole("button",{name:"Save solid specific-heat result and raw readings to Observation Notebook"});
+    assert.equal(await specificHeatPage.locator(".sh-results").count(),0,
+      "calculation must remain blocked until an effective calorimeter heat capacity is supplied");
+    assert.match(await specificHeatPage.locator(".sh-placeholder").innerText(),/effective calorimeter heat capacity/i);
+    await specificHeatPage.getByLabel("Effective calorimeter heat capacity Ccal").fill("42");
+    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/0\\.707692 J\\/\\(g·K\\)/);
+    assert.match(await specificHeatPage.locator(".sh-summary").innerText(),/2300\\.000 J/);
+    assert.equal(await specificHeatSave.isEnabled(),false,"Notebook transfer requires the observation/assumption confirmations");
+
+    await specificHeatPage.getByLabel("Measured hot-bath temperature t2").fill("28");
+    assert.match(await specificHeatPage.getByRole("alert").innerText(),/hot-bath temperature t2 must exceed/i);
+    assert.equal(await specificHeatPage.locator(".sh-results").count(),0);
+    await specificHeatPage.getByLabel("Measured hot-bath temperature t2").fill("95");
+    await specificHeatPage.getByLabel("Final mixture temperature t3").fill("24");
+    assert.match(await specificHeatPage.getByRole("alert").innerText(),/final mixture temperature t3 must exceed/i);
+    assert.equal(await specificHeatPage.locator(".sh-results").count(),0);
+    await specificHeatPage.getByLabel("Final mixture temperature t3").fill("30");
+
+    for(const label of [
+      "The sample and water masses were read from the actual balance; its least count is recorded above.",
+      "The thermometer used for t1/t3 and the hot bath has an identified range and recorded least count.",
+      "The effective calorimeter heat-capacity value, its evidence source and the exact included assembly are documented above.",
+      "I understand t2 is the measured hot-bath temperature used as a sample-temperature proxy; the sample temperature is not directly sensed and thermal equilibrium is assumed."
+    ]) await specificHeatPage.getByLabel(label).check();
+    assert.equal(await specificHeatSave.isEnabled(),true);
+    await specificHeatSave.click();
+    await specificHeatPage.getByText(/Solid-branch result, raw measurements and all stated assumptions sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    const transferredSpecificHeat=await specificHeatPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    const specificHeatRecords=transferredSpecificHeat.records.filter(record=>record.taskId==="RBSE-XI-PHY-EXP-17");
+    assert.equal(specificHeatRecords.length,3);
+    assert.equal(specificHeatRecords[0].value,"0.707692");
+    assert.equal(specificHeatRecords[0].unit,"J/(g·K)");
+    assert.match(specificHeatRecords[0].notes,/t2 measured hot-bath temperature\\/proxy=95/);
+    assert.match(specificHeatRecords[0].notes,/effective calorimeter assembly heat capacity Ccal=42 J\\/K/);
+    assert.match(specificHeatRecords[0].notes,/sample\\/bath equilibrium is assumed/);
+    assert.match(specificHeatRecords[0].notes,/No measured heat-loss correction/);
+    assert.match(specificHeatRecords[0].notes,/Transfer source: Specific Heat — Solid Sample/);
+    assert.equal(specificHeatRecords[1].unit,"J");
+    assert.equal(specificHeatRecords[2].unit,"°C");
+    assert.match(await specificHeatPage.locator(".specific-heat-solid").innerText(),/Part B — liquid sample — is deliberately unavailable/);
+    results.push("EXP-17 Part A validates solid energy balance, blocks missing calorimeter capacity, rejects reversed temperature order and transfers raw measurements plus t2/Ccal provenance; liquid branch remains blocked");
+    await specificHeatPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

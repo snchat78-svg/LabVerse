@@ -21,6 +21,7 @@ const StokesViscosityCalculator = lazy(() => import("./StokesViscosityCalculator
 const CoolingCurveCalculator = lazy(() => import("./CoolingCurveCalculator"));
 const SonometerCalculator = lazy(() => import("./SonometerCalculator"));
 const ResonanceTubeCalculator = lazy(() => import("./ResonanceTubeCalculator"));
+const SpecificHeatSolidCalculator = lazy(() => import("./SpecificHeatSolidCalculator"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1422,6 +1423,11 @@ export default function App() {
                 {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-16") && (
                   <Suspense fallback={<p role="status">Loading resonance-tube worksheet…</p>}>
                     <ResonanceTubeCalculator onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-17" && (
+                  <Suspense fallback={<p role="status">Loading solid specific-heat worksheet…</p>}>
+                    <SpecificHeatSolidCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
