@@ -1523,7 +1523,7 @@
             "NCERT-PHY-KIT-083"
           ],
           "evidence": "NCERT_PHYSICS_MANUAL_ITEM_REGISTER; procurement attachment not retrieved",
-          "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN"
+          "status": "CALCULATOR_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING"
         },
         {
           "id": "RBSE-XI-PHY-ACT-A04",
