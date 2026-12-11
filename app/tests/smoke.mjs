@@ -1632,7 +1632,7 @@ async function main() {
     await momentsPage.getByText(/Mass estimate, individual readings and setup\/source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
     // The calculator queues a React state transfer; wait for the Notebook effect to persist it.
     await momentsPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally on this device."
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
     }).waitFor({timeout:3000});
     const transferredMoments=await momentsPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredMoments,"Observation Notebook must persist ACT-A02 records before the test reads storage");
@@ -1716,7 +1716,7 @@ async function main() {
     await graphSave.click();
     await graphPage.getByText(/Graph title, raw data, instrument precision and selected graph scales sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await graphPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally on this device."
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
     }).waitFor({timeout:3000});
     const transferredGraph=await graphPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredGraph,"Observation Notebook must persist ACT-A03 records before the test reads storage");
