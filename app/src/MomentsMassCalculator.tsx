@@ -163,7 +163,7 @@ export default function MomentsMassCalculator({ onTransfer }: { onTransfer: Inst
         " trials (range " + formatMomentMass(summary.minimumMassG) + "–" + formatMomentMass(summary.maximumMassG) + " g).",
       "Both arms are measured from G, not from the scale end. The scale's own weight has no moment only when its centre of gravity is over the pivot.",
       "Learner-entered values only: no physical sensing, standard-mass certification, scale calibration or accuracy certification. Wedge/pivot procurement is unverified.",
-      "NCERT-PHY-KIT-038 spirit level remains review-only and NOT_PROMOTED; it is not an approved RBSE task link."
+      "NCERT-PHY-KIT-038 spirit level remains review-only and not promoted; it is not an approved RBSE task link."
     ];
     const commonNotes = [sourceNote, ...trialLines, ...setupNotes].join("\n");
     onTransfer(createInstrumentTransfer("moments-mass", "RBSE-XI-PHY-ACT-A02", [
