@@ -4,10 +4,9 @@
 
 - Main branch only. Before continuing, read docs/PHASE_STATE.md, docs/ROADMAP.md, docs/WORK_LOG.md, docs/NEXT_WORK_REGISTER_2026_11_10.md and docs/PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md.
 - ACT-A01–A05 are complete. ACT-A05 exact-head CI passed in Actions run #381, 81 browser groups.
-- ACT-A06 — rolling-ball energy on a double-inclined plane — now has a task-only student-input worksheet, three-repeat return-height calculations, equal-height reference graph, setup checks and local Notebook transfer. Report: docs/PHASE_3_DOUBLE_INCLINED_BALL_ENERGY_ACTIVITY_2026_12_11.md.
-- ACT-A06 implementation CI is pending. Next session must inspect its exact main-branch commit and Actions result before making edits; fix failures only and do not repeat the implementation.
-- ACT-A06 reports an endpoint height-ratio proxy only, not total mechanical energy, joules or measured friction loss. The NCERT method is comparable guidance, not RBSE method approval; candidate inventory IDs remain NOT_PROMOTED.
-- Next source-order task after ACT-A06 exact-head CI passes: ACT-A07 — energy dissipation of a simple pendulum over time. Start with source/method audit only.
+- ACT-A06 — rolling-ball endpoint-height comparison on a double-inclined plane — is implemented and exact-head CI verified in [Actions run #387](https://github.com/snchat78-svg/LabVerse/actions/runs/48776645708): 82 browser groups, 16 parity groups, and 515/515 stockroom IDs plus memberships.
+- Report: docs/PHASE_3_DOUBLE_INCLINED_BALL_ENERGY_ACTIVITY_2026_12_11.md. This is a student-input worksheet only; no joule calculation, full kinetic-energy balance, measured friction loss, live motion or 3D apparatus simulation is claimed. NCERT is comparable guidance, not RBSE method approval; candidate equipment IDs remain NOT_PROMOTED.
+- Next source-order task: ACT-A07 — energy dissipation of a simple pendulum over time. Start with source/method/equipment audit only. Do not repeat ACT-A01–A06 or skip the A07 audit.
 - Phase state: Phase 1.1 IN PROGRESS, Phase 2 BLOCKED, Phase 3 PARTIAL, Phase 4 bounded navigation DONE, Phase 4.1 IN PROGRESS, Phases 5–6 NOT STARTED.
 
 **Older dated status sections below are historical snapshots; this live handoff and docs/PHASE_STATE.md are authoritative.**

@@ -1,15 +1,19 @@
-## 2026-12-11 — Phase 3 Physics ACT-A06 implementation checkpoint; exact-head CI pending
+## 2026-12-11 — Phase 3 Physics ACT-A06 implemented; exact-head CI verified
 
-- ACT-A01–A05 remain complete; do not repeat them. ACT-A05 exact-head React CI passed in Actions run #381 at 74f5d34448b4e3d083c0b605f78d80254c570daa.
-- ACT-A06 source audit: the repository's RBSE source-page record confirms the activity title on uploaded syllabus PDF page 118, not a detailed method. NCERT 2025–26 Physics Laboratory Manual Activity 6 (printed pp.144–147) is comparable guidance only, not RBSE approval. PDF text was inspected; screenshot retrieval failed.
-- ACT-A06 implementation added app/src/rollingBallEnergy.ts and app/src/RollingBallEnergyActivity.tsx, task-only lazy routing, rolling-ball-energy local Notebook transfer, a three-repeat height worksheet, equal-height-reference plot and browser smoke coverage.
-- Learners enter actual source/setup/instrument data, release height and three maximum-return-height repeats for each configuration. No measurements are prefilled; return heights above the starting height remain visible rather than being silently rejected.
-- The only calculated energy-related quantity is an explicitly labelled endpoint gravitational-potential-energy height-ratio proxy, valid only for the same ball at rest at both endpoints and a common datum. No velocity, mass, joules, complete kinetic-energy balance, friction-loss value, fitted curve, live motion, physical stock or 3D simulation is claimed.
-- Equipment candidates NCERT-PHY-KIT-010/011/012/018/071 and gap candidates KIT-007/038 remain NOT_PROMOTED. Double-inclined channel configuration, ball choice, actual stock, procurement, calibration, safety, rights and qualified Physics/teacher review remain open.
-- Report: docs/PHASE_3_DOUBLE_INCLINED_BALL_ENERGY_ACTIVITY_2026_12_11.md. Traceability status is WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; TESTS_PENDING.
-- Implementation CI is pending. Do not mark ACT-A06 CI_BROWSER_TESTED until exact-head TypeScript, generated data, build, bundle budget, browser smoke, parity and stockroom coverage all pass.
-- Next exact task after ACT-A06 CI verification: RBSE-XI-PHY-ACT-A07 — study energy dissipation of a simple pendulum over time; start with source/method audit. Do not start A07 early.
+- ACT-A01–A05 remain complete and must not be repeated. ACT-A05 exact-head React CI passed in Actions run #381 at 74f5d34448b4e3d083c0b605f78d80254c570daa.
+- ACT-A06 source audit: the repository's RBSE source-page record confirms the activity title on uploaded syllabus PDF page 118, not a detailed RBSE method. NCERT 2025–26 Physics Laboratory Manual Activity 6 (printed pp.144–147) is comparable guidance only, not RBSE approval. PDF text was inspected; screenshot retrieval failed.
+- Implemented app/src/rollingBallEnergy.ts and app/src/RollingBallEnergyActivity.tsx; task-only lazy route; rolling-ball-energy local Notebook transfer; three-repeat return-height input; equal-height-reference graph; setup checks; and regression tests.
+- Learners record actual source, track/channel, ball, height instrument/least count, release height and three separate maximum-return-height observations per configuration. No heights are prefilled. The worksheet allows a return height greater than the release height rather than silently discarding it.
+- Exact-head React app Actions run #387 SUCCESS: https://github.com/snchat78-svg/LabVerse/actions/runs/48776645708, exact implementation/test head 8bba36997579a0f222e8b1465d62c93e10ccc3f7. TypeScript, generated subject-data validation, production build, bundle budget, browser smoke 82 groups, static-to-React parity 16 groups and stockroom coverage 515/515 unique IDs plus 515/515 memberships all PASS.
+- The task-scoped ACT-A06 lazy chunk is 18.84 kB raw / 5.66 kB gzip. The worst-case one-subject/one-task path remains 115,660 / 122,880 gzip bytes; task-scoped production bundle budget PASS.
+- Scientific boundary: the worksheet calculates mean return height, endpoint height difference and an endpoint gravitational-potential-energy height-ratio proxy only. This proxy assumes the same ball is at rest at both endpoints, with a common height datum and unchanged g. No speed, mass, joules, full translational/rotational kinetic-energy balance, friction-loss value, fitted curve, live-motion simulation or 3D apparatus claim is made.
+- Equipment candidates NCERT-PHY-KIT-010/011/012/018/071 and gap candidates KIT-007/038 remain NOT_PROMOTED. Exact double-inclined channel/ball match, school stock, procurement, calibration, rights, safety and qualified Physics/teacher review remain open. Status: WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED.
+- Report: docs/PHASE_3_DOUBLE_INCLINED_BALL_ENERGY_ACTIVITY_2026_12_11.md.
+- Next exact task: RBSE-XI-PHY-ACT-A07 — study energy dissipation of a simple pendulum over time. Begin with a source/method/equipment audit only after this ACT-A06 checkpoint; do not repeat ACT-A01–A06 or jump directly into implementation.
 - Phase status remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 
 ---
 

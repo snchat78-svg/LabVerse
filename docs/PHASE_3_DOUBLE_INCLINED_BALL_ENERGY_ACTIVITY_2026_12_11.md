@@ -2,7 +2,7 @@
 
 Date: 2026-12-11  
 Task: RBSE-XI-PHY-ACT-A06 — Study energy conservation of a ball on a double-inclined plane.  
-Implementation state at this commit: WORKSHEET_IMPLEMENTED / STUDENT_INPUT_ONLY / DOMAIN_REVIEW_PENDING / CI PENDING.
+Implementation state: WORKSHEET_IMPLEMENTED / STUDENT_INPUT_ONLY / DOMAIN_REVIEW_PENDING / CI_BROWSER_TESTED.
 
 ## Source scope
 
@@ -43,8 +43,16 @@ The worksheet is not a real-time ball simulation, does not sense the physical se
 
 ACT-A06 is covered in app/tests/smoke.mjs: empty-data save rejection; default readings remain blank; two synthetic test configurations; three repeated returns per setting; mean, height-difference and endpoint-ratio display; graph points; setup-gated transfer; and persistence of exactly three source-bound local Notebook records. The synthetic fixture is explicitly labelled and is not a scientific observation.
 
+## Exact-head CI verification
+
+- GitHub Actions run #387: SUCCESS — https://github.com/snchat78-svg/LabVerse/actions/runs/48776645708
+- Exact implementation and browser-test head: 8bba36997579a0f222e8b1465d62c93e10ccc3f7.
+- TypeScript typecheck, canonical generated subject-data validation, production build and production bundle-budget checks: PASS.
+- ACT-A06 task-scoped chunk: 18.84 kB raw / 5.66 kB gzip. Worst-case one-subject/one-task path: 115,660 / 122,880 gzip bytes.
+- React browser smoke: 82 groups passed, including ACT-A06. Static-to-React parity: 16 groups passed. Stockroom coverage: 515 unique item IDs and all 515 cabinet memberships across 3 subjects passed.
+
 ## Verification state and next work
 
-CI is triggered by the app changes. Do not mark CI_BROWSER_TESTED until TypeScript, canonical generated-data validation, production build, bundle budget, Playwright browser smoke, static-to-React parity and 515/515 stockroom coverage pass at the exact implementation commit.
+Exact-head CI is verified by run #387 at 8bba36997579a0f222e8b1465d62c93e10ccc3f7. The complete required app pipeline and ACT-A06 browser regression passed; the traceability row is now marked CI_BROWSER_TESTED. Qualified Physics/teacher review and all source/equipment/safety boundaries remain open.
 
 After exact-head success, synchronize this report, docs/PHASE_STATE.md, docs/ROADMAP.md, docs/WORK_LOG.md, docs/NEXT_WORK_REGISTER_2026_11_10.md, README and the canonical traceability status. The next source-order activity is RBSE-XI-PHY-ACT-A07 — study energy dissipation of a simple pendulum over time — beginning with a fresh source/method audit. Do not repeat ACT-A01–A06 or begin A07 before A06's exact-head CI is verified.
