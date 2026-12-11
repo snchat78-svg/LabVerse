@@ -1,3 +1,21 @@
+## 2026-12-11 — Phase 3 work session: ACT-A04 CI closed; ACT-A05 implemented pending exact-head CI
+
+### ACT-A04 verification completed
+- Fixed rolling-friction source-boundary copy and escaped literal mathematical parentheses/operators in the source-note assertion.
+- Exact-head React app Actions [run #372](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413) at `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab`: **SUCCESS**.
+- TypeScript, canonical generated subject-data check, production build, bundle budget, browser smoke **80 groups**, static↔React parity **16 groups**, and item-level stockroom coverage **515 unique IDs / 515 cabinet memberships across 3 subjects** passed.
+- ACT-A04 remains a learner-entered threshold-pull / normal-reaction worksheet. RBSE method, equipment equivalence, procurement, rights, safety and qualified Physics/teacher review remain open.
+
+### ACT-A05 implementation started (next source-order activity)
+- Audited official NCERT Class XI Physics Laboratory Manual 2025–26 Activity 5 as comparable method evidence only. RBSE syllabus copy page 118 gives the task title but not the detailed procedure. NCERT's activity varies angle in 15° steps from 15° to 75°, records range O–A and measures to the centre of the impact area; this is not RBSE approval.
+- Added `app/src/waterJetRange.ts`, `app/src/WaterJetRangeActivity.tsx`, lazy routing from Scientific Analysis, `water-jet-range` Notebook transfer support and Playwright coverage. Measured ranges remain blank; students record actual apparatus, water source, pressure observation, range instrument/least count and each angle-range pair. The plot is a scatter of entered points only; no launch speed, interpolation or live simulation is claimed.
+- Added `docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md`. Candidate equipment IDs remain unpromoted. Extracted NCERT figure description labels maximum range inconsistently with its printed equation; the PDF page image could not be retrieved for visual confirmation, so the worksheet does not rely on that figure label.
+- First exact-code checkpoint #380 at `cc18a9bcb622a5d3e69f619ae92522ec1b4b1130` passed TypeScript, generated-data validation, production build and bundle budget, but browser smoke failed because the graph assertion ran before impact-centre confirmations. Test order was corrected at `74f5d34448b4e3d083c0b605f78d80254c570daa`; exact-head rerun is pending.
+- Do not mark ACT-A05 CI_BROWSER_TESTED until TypeScript, generated-data validation, build, bundle budget, browser smoke, parity and stockroom all pass on one exact head.
+
+### Next action
+Verify the latest exact-head ACT-A05 Actions run, fix any regression, then synchronise all trackers to that verified head. Only then proceed to ACT-A06. Main branch only; do not repeat A01–A04 or skip ACT-A05.
+
 ## 2026-12-11 — Phase 3 Physics ACT-A02: moments mass calculator implemented; exact-head CI verified
 
 Implementation report: `docs/PHASE_3_MOMENT_BALANCE_MASS_ACTIVITY_2026_12_11.md`.

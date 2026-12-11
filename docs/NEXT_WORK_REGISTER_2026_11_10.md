@@ -1,3 +1,17 @@
+# Next Work Register — refreshed 2026-12-11
+
+## Current handoff (main branch)
+- Latest implementation/test head before the docs checkpoint: `74f5d34448b4e3d083c0b605f78d80254c570daa`.
+- ACT-A04 is CI verified: [Actions run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413), 80 browser smoke groups, 16 parity groups and 515/515 stockroom IDs + memberships.
+- ACT-A05 water-jet range worksheet is implemented and routed; browser regression assertion order was corrected after run #380. Exact-head CI after commit `74f5d344...` remains pending.
+- Next immediate action: confirm ACT-A05 exact-head CI across TypeScript, generated data, build, bundle budget, browser smoke, parity and stockroom. Correct failures before moving on.
+- Next source-order activity after ACT-A05 verification: `RBSE-XI-PHY-ACT-A06` — study energy conservation of a ball on a double-inclined plane.
+- Do not repeat ACT-A01–A04, begin A06 before A05 verification, or promote unverified assets/equipment.
+
+Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-10 — Phase 3 Physics EXP-08: inclined-plane worksheet implemented; exact-head CI pending
 
 Implementation report: `docs/PHASE_3_INCLINED_PLANE_CALCULATOR_2026_12_10.md`.
