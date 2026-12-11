@@ -1,5 +1,16 @@
 # LabVerse — Scientific Discovery & Virtual Research Platform
 
+## Current build and next-session handoff — 2026-12-11
+
+- Main branch only. Before continuing, read `docs/PHASE_STATE.md`, `docs/ROADMAP.md`, `docs/WORK_LOG.md` and `docs/NEXT_WORK_REGISTER_2026_11_10.md`.
+- ACT-A04 rolling-friction worksheet: [report](docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md), exact-head [CI run #372 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48760321413).
+- ACT-A05 water-jet range worksheet: [source audit and implementation report](docs/PHASE_3_WATER_JET_RANGE_ACTIVITY_2026_12_11.md); exact-head CI verification is pending after a browser-test-order correction.
+- Immediate next step: finish ACT-A05 exact-head CI, then proceed to ACT-A06. Do not repeat ACT-A01–A04 or skip source-order activities.
+- Phase state: Phase 1.1 IN PROGRESS, Phase 2 BLOCKED, Phase 3 PARTIAL, Phase 4 bounded navigation DONE, Phase 4.1 IN PROGRESS, Phases 5–6 NOT STARTED. Student-input worksheets are not 3D simulations or scientific-review approval.
+
+**Older dated status sections below are historical snapshots; the live handoff above and phase trackers are authoritative.**
+
+
 **Explore. Experiment. Analyse. Discover.**
 
 LabVerse is an expandable, evidence-grounded science platform for Physics, Chemistry and Biology. School practicals for Rajasthan/RBSE and NCERT Classes 11–12 are the first learning pack—not the limit of the platform.

@@ -3,6 +3,12 @@
 Audit date: 2026-11-08  
 Phase: 1 / subphase 1.1  
 Status: PARTIAL TRACEABILITY DESIGN — not scientifically validated and not ready for learners.  
+## Implementation checkpoint — 2026-12-11
+
+- ACT-A01/A02/A03 are implemented and exact-head browser-tested. ACT-A04 is verified by Actions run #372 at `b866fc99751bba03e3a3f1bc72e2677d74e6a5ab` (80 browser groups; parity 16; stockroom 515/515 IDs and cabinet memberships).
+- ACT-A05 has a student-input angle/range worksheet and browser coverage. Exact-head CI after the graph/impact-centre assertion-order correction at `74f5d34448b4e3d083c0b605f78d80254c570daa` is pending.
+- These are application implementation statuses only. Candidate NCERT item matches remain unverified; no procurement, 3D asset, RBSE method approval, rights approval, safety review or subject-expert validation is implied.
+
 RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. The current task IDs/descriptions follow docs/PHASE_1_RBSE_ALL_PRACTICAL_COVERAGE_REGISTER.md. Per-task page numbers are not separately available in that transcription and are not invented.
 
 ## 1. Coverage
@@ -68,7 +74,7 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 
 **Proposed model:** PHY-MECHANICS-ROLLING-RESISTANCE-001. Use an explicitly defined rolling-resistance model and measured pull/normal force; do not substitute the sliding Coulomb-friction coefficient unless the protocol actually measures sliding friction.
 
-**Planned tests (NOT RUN):** TV-XI-PHY-ACT-A04-START-THRESHOLD; TV-XI-PHY-ACT-A04-NORMAL-LOAD; TV-XI-PHY-ACT-A04-SURFACE; TV-XI-PHY-ACT-A04-ROLLING-VS-SLIDING.
+**Executed browser coverage (Actions run #372, PASS):** threshold-onset check; normal-reaction and pull-force conversion from learner-entered masses; surface/apparatus capture; rolling-versus-sliding distinction; invalid, duplicate and non-increasing observations; three-record Notebook transfer. Exact RBSE method and equipment equivalence remain unresolved.
 
 **Safety:** Virtual-only moving object; model-specific limits and surface dependence must be shown.
 
@@ -78,9 +84,9 @@ RBSE source range: user-supplied Class XI 2026–2027 PDF, PDF pages 114–119. 
 
 **Proposed model:** PHY-FLUID-WATER-JET-PROJECTILE-001. For a jet launched and landing at equal height with constant exit speed, ideal range R = u² sin(2θ)/g. A real outlet jet also depends on water head, nozzle geometry and losses; these must not be silently ignored.
 
-**Planned tests (NOT RUN):** TV-XI-PHY-ACT-A05-ANGLE-SWEEP; TV-XI-PHY-ACT-A05-MAX-RANGE; TV-XI-PHY-ACT-A05-HEAD-CHANGE; TV-XI-PHY-ACT-A05-HEIGHT-DIFFERENCE.
+**Implemented browser coverage; exact-head CI pending:** measured angle/range input; unique and increasing angle validation; impact-centre confirmation; scatter graph and largest-observed-point label; source/setup capture and three-record Notebook transfer. Head-change and height-difference simulations are not implemented; do not mark those test vectors complete.
 
-**Safety:** Virtual water jet only; no pressurised hardware or real-world instructions.
+**Safety:** Student-input observation worksheet only; it does not operate pressurised hardware or provide instructions to build or operate a pressurised system.
 
 **Evidence and review:** The cited NCERT source IDs are present in the Physics manual schedule; exact activity-to-kit equivalence and procurement specification are not established. Mark CANDIDATE_MATCH / NEEDS_EXPERT_REVIEW. Create original LabVerse assets and explanations; complete source rights review before publication.
 
