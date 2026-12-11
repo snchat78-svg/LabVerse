@@ -1827,6 +1827,83 @@ async function main() {
     results.push("ACT-A04 distinguishes RBSE title from NCERT/kit roller variants, calculates threshold pull and normal reaction from four increasing learner-entered loads, rejects missing onset/duplicate/non-increasing readings, and transfers source-bound raw observations to Notebook");
     await rollingPage.close();
 
+    // ACT-A05: student-entered water-jet range versus projection angle.
+    const waterJetPage=await browser.newPage({viewport:{width:1440,height:1100}});
+    waterJetPage.on("pageerror",error=>errors.push(error.message));
+    waterJetPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await waterJetPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await waterJetPage.locator(".subject-card.violet").click();
+    await waterJetPage.locator(".class-select select").selectOption("XI");
+    await waterJetPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const waterJetTask=waterJetPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A05"});
+    await waterJetTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await waterJetPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await waterJetPage.getByRole("heading",{name:"Study Water-Jet Range Against Projection Angle"}).waitFor();
+    const waterJetRoot=waterJetPage.locator(".water-jet-range");
+    assert.match(await waterJetRoot.innerText(),/title only/i);
+    assert.match(await waterJetRoot.innerText(),/not an RBSE-prescribed method/i);
+    const waterJetSave=waterJetRoot.getByRole("button",{name:"Save water-jet observations to Notebook"});
+    assert.equal(await waterJetSave.isEnabled(),false,"an empty range table must not be saved");
+    assert.deepEqual(await Promise.all([1,2,3,4,5].map(i=>waterJetRoot.getByLabel("Water-jet angle degrees "+i).inputValue())),["15","30","45","60","75"]);
+    assert.deepEqual(await Promise.all([1,2,3,4,5].map(i=>waterJetRoot.getByLabel("Water-jet horizontal range cm "+i).inputValue())),["","","","",""]);
+
+    await waterJetRoot.getByLabel("Water-jet data source").fill("Synthetic browser regression fixture only");
+    await waterJetRoot.getByLabel("Water-jet pipe and nozzle").fill("Declared lab pipe and narrow nozzle");
+    await waterJetRoot.getByLabel("Water-jet water source").fill("Overhead tank");
+    await waterJetRoot.getByLabel("Water-jet pressure control").fill("Same outlet setting observed during this synthetic test fixture");
+    await waterJetRoot.getByLabel("Water-jet range instrument").fill("Measuring tape");
+    await waterJetRoot.getByLabel("Water-jet range least count").fill("0.1");
+    const waterJetRanges=["20","30","40","35","25"];
+    for(let i=0;i<waterJetRanges.length;i++){
+      await waterJetRoot.getByLabel("Water-jet horizontal range cm "+(i+1)).fill(waterJetRanges[i]);
+    }
+    assert.equal(await waterJetRoot.locator(".wj-point circle").count(),5);
+    assert.match(await waterJetRoot.getByRole("status").innerText(),/40 cm at 45°/);
+    assert.match(await waterJetRoot.getByRole("alert").innerText(),/must confirm that range ends at the centre of the impact area/i);
+    assert.equal(await waterJetSave.isEnabled(),false);
+
+    // The same angle cannot be used twice.
+    await waterJetRoot.getByLabel("Water-jet angle degrees 3").fill("30");
+    assert.match(await waterJetRoot.getByRole("alert").innerText(),/different projection angle/i);
+    assert.equal(await waterJetSave.isEnabled(),false);
+    await waterJetRoot.getByLabel("Water-jet angle degrees 3").fill("45");
+    // Readings must be entered in increasing-angle order.
+    await waterJetRoot.getByLabel("Water-jet angle degrees 2").fill("50");
+    assert.match(await waterJetRoot.getByRole("alert").innerText(),/strictly increasing order/i);
+    await waterJetRoot.getByLabel("Water-jet angle degrees 2").fill("30");
+
+    for(let i=0;i<waterJetRanges.length;i++){
+      await waterJetRoot.getByLabel("Water-jet impact centre confirmed "+(i+1)).check();
+    }
+    for(const label of [
+      "I recorded how the water pressure was kept steady or noted its variation.",
+      "I checked for leaks and recorded that the jet/nozzle condition was suitable for observing the stream.",
+      "The launch reference and landing plane were at the same measured height for this comparison.",
+      "I checked the actual projection angle and the angle scale/protractor used.",
+      "Each range was measured to the centre of the impact area, not its outer edge."
+    ]) await waterJetRoot.getByLabel(label).check();
+
+    assert.equal(await waterJetSave.isEnabled(),true);
+    await waterJetSave.click();
+    await waterJetPage.getByText(/Measured angle-range observations, setup notes and source boundary sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    await waterJetPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
+    }).waitFor({timeout:3000});
+    const transferredWaterJet=await waterJetPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredWaterJet,"Observation Notebook must persist ACT-A05 records before the test reads storage");
+    const waterJetRecords=transferredWaterJet.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A05");
+    assert.equal(waterJetRecords.length,3);
+    assert.equal(waterJetRecords[0].value,"40");
+    assert.equal(waterJetRecords[0].unit,"cm");
+    assert.match(waterJetRecords[0].notes,/not an RBSE requirement or approval/i);
+    assert.match(waterJetRecords[0].notes,/Largest measured range among the entered angles was 40 cm at 45°/);
+    assert.match(waterJetRecords[1].notes,/angle=45°; measured horizontal range=40 cm/);
+    assert.match(waterJetRecords[2].notes,/Pipe\/nozzle: Declared lab pipe and narrow nozzle/);
+    assert.match(waterJetRecords[2].notes,/Pressure-control observation: Same outlet setting/);
+    assert.match(waterJetRecords[2].notes,/impact centre=true/);
+    results.push("ACT-A05 records actual water-jet setup and pressure conditions, validates distinct increasing angles and impact-centre ranges, plots student-entered data only, and transfers the observed maximum plus raw data to the local Notebook");
+    await waterJetPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();
