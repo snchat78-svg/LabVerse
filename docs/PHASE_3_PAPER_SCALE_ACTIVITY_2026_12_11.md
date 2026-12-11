@@ -1,8 +1,8 @@
 # Phase 3 Physics — RBSE-XI-PHY-ACT-A01 Paper Scale Worksheet
 
 Date: 2026-12-11  
-Status: IMPLEMENTED / STUDENT-INPUT ONLY / DOMAIN REVIEW PENDING / EXACT-HEAD CI PENDING  
-Implementation and regression-test head: `c96565a039e10ceb6df5bcacb8f5737a7849a65f`
+Status: IMPLEMENTED / STUDENT-INPUT ONLY / DOMAIN REVIEW PENDING / CI_BROWSER_TESTED  
+Implementation and regression-test head: `eb99de981bced0702b239d60bb7f61e8bdba15c4`
 
 ## Task and source evidence
 
@@ -29,7 +29,10 @@ Implementation and regression-test head: `c96565a039e10ceb6df5bcacb8f5737a7849a6
 
 ## Verification and next action
 
-- React app GitHub Actions run #306 was in progress when this checkpoint was written. Do not mark `CI_BROWSER_TESTED` until that run reports SUCCESS at the exact head above.
-- If the run fails, inspect the failing job logs and fix this same ACT-A01 task. Do not start another practical or change its status to verified.
-- After exact-head CI succeeds, update the inventory and traceability status to `CI_BROWSER_TESTED`, record the run URL and result, and set the next sequential task to `RBSE-XI-PHY-ACT-A02` (mass using a metre scale and the principle of moments). Do not repeat EXP-17 or ACT-A01.
-
+- React app GitHub Actions [run #314](https://github.com/snchat78-svg/LabVerse/actions/runs/48740570994) completed **SUCCESS** at the exact code/test head `eb99de981bced0702b239d60bb7f61e8bdba15c4`.
+- Passed: TypeScript typecheck; generated subject data vs canonical inventory; production build; production bundle budget; React browser smoke **77/77 groups** (including ACT-A01 guided method, 3.4 cm / 3.5 cm calculation, rejection of an incorrect division count, and three-record Observation Notebook transfer); static ↔ React parity **16/16 groups**; item-level stockroom coverage **PASS**, with **515 cabinet-route memberships across 3 subjects**.
+- CI fixes retained in the repository: the bundle-budget check now classifies task-specific `Activity` chunks under the existing 8 KiB per-task calculator/tool cap (no budget was increased); the integer-input regular expressions in `paperScale.ts` were corrected after browser smoke exposed an over-escaped pattern.
+- Inventory and the RBSE Physics traceability row record `WORKSHEET_IMPLEMENTED; STUDENT_INPUT_ONLY; DOMAIN_REVIEW_PENDING; CI_BROWSER_TESTED`.
+- Remaining review gates: RBSE method equivalence is not established by the comparable NCERT manual; candidate item mappings `NCERT-PHY-KIT-071/065/082/083` remain unverified; exact procurement/stock, permissions/rights and qualified Physics/teacher review are still open. Physical accuracy and calibration are not certified by the app.
+- Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+- **Next exact task for a fresh conversation:** `RBSE-XI-PHY-ACT-A02` — **Determine mass using a metre scale and moments**. Start by auditing the RBSE 2026–27 source wording/page, existing ACT-A02 task crosswalk/gap evidence, comparable method provenance and candidate item relevance. Do not invent masses, support geometry, knife-edge/friction corrections, apparatus stock or expert approval. Do not repeat ACT-A01 or reopen EXP-17 Part A; keep EXP-17 Part B blocked pending authoritative correction/adjudication.
