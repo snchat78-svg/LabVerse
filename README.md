@@ -2,6 +2,7 @@
 
 - **Next task:** close source-authentication, rights, Physics method/equipment and hazard/supervision gates for `RBSE-XI-PHY-ACT-B01`; do not implement before these decisions are recorded.
 - **Audit:** [B01 molten-wax cooling-curve source/method/equipment report](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
+- **Audit commit:** [a2dab518](https://github.com/snchat78-svg/LabVerse/commit/a2dab51807e228100340713ccc7ad8cfcccad782).
 - The user-supplied RBSE syllabus page 118 confirms Section B Activity 1's molten-wax cooling-curve title only. NCERT Manual 13164 Activity 8 is comparable method evidence, not RBSE approval.
 - B01 candidates remain NOT_EXPERT_VERIFIED. Plastic beaker, spirit lamp and boiling-tube/cork variants are possible-only; physical stock, procurement, calibration, source rights, expert review and safety approval remain open.
 - B01 is a phase-change activity; existing EXP-14 is a separate Newton's-law-of-cooling hot-body worksheet. No B01 implementation or tests were performed during this source audit.

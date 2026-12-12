@@ -2,6 +2,7 @@
 
 - Task: `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.
 - Audit report: [B01 molten-wax cooling-curve source/method/equipment audit](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
+- Documentation/audit commit: https://github.com/snchat78-svg/LabVerse/commit/a2dab51807e228100340713ccc7ad8cfcccad782.
 - The user-supplied `11_2027_copy.pdf` page 118 (Section B, Activity 1) was verified by text and page image. It establishes the activity title only; the supplied-file SHA-256 in the authentication register does not prove current official RBSE byte/revision identity.
 - NCERT Manual 13164 Activity 8 is a close comparable method source, not RBSE approval. It lists paraffin wax, a 500 mL metallic jug/mug, boiling tube, thermometer (0.5 °C least count), stop-clock, tripod, wire gauge, clamp stand and burner; records temperature every two minutes; and plots temperature against time. The procedure/precaution heating-margin wording needs expert clarification.
 - Candidate IDs remain NOT_EXPERT_VERIFIED. Stopwatch, thermometer, tripod and wire gauge are type/function or label matches with specifications open. The plastic beaker, spirit lamp and tube/cork assembly are possible-only variants. Wax grade/mass, exact 500 mL metallic vessel, procurement/stock and calibration are not established.

@@ -2,6 +2,8 @@
 
 ## Current handoff (default branch: main)
 
+- Documentation/audit commit: https://github.com/snchat78-svg/LabVerse/commit/a2dab51807e228100340713ccc7ad8cfcccad782.
+
 - Latest completed bounded work unit: independent source/method/equipment audit for `RBSE-XI-PHY-ACT-B01` (molten-wax cooling curve).
 - **Audit report:** [B01 source/method/equipment audit](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
 - RBSE user-supplied `11_2027_copy.pdf` page 118 was text- and image-checked; Section B Activity 1 confirms the task title only. Its recorded SHA-256 identifies the upload, not the current official RBSE PDF/revision.
