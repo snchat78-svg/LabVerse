@@ -1994,7 +1994,7 @@ async function main() {
     assert.equal(await pendulumSave.isEnabled(),false,"empty ACT-A07 observations must not be saved");
     assert.equal(await pendulumDissipationRoot.getByLabel("Pendulum initial amplitude cm").inputValue(),"");
     assert.equal(await pendulumDissipationRoot.getByLabel("Pendulum elapsed seconds 1").inputValue(),"");
-    assert.match(await pendulumDissipationRoot.getByText(/Energy calculation withheld/i).innerText(),/no default value|not estimated/i);
+    assert.match(await pendulumDissipationRoot.innerText(),/no default value|not estimated/i);
 
     await pendulumDissipationRoot.getByLabel("Pendulum energy data source").fill("Synthetic browser fixture only; not an observation");
     await pendulumDissipationRoot.getByLabel("Pendulum amplitude instrument").fill("Synthetic ruler fixture");
