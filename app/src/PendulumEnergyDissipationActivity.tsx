@@ -179,7 +179,7 @@ export default function PendulumEnergyDissipationActivity({
         formatPendulumDissipationValue(validation.energy.massKg) + " kg; g=" +
         formatPendulumDissipationValue(validation.energy.localGravity) + " m/s²; E0=" +
         formatPendulumDissipationValue(validation.energy.initialEnergyJ) + " J. For each entered point, positive signed energy reduction is E0−En; values are not clamped if the measured amplitude rises. " +
-        validation.energy.readings.slice(1).map((reading, index) =>
+        validation.energy.readings.slice(1).map(reading =>
           "n=" + reading.completedOscillations + ", t=" +
           formatPendulumDissipationValue(reading.elapsedSeconds) + " s: En=" +
           formatPendulumDissipationValue(reading.remainingEnergyJ) + " J, E0−En=" +
