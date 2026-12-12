@@ -1,3 +1,19 @@
+# Next Work Register — refreshed 2026-12-12 (ACT-A07 source audit complete)
+
+## Current handoff (main branch)
+- Latest documented task: `RBSE-XI-PHY-ACT-A07` source/method/equipment audit complete; worksheet implementation NOT STARTED.
+- Audit report: [`docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md`](../docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md).
+- Audit report commit: `5311e33afb5efa8dec96310aaeb62819ee08a742`; canonical activity crosswalk commit: `07b2faeb6f2c4df320c9ab9a03da00ae16b37a85`.
+- ACT-A01–A06 remain complete and must not be repeated. The next work remains A07; do not jump to A08 or another subject activity.
+- RBSE 2026–27 supplied syllabus is title-level evidence for A07 (uploaded page 118); the official PDF bytes/revision are not authenticated.
+- NCERT Manual 13164 Activity 7 is comparable guidance only. It plots amplitude squared against oscillation count (n), not measured elapsed seconds; it also has a sign convention issue in the energy-dissipation column. See audit report for the complete boundary and evidence.
+- A07 candidate source IDs: 007, 009, 021, 024, 040, 041, 071. All remain unverified candidates; no procurement or stock is claimed.
+- Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact task:** implement the A07 learner-input worksheet, keeping actual elapsed time and number of cycles as separate recorded quantities; graph (A^2) against actual elapsed seconds, optionally show a separately labelled (A^2)-against-(n) comparison; calculate the small-angle energy approximation only with complete, sourced inputs and SI conversions; show positive energy dissipated as (E_0-E_n); preserve raw data/provenance in the local Observation Notebook; add task-only route and automated regression/browser coverage. No damping coefficient fit, invented observations, unverified equipment promotion or physical/3D claims.
+
+---
+
 # Next Work Register — refreshed 2026-12-11 (ACT-A06 CI verified)
 
 ## Current handoff (main branch)
