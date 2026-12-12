@@ -6,13 +6,12 @@
 - Last completed exact-head React CI before this update: run #48954661066 SUCCESS at `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`. The forthcoming documentation head requires its own exact-head check.
 - No B01 code/model/assets/tests added; no phase order changed.
 
-## 2026-12-12 — ACT-B01 independent-content boundary recorded
+## 2026-12-12 — ACT-B01 mirror evidence and verified prior-head CI
 
-- Added [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
-- Chose independently authored LabVerse content only for any future B01 worksheet; explicitly exclude Manual 13164 text, tables, figures, diagrams, translations and close paraphrases. The actual future worksheet must pass the documented content audit.
-- No NCERT permission/legal clearance is claimed. Official RBSE PDF identity, Physics/equipment adjudication and lab safety/supervision approval remain external blockers.
-- No app code/model/assets/tests added; implementation remains blocked. Phase order unchanged; B01 only.
-
+- Retrieved a third-party 2026–27 155-page mirror; its page-118 image shows the B01 Section B Activity 1 molten-wax cooling-curve title. This is non-official title corroboration only.
+- Re-tried official [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) through alternate URL variants; bytes remain inaccessible. Official hash/revision and comparison to the supplied upload remain NOT VERIFIED.
+- React Actions [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matched exact prior main head 114f669f5e82e19b3cb37162eeac09798c622b20. TypeScript, canonical data, build, budget, browser smoke, parity and 515-item stockroom coverage passed.
+- No B01 code/model/assets/tests added. Physics/equipment and lab safety/supervision approvals remain open; phase order unchanged. The new docs commit must be checked at its own exact head.
 ## 2026-12-12 — ACT-B01 gate recheck
 
 Report: [ACT-B01 external gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Tracking: [GitHub issue #3](https://github.com/snchat78-svg/LabVerse/issues/3).

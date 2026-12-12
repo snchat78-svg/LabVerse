@@ -1,12 +1,11 @@
-# Next Work Register — refreshed 2026-12-12 (ACT-B01 gate recheck complete; external approvals open)
+# Next Work Register — refreshed 2026-12-12 (ACT-B01 external gates remain open)
 
-## 2026-12-12 — B01 official-source cross-check update; next task unchanged
+## 2026-12-12 — ACT-B01 alternate mirror cross-check; next task unchanged
 
-- Official RBSE 2027 index link now identified exactly: `https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf`; linked bytes still unavailable, so 2026–27 PDF identity/hash comparison remains OPEN.
-- Official RBSE 2025–26 `11_2026.pdf` page 123 confirms the same Section B, Activity 1 title. Historical title continuity only; it is not 2026–27 authentication or method approval.
-- Details: `docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md`.
-- **Next exact task:** obtain the official 2026–27 PDF bytes/hash comparison and qualified Physics/equipment plus lab-safety/supervision decisions for ACT-B01 only. Do not repeat A01–A07, reuse EXP-14, implement before gates close, or jump to B02.
-
+- **Current task remains ACT-B01 gate closure only.** A third-party 2026–27 155-page mirror shows the same activity title on page 118: [page image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760). It is not official RBSE authentication or method approval.
+- Official [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) remains inaccessible through tested URL variants; original bytes/hash/revision and comparison to the supplied upload remain OPEN.
+- Prior main head 114f669f5e82e19b3cb37162eeac09798c622b20 passed exact-head React Actions [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049), including TypeScript, production build, browser smoke, parity and 515-item coverage.
+- **Next exact task:** authenticate official PDF; obtain qualified Physics/equipment and lab-safety/supervision decisions. Do not repeat A01–A07, reuse EXP-14, implement before gates close, or jump to B02.
 ## 2026-12-12 — B01 independent-content route documented; next task unchanged
 
 - Content-boundary decision: [ACT-B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).

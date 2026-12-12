@@ -6,13 +6,12 @@
 - Prior documentation head `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b` passed exact-head React CI [run #48954661066](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066); a new docs head requires its own verification.
 - Next remains B01 gate closure only. Expert Physics/equipment and safety approvals are still open. No phase order or roadmap scope change.
 
-## 2026-12-12 — ACT-B01 independent-content boundary documented (no phase-order change)
+## 2026-12-12 — ACT-B01 alternate mirror cross-check; fixed roadmap unchanged
 
-- New boundary record: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
-- Future LabVerse B01 content will be independently authored; no Manual 13164 prose, tables, diagrams, figures or close paraphrases will be reused. The actual future worksheet must pass the recorded source/content audit.
-- This is not written NCERT permission and not a legal determination. Official RBSE PDF authentication, qualified Physics/equipment adjudication and local lab safety/supervision approval remain open. B01 implementation stays blocked.
-- Keep the single fixed sequence: continue B01 gate closure only; no repeat of A01–A07, no EXP-14 reuse and no jump to B02. Phase statuses unchanged.
-
+- Official RBSE index points to [2026–27 Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf); direct bytes/hash/revision and upload comparison remain unavailable and unverified.
+- A non-official third-party 155-page mirror shows the same B01 title on page 118: [page image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760). This is title corroboration only, not official authentication or method/equipment approval.
+- Exact-head React CI [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matched prior main head 114f669f5e82e19b3cb37162eeac09798c622b20; all app/browser/parity/515-item coverage checks passed.
+- Continue B01 gate closure only. Qualified Physics/equipment and lab-safety/supervision approvals remain open. No phase order or roadmap scope change; this docs commit needs a new exact-head CI check.
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
 
 - Supplemental recheck: [ACT-B01 external gate recheck and next-session handoff](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).

@@ -1,3 +1,13 @@
+## Verified handoff — 2026-12-12 (authoritative current checkpoint)
+
+- Current task: ACT-B01 gate closure only; main branch only. Do not repeat A01–A07, reuse EXP-14, or jump to B02.
+- A non-official third-party 2026–27 syllabus mirror shows the same B01 title on page 118: [page image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760). It is title corroboration only, not RBSE authentication or method approval.
+- Official [RBSE 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) remains inaccessible through tested URL variants; official bytes, revision, SHA-256 and comparison to the supplied copy remain OPEN.
+- Exact-head React CI for prior main head 114f669f5e82e19b3cb37162eeac09798c622b20: [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049). The documentation commit adding this handoff requires its own Actions verification.
+- Qualified Physics/equipment and lab safety/supervision reviews remain OPEN. No B01 application code, scientific model, assets or tests have been added.
+- **Next exact task:** authenticate official RBSE PDF and close the external review gates for B01 only. Full record: [gate recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md) and [Issue #3](https://github.com/snchat78-svg/LabVerse/issues/3).
+
+---
 ## Current handoff — 2026-12-12
 
 - **Latest B01 source cross-check:** official RBSE 2027 index points to [Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf), but its bytes/hash/revision could not be retrieved. Official prior-session 2025–26 PDF page 123 confirms the same Section B Activity 1 title only; it does not authenticate the current 2026–27 file. Full record: [B01 gate recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).

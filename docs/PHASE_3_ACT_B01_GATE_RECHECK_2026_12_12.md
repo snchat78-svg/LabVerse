@@ -1,5 +1,12 @@
 # Phase 3 — ACT-B01 external gate recheck and next-session handoff
 
+## 2026-12-12 — Third-party 2026–27 mirror cross-check and exact-head CI
+
+- A third-party Class XI 2027 mirror describes a 155-page 2026–27 syllabus. Its [page 118 image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760) visibly contains the B01 activity title in Section B, Activity 1. The [mirror landing page](https://rbse.solutions/rbse-class-11-syllabus/) says it is not affiliated with BSER; the [AglaSem document record](https://docs.aglasem.com/view/c5725ae4-d84e-11f1-8a54-0aa932765c8b) also lists 155 pages. Treat this only as independent, non-official title corroboration.
+- The mirror is not a substitute for the official [RBSE 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf). Retrieval remained unavailable through HTTPS, HTTP and a query-string variant. Official bytes, revision/date metadata, SHA-256 and upload equality remain NOT VERIFIED.
+- Prior main head 114f669f5e82e19b3cb37162eeac09798c622b20 passed exact-head React Actions [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049). Its head_sha matches exactly; TypeScript, canonical data, production build, bundle budget, browser smoke, dashboard–React parity and all 515 item IDs/memberships passed.
+- This evidence does not close official-PDF, Physics/equipment or safety/supervision gates and does not approve an experimental method. B01 remains implementation-blocked; no code/model/assets/tests added. Fixed roadmap and phase statuses unchanged.
+
 ## 2026-12-12 — Additional official-source cross-check and exact-head CI
 
 This is a supplemental evidence update inside the same ACT-B01 gate-closure task. It does not change phase order or close the 2026–27 official-PDF gate.
