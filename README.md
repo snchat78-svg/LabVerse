@@ -1,5 +1,8 @@
 ## Current handoff — 2026-12-12
 
+- **Content boundary:** [B01 independent-content decision](docs/PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md). Any future B01 material must be independently authored; no NCERT Manual 13164 expression or figures will be reused. This is not legal clearance; official RBSE identity, Physics/equipment and laboratory-safety approvals remain open.
+
+
 - **Latest gate recheck:** [ACT-B01 external gate recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md), commit `3f69c2b709191eb40aa778de40d778a56474a9a2`; tracking issue [#3](https://github.com/snchat78-svg/LabVerse/issues/3).
 - Official RBSE 2027 syllabus index is visible, but official Class XI PDF bytes/revision were not retrieved/hash-compared; supplied-copy title evidence only.
 - NCERT manual rights clarification, expert Physics method/equipment sign-off and lab safety/supervision sign-off remain open. No B01 implementation/tests are authorized yet; A01–A07 stay complete and must not be repeated.

@@ -1,5 +1,13 @@
 # Next Work Register — refreshed 2026-12-12 (ACT-B01 gate recheck complete; external approvals open)
 
+## 2026-12-12 — B01 independent-content route documented; next task unchanged
+
+- Content-boundary decision: [ACT-B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
+- Future B01 content must be original LabVerse writing/assets; no NCERT Manual 13164 prose, tables, figures, diagrams or close paraphrases. The future content audit remains required.
+- Rights-path choice is documented, but this is not rights-holder permission or a legal determination. Official RBSE PDF identity, Physics/equipment sign-off and safety/supervision review remain OPEN.
+- **Next exact task:** continue `RBSE-XI-PHY-ACT-B01` gate closure only. Do not implement the worksheet until required external gates close. Do not repeat A01–A07, reuse EXP-14, or jump to B02.
+
+
 ## Current handoff update — ACT-B01 gate recheck (2026-12-12)
 
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked

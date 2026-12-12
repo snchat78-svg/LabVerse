@@ -1,5 +1,13 @@
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
 
+## 2026-12-12 — ACT-B01 independent-content route documented; science gates remain open
+
+- Independent-content boundary: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
+- Selected path: future B01 content must be independently authored; no Manual 13164 prose, tables, figures, diagrams, translations or close paraphrases are to be reused. The actual future content still requires a source/provenance audit.
+- This is a bounded rights/content-path decision, not rights-holder permission or a legal determination. Official RBSE PDF identity, qualified Physics/equipment review and laboratory safety/supervision approvals remain OPEN.
+- B01 application code, scientific model, assets and app tests remain NOT STARTED / IMPLEMENTATION BLOCKED. Phase states and task order are unchanged; continue B01 only. Do not repeat ACT-A01–A07, reuse EXP-14 or jump to B02.
+
+
 - Supplemental recheck: [ACT-B01 external gate recheck and next-session handoff](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).
 - Recheck commit: `3f69c2b709191eb40aa778de40d778a56474a9a2`; tracking issue: [#3 — unblock ACT-B01 gates](https://github.com/snchat78-svg/LabVerse/issues/3).
 - Official RBSE 2027 syllabus index entry was visible, but the linked Class XI PDF bytes/revision could not be retrieved and hash-compared in this pass. Supplied-upload hash remains upload identity only.
