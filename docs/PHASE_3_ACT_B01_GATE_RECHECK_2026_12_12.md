@@ -1,5 +1,39 @@
 # Phase 3 — ACT-B01 external gate recheck and next-session handoff
 
+## 2026-12-12 — Additional official-source cross-check and exact-head CI
+
+This is a supplemental evidence update inside the same ACT-B01 gate-closure task. It does not change phase order or close the 2026–27 official-PDF gate.
+
+### Current 2026–27 RBSE index link
+
+- The live official RBSE syllabus index was opened and its **पाठ्यक्रम 2027 → कक्षा 11 हेतु** link was followed.
+- The exact target shown by that official index is `https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf`.
+- The index/link is verified, but opening the target PDF through the available browser reader and downloading its bytes both failed in this pass. Therefore the 2026–27 PDF's bytes, revision/date metadata, SHA-256 and equality to the supplied `11_2027_copy.pdf` remain **NOT VERIFIED**.
+- The supplied upload identity remains confirmed separately by its recorded hash `a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5`; it is not an official-file hash.
+
+### Historical official RBSE cross-check (2025–26 only)
+
+- The official RBSE Class XI syllabus PDF `11_2026.pdf` was independently accessible and its PDF page 123 was visually inspected.
+- Section B, Activity 1 on that page states the same molten-wax state-change/cooling-curve activity title.
+- This provides **prior-session official title continuity evidence only**. It does not authenticate the 2026–27 PDF, establish a 2026–27 revision, or supply a detailed current method/equipment approval. It does not replace the supplied-copy page 118 evidence already recorded for the 2026–27 upload.
+
+### Exact-head CI verification
+
+- The last documentation head before this supplemental evidence update was `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`.
+- React App workflow [run #48954661066](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066) completed **SUCCESS** with `head_sha` exactly matching that commit.
+- TypeScript, canonical generated-data validation, production build, bundle budget, browser smoke, static-dashboard/React parity and all 515 unique stockroom IDs plus 515 cabinet memberships passed.
+- This result applies to `ed675548...` only. A later docs commit must have its own exact-head workflow result before it is called verified.
+
+### Gate and next step
+
+- Official 2026–27 RBSE PDF identity/revision: **PARTIAL / OPEN**.
+- Independent LabVerse content path: documented; this does not claim NCERT permission/legal clearance.
+- Qualified Physics/method/equipment adjudication and qualified lab safety/supervision approval: **OPEN**.
+- B01 app/model/assets/tests: **NOT STARTED / IMPLEMENTATION BLOCKED**.
+
+**Next exact action unchanged:** continue B01 gate closure only. Obtain the official `11_2027.pdf` bytes and compare their SHA-256/revision to the supplied upload; obtain qualified Physics/equipment and lab-safety/supervision decisions. Do not repeat A01–A07, reuse EXP-14, skip to B02 or change the fixed roadmap.
+
+
 **Date:** 2026-12-12  
 **Task:** `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax  
 **Disposition:** `GATE_RECHECK_PARTIAL; EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`  

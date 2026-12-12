@@ -1,5 +1,11 @@
 ## Current handoff — 2026-12-12
 
+- **Latest B01 source cross-check:** official RBSE 2027 index points to [Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf), but its bytes/hash/revision could not be retrieved. Official prior-session 2025–26 PDF page 123 confirms the same Section B Activity 1 title only; it does not authenticate the current 2026–27 file. Full record: [B01 gate recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).
+- Last completed exact-head React CI: [run #48954661066 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066) at head `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`. Do not attribute this result to a later commit.
+- Next exact task remains ACT-B01 gate closure only: official 2026–27 PDF authentication, qualified Physics/equipment review, and lab safety/supervision review. A01–A07 stay complete; do not reuse EXP-14 or jump to B02. Main branch only.
+
+## Current handoff — 2026-12-12
+
 - **Content boundary:** [B01 independent-content decision](docs/PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md). Any future B01 material must be independently authored; no NCERT Manual 13164 expression or figures will be reused. This is not legal clearance; official RBSE identity, Physics/equipment and laboratory-safety approvals remain open.
 
 

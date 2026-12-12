@@ -1,5 +1,12 @@
 # Next Work Register — refreshed 2026-12-12 (ACT-B01 gate recheck complete; external approvals open)
 
+## 2026-12-12 — B01 official-source cross-check update; next task unchanged
+
+- Official RBSE 2027 index link now identified exactly: `https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf`; linked bytes still unavailable, so 2026–27 PDF identity/hash comparison remains OPEN.
+- Official RBSE 2025–26 `11_2026.pdf` page 123 confirms the same Section B, Activity 1 title. Historical title continuity only; it is not 2026–27 authentication or method approval.
+- Details: `docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md`.
+- **Next exact task:** obtain the official 2026–27 PDF bytes/hash comparison and qualified Physics/equipment plus lab-safety/supervision decisions for ACT-B01 only. Do not repeat A01–A07, reuse EXP-14, implement before gates close, or jump to B02.
+
 ## 2026-12-12 — B01 independent-content route documented; next task unchanged
 
 - Content-boundary decision: [ACT-B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).

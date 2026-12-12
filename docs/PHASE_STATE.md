@@ -1,3 +1,10 @@
+## 2026-12-12 — ACT-B01 additional official-source cross-check recorded
+
+- Official RBSE 2027 index link to [Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) confirmed; direct PDF bytes still unavailable, so official file hash/revision and upload comparison remain NOT VERIFIED.
+- Official RBSE 2025–26 `11_2026.pdf` page 123 visually confirms the same activity title in Section B, Activity 1. This is historical title continuity only, not 2026–27 authentication or method approval.
+- Supplemental report: [ACT-B01 gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Last completed exact-head React CI at prior head `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`: [run #48954661066 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066).
+- B01 remains implementation-blocked: qualified Physics/equipment and laboratory safety/supervision approvals remain OPEN. Keep phase states and task order unchanged; no A01–A07 repeat, EXP-14 reuse or B02 jump.
+
 ## 2026-12-12 — ACT-B01 independent-content route documented; science gates remain open
 
 - Independent-content boundary: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).

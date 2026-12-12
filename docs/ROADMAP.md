@@ -1,3 +1,11 @@
+## 2026-12-12 — ACT-B01 supplemental source evidence; fixed roadmap unchanged
+
+- Official RBSE index points to [2026–27 Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf); direct bytes/hash/revision remain unavailable and unverified.
+- Official prior-session `11_2026.pdf` page 123 visually confirms the same Section B Activity 1 title. Historical continuity only; not current-session method approval.
+- Evidence and limits recorded in [ACT-B01 gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).
+- Prior documentation head `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b` passed exact-head React CI [run #48954661066](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066); a new docs head requires its own verification.
+- Next remains B01 gate closure only. Expert Physics/equipment and safety approvals are still open. No phase order or roadmap scope change.
+
 ## 2026-12-12 — ACT-B01 independent-content boundary documented (no phase-order change)
 
 - New boundary record: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).

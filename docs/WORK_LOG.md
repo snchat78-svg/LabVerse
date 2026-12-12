@@ -1,3 +1,11 @@
+## 2026-12-12 — ACT-B01 official-source cross-check update
+
+- Followed the official RBSE 2027 syllabus index's Class XI link to exact target `11_2027.pdf`; PDF bytes remained inaccessible through the current browser/download path, so no official-file hash/revision/equality claim is made.
+- Visually checked official RBSE Class XI `11_2026.pdf` PDF page 123; Section B, Activity 1 confirms the same molten-wax cooling-curve title for the prior 2025–26 session only.
+- Updated [ACT-B01 gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Official 2026–27 source gate remains PARTIAL/OPEN; Physics/equipment and safety approvals remain OPEN.
+- Last completed exact-head React CI before this update: run #48954661066 SUCCESS at `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`. The forthcoming documentation head requires its own exact-head check.
+- No B01 code/model/assets/tests added; no phase order changed.
+
 ## 2026-12-12 — ACT-B01 independent-content boundary recorded
 
 - Added [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
