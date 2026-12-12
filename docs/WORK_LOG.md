@@ -1,3 +1,15 @@
+## 2026-12-12 — ACT-B01 gate recheck
+
+Report: [ACT-B01 external gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Tracking: [GitHub issue #3](https://github.com/snchat78-svg/LabVerse/issues/3).
+
+- Rechecked the official RBSE syllabus index: a 2027 Class XI entry is exposed, but the official PDF bytes/revision could not be retrieved or compared to the supplied upload in this pass. No official-file hash is claimed.
+- Compared the general NCERT website copyright policy with the specific Manual 13164 ALL RIGHTS RESERVED notice. No rights-holder permission or legal clearance was obtained; do not reproduce/adapt manual text, tables or figures. Original LabVerse content only pending clarification.
+- The 20 °C method wording conflict, expert Physics/equipment adjudication, physical stock/calibration evidence, and local laboratory safety/supervision approval remain open.
+- B01 app implementation and tests were **NOT RUN / NOT STARTED** because required gates are external and unresolved. EXP-14 remains a distinct Newton-cooling task and is not reused.
+- Recheck report committed as `3f69c2b709191eb40aa778de40d778a56474a9a2`. Phase statuses unchanged. Next: close B01 evidence gates only; no jump to B02 and no repeat of A01–A07.
+
+---
+
 ## 2026-12-12 — Phase 3 Physics ACT-B01 source/method/equipment audit complete; implementation gated
 
 - Task: `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.
