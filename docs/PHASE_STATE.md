@@ -1,3 +1,15 @@
+## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
+
+- Supplemental recheck: [ACT-B01 external gate recheck and next-session handoff](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).
+- Recheck commit: `3f69c2b709191eb40aa778de40d778a56474a9a2`; tracking issue: [#3 — unblock ACT-B01 gates](https://github.com/snchat78-svg/LabVerse/issues/3).
+- Official RBSE 2027 syllabus index entry was visible, but the linked Class XI PDF bytes/revision could not be retrieved and hash-compared in this pass. Supplied-upload hash remains upload identity only.
+- NCERT general website reuse policy and Manual 13164's specific ALL RIGHTS RESERVED notice require a written rights-holder clarification before any reuse/adaptation of manual expression. Keep original LabVerse content only.
+- Qualified Physics method/equipment and laboratory safety/supervision sign-offs remain external, unresolved requirements. The conflicting 20 °C wording remains unadjudicated; candidate apparatus remain unverified.
+- B01 stays `GATE_RECHECK_PARTIAL; EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`. No B01 application code, scientific model, assets or app tests were added. Do not reuse EXP-14 or skip to B02.
+- **Next exact task:** continue B01 gate closure only: authenticate official RBSE PDF and secure/document the required rights, Physics and lab-safety reviews; if unavailable, preserve each blocker. Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-12 — Phase 3 Physics ACT-B01 source/method/equipment audit complete; implementation gated
 
 - Task: `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.
