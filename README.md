@@ -1,5 +1,10 @@
 ## Current handoff — 2026-12-12
 
+- **Latest gate recheck:** [ACT-B01 external gate recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md), commit `3f69c2b709191eb40aa778de40d778a56474a9a2`; tracking issue [#3](https://github.com/snchat78-svg/LabVerse/issues/3).
+- Official RBSE 2027 syllabus index is visible, but official Class XI PDF bytes/revision were not retrieved/hash-compared; supplied-copy title evidence only.
+- NCERT manual rights clarification, expert Physics method/equipment sign-off and lab safety/supervision sign-off remain open. No B01 implementation/tests are authorized yet; A01–A07 stay complete and must not be repeated.
+- **Next exact task:** close B01 source, rights, Physics/equipment and safety gates; remain blocked and record evidence if unavailable. Main branch only.
+
 - **Next task:** close source-authentication, rights, Physics method/equipment and hazard/supervision gates for `RBSE-XI-PHY-ACT-B01`; do not implement before these decisions are recorded.
 - **Audit:** [B01 molten-wax cooling-curve source/method/equipment report](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
 - **Audit commit:** [a2dab518](https://github.com/snchat78-svg/LabVerse/commit/a2dab51807e228100340713ccc7ad8cfcccad782).
