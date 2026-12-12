@@ -3675,3 +3675,14 @@ Implementation report: `docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md`.
 - Global project gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
 - **Next action:** complete ACT-A04 exact-head React CI, correct any smoke/build regressions, then update canonical inventory/traceability and verify those updates. Do not skip to ACT-A05 before ACT-A04 is closed.
 
+
+
+## 2026-12-12 — Phase 3 Physics ACT-A07 source/method audit recorded
+
+- Starting live main before this audit: `b3770a90e734c5aa389df2947f9ca752c07d9fae`; followed authoritative next pointer `RBSE-XI-PHY-ACT-A07`. ACT-A01–A06 were not repeated.
+- Added [ACT-A07 source/method audit](PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md), report commit [e74269b](https://github.com/snchat78-svg/LabVerse/commit/e74269bff59660360b31946dd7e616194532594b).
+- RBSE uploaded-copy PDF page 118 confirms A07 title only. NCERT Activity 7 is comparable guidance, not RBSE approval. Its table labels dissipation but prints (En−E0), non-positive when energy decays; no silent sign correction is authorised. Apparatus variants differ (spring balance vs weighing balance; cotton/paper vs cellophane).
+- Existing candidate IDs NCERT-PHY-KIT-007/009/021/040/041/071 and A07 links remain unchanged/unpromoted. EXP-06 is a separate task, not A07 implementation.
+- Pre-audit HEAD CI: React run #388 and dashboard run #292 SUCCESS, both exact `head_sha=b3770a90e734c5aa389df2947f9ca752c07d9fae`. TypeScript, generated data, build, bundle budget, browser smoke, parity, stockroom, dashboard syntax/catalogue/schema all passed; no artifacts. These are not checks for the new docs commits.
+- Phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 bounded navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** inspect A07 source variants and item-detail evidence; adjudicate signed-vs-positive energy-loss convention and apparatus variant before worksheet implementation. No app code changed.
