@@ -1,17 +1,11 @@
-## 2026-12-12 — ACT-B01 official-source cross-check update
-
-- Followed the official RBSE 2027 syllabus index's Class XI link to exact target `11_2027.pdf`; PDF bytes remained inaccessible through the current browser/download path, so no official-file hash/revision/equality claim is made.
-- Visually checked official RBSE Class XI `11_2026.pdf` PDF page 123; Section B, Activity 1 confirms the same molten-wax cooling-curve title for the prior 2025–26 session only.
-- Updated [ACT-B01 gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Official 2026–27 source gate remains PARTIAL/OPEN; Physics/equipment and safety approvals remain OPEN.
-- Last completed exact-head React CI before this update: run #48954661066 SUCCESS at `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`. The forthcoming documentation head requires its own exact-head check.
-- No B01 code/model/assets/tests added; no phase order changed.
-
 ## 2026-12-12 — ACT-B01 mirror evidence and verified prior-head CI
 
-- Retrieved a third-party 2026–27 155-page mirror; its page-118 image shows the B01 Section B Activity 1 molten-wax cooling-curve title. This is non-official title corroboration only.
-- Re-tried official [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) through alternate URL variants; bytes remain inaccessible. Official hash/revision and comparison to the supplied upload remain NOT VERIFIED.
-- React Actions [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matched exact prior main head 114f669f5e82e19b3cb37162eeac09798c622b20. TypeScript, canonical data, build, budget, browser smoke, parity and 515-item stockroom coverage passed.
-- No B01 code/model/assets/tests added. Physics/equipment and lab safety/supervision approvals remain open; phase order unchanged. The new docs commit must be checked at its own exact head.
+- A non-official 2026–27 Class XI mirror's [page 118 image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760) independently corroborates the B01 Section B Activity 1 molten-wax cooling-curve title. The mirror is explicitly not affiliated with BSER; this does not authenticate the official PDF or establish a method.
+- Official RBSE [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) was retried via HTTPS, HTTP and a query-string variant but remains inaccessible. Official bytes, revision/date metadata, SHA-256 and comparison to the supplied upload remain NOT VERIFIED; the upload hash is not an official-file hash.
+- Historical official 2025–26 [11_2026.pdf page 123](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2026.pdf#page=123) had already been visually checked and confirms only prior-session title continuity.
+- Exact-head React CI [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matches prior main head 114f669f5e82e19b3cb37162eeac09798c622b20; TypeScript, canonical data, production build, bundle budget, browser smoke, parity and all 515 stockroom IDs/memberships passed.
+- B01 remains implementation-blocked: qualified Physics/equipment and lab-safety/supervision approvals are OPEN. No B01 code, scientific model, assets or tests added. The current documentation commit requires its own exact-head CI; fixed roadmap and phase order unchanged.
+
 ## 2026-12-12 — ACT-B01 gate recheck
 
 Report: [ACT-B01 external gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Tracking: [GitHub issue #3](https://github.com/snchat78-svg/LabVerse/issues/3).

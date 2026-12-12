@@ -1,16 +1,11 @@
-## 2026-12-12 — ACT-B01 additional official-source cross-check recorded
+## 2026-12-12 — ACT-B01 current checkpoint: mirror evidence and verified prior-head CI
 
-- Official RBSE 2027 index link to [Class XI PDF 11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) confirmed; direct PDF bytes still unavailable, so official file hash/revision and upload comparison remain NOT VERIFIED.
-- Official RBSE 2025–26 `11_2026.pdf` page 123 visually confirms the same activity title in Section B, Activity 1. This is historical title continuity only, not 2026–27 authentication or method approval.
-- Supplemental report: [ACT-B01 gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Last completed exact-head React CI at prior head `ed6755481ff9eefa4ede0c29ad4811d941ef6d8b`: [run #48954661066 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48954661066).
-- B01 remains implementation-blocked: qualified Physics/equipment and laboratory safety/supervision approvals remain OPEN. Keep phase states and task order unchanged; no A01–A07 repeat, EXP-14 reuse or B02 jump.
+- A non-official 2026–27 Class XI mirror's [page 118 image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760) independently corroborates the B01 Section B Activity 1 molten-wax cooling-curve title. The mirror is explicitly not affiliated with BSER; this does not authenticate the official PDF or establish a method.
+- Official RBSE [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) was retried via HTTPS, HTTP and a query-string variant but remains inaccessible. Official bytes, revision/date metadata, SHA-256 and comparison to the supplied upload remain NOT VERIFIED; the upload hash is not an official-file hash.
+- Historical official 2025–26 [11_2026.pdf page 123](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2026.pdf#page=123) had already been visually checked and confirms only prior-session title continuity.
+- Exact-head React CI [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matches prior main head 114f669f5e82e19b3cb37162eeac09798c622b20; TypeScript, canonical data, production build, bundle budget, browser smoke, parity and all 515 stockroom IDs/memberships passed.
+- B01 remains implementation-blocked: qualified Physics/equipment and lab-safety/supervision approvals are OPEN. No B01 code, scientific model, assets or tests added. The current documentation commit requires its own exact-head CI; fixed roadmap and phase order unchanged.
 
-## 2026-12-12 — ACT-B01 alternate mirror evidence and exact-head CI
-
-- A [non-official 2026–27 syllabus mirror page 118](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760) independently corroborates the B01 Section B Activity 1 title only. It does not authenticate the official RBSE PDF or establish the method.
-- Official [11_2027.pdf](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf) was retried via HTTPS, HTTP and a query-string variant but remains inaccessible; official bytes, revision/date metadata, SHA-256 and upload equality remain NOT VERIFIED. The supplied upload hash identifies only the user-supplied file.
-- Exact-head React CI [run #48955945049 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48955945049) matches prior main head 114f669f5e82e19b3cb37162eeac09798c622b20; TypeScript, canonical data, production build, browser smoke, parity and all 515 stockroom IDs/memberships passed.
-- B01 remains implementation-blocked: qualified Physics/equipment and lab-safety/supervision approvals remain OPEN. The new documentation commit needs its own exact-head CI. Phase statuses and fixed sequence are unchanged; continue B01 only.
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
 
 - Supplemental recheck: [ACT-B01 external gate recheck and next-session handoff](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md).
