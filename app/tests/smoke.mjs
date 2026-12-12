@@ -1975,6 +1975,91 @@ async function main() {
     results.push("ACT-A06 validates learner-entered initial and repeated return heights, computes mean/endpoint-height comparison only, plots entered settings, gates local Notebook transfer and preserves source/setup provenance");
     await rollingBallPage.close();
 
+    // ACT-A07: student-entered pendulum amplitude decay with separate time and cycle axes.
+    const pendulumDissipationPage=await browser.newPage({viewport:{width:1440,height:1200}});
+    pendulumDissipationPage.on("pageerror",error=>errors.push(error.message));
+    pendulumDissipationPage.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+    await pendulumDissipationPage.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await pendulumDissipationPage.locator(".subject-card.violet").click();
+    await pendulumDissipationPage.locator(".class-select select").selectOption("XI");
+    await pendulumDissipationPage.getByRole("combobox",{name:"Filter practicals by group"}).selectOption("ACTIVITY");
+    const pendulumDissipationTask=pendulumDissipationPage.locator(".task-list .task").filter({hasText:"RBSE-XI-PHY-ACT-A07"});
+    await pendulumDissipationTask.getByRole("button",{name:/Inspect mapped items/}).click();
+    await pendulumDissipationPage.locator('.workspace-tabs button',{hasText:"Scientific Analysis"}).click();
+    await pendulumDissipationPage.getByRole("heading",{name:"Study Energy Dissipation of a Simple Pendulum over Time"}).waitFor();
+    const pendulumDissipationRoot=pendulumDissipationPage.locator(".pendulum-dissipation");
+    assert.match(await pendulumDissipationRoot.innerText(),/title only/i);
+    assert.match(await pendulumDissipationRoot.innerText(),/not an RBSE-approved method/i);
+    const pendulumSave=pendulumDissipationRoot.getByRole("button",{name:"Save ACT-A07 observations to Notebook"});
+    assert.equal(await pendulumSave.isEnabled(),false,"empty ACT-A07 observations must not be saved");
+    assert.equal(await pendulumDissipationRoot.getByLabel("Pendulum initial amplitude cm").inputValue(),"");
+    assert.equal(await pendulumDissipationRoot.getByLabel("Pendulum elapsed seconds 1").inputValue(),"");
+    assert.match(await pendulumDissipationRoot.getByText(/Energy calculation withheld/i).innerText(),/no default value|not estimated/i);
+
+    await pendulumDissipationRoot.getByLabel("Pendulum energy data source").fill("Synthetic browser fixture only; not an observation");
+    await pendulumDissipationRoot.getByLabel("Pendulum amplitude instrument").fill("Synthetic ruler fixture");
+    await pendulumDissipationRoot.getByLabel("Pendulum amplitude least count cm").fill("0.1");
+    await pendulumDissipationRoot.getByLabel("Pendulum time instrument").fill("Synthetic stopwatch fixture");
+    await pendulumDissipationRoot.getByLabel("Pendulum time least count s").fill("0.01");
+    await pendulumDissipationRoot.getByLabel("Pendulum initial amplitude cm").fill("15");
+    await pendulumDissipationRoot.getByLabel("Pendulum elapsed seconds 1").fill("6");
+    await pendulumDissipationRoot.getByLabel("Pendulum completed oscillations 1").fill("5");
+    await pendulumDissipationRoot.getByLabel("Pendulum measured amplitude cm 1").fill("14");
+    await pendulumDissipationRoot.getByRole("button",{name:"Add observation"}).click();
+    await pendulumDissipationRoot.getByLabel("Pendulum elapsed seconds 2").fill("12");
+    await pendulumDissipationRoot.getByLabel("Pendulum completed oscillations 2").fill("5");
+    await pendulumDissipationRoot.getByLabel("Pendulum measured amplitude cm 2").fill("16");
+    assert.match(await pendulumDissipationRoot.getByRole("alert").innerText(),/cycle counts must increase independently/i);
+    await pendulumDissipationRoot.getByLabel("Pendulum completed oscillations 2").fill("10");
+    assert.equal(await pendulumDissipationRoot.locator(".peda-plot circle").count(),3,"baseline and two measured observations must be plotted");
+    await pendulumDissipationRoot.getByLabel(/Show separate NCERT-comparable/).check();
+    await pendulumDissipationRoot.getByRole("img",{name:/completed oscillation count/}).waitFor();
+    assert.equal(await pendulumDissipationRoot.locator(".peda-plot").count(),2);
+
+    await pendulumDissipationRoot.getByLabel("Pendulum bob mass g").fill("100");
+    await pendulumDissipationRoot.getByLabel("Pendulum mass instrument").fill("Synthetic balance fixture");
+    await pendulumDissipationRoot.getByLabel("Pendulum mass least count g").fill("1");
+    await pendulumDissipationRoot.getByLabel("Pendulum string length cm").fill("50");
+    await pendulumDissipationRoot.getByLabel("Pendulum bob radius cm").fill("2");
+    await pendulumDissipationRoot.getByLabel("Pendulum length instrument").fill("Synthetic ruler fixture");
+    await pendulumDissipationRoot.getByLabel("Pendulum length least count cm").fill("0.1");
+    await pendulumDissipationRoot.getByLabel("Pendulum local gravity").fill("9.81");
+    await pendulumDissipationRoot.getByLabel("Pendulum gravity source").fill("Synthetic browser fixture; not a local-g reference");
+    await pendulumDissipationRoot.getByLabel("Pendulum initial angle degrees").fill("10");
+    const energyOutput=await pendulumDissipationRoot.getByRole("status").innerText();
+    assert.match(energyOutput,/Small-angle approximation only/i);
+    assert.match(energyOutput,/positive-loss definition E₀−Eₙ/i);
+    assert.match(energyOutput,/-0\./,"an amplitude above baseline must retain a negative signed energy reduction rather than clamp it");
+    assert.match(await pendulumDissipationRoot.innerText(),/not clamped to zero/i);
+    assert.equal(await pendulumSave.isEnabled(),false,"observation-record confirmations are required before Notebook transfer");
+    for(const label of [
+      "The baseline source record states that the bob was released without an added push.",
+      "The observed swing stayed in one plane for the recorded readings.",
+      "Amplitude readings were taken at the recorded turning points.",
+      "The amplitude instrument position/scale plane is described in the source record."
+    ]) await pendulumDissipationRoot.getByLabel(label).check();
+    assert.equal(await pendulumSave.isEnabled(),true);
+    await pendulumSave.click();
+    await pendulumDissipationPage.getByText(/Raw amplitude, elapsed-time, cycle-count and provenance records sent to the local Observation Notebook/i).waitFor({timeout:3000});
+    await pendulumDissipationPage.locator(".observation-storage-status").filter({
+      hasText:"Calculated result and instrument settings saved locally with the practical link."
+    }).waitFor({timeout:3000});
+    const transferredPendulum=await pendulumDissipationPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredPendulum,"Observation Notebook must persist ACT-A07 records before the test reads storage");
+    const pendulumRecords=transferredPendulum.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A07");
+    assert.equal(pendulumRecords.length,3);
+    assert.equal(pendulumRecords[0].value,"2 observations");
+    assert.match(pendulumRecords[0].notes,/actual elapsed seconds/i);
+    assert.match(pendulumRecords[0].notes,/cycle-count n/i);
+    assert.match(pendulumRecords[0].notes,/E0−En/);
+    assert.match(pendulumRecords[1].notes,/actual elapsed time=6 s; completed oscillations n=5; measured amplitude=14 cm/);
+    assert.match(pendulumRecords[1].notes,/actual elapsed time=12 s; completed oscillations n=10; measured amplitude=16 cm/);
+    assert.match(pendulumRecords[2].notes,/Synthetic browser fixture only/);
+    assert.match(pendulumRecords[2].notes,/official PDF byte identity\/revision remains unverified/i);
+    assert.match(pendulumRecords[2].notes,/no school stock/i);
+    results.push("ACT-A07 records separate measured seconds and cycle counts, plots student-entered A² points, withholds incomplete energy inputs, retains signed E0−En values, and transfers three provenance-bearing records to the local Notebook");
+    await pendulumDissipationPage.close();
+
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
     const initialChecklist = await page.locator(".protocol-readiness").innerText();

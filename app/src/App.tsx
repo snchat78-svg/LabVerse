@@ -28,6 +28,7 @@ const ActivityGraphCalculator = lazy(() => import("./ActivityGraphCalculator"));
 const RollingFrictionCalculator = lazy(() => import("./RollingFrictionCalculator"));
 const WaterJetRangeActivity = lazy(() => import("./WaterJetRangeActivity"));
 const RollingBallEnergyActivity = lazy(() => import("./RollingBallEnergyActivity"));
+const PendulumEnergyDissipationActivity = lazy(() => import("./PendulumEnergyDissipationActivity"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
@@ -1464,6 +1465,11 @@ export default function App() {
                 {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A06" && (
                   <Suspense fallback={<p role="status">Loading rolling-ball energy worksheet…</p>}>
                     <RollingBallEnergyActivity onTransfer={handleInstrumentTransfer} />
+                  </Suspense>
+                )}
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-ACT-A07" && (
+                  <Suspense fallback={<p role="status">Loading pendulum energy-dissipation worksheet…</p>}>
+                    <PendulumEnergyDissipationActivity onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
                 <ObservationNotebook
