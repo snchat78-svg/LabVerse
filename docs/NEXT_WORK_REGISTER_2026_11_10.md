@@ -1,4 +1,4 @@
-# Next Work Register — refreshed 2026-12-12 (ACT-B01 source audit complete; approval gates open)
+# Next Work Register — refreshed 2026-12-12 (ACT-B01 gate recheck complete; external approvals open)
 
 ## Current handoff update — ACT-B01 gate recheck (2026-12-12)
 
