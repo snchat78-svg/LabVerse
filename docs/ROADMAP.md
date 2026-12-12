@@ -2603,3 +2603,14 @@ Implementation report: `docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md`.
 - Global project gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
 - **Next action:** complete ACT-A04 exact-head React CI, correct any smoke/build regressions, then update canonical inventory/traceability and verify those updates. Do not skip to ACT-A05 before ACT-A04 is closed.
 
+
+
+## 2026-12-12 — Phase 3 Physics ACT-A07 source/method audit checkpoint
+
+- Followed live `PHASE_STATE.md` pointer after ACT-A06: `RBSE-XI-PHY-ACT-A07`; ACT-A01–A06 not repeated.
+- Audit report: [PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md](PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md), commit [e74269b](https://github.com/snchat78-svg/LabVerse/commit/e74269bff59660360b31946dd7e616194532594b).
+- RBSE page 118 is title-only. Comparable NCERT Activity 7 offers amplitude-decay and A²-versus-count guidance, but labels (En−E0) as dissipation; this conflicts with positive loss interpretation. Apparatus variants differ (spring/weighing balance; paper/cotton/cellophane). Preserve conflicts; do not merge or silently correct.
+- Existing A07 links to NCERT-PHY-KIT-007/009/021/040/041/071 remain candidate-only; no IDs or links changed. EXP-06 calculator is not A07 functionality.
+- Pre-audit exact HEAD `b3770a90e734c5aa389df2947f9ca752c07d9fae`: React #388 and dashboard #292 SUCCESS with matching head_sha; all steps passed; no artifacts. New docs commits need their own exact-head CI.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next:** adjudicate A07 source variants and item details, especially energy-loss sign and apparatus list. Implementation remains gated.
