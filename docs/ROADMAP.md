@@ -1,3 +1,18 @@
+## 2026-12-12 — Phase 3 Physics ACT-B01 source/method/equipment audit complete; implementation gated
+
+- Task: `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.
+- Audit report: [B01 molten-wax cooling-curve source/method/equipment audit](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
+- The user-supplied `11_2027_copy.pdf` page 118 (Section B, Activity 1) was verified by text and page image. It establishes the activity title only; the supplied-file SHA-256 in the authentication register does not prove current official RBSE byte/revision identity.
+- NCERT Manual 13164 Activity 8 is a close comparable method source, not RBSE approval. It lists paraffin wax, a 500 mL metallic jug/mug, boiling tube, thermometer (0.5 °C least count), stop-clock, tripod, wire gauge, clamp stand and burner; records temperature every two minutes; and plots temperature against time. The procedure/precaution heating-margin wording needs expert clarification.
+- Candidate IDs remain NOT_EXPERT_VERIFIED. Stopwatch, thermometer, tripod and wire gauge are type/function or label matches with specifications open. The plastic beaker, spirit lamp and tube/cork assembly are possible-only variants. Wax grade/mass, exact 500 mL metallic vessel, procurement/stock and calibration are not established.
+- Existing EXP-14 is a hot-body/Newton-cooling worksheet and is not the B01 phase-change model. No EXP-14 regression, two-thermometer correction or cooling constant is transferred.
+- Rights (NCERT all-rights-reserved), source authentication, apparatus equivalence, Physics review and safety/supervision approvals remain open. No B01 app implementation or app tests were performed. No real heating, sensor or 3D simulation is claimed.
+- Starting-head checks at `e60e2c24ad7c28515bee0e78d077ce75ab599bf8`: React run #402 SUCCESS and Dashboard run #295 SUCCESS, both with matching `head_sha`. These checks predate this documentation-only audit commit.
+- Phase statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** close the B01 official-source, rights, expert Physics method/equipment and safety/supervision gates. Implement a bounded student-input cooling-curve worksheet only after those decisions are recorded; never present the NCERT comparator as RBSE approval.
+
+---
+
 ## 2026-12-12 — Phase 3 ACT-A07 bounded worksheet shipped and exact-head CI verified
 
 - Main code/test head: `bafe00b736b24d276c5ed02baaccbc2da4774b34`; [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4); final exact-head [React app run #401](https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214) SUCCESS (`head_sha` matches live `main`).

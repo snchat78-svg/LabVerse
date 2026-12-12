@@ -1,22 +1,22 @@
-# Next Work Register — refreshed 2026-12-12 (ACT-A07 implemented; exact-head CI verified)
+# Next Work Register — refreshed 2026-12-12 (ACT-B01 source audit complete; approval gates open)
 
 ## Current handoff (default branch: main)
 
-- Latest completed bounded work unit: `RBSE-XI-PHY-ACT-A07` student-input pendulum energy-dissipation worksheet.
-- Implementation: [commit 1741738249d358b0970e2ff8ce5abe31aafd45a4](https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4); final test/checkpoint commit: [bafe00b736b24d276c5ed02baaccbc2da4774b34](https://github.com/snchat78-svg/LabVerse/commit/bafe00b736b24d276c5ed02baaccbc2da4774b34).
-- Exact-head React CI: [run #401 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214); `head_sha=bafe00b736b24d276c5ed02baaccbc2da4774b34` equals live `main`. Typecheck, canonical generated subject data, build, bundle budget, browser smoke (A07), static-dashboard parity and complete stockroom coverage passed. No workflow artifact was emitted.
-- The earlier Dashboard checks run #294 passed at `1741738249d358b0970e2ff8ce5abe31aafd45a4` only; no exact-`bafe00b736b24d276c5ed02baaccbc2da4774b34` Dashboard run was found, so do not label that workflow exact-head verified.
-- ACT-A01–A07 are complete for their current bounded checkpoints; do not repeat them. The next unstarted activity row in the current Physics crosswalk is `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax. No `ACT-A08` row exists in the current crosswalk.
-- A07 source/method audit remains linked at [`docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md`](../docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md); implementation report: [`docs/PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md`](../docs/PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md).
-- Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-- Do not promote A07 candidates `007, 009, 021, 024, 040, 041, 071`; exact/possible match states and one-to-many links remain unchanged. Chemistry alternatives and Biology spotting groups remain untouched.
-- Rights review, official RBSE PDF/method identity, Physics domain/geometry review, physical apparatus/stock, procurement, calibration and hazard/safety approvals remain open. No 3D/runtime/physical-experiment result is claimed.
+- Latest completed bounded work unit: independent source/method/equipment audit for `RBSE-XI-PHY-ACT-B01` (molten-wax cooling curve).
+- **Audit report:** [B01 source/method/equipment audit](docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md).
+- RBSE user-supplied `11_2027_copy.pdf` page 118 was text- and image-checked; Section B Activity 1 confirms the task title only. Its recorded SHA-256 identifies the upload, not the current official RBSE PDF/revision.
+- NCERT Manual 13164 Activity 8 supplies a comparable method, not RBSE method approval. It uses paraffin wax, a boiling tube and thermometer/cork in a water bath, 500 mL metallic jug/mug, tripod, wire gauge, clamp stand and burner; readings are recorded every two minutes and plotted against elapsed time.
+- Preserve candidate confidence: IDs 009/031/034/049 are instrument/type or source-label matches with specifications open; 029 (100/250 mL plastic beaker vs 500 mL metallic vessel), 035 (spirit lamp vs burner) and 050 (tube/cork assembly) are possible-only. Do not promote any candidate or infer stock/procurement/calibration.
+- Method's “at least 20 °C above” instruction conflicts with the “not more than 20 °C above” precaution; obtain qualified Physics/safety clarification. Rights, official RBSE authentication, apparatus equivalence and safety/supervision approval remain open.
+- B01 is a molten-wax phase-change task, not existing EXP-14's hot-body/Newton-cooling worksheet. Do not reuse its two-thermometer/log-linear cooling-constant model.
+- No B01 application code or app tests were changed/run in this documentation-only audit. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Starting HEAD `e60e2c24ad7c28515bee0e78d077ce75ab599bf8` had exact-head React run #402 and Dashboard run #295 SUCCESS; this is baseline verification only, not verification of the new audit commit.
 
-**Next exact task:** perform an independent source/method/equipment audit for `RBSE-XI-PHY-ACT-B01`. Confirm board-source identity and title/page mapping, locate the actual source method, distinguish specified apparatus from possible candidates, preserve exact versus possible match confidence, and record rights and hazard gates. Do not invent wax type, sample mass, temperatures, times, safety limits or results. Do not begin B01 implementation until the evidence/method/rights/hazard assessment is recorded.
+**Next exact task:** close and record B01's official-source identity/revision, NCERT rights/reuse, qualified Physics method/equipment equivalence and hazard/supervision review. Only after these gates are documented should a bounded student-input molten-wax phase-change worksheet be implemented. Do not invent quantities, temperatures, wax properties, sampling data or safety limits.
 
 ---
 
-> Historical checkpoints below are retained for the audit trail; their old “next task” pointers are superseded by this handoff.
+> Historical checkpoints below are retained for the audit trail; older handoff pointers are superseded by this current section.
 
 # Next Work Register — refreshed 2026-12-12 (ACT-A07 source audit complete)
 
