@@ -1,3 +1,18 @@
+## 2026-12-12 — Phase 3 Physics ACT-A07 source/method/equipment audit recorded
+
+- `RBSE-XI-PHY-ACT-A07` is the only next Physics Activity task. ACT-A01–A06 remain complete; do not repeat them.
+- A07 source/method/equipment audit: [report](../docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md). Report commit: `5311e33afb5efa8dec96310aaeb62819ee08a742`; canonical traceability update commit: `07b2faeb6f2c4df320c9ab9a03da00ae16b37a85`.
+- RBSE 2026–27 user-uploaded syllabus copy is registered and its A07 title is mapped to uploaded PDF page 118, but official RBSE PDF byte identity/revision remains unverified. The RBSE row is title-level evidence only; it does not approve an experimental method.
+- NCERT Manual 13164 Activity 7 (2018 first edition; reprints listed through August 2024; printed pp.79–81) is a comparable source only. Its method records amplitude at 5/10/15… oscillations and plots (A_n^2) vs cycle count (n), not elapsed seconds. A07's “over time” label must not turn (n) into seconds.
+- Audit identified the printed energy-loss sign issue: the manual labels (E_n-E_0) as dissipation, which is negative when energy falls. Any positive loss output must explicitly use (E_0-E_n), with Physics review.
+- Canonical A07 candidates now include `NCERT-PHY-KIT-024` (250 g spring balance) and `NCERT-PHY-KIT-071` (folding metre scale) in addition to the existing candidates. They remain `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / NOT_PROMOTED; procurement, stock, calibration and task suitability are unverified.
+- Scientific boundary: small-angle (E_n=\tfrac12(mg/L)A_n^2) approximation only when sourced learner inputs and SI conversions are present. No damping coefficient, air-resistance/pivot-friction law, forced curve fit, synthetic-as-real observations, 3D apparatus or live physical simulation.
+- A07 audit is complete; worksheet implementation is NOT STARTED. This audit changed documentation/catalogue only; app code was not changed and no new application CI result is claimed.
+- Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** implement the task-scoped, lazy-loaded A07 student-input worksheet with raw amplitude + actual elapsed-time + cycle-count inputs, (A^2)-versus-time graph (and separately labelled optional (A^2)-versus-(n) comparison), unit-safe energy output, explicit (E_0-E_n) positive-loss definition, provenance and local Observation Notebook transfer. Add regression/browser tests. Do not estimate a damping coefficient or promote equipment.
+
+---
+
 ## 2026-12-11 — Phase 3 Physics ACT-A06 implemented; exact-head CI verified
 
 - ACT-A01–A05 remain complete and must not be repeated. ACT-A05 exact-head React CI passed in Actions run #381 at 74f5d34448b4e3d083c0b605f78d80254c570daa.
