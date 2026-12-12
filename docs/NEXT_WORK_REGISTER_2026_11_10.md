@@ -2001,3 +2001,11 @@ Implementation report: `docs/PHASE_3_EXP17_SOLID_SPECIFIC_HEAT_WORKSHEET_2026_12
 - Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This student-input worksheet does not close Phase 3.
 - **Next exact task for a fresh conversation:** `RBSE-XI-PHY-ACT-A01` — make a paper scale with least count 0.2 cm or 0.5 cm. Begin with the RBSE curriculum source and Activity-A01 crosswalk/gap records; establish source-backed construction and actual least-count verification before implementing. Do not repeat EXP-17 Part A or its completed formula audit. Keep Part B blocked pending authoritative correction/adjudication.
 
+
+
+## 2026-12-12 — ACT-A07 source audit completed; implementation remains gated
+
+- Audit: [PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md](PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md), report commit [e74269b](https://github.com/snchat78-svg/LabVerse/commit/e74269bff59660360b31946dd7e616194532594b).
+- RBSE 2026–27 uploaded-copy page 118 supplies only the A07 title. Comparable NCERT Activity 7 contains a material sign ambiguity: table calls (En−E0) “dissipation” although it is non-positive for decaying energy. Apparatus variants also differ. Do not silently correct or combine them.
+- Existing candidate IDs 007/009/021/040/041/071 remain unpromoted; stock, exact variant, calibration, rights, safety and qualified review are not established. EXP-06 is not A07.
+- **Next precise action:** inspect official NCERT source variants and A07 item-detail pages; produce an evidence/adjudication matrix for (1) signed change vs positive loss, (2) mass/effective-length provenance for k=mg/L, (3) amplitude/time-or-count resolution and graph variable, and (4) balance and cotton/paper/cellophane variants. If unresolved, retain blocker and defer implementation.
