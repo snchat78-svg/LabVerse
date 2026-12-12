@@ -2563,3 +2563,12 @@ Implementation report: `docs/PHASE_3_EXP17_SOLID_SPECIFIC_HEAT_WORKSHEET_2026_12
 - Overall phases unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED. This student-input worksheet does not close Phase 3.
 - **Next exact task for a fresh conversation:** `RBSE-XI-PHY-ACT-A01` — make a paper scale with least count 0.2 cm or 0.5 cm. Begin with the RBSE curriculum source and Activity-A01 crosswalk/gap records; establish source-backed construction and actual least-count verification before implementing. Do not repeat EXP-17 Part A or its completed formula audit. Keep Part B blocked pending authoritative correction/adjudication.
 
+
+
+## 2026-12-12 — ACT-A07 source/method audit (Phase 3)
+
+- Starting live main HEAD: `b3770a90e734c5aa389df2947f9ca752c07d9fae`; followed latest pointer `RBSE-XI-PHY-ACT-A07` after ACT-A06.
+- Created `docs/PHASE_3_ACT_A07_SOURCE_METHOD_AUDIT_2026_12_12.md` (commit [e74269b](https://github.com/snchat78-svg/LabVerse/commit/e74269bff59660360b31946dd7e616194532594b)). RBSE page 118 title-only; NCERT is comparable, not RBSE approval. Table's “dissipation” uses (En−E0), conflicting with positive loss; apparatus variants differ. Existing candidate links were preserved without promotion.
+- Pre-audit exact-head React #388 and dashboard #292 both SUCCESS at `b3770a90e734c5aa389df2947f9ca752c07d9fae`; all job steps passed; no artifacts. These predate the audit commit.
+- No app code, IDs, source mappings, physical results, 3D assets or runtime features changed/claimed. Phase states unchanged; Phase 2 remains BLOCKED.
+- Next: inspect source variants/item details and resolve or retain energy-sign and apparatus ambiguities before worksheet contract work.
