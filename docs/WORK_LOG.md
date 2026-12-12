@@ -1,3 +1,19 @@
+## 2026-12-12 — Phase 3 Physics ACT-A07 source/method/equipment audit
+
+- Task: `RBSE-XI-PHY-ACT-A07` — study energy dissipation of a simple pendulum over time.
+- Outcome: source/method/equipment audit complete; worksheet implementation remains NOT STARTED. Full report: [`docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md`](../docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md).
+- RBSE evidence: the uploaded 2026–27 syllabus copy is registered (SHA-256 `a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5`) and maps the A07 title to uploaded PDF page 118; official RBSE endpoint byte equality/revision remains unverified and the task row is title-level only.
+- NCERT comparison: Manual 13164 Activity 7, printed pp.79–81, text inspected; PDF screenshot retrieval failed, so no visual verification is claimed. The source uses (A_n^2) vs oscillation count (n), not elapsed seconds; it does not list a stopwatch in the A07 apparatus list. No RBSE equivalence is asserted.
+- Scientific audit: (E_n=\tfrac12(mg/L)A_n^2) is a small-angle approximation requiring sourced mass/effective-length/amplitude inputs and SI conversions. The source table's (E_n-E_0) “dissipation” header has the negative sign for energy loss; positive loss is (E_0-E_n). No damping law/coefficient is supplied.
+- Equipment audit: added `NCERT-PHY-KIT-024` (spring balance 250 g) and `NCERT-PHY-KIT-071` (folding metre scale) as candidate-only links. Existing candidate links retained. All candidate records remain NOT_PROMOTED and NOT_EXPERT_VERIFIED; current procurement, physical stock, calibration and exact setup suitability remain unknown.
+- Commits: audit report `5311e33afb5efa8dec96310aaeb62819ee08a742`; A07 canonical activity traceability CSV `07b2faeb6f2c4df320c9ab9a03da00ae16b37a85`.
+- Files changed: new A07 audit report; `data/catalogues/rbse_xi_physics_activity_traceability.csv`; phase state, roadmap, next-work register, README and this work log.
+- Verification: source text, repository source registries, candidate item register, A07 crosswalk and traceability rows inspected. This was a documentation/catalogue-only task; application typecheck/build/browser tests were **NOT RUN** because no application code changed. Do not claim a new app CI pass.
+- Project phase statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** implement the bounded A07 student-input worksheet with separate elapsed-seconds and cycle-count fields, source-provenance-aware amplitude readings, the correctly labelled (A^2)-versus-time graph, optional (A^2)-versus-(n) comparison, unit-safe energy and explicit (E_0-E_n) positive-loss display, local Notebook records and browser regression coverage. Do not infer damping coefficients or mark expert/physical validation complete.
+
+---
+
 ## 2026-12-11 — Phase 3 Physics ACT-A06 implemented; exact-head CI verified
 
 - ACT-A01–A05 remain complete and must not be repeated. ACT-A05 exact-head React CI passed in Actions run #381 at 74f5d34448b4e3d083c0b605f78d80254c570daa.
