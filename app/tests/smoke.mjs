@@ -2044,9 +2044,9 @@ async function main() {
     await pendulumDissipationPage.locator(".observation-storage-status").filter({
       hasText:"Calculated result and instrument settings saved locally with the practical link."
     }).waitFor({timeout:3000});
-    const transferredPendulum=await pendulumDissipationPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
-    assert.ok(transferredPendulum,"Observation Notebook must persist ACT-A07 records before the test reads storage");
-    const pendulumRecords=transferredPendulum.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A07");
+    const transferredA07Energy=await pendulumDissipationPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
+    assert.ok(transferredA07Energy,"Observation Notebook must persist ACT-A07 records before the test reads storage");
+    const pendulumRecords=transferredA07Energy.records.filter(record=>record.taskId==="RBSE-XI-PHY-ACT-A07");
     assert.equal(pendulumRecords.length,3);
     assert.equal(pendulumRecords[0].value,"2 observations");
     assert.match(pendulumRecords[0].notes,/actual elapsed seconds/i);
