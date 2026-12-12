@@ -1,3 +1,11 @@
+## 2026-12-12 — ACT-B01 independent-content boundary documented (no phase-order change)
+
+- New boundary record: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
+- Future LabVerse B01 content will be independently authored; no Manual 13164 prose, tables, diagrams, figures or close paraphrases will be reused. The actual future worksheet must pass the recorded source/content audit.
+- This is not written NCERT permission and not a legal determination. Official RBSE PDF authentication, qualified Physics/equipment adjudication and local lab safety/supervision approval remain open. B01 implementation stays blocked.
+- Keep the single fixed sequence: continue B01 gate closure only; no repeat of A01–A07, no EXP-14 reuse and no jump to B02. Phase statuses unchanged.
+
+
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
 
 ## 2026-12-12 — ACT-B01 independent-content boundary documented (no phase-order change)

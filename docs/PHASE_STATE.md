@@ -1,3 +1,11 @@
+## 2026-12-12 — ACT-B01 independent-content route documented; science gates remain open
+
+- Independent-content boundary: [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
+- Selected path: future B01 content must be independently authored; no Manual 13164 prose, tables, figures, diagrams, translations or close paraphrases are to be reused. The actual future content still requires a source/provenance audit.
+- This is a bounded rights/content-path decision, not rights-holder permission or a legal determination. Official RBSE PDF identity, qualified Physics/equipment review and laboratory safety/supervision approvals remain OPEN.
+- B01 application code, scientific model, assets and app tests remain NOT STARTED / IMPLEMENTATION BLOCKED. Phase states and task order are unchanged; continue B01 only. Do not repeat ACT-A01–A07, reuse EXP-14 or jump to B02.
+
+
 ## 2026-12-12 — ACT-B01 external gate recheck recorded; implementation remains blocked
 
 ## 2026-12-12 — ACT-B01 independent-content route documented; science gates remain open
