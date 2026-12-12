@@ -5,16 +5,7 @@
 - No NCERT permission/legal clearance is claimed. Official RBSE PDF identity, Physics/equipment adjudication and lab safety/supervision approval remain external blockers.
 - No app code/model/assets/tests added; implementation remains blocked. Phase order unchanged; B01 only.
 
-
 ## 2026-12-12 — ACT-B01 gate recheck
-
-## 2026-12-12 — ACT-B01 independent-content boundary recorded
-
-- Added [B01 independent-content boundary](PHASE_3_ACT_B01_INDEPENDENT_CONTENT_BOUNDARY_2026_12_12.md).
-- Chose independently authored LabVerse content only for any future B01 worksheet; explicitly exclude Manual 13164 text, tables, figures, diagrams, translations and close paraphrases. The actual future worksheet must pass the documented content audit.
-- No NCERT permission/legal clearance is claimed. Official RBSE PDF identity, Physics/equipment adjudication and lab safety/supervision approval remain external blockers.
-- No app code/model/assets/tests added; implementation remains blocked. Phase order unchanged; B01 only.
-
 
 Report: [ACT-B01 external gate recheck](PHASE_3_ACT_B01_GATE_RECHECK_2026_12_12.md). Tracking: [GitHub issue #3](https://github.com/snchat78-svg/LabVerse/issues/3).
 
