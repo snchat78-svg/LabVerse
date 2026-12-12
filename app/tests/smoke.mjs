@@ -2050,7 +2050,7 @@ async function main() {
     assert.equal(pendulumRecords.length,3);
     assert.equal(pendulumRecords[0].value,"2 observations");
     assert.match(pendulumRecords[0].notes,/actual elapsed seconds/i);
-    assert.match(pendulumRecords[0].notes,/cycle-count n/i);
+    assert.match(pendulumRecords[0].notes,/completed-cycle counts/i);
     assert.match(pendulumRecords[0].notes,/E0−En/);
     assert.match(pendulumRecords[1].notes,/actual elapsed time=6 s; completed oscillations n=5; measured amplitude=14 cm/);
     assert.match(pendulumRecords[1].notes,/actual elapsed time=12 s; completed oscillations n=10; measured amplitude=16 cm/);
