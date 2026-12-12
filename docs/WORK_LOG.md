@@ -1,3 +1,18 @@
+## 2026-12-12 — Phase 3 Physics ACT-A07 worksheet implemented; exact-head CI passed
+
+- Task: `RBSE-XI-PHY-ACT-A07` — study simple-pendulum energy dissipation over time.
+- Implemented task-scoped lazy worksheet, typed validation, measured source/instrument/least-count inputs, separate elapsed seconds and completed-cycle counts, entered-amplitude A²/time graph and optional A²/n graph, optional provenance-gated small-angle energy estimate, four observation-record checks, three-record local Notebook transfer and browser regression.
+- Key files: `app/src/pendulumEnergyDissipation.ts`; `app/src/PendulumEnergyDissipationActivity.tsx`; `app/src/App.tsx`; `app/src/instrumentTransfer.ts`; `app/src/ObservationNotebook.tsx`; `app/tests/smoke.mjs`; `data/catalogues/rbse_xi_physics_activity_traceability.csv`.
+- Commits: initial implementation https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4; follow-up typecheck/smoke-test fixes https://github.com/snchat78-svg/LabVerse/commit/bbe2b982f2652e8d354db1c067f3a411bbbefe5d; https://github.com/snchat78-svg/LabVerse/commit/9312dd6d1926cf2ba4125091e03124e1fc07a56a; https://github.com/snchat78-svg/LabVerse/commit/89f203250b4b56f40092cd087bc7cfbbf7df80cd; https://github.com/snchat78-svg/LabVerse/commit/bafe00b736b24d276c5ed02baaccbc2da4774b34.
+- Exact-head verification: React app Actions run #401 SUCCESS — https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214. The run `head_sha=bafe00b736b24d276c5ed02baaccbc2da4774b34` matches live `main`. TypeScript, canonical generated data, Chromium install, production build, bundle budget, both previews, browser smoke, dashboard-to-React parity and complete item-level stockroom coverage all passed. A07 lazy chunk 26.18 kB raw / 7.646 kB gzip; worst-case subject/task path 116,339 / 122,880 gzip bytes. No workflow artifact was generated.
+- Test values were synthetic browser fixtures only; no synthetic value is prefilled in the learner worksheet or represented as a real observation. The worksheet keeps a release baseline at `t=0, n=0`, uses measured values only, does not convert cycles to seconds, does not fit a decay curve or damping coefficient, and retains negative E₀−Eₙ when an entered amplitude rises.
+- A07 RBSE evidence is title-level only (supplied syllabus page 118); NCERT Manual 13164 Activity 7 is comparable guidance, not RBSE method approval. Its A²-vs-cycle-count axis is kept separate from actual elapsed seconds. The positive-loss definition is E₀−Eₙ, not the source header Eₙ−E₀.
+- Candidate item IDs/links and exact-vs-possible matching states were retained; no Chemistry/Biology rows were changed. A07 candidates remain NOT_PROMOTED; real stock, procurement, calibration and suitability are unknown. Rights, Physics expert/method/geometry review, official RBSE identity, hazard and safety approval remain open. Phase 2 stays BLOCKED; Phase 3 stays PARTIAL. No real 3D, sensor or physical runtime claim.
+- Dashboard workflow run #294 passed on the earlier implementation head `1741738249d358b0970e2ff8ce5abe31aafd45a4`, not on this final SHA. No exact-head Dashboard run exists at `bafe00b736b24d276c5ed02baaccbc2da4774b34`; only the React app run #401 is counted for the exact checkpoint.
+- **Next exact task:** start source/method/equipment audit of `RBSE-XI-PHY-ACT-B01` (molten-wax state-change/cooling curve). The current canonical crosswalk has no ACT-A08 row and proceeds from A07 to B01. Do not implement B01 or invent quantities/hazards/method until provenance, rights and safety gates are checked.
+
+---
+
 ## 2026-12-12 — Phase 3 Physics ACT-A07 source/method/equipment audit
 
 - Task: `RBSE-XI-PHY-ACT-A07` — study energy dissipation of a simple pendulum over time.

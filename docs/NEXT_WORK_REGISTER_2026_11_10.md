@@ -1,3 +1,23 @@
+# Next Work Register — refreshed 2026-12-12 (ACT-A07 implemented; exact-head CI verified)
+
+## Current handoff (default branch: main)
+
+- Latest completed bounded work unit: `RBSE-XI-PHY-ACT-A07` student-input pendulum energy-dissipation worksheet.
+- Implementation: [commit 1741738249d358b0970e2ff8ce5abe31aafd45a4](https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4); final test/checkpoint commit: [bafe00b736b24d276c5ed02baaccbc2da4774b34](https://github.com/snchat78-svg/LabVerse/commit/bafe00b736b24d276c5ed02baaccbc2da4774b34).
+- Exact-head React CI: [run #401 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214); `head_sha=bafe00b736b24d276c5ed02baaccbc2da4774b34` equals live `main`. Typecheck, canonical generated subject data, build, bundle budget, browser smoke (A07), static-dashboard parity and complete stockroom coverage passed. No workflow artifact was emitted.
+- The earlier Dashboard checks run #294 passed at `1741738249d358b0970e2ff8ce5abe31aafd45a4` only; no exact-`bafe00b736b24d276c5ed02baaccbc2da4774b34` Dashboard run was found, so do not label that workflow exact-head verified.
+- ACT-A01–A07 are complete for their current bounded checkpoints; do not repeat them. The next unstarted activity row in the current Physics crosswalk is `RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax. No `ACT-A08` row exists in the current crosswalk.
+- A07 source/method audit remains linked at [`docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md`](../docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md); implementation report: [`docs/PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md`](../docs/PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md).
+- Phase statuses: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Do not promote A07 candidates `007, 009, 021, 024, 040, 041, 071`; exact/possible match states and one-to-many links remain unchanged. Chemistry alternatives and Biology spotting groups remain untouched.
+- Rights review, official RBSE PDF/method identity, Physics domain/geometry review, physical apparatus/stock, procurement, calibration and hazard/safety approvals remain open. No 3D/runtime/physical-experiment result is claimed.
+
+**Next exact task:** perform an independent source/method/equipment audit for `RBSE-XI-PHY-ACT-B01`. Confirm board-source identity and title/page mapping, locate the actual source method, distinguish specified apparatus from possible candidates, preserve exact versus possible match confidence, and record rights and hazard gates. Do not invent wax type, sample mass, temperatures, times, safety limits or results. Do not begin B01 implementation until the evidence/method/rights/hazard assessment is recorded.
+
+---
+
+> Historical checkpoints below are retained for the audit trail; their old “next task” pointers are superseded by this handoff.
+
 # Next Work Register — refreshed 2026-12-12 (ACT-A07 source audit complete)
 
 ## Current handoff (main branch)

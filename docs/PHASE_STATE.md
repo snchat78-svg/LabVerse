@@ -1,3 +1,15 @@
+## 2026-12-12 — Phase 3 Physics ACT-A07 worksheet implemented; exact-head CI passed
+
+- Implemented the A07 learner worksheet and test coverage. App implementation commit: https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4. Follow-up CI/test-fix commits: https://github.com/snchat78-svg/LabVerse/commit/bbe2b982f2652e8d354db1c067f3a411bbbefe5d; https://github.com/snchat78-svg/LabVerse/commit/9312dd6d1926cf2ba4125091e03124e1fc07a56a; https://github.com/snchat78-svg/LabVerse/commit/89f203250b4b56f40092cd087bc7cfbbf7df80cd; https://github.com/snchat78-svg/LabVerse/commit/bafe00b736b24d276c5ed02baaccbc2da4774b34.
+- Exact-head React Actions run #401 SUCCESS: https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214; verified `head_sha=bafe00b736b24d276c5ed02baaccbc2da4774b34` equals live `main`. TypeScript, canonical generated-data validation, production build, bundle budget, React browser smoke (including A07), static-dashboard-to-React parity and complete item-level stockroom coverage all PASS. No Actions artifact was published. Dashboard checks #294 passed at the earlier implementation commit only; it is not exact-head evidence for this final SHA.
+- Worksheet: separate actual elapsed-second and completed-cycle-count observations; student-entered amplitude; actual-reading-only A²/time graph and optional separately labelled A²/n graph; provenance-aware optional small-angle energy estimate; signed Eₙ−E₀ and positive-loss E₀−Eₙ; three local Observation Notebook records and four record-quality confirmations. No prefilled observations, damping fit or damping coefficient.
+- A07 canonical candidate IDs and existing proposed asset/model/test links are unchanged; all candidates remain NOT_PROMOTED / not expert verified. Chemistry alternatives, Biology spotting groups, exact/possible match distinctions and one-to-many catalogue mappings were not altered.
+- Open gates remain: authenticated official RBSE PDF/method provenance, expert Physics review, NCERT rights review, apparatus equivalence, procurement/stock, calibration and hazard/safety approval. No real 3D, live sensor, physical stock or experiment runtime claim.
+- Phase status: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** audit source/method/equipment for `RBSE-XI-PHY-ACT-B01` (molten-wax state-change/cooling curve) before any implementation. A01–A07 must not be repeated; do not skip the B01 provenance, rights and hazard gates.
+
+---
+
 ## 2026-12-12 — Phase 3 Physics ACT-A07 source/method/equipment audit recorded
 
 - `RBSE-XI-PHY-ACT-A07` is the only next Physics Activity task. ACT-A01–A06 remain complete; do not repeat them.

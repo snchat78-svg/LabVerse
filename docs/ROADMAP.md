@@ -1,3 +1,14 @@
+## 2026-12-12 — Phase 3 ACT-A07 bounded worksheet shipped and exact-head CI verified
+
+- Main code/test head: `bafe00b736b24d276c5ed02baaccbc2da4774b34`; [implementation commit](https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4); final exact-head [React app run #401](https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214) SUCCESS (`head_sha` matches live `main`).
+- Verification: TypeScript, generated subject-data validation, production build, bundle budget, preview startup, browser smoke (A07 included), dashboard-to-React parity and complete item-level stockroom coverage all PASS. No Actions artifact was created. The independent Dashboard workflow has no run at this exact SHA; its #294 success is attached to the earlier `1741738249d358b0970e2ff8ce5abe31aafd45a4` head only.
+- A07 remains a student-input worksheet, not a live pendulum or 3D simulation. Actual time and cycle count remain separate; only entered readings are graphed; optional energy is conditional on measured/provenanced inputs and small-angle assumptions; signed E₀−Eₙ loss is not clipped.
+- Source, rights, Physics method/geometry review, equipment equivalence, procurement/stock, calibration and hazard gates remain open. Candidate IDs stay NOT_PROMOTED; no Chemistry/Biology mapping changes.
+- Phase status remains Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next milestone:** source/method/equipment audit for `RBSE-XI-PHY-ACT-B01`; do not implement until evidence and rights/hazard gates are reviewed.
+
+---
+
 ## 2026-12-12 — Phase 3 Physics ACT-A07 source/method/equipment audit recorded
 
 - `RBSE-XI-PHY-ACT-A07` is the only next Physics Activity task. ACT-A01–A06 remain complete; do not repeat them.

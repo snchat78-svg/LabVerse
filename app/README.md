@@ -2,6 +2,12 @@
 
 This directory begins Phase 3 of the master roadmap. It is a separate React + TypeScript + Vite application and does not delete or replace the tested static prototype in `../dashboard/`.
 
+## 2026-12-12 — ACT-A07 pendulum worksheet
+
+`RBSE-XI-PHY-ACT-A07` now has a task-scoped lazy-loaded learner worksheet. It accepts actual elapsed seconds, completed oscillation counts and measured amplitudes as distinct fields; shows A² against elapsed time and a separately labelled optional A²-versus-cycle-count graph; and conditionally exposes a small-angle energy estimate only after its measurement/source inputs are supplied. Positive loss is labelled E₀−Eₙ and signed values are retained. Three provenance-bearing records transfer to the existing local Observation Notebook.
+
+Implementation commit: https://github.com/snchat78-svg/LabVerse/commit/1741738249d358b0970e2ff8ce5abe31aafd45a4. Final exact-head test commit: https://github.com/snchat78-svg/LabVerse/commit/bafe00b736b24d276c5ed02baaccbc2da4774b34. React app Actions run #401 passed at the exact `main` SHA: https://github.com/snchat78-svg/LabVerse/actions/runs/48932005214. The A07 worksheet is student-input-only, not a real pendulum sensor, physical apparatus or 3D/runtime simulation. Source provenance, rights, qualified Physics review, apparatus/stock, calibration and hazard/safety gates remain open. The next roadmap task is the independent source/method/equipment audit for `RBSE-XI-PHY-ACT-B01`.
+
 ## Stack
 
 - React 19.3.1 + React DOM 19.3.1
