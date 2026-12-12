@@ -1,3 +1,14 @@
+## Current handoff — 2026-12-12
+
+- **Next task:** RBSE-XI-PHY-ACT-A07 — source/method/equipment audit complete; bounded student-input worksheet implementation is next.
+- **Audit:** [A07 source and equipment report](docs/PHASE_3_PENDULUM_ENERGY_DISSIPATION_ACTIVITY_A07_SOURCE_AUDIT_2026_12_12.md).
+- ACT-A01–A06 are complete; do not repeat. A07 remains design-only until implementation and exact-head checks pass.
+- NCERT Manual 13164 Activity 7's comparable method graphs (A_n^2) against cycle count (n), not elapsed seconds. The report also records the (E_n-E_0) sign issue and provisional equipment links.
+- Main branch only. Phase 1.1 remains IN PROGRESS, Phase 2 BLOCKED, Phase 3 PARTIAL, bounded Phase 4 DONE, Phase 4.1 IN PROGRESS and Phases 5–6 NOT STARTED.
+- Latest A07 audit commits: report `5311e33afb5efa8dec96310aaeb62819ee08a742`; activity traceability `07b2faeb6f2c4df320c9ab9a03da00ae16b37a85`.
+
+---
+
 # LabVerse — Scientific Discovery & Virtual Research Platform
 
 ## Current build and next-session handoff — 2026-12-11
