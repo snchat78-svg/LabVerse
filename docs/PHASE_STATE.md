@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 Plastic Boxes follow-up
+
+- `NCERT-MSCL-SPEC-049 — Plastic Boxes`: uploaded two-box set is 225 × 125 × 85 mm and 235 × 150 × 80 mm, one each, from an unauthenticated source. Official NCERT item-description table states the boxes are for packing glass items.
+- The repository's NCERT manual item-index row records box ii depth as 75 mm, while the official manual item-description table and uploaded item both report 80 mm. Preserve the 5 mm conflict; no silent correction or physical-stock verification. Decision remains storage-only, no RBSE practical link.
+- Follow-up ledger/report/validator/test and source-data CI wiring committed; exact-head CI pending. No canonical inventory, task link, `sourceItemIds`, physical stock, procurement, polymer, chemical-compatibility, safety, asset or model state changed.
+- Parchment Paper CI #49081654764 and Thread CI #49081852587 passed at their respective exact heads; both records are historical dialectic/dialysis analogues only, not active 2026–27 task mappings.
+- Fixed phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-050 — Chromatography Jar`; verify source specification, solvent compatibility and named method use before any candidate or task link.
+
+---
+
 ## 2026-12-13 — Exact-head CI verification: Parchment Paper and Thread
 
 - Parchment Paper source-data CI #49081654764 passed at exact head `3c730e135773139ffb50d08253bc113f6b4d8718`; its corrected validator and regression test passed.
