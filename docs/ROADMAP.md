@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 Petri Dish item/source reconciliation
+
+- Completed a focused follow-up for `NCERT-MSCL-SPEC-019 — Petri Dish`. The upload-derived item (serial 19; printed p. 22 / PDF p. 24) records soda glass, 100 mm outer diameter, 25 mm depth and quantity 4. Its source remains an unauthenticated uploaded specification.
+- Separate official comparator: NCERT *Manual of Microscale Chemistry Laboratory Kit* (publication code 13166; ISBN 978-93-5007-861-7), item 20, “Soda-glass Petri dish without cover”, printed p. 8, diameter 10 cm, “4 sets”. Do not merge the upload and official manual item IDs; “4 sets” versus “4” pieces remains an explicit quantity ambiguity. [Official NCERT manual](https://n20.ncert.org.in/pdf/school-kit/Manual_01.pdf).
+- Reviewed the existing NCERT MSCL manual-to-RBSE Chemistry crosswalk and the Chemistry Unit 2–7 candidate/reagent ledgers plus Class XI/XII task traceability. They do not establish a Petri-dish requirement for a named RBSE task. Decision: `OFFICIAL_NCERT_ITEM_COMPARATOR_ONLY_NO_RBSE_TASK_LINK`; no task candidate or runtime `sourceItemIds` added.
+- Added append-only follow-up ledger, report, deterministic validator/regression test and scientific source-data CI wiring. Historical 2026-12-08 unlinked reconciliation, canonical inventory, app code and simulation state remain unchanged. Exact-head verification is pending.
+- Prior follow-up checks remain passing: KIT-002 source-data CI [#49079526116](https://github.com/snchat78-svg/LabVerse/actions/runs/49079526116), KIT-037 [#49079620680](https://github.com/snchat78-svg/LabVerse/actions/runs/49079620680), KIT-105 [#49079712379](https://github.com/snchat78-svg/LabVerse/actions/runs/49079712379), and micro test-tube brush [#49079829458](https://github.com/snchat78-svg/LabVerse/actions/runs/49079829458). React app checks for the prior handoff passed at [#49079855833](https://github.com/snchat78-svg/LabVerse/actions/runs/49079855833).
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-030 — Plastic Vials`. Verify whether it is only sample-storage packaging or whether a source-backed named Chemistry method explicitly requires this exact container. Do not infer solvent/reagent compatibility or task links from HDPE alone.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-105 and Chemistry cleaning-tool source follow-ups
 
 - `NCERT-PHY-KIT-105 — Glass dropper with rubber bulb`: official NCERT Physics Kit Manual 13164 item 105 (printed p. xxv) describes drop transfer; NCERT Experiment 14 uses a dropper in a water-lens method. This is **NCERT method evidence only**. It is not the same as RBSE Class XII EXP-14 (glass-slab refractive index using travelling microscope) or RBSE Class XI EXP-14 (cooling curve). No candidate/task link was added. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLASS_DROPPER_2026_12_13.md).
