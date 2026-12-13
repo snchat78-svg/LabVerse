@@ -1,3 +1,14 @@
+## 2026-12-13 — Fresh ACT-B01 official-source route check and exact-head handoff
+
+- Pre-update main head: `211f75f1e2ba19782648ffa01352189dba68de8a`. Exact-head React App Actions [run #423](https://github.com/snchat78-svg/LabVerse/actions/runs/49068566784) passed with matching `head_sha`; install, TypeScript, generated subject data, production build, bundle budget, preview, browser smoke, dashboard↔React parity and 515-item stockroom coverage passed.
+- Freshly opened the live official RBSE syllabus index: its 2027 Class XI entry still links to `https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf`. Following that link remains inaccessible in the web reader; a separate container-side download attempt also failed.
+- Search surfaced third-party 2026–27 syllabus copies, but none is an authorised RBSE host copy suitable for official revision/byte authentication. No official PDF bytes, revision metadata, size or SHA-256 were obtained; no comparison to `11_2027_copy.pdf` is claimed. Do not repeat the same direct URL through the already-failed routes.
+- No gate closed, no candidate promoted, no validator rerun, and no B01 worksheet/model/assets/tests were added. ACT-B01 remains `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Next work remains limited to genuinely new official RBSE file bytes or the already-required documented rights, qualified Physics/equipment and laboratory safety/supervision decisions. Keep B01 blocked until all mandatory gates are reviewed and closed; do not restart A01–A07, reuse EXP-14, jump to B02 or begin Phase 5 asset work.
+
+---
+
 ## 2026-12-13 — NCERT English edition cross-check and exact-head CI #422
 
 - Current verified `main` checkpoint: [`dc941b1844c19bfe983cd165d91d72439922dfdc`](https://github.com/snchat78-svg/LabVerse/commit/dc941b1844c19bfe983cd165d91d72439922dfdc).
