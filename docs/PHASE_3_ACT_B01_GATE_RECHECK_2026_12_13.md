@@ -39,11 +39,28 @@
 
 Updated the existing `scripts/validate-physics-source-crosswalk.mjs` rather than creating a parallel validator. The current source-data workflow already runs this validator on changes to that file.
 
-The new ACT-B01 regression guard checks:
+The ACT-B01 regression guard checks:
 - one canonical task-level B01 row and its preserved seven candidate IDs;
 - the independent item-level adjudication: four explicit NCERT analogue candidates, two possible-only candidates, and one unresolved no-ID jug/wax requirement;
 - no candidate promotion, no physical-procurement assertion, no safety approval, and the existing source/method implementation gates;
-- the separate task-level and item-level views are intentionally not forced to have identical candidate sets.
+- the separate task-level and item-level views are intentionally not forced to have identical candidate sets;
+- the B01 source-audit document continues to retain both the “at least 20 °C above” procedure wording and the “not be heated more than 20 °C above” precaution wording, alongside the manual's ALL RIGHTS RESERVED notice.
+
+The first exact-head source-data run (#214 on `ad05240`) exposed a pre-existing unmatched CSV quote in an unrelated ACT-A07 narrative row. No source-data row was edited. The validator now parses only the header plus the selected B01 record from that legacy activity-traceability CSV, leaving the unrelated A07 text untouched. The corrected validator then passed on exact head `d58f5647af59f9118710240cdcc4c4285fc6dc47`.
+
+A short-lived intermediate commit `596eaad` had an incomplete Git tree because its tree operation omitted the base-tree SHA. This was corrected immediately by `d58f564`, restoring from the complete parent tree. The restored main tree contains 510 tracked paths, including the app, workflows and all required roadmap documents. The current branch is the restored tree; no source, app or roadmap phase was removed from the resulting main state.
+
+**Exact-head CI for `d58f5647af59f9118710240cdcc4c4285fc6dc47`:**
+
+| Run | Workflow | Result |
+|---|---|---|
+| [#215](https://github.com/snchat78-svg/LabVerse/actions/runs/49063849094) | Scientific source-data integrity | SUCCESS |
+| [#418](https://github.com/snchat78-svg/LabVerse/actions/runs/49063849056) | React app checks | SUCCESS |
+| [#297](https://github.com/snchat78-svg/LabVerse/actions/runs/49063849072) | Dashboard checks | SUCCESS |
+| [#131](https://github.com/snchat78-svg/LabVerse/actions/runs/49063849058) | Dashboard browser smoke | SUCCESS |
+| [#4](https://github.com/snchat78-svg/LabVerse/actions/runs/49063849061) | App dependency lock | SUCCESS |
+
+All five runs reported the exact `d58f5647...` head SHA. Job steps were inspected; no failed steps were present. All five runs returned zero published artifacts. The source-data job log includes `ACT-B01 task/equipment crosswalk evidence gates: PASS` and `ACT-B01 unresolved method and rights source boundaries: PASS`. These checks validate record boundaries only; they do not approve B01's physical method or safety.
 
 No app code, B01 worksheet, scientific model, assets, simulated results, physical stock, concentrations, hazards or approvals were added. The fixed roadmap and phase order are unchanged.
 

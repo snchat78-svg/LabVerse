@@ -422,6 +422,17 @@ assert.equal(b01Task.expert_review_status, "NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW"
 assert.match(b01Task.implementation_status, /MODEL_NOT_IMPLEMENTED/);
 assert.match(b01Task.implementation_status, /TESTS_NOT_RUN/);
 
+// Retain the source-audit record of the unresolved NCERT temperature wording
+// and the manual-specific rights notice until qualified evidence adjudicates them.
+const b01SourceAudit = await readFile(
+  new URL("../docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md", root),
+  "utf8"
+);
+assert.match(b01SourceAudit, /at least 20\\s*°C above/i);
+assert.match(b01SourceAudit, /not be heated more than 20\\s*°C above/i);
+assert.match(b01SourceAudit, /ALL RIGHTS RESERVED/i);
+console.log("ACT-B01 unresolved method and rights source boundaries: PASS");
+
 const b01Adjudications = itemAdjudication.filter(row => row.curriculum_record_id === "RBSE-XI-PHY-ACT-B01");
 const b01ExactIds = b01Adjudications
   .filter(row => row.adjudication_class === "EXPLICIT_NCERT_METHOD_COMPONENT_NOT_RBSE_PROVEN")
