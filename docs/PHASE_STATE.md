@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 Parchment Paper and Thread
+
+- `NCERT-MSCL-SPEC-041 — Parchment Paper`: NCERT MSCL Manual item 41 (9 × 14.5 cm; 100 leaves) and Experiment 8.2 establish dialysis use. Upload item has matching nominal 90 × 145 mm / 100 leaves. Method text says 145 cm × 90 cm; this 10× dimension conflict remains OPEN. Exact-head source-data CI #49081654764 passed at `3c730e135773139ffb50d08253bc113f6b4d8718`.
+- `NCERT-MSCL-SPEC-044 — Thread`: official item 45 is a small thread roll with no exact material/length; the dialysis method uses thread to tie the parchment cone. Upload's white cotton 1-ply, 800 m roll is not established as the same variant. New follow-up ledger/report/validator/test and CI wiring committed; CI pending.
+- Both correspond to historical RBSE Class XII Chemistry 2025 Colloids/Dialysis syllabus only. The uploaded `12_2027_copy.pdf` detailed 2026–27 Chemistry practical pages 137–140 do not explicitly list colloids/dialysis, and are not byte-authenticated to the official-host PDF. No active 2026–27 task mapping or operational links created.
+- No inventory/task `sourceItemIds`, physical-stock/procurement, membrane/selectivity, safety, asset or model status changed. Historical unlinked reconciliation unchanged.
+- Fixed phase state: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-049 — Plastic Boxes`; examine storage role and source differences without presuming sample/chemical compatibility.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Parchment Paper follow-up
 
 - `NCERT-MSCL-SPEC-041 — Parchment Paper`: upload item is 90 × 145 mm / 100 leaves; official NCERT MSCL Manual 13166 item 41 is 9 × 14.5 cm / 100 leaves and states dialysis use. NCERT Experiment 8.2 uses parchment paper as a dialysis membrane.
