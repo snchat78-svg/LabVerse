@@ -2661,3 +2661,14 @@ Implementation report: `docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md`.
 - Pre-audit exact HEAD `b3770a90e734c5aa389df2947f9ca752c07d9fae`: React #388 and dashboard #292 SUCCESS with matching head_sha; all steps passed; no artifacts. New docs commits need their own exact-head CI.
 - Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 - **Next:** adjudicate A07 source variants and item details, especially energy-loss sign and apparatus list. Implementation remains gated.
+
+
+## 2026-12-13 — Exact-head React CI verification; ACT-B01 gates unchanged
+
+- Live default branch at inspection: `main`, HEAD `813d5bcf6b54681c4e165dff3d8b5ad035810654` (commit message: `docs: consolidate ACT-B01 current handoff`).
+- React app Actions run [#415 / 48956741133](https://github.com/snchat78-svg/LabVerse/actions/runs/48956741133) completed SUCCESS; GitHub run metadata confirms `head_branch=main` and `head_sha=813d5bcf6b54681c4e165dff3d8b5ad035810654`, an exact match to the inspected HEAD.
+- All 14 job steps passed: dependency install, TypeScript typecheck, canonical generated subject-data validation, Chromium setup, production build, bundle budget, production/static previews, React browser smoke, static-dashboard-to-React parity and complete item-level stockroom coverage. No workflow artifacts were published. This is React-app CI evidence only; it is not a Phase 2 safety/domain approval or B01 method sign-off.
+- No B01 source/method/equipment/hazard gate closed in this run. Official RBSE PDF bytes/revision/hash comparison, written rights clarification or independent-content review, qualified Physics/equipment adjudication and qualified lab safety/supervision approval remain open. The official RBSE syllabus index lists the 2027 Class XI entry, but the linked `11_2027.pdf` remains inaccessible through the current retrieval path; no official-file hash is claimed.
+- No application code, candidate IDs, mappings, Chemistry alternatives, Biology spotting groups, physical-stock claims, scientific results, hazards/quantities or 3D/runtime claims were changed or invented. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- This commit records verification of its parent only. Its own exact-head CI must be checked after the documentation commit lands.
+- **Next exact task:** continue only `RBSE-XI-PHY-ACT-B01` gate closure: retrieve/hash/compare the official RBSE PDF, and obtain/document the outstanding rights, qualified Physics/equipment and lab-safety/supervision decisions. If evidence remains unavailable, retain the blocker; do not implement B01 or jump to B02.
