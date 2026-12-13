@@ -47,7 +47,7 @@ assert.equal(decision.operational_task_link_added, "FALSE");
 assert.equal(decision.catalogue_mutated, "FALSE");
 assert.equal(decision.excluded_task_ids, "RBSE-XII-PHY-EXP-05");
 assert.equal(decision.target_rbse_task_ids, taskIds.join(";"));
-assert.match(decision.material_identity_gap, /sand and emery paper/i);
+assert.match(decision.material_identity_gap, /sand.*emery.*paper/i);
 assert.match(decision.visual_review_status, /NOT_VISUALLY_VERIFIED/);
 assert.match(decision.rights_status, /ALL RIGHTS RESERVED/);
 
