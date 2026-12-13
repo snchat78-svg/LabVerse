@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 KIT-105 and MSCL brush evidence handoff
+
+- KIT-105 dropper: NCERT item schedule and NCERT Experiment 14 water-lens method support drop-transfer use; current RBSE XI/XII EXP-14 entries describe different experiments. Candidate promotion intentionally withheld. Exact-head source-data CI #49079712379 passed at `056f7e4`.
+- MSCL-SPEC-018 micro test-tube brush: official NCERT MSCL Manual 13166 item 19 supports the cleaning-tool role; upload serial 18 and official serial 19 are kept distinct. No RBSE task candidate added. Its exact-head CI is pending.
+- KIT-002 and KIT-037 storage-only validators remain passing (source-data runs #49079526116 and #49079620680). KIT-079 and KIT-094 remain candidate-only, NOT_PROMOTED.
+- No operational task links, `sourceItemIds`, physical stock/procurement, safety approval, assets or models were added. Historical unlinked reconciliation remains unchanged.
+- Fixed phase state: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-019 — Petri Dish`; verify source identity and method relevance before deciding whether a candidate exists.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-037 plastic-box follow-up
 
 - `NCERT-PHY-KIT-037 — Plastic box` reviewed against official NCERT Manual 13164, printed p. xvi. Its stated use is keeping different items together; disposition is `GENERAL_STORAGE_ONLY_NO_TASK_LINK`.
