@@ -170,6 +170,10 @@ on:
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
+      - "data/catalogues/phase4_1_unlinked_item_followup_sand_emery_paper_2026_12_13.csv"
+      - "scripts/validate-phase4-1-sand-emery-paper-followup.mjs"
+      - "scripts/tests/phase4-1-sand-emery-paper-followup.test.mjs"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_SAND_EMERY_PAPER_2026_12_13.md"
       - "data/catalogues/phase4_1_unlinked_item_followup_maganin_wire_2026_12_13.csv"
       - "data/catalogues/rbse_xii_physics_experiment_traceability.csv"
       - "data/catalogues/rbse_xii_physics_traceability.csv"
@@ -287,6 +291,10 @@ on:
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
+      - "data/catalogues/phase4_1_unlinked_item_followup_sand_emery_paper_2026_12_13.csv"
+      - "scripts/validate-phase4-1-sand-emery-paper-followup.mjs"
+      - "scripts/tests/phase4-1-sand-emery-paper-followup.test.mjs"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_SAND_EMERY_PAPER_2026_12_13.md"
       - "data/catalogues/phase4_1_unlinked_item_followup_maganin_wire_2026_12_13.csv"
       - "data/catalogues/rbse_xii_physics_experiment_traceability.csv"
       - "data/catalogues/rbse_xii_physics_traceability.csv"
@@ -415,5 +423,9 @@ jobs:
         run: node scripts/validate-phase4-1-maganin-wire-followup.mjs
       - name: Test Phase 4.1 Maganin wire follow-up
         run: node --test scripts/tests/phase4-1-maganin-wire-followup.test.mjs
+      - name: Validate Phase 4.1 sand and emery paper candidate-only follow-up
+        run: node scripts/validate-phase4-1-sand-emery-paper-followup.mjs
+      - name: Test Phase 4.1 sand and emery paper follow-up
+        run: node --test scripts/tests/phase4-1-sand-emery-paper-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
