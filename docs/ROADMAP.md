@@ -1,3 +1,12 @@
+## 2026-12-13 — Exact-head CI verification: Plastic Boxes
+
+- `NCERT-MSCL-SPEC-049 — Plastic Boxes` validator and regression test passed in scientific source-data CI [#49082124211](https://github.com/snchat78-svg/LabVerse/actions/runs/49082124211), exact `head_sha=ce0b225661601361b7fbde61530dd7dcb1ca4cc0`.
+- CI confirms storage-only disposition, no task mapping, and the explicit second-box depth conflict (repository index 75 mm versus official item-description table/upload 80 mm). No canonical item index or historical reconciliation was rewritten.
+- Parchment Paper source-data CI #49081654764 and Thread #49081852587 remain PASS at their respective exact heads.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-050 — Chromatography Jar`. Inspect source specification, official comparator, and task-method use; do not infer solvent or vapour compatibility from the word “jar”.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Plastic Boxes: storage-only evidence and index conflict
 
 - Completed `NCERT-MSCL-SPEC-049 — Plastic Boxes`. The upload-derived item has two transparent boxes (225 × 125 × 85 mm and 235 × 150 × 80 mm), one each, and an unauthenticated source. The official NCERT item-description table says the boxes are for packing glass items, confirming a general storage/packing purpose rather than a practical method.
