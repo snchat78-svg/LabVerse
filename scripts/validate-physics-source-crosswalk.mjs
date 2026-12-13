@@ -46,7 +46,7 @@ async function readCsv(path) {
     .map((record) => Object.fromEntries(headers.map((header, index) => [header, record[index] ?? ""])));
 }
 
-const [physicsItems, candidateItems, methodPairs, taskGaps, stockroomAudit, labelComparison, imageVariantReview, sourceGaps, itemAdjudication] = await Promise.all([
+const [physicsItems, candidateItems, methodPairs, taskGaps, stockroomAudit, labelComparison, imageVariantReview, sourceGaps, itemAdjudication, activityTraceability] = await Promise.all([
   readCsv("data/catalogues/ncert_physics_item_serial_page_crosswalk_2026_11_25.csv"),
   readCsv("data/catalogues/ncert_physics_candidate_item_index_readback_2026_11_25.csv"),
   readCsv("data/curriculum/rbse_xi_physics_ncert_method_alignment_audit_2026_11_25.csv"),
@@ -55,7 +55,8 @@ const [physicsItems, candidateItems, methodPairs, taskGaps, stockroomAudit, labe
   readCsv("data/catalogues/ncert_physics_catalogue_label_comparison_2026_11_25.csv"),
   readCsv("data/catalogues/ncert_physics_item_image_variant_review_2026_11_26.csv"),
   readCsv("data/catalogues/phase1_source_authentication_procurement_gaps.csv"),
-  readCsv("data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv")
+  readCsv("data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv"),
+  readCsv("data/catalogues/rbse_xi_physics_activity_traceability.csv")
 ]);
 
 const pageRanges = [
@@ -380,6 +381,65 @@ for (const row of itemAdjudication) {
   assert.equal(row.safety_status, 'NOT_REVIEWED_NO_EXECUTION_APPROVAL');
 }
 assert.equal(itemAdjudication.filter(row => row.catalogue_link_promotion_status === 'NOT_PROMOTED').length, 119, 'All item-backed candidate rows must remain unpromoted');
+// 11) ACT-B01 gate regression: keep task-level traceability and item-level
+// adjudication as separate evidence views. Their candidate sets intentionally
+// differ; never silently merge them or promote a possible substitute.
+const b01TaskRows = activityTraceability.filter(row => row.rbse_task_id === "RBSE-XI-PHY-ACT-B01");
+assert.equal(b01TaskRows.length, 1, "ACT-B01 must have exactly one task-level traceability row");
+const b01Task = b01TaskRows[0];
+const b01TaskCandidateIds = b01Task.candidate_ncert_source_item_ids.split(";").filter(Boolean);
+assert.equal(new Set(b01TaskCandidateIds).size, b01TaskCandidateIds.length, "ACT-B01 task-level candidate IDs must remain unique");
+assert.deepEqual([...b01TaskCandidateIds].sort(), [
+  "NCERT-PHY-KIT-009",
+  "NCERT-PHY-KIT-029",
+  "NCERT-PHY-KIT-031",
+  "NCERT-PHY-KIT-034",
+  "NCERT-PHY-KIT-035",
+  "NCERT-PHY-KIT-049",
+  "NCERT-PHY-KIT-050"
+].sort(), "ACT-B01 task-level traceability candidates changed; review source evidence before editing");
+assert.ok(b01Task.source_evidence_status.includes("OFFICIAL_RBSE_BYTES_AND_REVISION_UNVERIFIED"),
+  "ACT-B01 must not claim official RBSE byte/revision authentication without new evidence");
+assert.equal(b01Task.candidate_match_status, "CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
+assert.equal(b01Task.safety_status, "VIRTUAL_ONLY_OR_BOUNDED; NEEDS_REVIEW");
+assert.match(b01Task.rights_status, /NCERT manual content use requires rights review/i);
+assert.equal(b01Task.expert_review_status, "NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW");
+assert.match(b01Task.implementation_status, /MODEL_NOT_IMPLEMENTED/);
+assert.match(b01Task.implementation_status, /TESTS_NOT_RUN/);
+
+const b01Adjudications = itemAdjudication.filter(row => row.curriculum_record_id === "RBSE-XI-PHY-ACT-B01");
+const b01ExactIds = b01Adjudications
+  .filter(row => row.adjudication_class === "EXPLICIT_NCERT_METHOD_COMPONENT_NOT_RBSE_PROVEN")
+  .map(row => row.candidate_item_id).sort();
+assert.deepEqual(b01ExactIds, [
+  "NCERT-PHY-KIT-007",
+  "NCERT-PHY-KIT-009",
+  "NCERT-PHY-KIT-031",
+  "NCERT-PHY-KIT-034"
+].sort(), "ACT-B01 explicit analogue candidates must remain distinct from RBSE-proven equipment");
+const b01PossibleIds = b01Adjudications
+  .filter(row => row.adjudication_class.startsWith("POSSIBLE_SUPPORTING_ITEM"))
+  .map(row => row.candidate_item_id).sort();
+assert.deepEqual(b01PossibleIds, [
+  "NCERT-PHY-KIT-035",
+  "NCERT-PHY-KIT-050"
+].sort(), "ACT-B01 possible-only alternatives must not be upgraded to exact matches");
+const b01Unresolved = b01Adjudications.filter(row =>
+  row.adjudication_class === "UNRESOLVED_METHOD_REQUIREMENT_NO_CATALOGUE_ID_ASSIGNED"
+);
+assert.equal(b01Unresolved.length, 1, "ACT-B01 must retain its unresolved metallic-jug/wax requirement");
+assert.equal(b01Unresolved[0].candidate_item_id, "", "Do not invent an item ID for the missing jug/wax requirement");
+assert.equal(b01Unresolved[0].candidate_group_id, "XI-PHY-B01-METAL-JUG-WAX");
+assert.match(b01Unresolved[0].ncert_method_evidence, /500 mL.*paraffin wax/i);
+assert.match(b01Unresolved[0].ncert_item_evidence, /No 500 mL metallic jug/i);
+assert.equal(b01Unresolved[0].catalogue_link_promotion_status, "NO_ITEM_ID_ASSIGNED_NO_PROMOTION");
+for (const row of b01Adjudications.filter(row => row.candidate_item_id)) {
+  assert.equal(row.catalogue_link_promotion_status, "NOT_PROMOTED");
+  assert.equal(row.physical_procurement_status, "UNKNOWN_NOT_ESTABLISHED_BY_MANUAL");
+  assert.equal(row.safety_status, "NOT_REVIEWED_NO_EXECUTION_APPROVAL");
+  assert.equal(row.rights_status, "NCERT_ALL_RIGHTS_RESERVED_PRIOR_PERMISSION_REQUIRED");
+}
+console.log("ACT-B01 task/equipment crosswalk evidence gates: PASS");
 const exp12RubberBand = itemAdjudication.find(row => row.curriculum_record_id === 'RBSE-XI-PHY-EXP-12' && row.candidate_group_id === 'XI-PHY-EXP12-RUBBER-BAND');
 assert.ok(exp12RubberBand, 'EXP-12 rubber-band candidate must remain in the task crosswalk');
 assert.equal(exp12RubberBand.candidate_item_id, 'NCERT-PHY-KIT-048', 'Use the existing Physics rubber-band item rather than leaving a false no-ID gap');

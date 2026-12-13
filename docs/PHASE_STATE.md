@@ -1,3 +1,16 @@
+## 2026-12-13 — ACT-B01 gate recheck and crosswalk evidence regression
+
+- Supplemental evidence recheck: [ACT-B01 external gate recheck (2026-12-13)](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_13.md).
+- Official RBSE index still exposes the 2027 Class XI link, but the linked `11_2027.pdf` bytes were not retrievable; official revision/date/SHA-256 and comparison to the supplied upload remain NOT VERIFIED. No official-file hash is claimed.
+- Official NCERT Physics Manual 13164 Activity 8 remains a comparator only, not RBSE method approval. It retains the unresolved procedure/precaution wording (“at least 20°C above” versus “not more than 20°C above”). Do not infer a set point or safety limit. Rights, qualified Physics/equipment and lab safety/supervision gates remain OPEN.
+- Actual bounded code/test work: extended the existing `scripts/validate-physics-source-crosswalk.mjs` to regression-check B01 task-level traceability separately from item-level adjudication. It preserves the current seven task-level IDs, four explicit analogue items (including the separate clamp-stand assembly row), two possible-only alternatives, one unresolved no-ID 500 mL metallic-jug/paraffin-wax requirement, and all NOT_PROMOTED / unknown-stock / no-safety-approval boundaries. The two source views are intentionally not forced into identical candidate sets.
+- No B01 application code, model, asset, worksheet, scientific result, physical stock, approval or test result was invented. Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- The new commit's exact-head source-data CI must match its `head_sha` before the validator is marked PASS. The React app CI is separate and is not a B01 domain/safety approval.
+- **Next exact task:** continue only B01 gate closure — retrieve and authenticate official RBSE `11_2027.pdf` bytes/revision/hash and obtain documented rights, qualified Physics/equipment and lab-safety/supervision decisions. If any remain unavailable, keep B01 blocked; do not repeat A01–A07, reuse EXP-14 or start B02.
+
+
+---
+
 ## 2026-12-12 — ACT-B01 current checkpoint: mirror evidence and verified prior-head CI
 
 - A non-official 2026–27 Class XI mirror's [page 118 image](https://i0.wp.com/cdn.aglasem.com/aglasem-doc/c5725ae4-d84e-11f1-8a54-0aa932765c8b/118.jpg?ssl=1&w=760) independently corroborates the B01 Section B Activity 1 molten-wax cooling-curve title. The mirror is explicitly not affiliated with BSER; this does not authenticate the official PDF or establish a method.
