@@ -1,3 +1,12 @@
+## 2026-12-13 — Exact-head verification: Parchment Paper and Thread
+
+- The Parchment Paper follow-up's corrected validator and regression test passed in source-data CI [#49081654764](https://github.com/snchat78-svg/LabVerse/actions/runs/49081654764), exact `head_sha=3c730e135773139ffb50d08253bc113f6b4d8718`.
+- The Thread follow-up's validator and regression test passed in source-data CI [#49081852587](https://github.com/snchat78-svg/LabVerse/actions/runs/49081852587), exact `head_sha=7ecee0b3de90dcc9661e082174dabded81a80f1c`. All preceding source-data checks in that job also passed.
+- Current exact task handoff remains `NCERT-MSCL-SPEC-049 — Plastic Boxes`. The two dialysis-associated consumables are historical-only evidence relationships; no current RBSE task mapping was promoted.
+- React application feature code was not changed in these source/data/test follow-ups. The corresponding documentation head requires its own exact-head app check.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Parchment Paper and Thread: historical dialysis evidence
 
 - `NCERT-MSCL-SPEC-041 — Parchment Paper`: upload record 90 × 145 mm, 100 leaves; official NCERT manual item 41 is 9 × 14.5 cm, 100 leaves, with dialysis use. NCERT `MSCL-EXP-8.2` (printed p. 108) uses parchment as the cone membrane for purifying prepared sol. A major source discrepancy is preserved: method text says 145 cm × 90 cm, 10× larger than the indexed item. No silent unit correction or physical-equivalence claim. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_PARCHMENT_PAPER_2026_12_13.md).
