@@ -46,7 +46,7 @@ const method = manualExperiments.split(/\r?\n/).find(row => row.includes('"MSCL-
 assert.ok(method);
 assert.match(method, /Purify a prepared sol by dialysis/);
 assert.match(method, /106/);
-assert.match(method, /ALL RIGHTS RESERVED; PARAPHRASED_INDEX_ONLY/);
+assert.match(method, /ALL_RIGHTS_RESERVED; PARAPHRASED_INDEX_ONLY/);
 
 const audit = detailAudit.split(/\r?\n/).find(row => row.includes(id));
 assert.ok(audit);
