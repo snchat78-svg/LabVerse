@@ -51,7 +51,7 @@ assert.match(followup, /235 x 150 x 80 mm/);
 assert.match(followup, /To pack glass items/);
 assert.match(followup, /REPOSITORY_INDEX_SAYS_75MM_BUT_OFFICIAL_ITEM_TABLE_AND_UPLOAD_SAY_80MM/);
 assert.match(report, /5 mm depth discrepancy/);
-assert.match(report, /protective storage\/packing item/);
+assert.match(report, /protective storage\/packing of glass items/);
 assert.match(report, /Do not infer plastic polymer, chemical resistance, liquid-tightness, reagent compatibility/);
 
 console.log("LabVerse Phase 4.1 KIT-049 Plastic Boxes follow-up: PASS");
