@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 Petri Dish source reconciliation
+
+- `NCERT-MSCL-SPEC-019 — Petri Dish` compared to official NCERT MSCL Manual 13166 item 20. Upload record: soda glass, 100 mm outer diameter, 25 mm depth, quantity 4; official comparator: soda-glass Petri dish without cover, 10 cm diameter, “4 sets”. Upload remains unauthenticated; quantity wording ambiguity preserved.
+- The reviewed RBSE Chemistry task/candidate ledgers do not establish a named practical link. Decision: official NCERT item comparator only; no RBSE task link or runtime mapping.
+- Added separate follow-up ledger, report, validator/test and source-data CI wiring. CI on the workflow head is pending; no PASS claim yet.
+- No canonical inventory/task fields, `sourceItemIds`, physical-stock/procurement claim, safety approval, asset or simulation model changed. Historical 2026-12-08 reconciliation remains unchanged.
+- Previous exact-head source-data checks remain PASS for KIT-002 (#49079526116), KIT-037 (#49079620680), KIT-105 (#49079712379) and MSCL brush (#49079829458); prior React app checks #49079855833 passed.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-030 — Plastic Vials`; establish whether source-backed task method relevance exists; do not infer chemical compatibility, physical stock or operational task links.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-105 and MSCL brush evidence handoff
 
 - KIT-105 dropper: NCERT item schedule and NCERT Experiment 14 water-lens method support drop-transfer use; current RBSE XI/XII EXP-14 entries describe different experiments. Candidate promotion intentionally withheld. Exact-head source-data CI #49079712379 passed at `056f7e4`.
