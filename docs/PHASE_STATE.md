@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 Parchment Paper follow-up
+
+- `NCERT-MSCL-SPEC-041 — Parchment Paper`: upload item is 90 × 145 mm / 100 leaves; official NCERT MSCL Manual 13166 item 41 is 9 × 14.5 cm / 100 leaves and states dialysis use. NCERT Experiment 8.2 uses parchment paper as a dialysis membrane.
+- Critical size discrepancy retained: method text says 145 cm × 90 cm, ten times larger than the item index. No silent unit correction or physical-equivalence claim.
+- RBSE 2025 official Class XII syllabus explicitly included dialysis under Colloids; this is historical only. The user-uploaded `12_2027_copy.pdf` pages 137–140 (2026–27 syllabus) detailed list does not explicitly include colloids/dialysis, but is not byte-authenticated to the official RBSE-hosted file. Current-session mapping remains NOT ESTABLISHED.
+- Added separate ledger/report/validator/test and CI wiring. No current task mapping, `sourceItemIds`, operational link, permeability/safety/procurement/stock, asset or simulation approval added; historical 2026-12-08 unlinked reconciliation unchanged. CI pending.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-044 — Thread`; verify named-method relevance and exact use before any candidate decision.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Petri Dish and Plastic Vials
 
 - `NCERT-MSCL-SPEC-019 — Petri Dish`: upload item 19 and official manual item 20 remain distinct; official manual says “4 sets”, upload says quantity 4; this unit mismatch remains open. No named RBSE Chemistry task link found. Exact-head source-data CI #49080260446 passed (`f693b6c`).
