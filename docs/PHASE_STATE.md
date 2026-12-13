@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 Petri Dish and Plastic Vials
+
+- `NCERT-MSCL-SPEC-019 — Petri Dish`: upload item 19 and official manual item 20 remain distinct; official manual says “4 sets”, upload says quantity 4; this unit mismatch remains open. No named RBSE Chemistry task link found. Exact-head source-data CI #49080260446 passed (`f693b6c`).
+- `NCERT-MSCL-SPEC-030 — Plastic Vials`: upload says HDPE, 55 × 15 mm, packet 20; official manual comparator is PVC, 5.5 × 1.5 cm, qty 20. Material mismatch preserved; no RBSE practical candidate/link established. Dedicated validator/test and CI wiring committed; exact-head CI pending.
+- Both follow-ups are candidate-neutral evidence records only. Historical reconciliation and canonical inventory/task mappings remain unchanged; no `sourceItemIds`, physical-stock/procurement claim, safety approval, assets or models added.
+- Prior checks remain passed: KIT-002 #49079526116; KIT-037 #49079620680; KIT-105 #49079712379; MSCL brush #49079829458; prior React app #49079855833.
+- Fixed phase state: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-041 — Parchment Paper`; inspect the uploaded specification and named Chemistry method records, preserving differences from filter/chromatography paper and avoiding speculative task mapping.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Petri Dish source reconciliation
 
 - `NCERT-MSCL-SPEC-019 — Petri Dish` compared to official NCERT MSCL Manual 13166 item 20. Upload record: soda glass, 100 mm outer diameter, 25 mm depth, quantity 4; official comparator: soda-glass Petri dish without cover, 10 cm diameter, “4 sets”. Upload remains unauthenticated; quantity wording ambiguity preserved.
