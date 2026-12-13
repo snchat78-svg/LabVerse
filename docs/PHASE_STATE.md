@@ -1,3 +1,13 @@
+## 2026-12-13 — Phase 4.1 KIT-037 plastic-box follow-up
+
+- `NCERT-PHY-KIT-037 — Plastic box` reviewed against official NCERT Manual 13164, printed p. xvi. Its stated use is keeping different items together; disposition is `GENERAL_STORAGE_ONLY_NO_TASK_LINK`.
+- Added separate follow-up ledger, report, validator/test and source-data CI wiring. Existing catalogue label/category and 2026-12-08 historical reconciliation remain unchanged; no task or runtime link, physical-stock/procurement claim or asset was added.
+- KIT-002 storage-only follow-up source-data CI passed at exact head `a24db327791f08d28e1e8548270cb9d9a98e24d2` ([run #49079526116](https://github.com/snchat78-svg/LabVerse/actions/runs/49079526116)). KIT-037 verification is pending.
+- Phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-PHY-KIT-105 — Glass dropper with rubber bulb`. Check its source use and specific experiment method evidence; candidate-only mapping requires exact task evidence and must remain unpromoted until qualified review.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-002 storage-only follow-up
 
 - `NCERT-PHY-KIT-002 — Kit box with carton` reviewed against official NCERT Manual 13164 item schedule (printed p. xi) and official NCERT *How to get kits*, Annexure-6.
