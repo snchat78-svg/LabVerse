@@ -425,7 +425,7 @@ assert.match(b01Task.implementation_status, /TESTS_NOT_RUN/);
 // Retain the source-audit record of the unresolved NCERT temperature wording
 // and the manual-specific rights notice until qualified evidence adjudicates them.
 const b01SourceAudit = await readFile(
-  new URL("../docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md", root),
+  new URL("docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md", root),
   "utf8"
 );
 assert.ok(b01SourceAudit.includes("at least 20 °C above"), "B01 source audit must retain the procedure wording");
