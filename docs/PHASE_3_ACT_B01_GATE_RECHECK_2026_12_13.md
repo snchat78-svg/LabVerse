@@ -64,7 +64,13 @@ All five runs reported the exact `d58f5647...` head SHA. Job steps were inspecte
 
 No app code, B01 worksheet, scientific model, assets, simulated results, physical stock, concentrations, hazards or approvals were added. The fixed roadmap and phase order are unchanged.
 
-## 5. Gate register and next action
+## 5. Follow-up validator path correction and final exact-head verification
+
+- The source-data validator's external-audit path was corrected to be repository-root-relative.
+- Exact-head [source-data CI #218](https://github.com/snchat78-svg/LabVerse/actions/runs/49064168055) for `2aa21612478183e61fcb17d9d7876bec5b4761e2` completed SUCCESS. The B01 task/equipment candidate guard and unresolved method/rights wording guard both printed PASS. All other workflow steps passed; no artifacts were published.
+- The prior code head `d58f564` also passed exact-head React app #418, dashboard #297, dashboard browser smoke #131 and app dependency lock #4. These app checks are separate from physical method/safety approval.
+
+## 6. Gate register and next action
 
 | Gate | Status | Evidence required to close |
 |---|---|---|
