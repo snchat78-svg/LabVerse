@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 KIT-105 and Chemistry cleaning-tool source follow-ups
+
+- `NCERT-PHY-KIT-105 — Glass dropper with rubber bulb`: official NCERT Physics Kit Manual 13164 item 105 (printed p. xxv) describes drop transfer; NCERT Experiment 14 uses a dropper in a water-lens method. This is **NCERT method evidence only**. It is not the same as RBSE Class XII EXP-14 (glass-slab refractive index using travelling microscope) or RBSE Class XI EXP-14 (cooling curve). No candidate/task link was added. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLASS_DROPPER_2026_12_13.md).
+- `NCERT-MSCL-SPEC-018 — Micro Test Tube Brush`: official NCERT Microscale Chemistry Laboratory Kit Manual 13166 item 19 (printed p. 8) independently corroborates a micro test-tube cleaning tool. The upload-derived item is serial 18 and carries its own unverified dimensions; the official comparator is serial 19 with a different listed quantity. No exact physical identity or RBSE practical link is claimed. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MICRO_TEST_TUBE_BRUSH_2026_12_13.md).
+- Both follow-ups add separate evidence ledgers, reports, deterministic validators/tests and source-data CI wiring. KIT-105 exact-head scientific source-data CI [run #49079712379](https://github.com/snchat78-svg/LabVerse/actions/runs/49079712379) passed at `head_sha=056f7e4f9a2dd48c4c93179b2507e0e1ce4e5b57`. KIT-018 verification is pending.
+- Earlier Phase 4.1 storage-only follow-ups KIT-002 and KIT-037 remain unchanged; KIT-002 exact-head source-data CI [#49079526116](https://github.com/snchat78-svg/LabVerse/actions/runs/49079526116) and KIT-037 [#49079620680](https://github.com/snchat78-svg/LabVerse/actions/runs/49079620680) passed. KIT-079 and KIT-094 remain candidate-only and NOT_PROMOTED.
+- No canonical task `sourceItemIds`, operational links, physical-stock/procurement claims, safety approvals, assets or models were added. The 2026-12-08 reconciliation remains an immutable historical snapshot.
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-019 — Petri Dish`. Check the user-uploaded candidate's exact source details against official NCERT microscale Chemistry manual and the existing RBSE practical method ledgers; do not infer a task link from the item name.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-037 plastic-box storage-only follow-up
 
 - Reviewed `NCERT-PHY-KIT-037 — Plastic box` against official NCERT Physics Kit Manual 13164, printed p. xvi. The item schedule says it is for keeping different items together; its image description identifies a lidded transparent rectangular storage box.
