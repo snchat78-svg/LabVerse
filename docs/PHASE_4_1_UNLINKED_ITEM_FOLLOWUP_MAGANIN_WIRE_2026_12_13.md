@@ -43,3 +43,11 @@ The focused validator and test assert that:
 5. the operational task link remains absent and the candidate is not promoted.
 
 No application code was modified. Source-data CI is required for this data/documentation update; no app-feature or scientific-model verification is claimed.
+
+## Exact-head CI verification — 2026-12-13
+
+- Source-data Actions [run #220](https://github.com/snchat78-svg/LabVerse/actions/runs/49075450602) completed **SUCCESS** at exact `head_sha=f00005117cd2eee5e822531b0674ad2e6e301c57`.
+- The new deterministic validator and all three focused Node regression tests passed. The full source-data integrity job also passed, including the pre-existing Physics, Chemistry, Biology, stockroom, ZN-01 and reagent evidence guards.
+- Initial source-data run [#219](https://github.com/snchat78-svg/LabVerse/actions/runs/49075369366) failed only in the new test's overbroad negative regex: the valid state `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` contains the substring `EXPERT_VERIFIED`. The candidate data validator itself passed, as did all earlier source-data steps. The test was corrected to assert that exact expected unverified status, and run #220 then passed at the final code/test head.
+- No React application code changed. Earlier exact-head app-foundation checks remain recorded separately; this Phase 4.1 follow-up is source/data/test work only.
+
