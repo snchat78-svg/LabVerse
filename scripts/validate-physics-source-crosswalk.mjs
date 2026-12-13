@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-async function readCsv(path) {
-  const source = await readFile(new URL(path, root), "utf8");
+function parseCsv(source, path) {
   const rows = [];
   let row = [];
   let value = "";
@@ -46,6 +45,22 @@ async function readCsv(path) {
     .map((record) => Object.fromEntries(headers.map((header, index) => [header, record[index] ?? ""])));
 }
 
+async function readCsv(path) {
+  return parseCsv(await readFile(new URL(path, root), "utf8"), path);
+}
+
+// The legacy activity traceability file has an unrelated ACT-A07 narrative row
+// with an unescaped quote. Read only its header and ACT-B01 record here; do not
+// rewrite or silently normalise another activity's source data in this task.
+async function readCsvSubset(path, includeRecordLine) {
+  const source = await readFile(new URL(path, root), "utf8");
+  const lines = source.split(/\r?\n/);
+  const header = lines[0];
+  const records = lines.slice(1).filter((line) => line.length > 0 && includeRecordLine(line));
+  assert.ok(records.length > 0, path + ": selected CSV records missing");
+  return parseCsv([header, ...records].join("\n"), path);
+}
+
 const [physicsItems, candidateItems, methodPairs, taskGaps, stockroomAudit, labelComparison, imageVariantReview, sourceGaps, itemAdjudication, activityTraceability] = await Promise.all([
   readCsv("data/catalogues/ncert_physics_item_serial_page_crosswalk_2026_11_25.csv"),
   readCsv("data/catalogues/ncert_physics_candidate_item_index_readback_2026_11_25.csv"),
@@ -56,7 +71,7 @@ const [physicsItems, candidateItems, methodPairs, taskGaps, stockroomAudit, labe
   readCsv("data/catalogues/ncert_physics_item_image_variant_review_2026_11_26.csv"),
   readCsv("data/catalogues/phase1_source_authentication_procurement_gaps.csv"),
   readCsv("data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv"),
-  readCsv("data/catalogues/rbse_xi_physics_activity_traceability.csv")
+  readCsvSubset("data/catalogues/rbse_xi_physics_activity_traceability.csv", (line) => line.startsWith('"RBSE-XI-PHY-ACT-B01",'))
 ]);
 
 const pageRanges = [
