@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 Parchment Paper and Thread: historical dialysis evidence
+
+- `NCERT-MSCL-SPEC-041 — Parchment Paper`: upload record 90 × 145 mm, 100 leaves; official NCERT manual item 41 is 9 × 14.5 cm, 100 leaves, with dialysis use. NCERT `MSCL-EXP-8.2` (printed p. 108) uses parchment as the cone membrane for purifying prepared sol. A major source discrepancy is preserved: method text says 145 cm × 90 cm, 10× larger than the indexed item. No silent unit correction or physical-equivalence claim. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_PARCHMENT_PAPER_2026_12_13.md).
+- `NCERT-MSCL-SPEC-044 — Thread`: upload record says white cotton 1-ply, 800 m, one roll; official manual item 45 says “small thread roll” but gives no material or length. NCERT `MSCL-EXP-8.2` uses thread to tie the parchment dialysis cone. This is a historical method analogue, not proof that the uploaded 800 m roll is the exact manual variant. [Report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_THREAD_2026_12_13.md).
+- Official RBSE Class XII Chemistry 2025 syllabus explicitly included sol purification by dialysis under Colloids. The uploaded `12_2027_copy.pdf` 2026–27 pages 137–140 detailed practical list does not explicitly include colloids/dialysis; this is not byte-authenticated to official RBSE-hosted `12_2027.pdf`, so current-session mapping remains NOT ESTABLISHED. Both item links remain HISTORICAL_ONLY / NOT_PROMOTED; no active RBSE task `sourceItemIds` or operational links added.
+- Parchment Paper exact-head source-data CI [#49081654764](https://github.com/snchat78-svg/LabVerse/actions/runs/49081654764) passed at `3c730e135773139ffb50d08253bc113f6b4d8718`; the corrected validator now asserts the repository's `ALL_RIGHTS_RESERVED` enum. Thread ledger/report/validator/test and workflow wiring are added; exact-head CI is pending.
+- No canonical inventory, 2026-12-08 historical unlinked reconciliation, app code, scientific model, assets, physical stock, procurement, safety or permeability state was changed.
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-049 — Plastic Boxes`. Check whether it remains storage-only, compare upload and official source details, and do not infer use as sample containers or chemical compatibility from plastic material alone.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Parchment Paper: dialysis evidence and current-syllabus boundary
 
 - Completed source follow-up for `NCERT-MSCL-SPEC-041 — Parchment Paper`. The upload-derived item is 90 × 145 mm, one packet of 100 leaves (source remains an unauthenticated upload). Official NCERT MSCL Manual 13166 item 41 separately lists parchment/cellophane paper, 9 × 14.5 cm, 100 leaves, used for dialysis.
