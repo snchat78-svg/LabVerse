@@ -89,3 +89,16 @@ No app code, B01 worksheet, scientific model, assets, simulated results, physica
 **Next exact task:** continue `RBSE-XI-PHY-ACT-B01` gate closure only. First retrieve/authenticate the official `11_2027.pdf` bytes and revision and hash-compare them with the supplied upload; record the external rights, Physics/equipment and lab-safety decisions as they become available. If evidence is unavailable, preserve the blocker. Do not restart A01–A07, reuse EXP-14, implement B01, or jump to B02.
 
 **Phase status unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+
+## 8. New primary-source evidence — NCERT Physics Laboratory Kit Manual (2026-12-13)
+
+**Source:** [NCERT, माध्यमिक स्तर भौतिकी प्रयोगशाला किट मैनुअल — कक्षा 11 और 12, Activity 8 (official PDF; printed page 86)](https://www.ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_HI.pdf#page=112). The retrieved document identifies itself as document 13240, ISBN 978-93-5292-564-3, first edition August 2022, and carries an explicit all-rights-reserved notice.
+
+- Activity 8 is titled as observing change of state in wax and plotting the cooling curve of molten wax. The apparatus list includes a 500 mL metallic jug/mug, tripod, wire gauze, clamp stand, hard-glass boiling tube, laboratory thermometer with 0.5 °C least count, stopwatch, burner, paraffin wax and a one-hole cork.
+- This is **new apparatus provenance / comparator evidence only**. It does not authenticate RBSE's 2026–27 PDF, approve an RBSE method, establish LabVerse physical stock, establish exact apparatus equivalence, or constitute expert/safety sign-off. Existing candidate IDs and NOT_PROMOTED statuses remain unchanged.
+- **Unresolved method wording conflict:** the procedure's water-bath instruction specifies a minimum margin above the approximate wax melting point, while the precautions separately limit the wax temperature to no more than a 20 °C margin above its melting point. These refer to different stated contexts and do not provide a safe, unambiguous set point for implementation. Do not reconcile them by assumption, turn either phrase into an app control, or claim a validated heating method. A qualified Physics reviewer must adjudicate the source interpretation and a qualified laboratory-safety reviewer must approve the exact setup, supervision and stop conditions.
+- **Rights boundary:** the manual's explicit all-rights-reserved notice does not grant permission to reproduce or adapt its expression, tables or figures. The already-recorded independent-content route remains the only working content route unless a written rights decision is obtained; this note paraphrases the equipment evidence and does not copy manual content.
+- The source remains NCERT, not RBSE. The official RBSE `11_2027.pdf` bytes/revision/hash and comparison with the supplied upload remain NOT VERIFIED.
+
+No code, candidate mapping, physical stock record, scientific result, safety state, worksheet or model was changed. All ACT-B01 external gates remain OPEN and implementation remains BLOCKED.

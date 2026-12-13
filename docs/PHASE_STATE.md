@@ -1,3 +1,16 @@
+## 2026-12-13 — NCERT Physics Kit Manual evidence; ACT-B01 still gated
+
+- New primary source recorded in [the ACT-B01 evidence recheck](docs/PHASE_3_ACT_B01_GATE_RECHECK_2026_12_13.md): official NCERT Hindi *Physics Laboratory Kit Manual (Classes XI–XII)*, document 13240, first edition August 2022, ISBN 978-93-5292-564-3; Activity 8 is the wax phase-change/cooling-curve practical (printed p. 86).
+- The manual provides a useful apparatus comparator (including a 500 mL metallic jug/mug, tripod/wire gauze, clamp stand, hard-glass boiling tube, 0.5 °C least-count thermometer, stopwatch and paraffin wax). This does **not** confirm RBSE method approval, LabVerse physical stock or apparatus equivalence.
+- The same manual contains a temperature-wording conflict between the procedure's water-bath instruction and its precautions for the wax. Do not infer a set point, resolve the conflict in code, or present the comparator as an approved operating method. Qualified Physics and safety review remain required.
+- The manual carries an explicit all-rights-reserved notice. No NCERT permission is claimed; continue with original LabVerse-authored content unless a written rights decision is obtained.
+- Latest exact-head React app CI: [run #421](https://github.com/snchat78-svg/LabVerse/actions/runs/49065440148) SUCCESS at `c6912337ecc768181c909332324e35b168ea3945`. The prior B01 source-data regression [run #218](https://github.com/snchat78-svg/LabVerse/actions/runs/49064168055) remains the recorded PASS at `2aa2161`; do not repeat it without a relevant change.
+- **No gate closed and no phase advanced.** Official RBSE `11_2027.pdf` bytes/revision/hash comparison, rights decision, qualified Physics/equipment adjudication and lab-safety/supervision approval remain OPEN. B01 implementation remains BLOCKED.
+- **Next exact action:** continue only ACT-B01 external gate closure when genuinely new evidence/reviewer decisions are available. Do not retry the same inaccessible RBSE URL through the same route, repeat the B01 validator, restart A01–A07, implement B01 early, reuse EXP-14 or jump to B02.
+- **Fixed phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-13 — Latest main verification and no-repeat gate handoff
 
 - **Current code/documentation head before this checkpoint:** `0d542bfc5d61881161ec8f733246eab0b79b6280`.
