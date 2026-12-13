@@ -1,3 +1,18 @@
+## 2026-12-13 — Latest main verification and no-repeat gate handoff
+
+- **Current code/documentation head before this checkpoint:** `0d542bfc5d61881161ec8f733246eab0b79b6280`.
+- Exact-head React App [run #420](https://github.com/snchat78-svg/LabVerse/actions/runs/49064264462) completed **SUCCESS** with matching `head_sha=0d542bfc5d61881161ec8f733246eab0b79b6280`. Pinned install, TypeScript, canonical generated-data validation, Chromium, production build, bundle budget, preview startup, browser smoke, dashboard-to-React parity and full item-level stockroom coverage all passed. No failure steps and no workflow artifacts.
+- Exact-head source-data [run #218](https://github.com/snchat78-svg/LabVerse/actions/runs/49064168055) at code head `2aa2161` remains the authoritative B01 evidence regression verification; it passed the two B01 source/equipment and method/rights-boundary guards. Exact-head source-data and app checks were separately verified; app run #420 now closes the previous documentation checkpoint's pending app verification.
+- Official RBSE's live syllabus index exposes `पाठ्यक्रम 2027 → कक्षा 11 हेतु` and the link target is `https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2027.pdf`. The target remains inaccessible to the web reader, and a separate direct-file retrieval attempt also failed. No PDF bytes, revision metadata or new official-file SHA-256 were obtained. **Do not retry the same URL through the same retrieval paths again without a genuinely new authorised route.** The existing supplied-upload hash remains upload identity only, not official-host identity.
+- No new B01 implementation is authorised: official RBSE identity, qualified Physics/method/equipment decision and qualified laboratory safety/supervision approval remain open. NCERT rights clarification is also not obtained; independently-authored content remains the only permitted future content route, subject to the separate content checklist and scientific/safety gates.
+- **No-repeat rule for the next session:** do not rerun the B01 validator work, repeat the #218 CI, repeat the same failed PDF retrieval, re-audit A01–A07, or change the candidate IDs. Resume only when new evidence or a reviewer decision is actually available; otherwise preserve the blocker rather than manufacturing progress.
+- **Phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** obtain new external evidence for the already-open B01 gates (official PDF bytes via an authorised new route, documented rights decision, qualified Physics/equipment review and qualified lab-safety/supervision decision). Do not start B01 implementation or Phase 5 asset work until the fixed roadmap's prerequisite gates are satisfied.
+
+This checkpoint records verified code head `0d542bfc`. The documentation commit itself must be checked against its own exact Actions `head_sha` after landing.
+
+---
+
 ## 2026-12-13 — ACT-B01 evidence guard final verification
 
 - **Verified code head:** [`2aa2161`](https://github.com/snchat78-svg/LabVerse/commit/2aa21612478183e61fcb17d9d7876bec5b4761e2). The repository retains 510 tracked paths.
