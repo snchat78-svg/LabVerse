@@ -1,3 +1,16 @@
+## 2026-12-13 — Phase 4.1 unlinked-item follow-up: Maganin wire candidate-only evidence
+
+- Follow-up report: [Phase 4.1 Maganin wire evidence review](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MAGANIN_WIRE_2026_12_13.md); one-row ledger: `data/catalogues/phase4_1_unlinked_item_followup_maganin_wire_2026_12_13.csv`.
+- Completed the first bounded record from the 41 items that had no candidate in the 2026-12-08 reviewed scope: `NCERT-PHY-KIT-079 — Maganin wire`. Official NCERT Manual 13164 item-schedule serial 79 (printed p. xxi) describes use in galvanometer-to-ammeter/voltmeter conversion. NCERT Experiment 7 (printed pp. 119–124) lists constantan or manganin wire, 26 or 30 SWG, for that task family.
+- Added the item as a **source-supported NCERT analogue candidate only** to the candidate-ID fields for existing `RBSE-XII-PHY-EXP-07` in the Class XII experiment traceability, Class XII Physics traceability and six-pack task index. This is not an RBSE method approval or exact physical-item equivalence.
+- Preserve the wording/material gap: schedule serial 79 says “Maganin wire”; Experiment 7 describes “constantan or manganin wire”. Exact material, SWG, dimensions, resistance, quantity, procurement and current stock are not established. PDF screenshot endpoint was unavailable; source illustration/diagram is NOT visually verified. NCERT manual says ALL RIGHTS RESERVED; no reproduction permission is claimed.
+- No canonical inventory/sourceItemIds, operational task link, stock status, raw category, asset/model, physical result, hazard or safety approval was changed. Candidate remains `NOT_PROMOTED`; expert Physics, procurement, rights and safety review remain open. The 2026-12-08 46-row unlinked register remains unchanged as its historical review-scope snapshot.
+- Added `scripts/validate-phase4-1-maganin-wire-followup.mjs` and a focused Node test, and wired both into source-data CI. No application code changed.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. ACT-B01's external gates remain open; no B02/Phase 5 jump.
+- **Next Phase 4.1 item:** continue source/page/use review with `NCERT-PHY-KIT-002 — Kit box with carton`; preserve it as general support unless task-specific evidence establishes a candidate. Do not infer practical links from category/name similarity.
+
+---
+
 ## 2026-12-13 — Fresh ACT-B01 official-source route check and exact-head handoff
 
 - Pre-update main head: `211f75f1e2ba19782648ffa01352189dba68de8a`. Exact-head React App Actions [run #423](https://github.com/snchat78-svg/LabVerse/actions/runs/49068566784) passed with matching `head_sha`; install, TypeScript, generated subject data, production build, bundle budget, preview, browser smoke, dashboard↔React parity and 515-item stockroom coverage passed.
