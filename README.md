@@ -1,3 +1,18 @@
+## 2026-12-13 — NCERT English edition cross-check and exact-head CI #422
+
+- Current verified `main` checkpoint: [`dc941b1844c19bfe983cd165d91d72439922dfdc`](https://github.com/snchat78-svg/LabVerse/commit/dc941b1844c19bfe983cd165d91d72439922dfdc).
+- Exact-head React App [Actions run #422](https://github.com/snchat78-svg/LabVerse/actions/runs/49067449966) completed **SUCCESS** with a matching `head_sha`. All app-foundation steps passed: pinned npm install, TypeScript, canonical subject data, Chromium, production build, bundle budget, app/static previews, browser smoke, dashboard↔React parity and full item-level stockroom coverage.
+- New cross-check source: official NCERT [Manual of Secondary Stage Physics Laboratory Kit, Grades XI–XII (English)](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf), document 13164, ISBN 978-93-5292-653-4; first edition October 2018, reprints January 2019, March 2020 and August 2024. Activity 8 (printed pp. 81–83) concerns wax phase change/cooling curve.
+- Its equipment list includes a 500 mL metallic jug/mug, tripod, wire gauze, clamp stand, hard-glass boiling tube, 0.5 °C least-count Celsius thermometer, stopwatch, burner, paraffin wax and one-hole cork. This is independent English-edition corroboration of the Hindi NCERT comparator record, not RBSE approval, physical-stock confirmation or exact apparatus equivalence.
+- The English manual repeats the source conflict: procedure says at least 20 °C above the approximate melting point, while precautions say not more than 20 °C above. No safe set point is inferred; qualified Physics and lab-safety review remain open. Its front matter states ALL RIGHTS RESERVED; no reproduction/adaptation permission is claimed. Continue with original LabVerse-authored content.
+- PDF text extraction supports the activity and metadata; the web PDF screenshot endpoint failed in this pass, so the diagram has not been visually verified. No NCERT figure is copied.
+- Official RBSE 2026–27 PDF bytes/revision/hash comparison remain NOT VERIFIED. This search did not identify a genuinely new authorised retrieval route; do not repeat the same inaccessible URL through the same failed route.
+- **No acceptance gate closed and no phase advanced.** ACT-B01 stays `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`. Do not rerun the prior B01 validator/CI #218 without a relevant change, restart A01–A07, reuse EXP-14, promote candidate IDs or jump to B02.
+- **Next exact action:** continue only ACT-B01 external gate closure when new official RBSE file bytes or qualified written rights/Physics/equipment/lab-safety decisions become available.
+- **Fixed phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## Verified handoff — 2026-12-12 (authoritative current checkpoint)
 
 - Current task: ACT-B01 gate closure only; main branch only. Do not repeat A01–A07, reuse EXP-14, or jump to B02.

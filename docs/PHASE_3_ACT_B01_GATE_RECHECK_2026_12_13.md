@@ -102,3 +102,15 @@ No app code, B01 worksheet, scientific model, assets, simulated results, physica
 - The source remains NCERT, not RBSE. The official RBSE `11_2027.pdf` bytes/revision/hash and comparison with the supplied upload remain NOT VERIFIED.
 
 No code, candidate mapping, physical stock record, scientific result, safety state, worksheet or model was changed. All ACT-B01 external gates remain OPEN and implementation remains BLOCKED.
+
+
+## 8.1 English-edition metadata and independent Activity 8 cross-check (2026-12-13)
+
+- The official English-language NCERT *Manual of Secondary Stage Physics Laboratory Kit, Grades XI–XII* identifies itself as document 13164, ISBN 978-93-5292-653-4; first edition October 2018, with reprints in January 2019, March 2020 and August 2024. [Official NCERT PDF, Activity 8](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf#page=110).
+- Printed pages 81–83 cover the wax phase-change/cooling-curve activity. The stated apparatus includes a 500 mL metallic jug/mug, tripod, wire gauze, clamp stand, hard-glass boiling tube, Celsius thermometer of 0.5 °C least count, stopwatch/stop-clock, burner, paraffin wax and one-hole cork.
+- The English edition independently corroborates the Hindi-edition comparator, but neither authenticates the RBSE 2026–27 PDF, grants RBSE method approval, proves physical school stock or completes apparatus equivalence.
+- The English procedure specifies heating in the water bath to at least 20 °C above the approximate melting point; its precautions say wax should not be heated more than 20 °C above its melting point. The conflict is unresolved. Do not infer or publish a numeric set point or safety limit; qualified Physics and laboratory-safety adjudication remain required.
+- NCERT front matter identifies document 13164 and an ALL RIGHTS RESERVED notice. No rights permission is claimed; preserve the original LabVerse-content route. PDF text was inspectable, but the screenshot endpoint failed in this pass, so the diagram is not visually verified or copied.
+- Exact-head React app Actions [run #422](https://github.com/snchat78-svg/LabVerse/actions/runs/49067449966) passed at code/documentation head `dc941b1`; this verifies app checks only, not the external science/rights/safety gates.
+
+All B01 gates remain open, no candidate ID is promoted, and implementation remains blocked.
