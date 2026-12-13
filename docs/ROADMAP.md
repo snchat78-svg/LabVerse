@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 KIT-002 storage-only evidence follow-up
+
+- Completed a new source-backed follow-up for `NCERT-PHY-KIT-002 — Kit box with carton`. The official NCERT Physics Kit Manual (document 13164, printed p. xi) explicitly gives its use as keeping kit items; official NCERT *How to get kits*, Annexure-6, separately describes two wooden storage boxes packed in a six-ply carton.
+- Decision: `GENERAL_STORAGE_ONLY_NO_TASK_LINK`. A container used to keep kit items is not an experimental apparatus or task method. Keep it in the STORAGE catalogue; do not add a task candidate, `sourceItemIds`, operational link, physical-stock claim, procurement details or 3D asset.
+- The historical 2026-12-08 46-item reconciliation remains unchanged. Added an append-only follow-up ledger, report, deterministic validator and regression test; wired the new checks into scientific source-data CI. Exact-head CI is pending for this documentation checkpoint.
+- Sources: [NCERT Physics Kit Manual](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf) and [NCERT *How to get kits*, Annexure-6](https://ncert.nic.in/division/dek/pdf/Howtogetkits.pdf#page=63).
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. ACT-B01 remains separately blocked on its official RBSE/rights/Physics/equipment/lab-safety gates.
+- **Next Phase 4.1 item:** `NCERT-PHY-KIT-037`. Inspect its canonical label and item schedule before deciding whether source-backed method relevance exists. Do not re-audit KIT-079/KIT-094 or reopen KIT-002 absent new evidence.
+
+---
+
 ## 2026-12-13 — Phase 4.1 unlinked stockroom follow-ups: KIT-079 and KIT-094
 
 - Two of the 41 records that had no task candidate in the 2026-12-08 reviewed scope have received new item/page/method follow-ups. The original 46-row Dec 8 reconciliation remains unchanged as a historical snapshot; both records remain operationally unlinked.
