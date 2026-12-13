@@ -49,5 +49,5 @@ test("the target task receives a candidate reference, not a promoted or operatio
   assert.ok(task.candidate_source_item_ids.split(";").includes("NCERT-PHY-KIT-079"));
   assert.match(task.expert_review_status, /NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW/);
   assert.match(task.implementation_status, /DESIGN_ONLY/);
-  assert.doesNotMatch(task.candidate_match_status, /EXPERT_VERIFIED|APPROVED/);
+  assert.equal(task.candidate_match_status, "CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
 });
