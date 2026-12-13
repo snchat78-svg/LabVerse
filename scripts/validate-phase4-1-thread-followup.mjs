@@ -65,12 +65,12 @@ for (let i = 0; i < activeTaskPaths.length; i += 1) {
   assert.ok(!tasks[i].includes(id), id + " must remain absent from " + activeTaskPaths[i]);
 }
 assert.match(followup, /NCERT-MSCL-SPEC-044,44,51,53,Thread/);
-assert.match(followup, /white cotton thread, 1-ply/);
+assert.match(followup, /white cotton thread, 1-ply/i);
 assert.match(followup, /MSCL-MAN-APP-045,45,Small thread roll/);
 assert.match(followup, /MSCL-EXP-8.2,Purify a prepared sol by dialysis/);
 assert.match(followup, /EXPLICIT_HISTORICAL_MATCH_TO_DIALYSIS_TASK/);
 assert.match(followup, /NOT_ESTABLISHED_FOR_CURRENT_2026_27/);
-assert.match(report, /upload-derived item record as white, one-ply cotton thread, length 800 m/);
+assert.match(report, /upload-derived specification records item 44 as white, one-ply cotton thread, length 800 m/);
 assert.match(report, /does not establish that the uploaded 800 m cotton roll is the same product\/variant/);
 assert.match(report, /no active 2026–27 task link is established or created/);
 
