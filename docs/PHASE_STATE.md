@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 KIT-002 storage-only follow-up
+
+- `NCERT-PHY-KIT-002 — Kit box with carton` reviewed against official NCERT Manual 13164 item schedule (printed p. xi) and official NCERT *How to get kits*, Annexure-6.
+- The manual states the box is for keeping kit items; the technical annexure describes wooden storage boxes and six-ply outer carton. Decision: `GENERAL_STORAGE_ONLY_NO_TASK_LINK`; no experiment/task mapping is appropriate on current evidence.
+- Added follow-up ledger, report, deterministic validator/test, and scientific source-data CI wiring. CI for this documentation head is pending; do not claim PASS until exact `head_sha` is verified.
+- No canonical inventory/task fields, `sourceItemIds`, physical stock, procurement, safety, asset or model state changed. Historical 2026-12-08 reconciliation remains unchanged.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-PHY-KIT-037` — inspect source label, item-schedule use and any exact method evidence; preserve no-link status unless a named method supports a candidate.
+
+---
+
 ## 2026-12-13 — Phase 4.1 unlinked stockroom follow-ups: KIT-079 and KIT-094
 
 - Two of the 41 records that had no task candidate in the 2026-12-08 reviewed scope have received new item/page/method follow-ups. The original 46-row Dec 8 reconciliation remains unchanged as a historical snapshot; both records remain operationally unlinked.
