@@ -47,3 +47,10 @@ A focused validator and regression test verify that:
 5. the 2026-12-08 unlinked snapshot remains unchanged and the candidate is still NOT_PROMOTED.
 
 No app code or scientific model was modified.
+
+## Exact-head CI verification — 2026-12-13
+
+- Source-data integrity [run #226](https://github.com/snchat78-svg/LabVerse/actions/runs/49075805587) completed **SUCCESS** with exact `head_sha=6cbbe4518870b22a16b7848291aa08b4c7e3d3e3`.
+- The Maganin wire and sand/emery paper follow-up validators and regression tests all passed in the same full source-data job; the existing Physics, Chemistry, Biology, stockroom, ZN-01 and reagent evidence guards also passed.
+- Initial source-data [run #225](https://github.com/snchat78-svg/LabVerse/actions/runs/49075760173) failed only because the new validator expected the phrase “sand and emery paper” contiguously, while the recorded source-variant gap used the equivalent quoted wording “sand” and “emery paper”. The validator was corrected to check the ordered source terms without requiring punctuation-specific phrasing. The corrected validator and test passed in #226.
+- This work changed candidate-ID evidence and tests only; no React application code or scientific model was changed.
