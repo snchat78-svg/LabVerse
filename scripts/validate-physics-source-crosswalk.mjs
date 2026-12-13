@@ -428,8 +428,8 @@ const b01SourceAudit = await readFile(
   new URL("../docs/PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md", root),
   "utf8"
 );
-assert.match(b01SourceAudit, /at least 20\\s*°C above/i);
-assert.match(b01SourceAudit, /not be heated more than 20\\s*°C above/i);
+assert.ok(b01SourceAudit.includes("at least 20 °C above"), "B01 source audit must retain the procedure wording");
+assert.ok(b01SourceAudit.includes("not be heated more than 20 °C above"), "B01 source audit must retain the precaution wording");
 assert.match(b01SourceAudit, /ALL RIGHTS RESERVED/i);
 console.log("ACT-B01 unresolved method and rights source boundaries: PASS");
 
