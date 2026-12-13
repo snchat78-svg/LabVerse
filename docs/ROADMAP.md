@@ -1,3 +1,16 @@
+## 2026-12-13 — Phase 4.1 Parchment Paper: dialysis evidence and current-syllabus boundary
+
+- Completed source follow-up for `NCERT-MSCL-SPEC-041 — Parchment Paper`. The upload-derived item is 90 × 145 mm, one packet of 100 leaves (source remains an unauthenticated upload). Official NCERT MSCL Manual 13166 item 41 separately lists parchment/cellophane paper, 9 × 14.5 cm, 100 leaves, used for dialysis.
+- Direct NCERT method evidence: `MSCL-EXP-8.2`, purifying a prepared sol by dialysis (printed p. 108), uses parchment paper as a hanging conical membrane bag. Item dimensions match between the item index and the uploaded item, but the method's apparatus text says 145 cm × 90 cm—10× larger than both. Preserve this source discrepancy; do not silently convert cm to mm or certify physical equivalence.
+- Historical RBSE match: the official Class XII Chemistry 2025 syllabus explicitly included purification of prepared sol by dialysis under Colloids. This is a historical match only. The uploaded `12_2027_copy.pdf` pages 137–140 (2026–27 Class XII Chemistry practical section) were reviewed; the detailed list does not explicitly include colloids/dialysis. The uploaded copy is not byte-authenticated against the official-host `12_2027.pdf`, whose link was inaccessible during this pass. Thus current-session task mapping remains NOT ESTABLISHED.
+- No current RBSE task candidate, task `sourceItemIds` or operational task link was added. No membrane selectivity/permeability, biological membrane equivalence, dialysis cut-off, safety, procurement, school stock, simulation or asset approval is claimed.
+- Added an append-only source-follow-up ledger, report, deterministic validator/regression test and scientific source-data CI wiring. Historical 2026-12-08 unlinked reconciliation and canonical inventory remain unchanged. Exact-head CI is pending.
+- Sources: [NCERT MSCL Manual (official)](https://www.ncert.nic.in/division/dek/pdf/Manual_MicroScale_Chemistry_Laboratory_Kit-11%2612_EN.pdf); [RBSE Class XII Chemistry 2025 syllabus](https://rajeduboard.rajasthan.gov.in/anudeshika-etc/12_2025.pdf#page=127).
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-044 — Thread`. Check its exact source use and named-method relevance; do not assume all listed thread is suitable for dialysis tying, biological/cellophane membrane work or a task-specific apparatus role.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Petri Dish and Plastic Vials follow-ups
 
 - `NCERT-MSCL-SPEC-019 — Petri Dish`: compared the upload-derived item (serial 19; soda glass; 100 mm OD; 25 mm depth; quantity 4; unauthenticated upload) with official NCERT MSCL Manual 13166 item 20 (“Soda-glass Petri dish without cover”; 10 cm; “4 sets”). The quantity unit remains ambiguous; the two source IDs are not merged. No named RBSE Chemistry task link was found in the reviewed crosswalk/Unit 2–7 candidate and XI/XII task registers. Decision: official NCERT comparator only, no RBSE task link. Exact-head source-data CI [#49080260446](https://github.com/snchat78-svg/LabVerse/actions/runs/49080260446) passed at `f693b6c`.
