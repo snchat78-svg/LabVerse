@@ -1,3 +1,13 @@
+## 2026-12-13 — Exact-head CI verification: Parchment Paper and Thread
+
+- Parchment Paper source-data CI #49081654764 passed at exact head `3c730e135773139ffb50d08253bc113f6b4d8718`; its corrected validator and regression test passed.
+- Thread source-data CI #49081852587 passed at exact head `7ecee0b3de90dcc9661e082174dabded81a80f1c`; its validator and regression test and all preceding source-data checks passed.
+- Both remain historical NCERT/RBSE-2025 dialysis analogues only. Current RBSE 2026–27 task mapping is not established; no task or runtime link was added.
+- Next exact Phase 4.1 item: `NCERT-MSCL-SPEC-049 — Plastic Boxes`.
+- Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Parchment Paper and Thread
 
 - `NCERT-MSCL-SPEC-041 — Parchment Paper`: NCERT MSCL Manual item 41 (9 × 14.5 cm; 100 leaves) and Experiment 8.2 establish dialysis use. Upload item has matching nominal 90 × 145 mm / 100 leaves. Method text says 145 cm × 90 cm; this 10× dimension conflict remains OPEN. Exact-head source-data CI #49081654764 passed at `3c730e135773139ffb50d08253bc113f6b4d8718`.
