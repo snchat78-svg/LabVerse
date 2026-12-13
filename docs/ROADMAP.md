@@ -1,3 +1,14 @@
+## 2026-12-13 — Phase 4.1 Petri Dish and Plastic Vials follow-ups
+
+- `NCERT-MSCL-SPEC-019 — Petri Dish`: compared the upload-derived item (serial 19; soda glass; 100 mm OD; 25 mm depth; quantity 4; unauthenticated upload) with official NCERT MSCL Manual 13166 item 20 (“Soda-glass Petri dish without cover”; 10 cm; “4 sets”). The quantity unit remains ambiguous; the two source IDs are not merged. No named RBSE Chemistry task link was found in the reviewed crosswalk/Unit 2–7 candidate and XI/XII task registers. Decision: official NCERT comparator only, no RBSE task link. Exact-head source-data CI [#49080260446](https://github.com/snchat78-svg/LabVerse/actions/runs/49080260446) passed at `f693b6c`.
+- `NCERT-MSCL-SPEC-030 — Plastic Vials`: upload-derived candidate says HDPE, 55 × 15 mm, screw cap, packet of 20; official NCERT manual item 31 says PVC vials, 5.5 × 1.5 cm, quantity 20. Size/count are comparable, but material identity conflicts; do not infer chemical compatibility or identical stock. No RBSE task candidate was found. Decision: official storage comparator only, no RBSE task link. Dedicated ledger/report/validator/test and CI wiring added; exact-head source-data CI is pending.
+- Both work units are separate append-only evidence follow-ups. The 2026-12-08 unlinked reconciliation, canonical inventory, operational `sourceItemIds`, app code, assets and scientific models remain unchanged. No procurement, school-stock, safety or rights approval is claimed.
+- Prior Phase 4.1 evidence gates remain passing: KIT-002 #49079526116; KIT-037 #49079620680; KIT-105 #49079712379; micro test-tube brush #49079829458. Prior React app checks #49079855833 passed.
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-041 — Parchment Paper`. Check whether the uploaded item is a general consumable or whether a named RBSE Chemistry method explicitly requires the source-specified material; do not infer equivalence with filter paper, chromatography paper or other paper grades.
+
+---
+
 ## 2026-12-13 — Phase 4.1 Petri Dish item/source reconciliation
 
 - Completed a focused follow-up for `NCERT-MSCL-SPEC-019 — Petri Dish`. The upload-derived item (serial 19; printed p. 22 / PDF p. 24) records soda glass, 100 mm outer diameter, 25 mm depth and quantity 4. Its source remains an unauthenticated uploaded specification.
