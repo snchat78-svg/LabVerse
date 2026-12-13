@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 KIT-037 plastic-box storage-only follow-up
+
+- Reviewed `NCERT-PHY-KIT-037 — Plastic box` against official NCERT Physics Kit Manual 13164, printed p. xvi. The item schedule says it is for keeping different items together; its image description identifies a lidded transparent rectangular storage box.
+- Decision: `GENERAL_STORAGE_ONLY_NO_TASK_LINK`. No practical method uses the box as apparatus. Canonical `STORAGE` classification, label and historic 46-item reconciliation remain unchanged; no task candidate, `sourceItemIds`, operational link, stock/procurement claim or asset was added.
+- Added a separate append-only evidence ledger, report, deterministic validator and regression test; wired them into scientific source-data CI. Existing image/variant limitations remain explicit; no source image is reproduced.
+- Source: [Official NCERT Physics Kit Manual, item schedule](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf#page=18).
+- KIT-002 was separately completed as storage-only and its exact-head source-data CI passed: [run #49079526116](https://github.com/snchat78-svg/LabVerse/actions/runs/49079526116), exact `head_sha=a24db327791f08d28e1e8548270cb9d9a98e24d2`. KIT-037 exact-head CI is pending.
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. ACT-B01 remains independently blocked by its external evidence gates.
+- **Next Phase 4.1 item:** `NCERT-PHY-KIT-105 — Glass dropper with rubber bulb`. Unlike the two storage containers, this may have a task-relevant liquid-transfer role; inspect the exact NCERT item schedule and named experiment methods before deciding. Do not assume or promote a link based only on its name.
+
+---
+
 ## 2026-12-13 — Phase 4.1 KIT-002 storage-only evidence follow-up
 
 - Completed a new source-backed follow-up for `NCERT-PHY-KIT-002 — Kit box with carton`. The official NCERT Physics Kit Manual (document 13164, printed p. xi) explicitly gives its use as keeping kit items; official NCERT *How to get kits*, Annexure-6, separately describes two wooden storage boxes packed in a six-ply carton.
