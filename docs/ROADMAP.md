@@ -1,3 +1,15 @@
+## 2026-12-13 — Phase 4.1 Plastic Boxes: storage-only evidence and index conflict
+
+- Completed `NCERT-MSCL-SPEC-049 — Plastic Boxes`. The upload-derived item has two transparent boxes (225 × 125 × 85 mm and 235 × 150 × 80 mm), one each, and an unauthenticated source. The official NCERT item-description table says the boxes are for packing glass items, confirming a general storage/packing purpose rather than a practical method.
+- **New source conflict:** the repository's official-manual item-index row `MSCL-MAN-APP-050` records the second box as 235 × 150 × 75 mm, but the official manual's item-description table says 235 × 150 × 80 mm. The upload matches the item-description table. Preserve both source values; do not silently rewrite the index or claim dimensions verified against physical stock.
+- Decision: `STORAGE_ONLY_NO_TASK_LINK_WITH_5MM_SOURCE_VARIANCE_RECORDED`. No polymer, load/seal rating, chemical compatibility or sample/reagent suitability inferred. Canonical inventory, task ledgers, `sourceItemIds` and historical 2026-12-08 reconciliation unchanged.
+- Added a separate follow-up ledger, report, deterministic validator/regression test and scientific source-data CI wiring. Exact-head verification is pending.
+- Related preceding work: Parchment Paper exact-head source-data CI #49081654764 PASS (`3c730e1`); Thread exact-head source-data CI #49081852587 PASS (`7ecee0b`). Both are historical NCERT/RBSE-2025 dialysis analogues only, not current RBSE task mappings.
+- Fixed phase order/status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next Phase 4.1 item:** `NCERT-MSCL-SPEC-050 — Chromatography Jar`. Verify exact source role and any named-method use; do not assume a generic storage jar is suitable for solvent/vapour use or chromatography without material, lid/volume and safety evidence.
+
+---
+
 ## 2026-12-13 — Exact-head verification: Parchment Paper and Thread
 
 - The Parchment Paper follow-up's corrected validator and regression test passed in source-data CI [#49081654764](https://github.com/snchat78-svg/LabVerse/actions/runs/49081654764), exact `head_sha=3c730e135773139ffb50d08253bc113f6b4d8718`.
