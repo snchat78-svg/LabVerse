@@ -27,6 +27,7 @@ const ROUTES = [
   ["ZN01-2026-12-07-09", "NCERT_OFFICIAL_KIT_MANUALS_INDEX_REVIEW", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-07-10", "NCERT_OFFICIAL_DOWNLOAD_CLIENT_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-08-11", "NCERT_OFFICIAL_RELATED_BIOLOGY_KIT_MANUAL_CONTENT_REVIEW", "BIO-MANUAL-13163"],
+  ["ZN01-2026-12-14-12", "NCERT_OFFICIAL_WWW_DOWNLOAD_QUERY_ALIAS_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -76,6 +77,7 @@ export function validateRows(rows) {
   const manualIndex = byRoute.get(ROUTES[8][1]);
   const downloadClient = byRoute.get(ROUTES[9][1]);
   const officialManual = byRoute.get(ROUTES[10][1]);
+  const wwwQuery = byRoute.get(ROUTES[11][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -232,6 +234,23 @@ export function validateRows(rows) {
       officialManual.next_action.includes("Continue exact with-microscope specification recovery"),
       "supplementary manual next action must preserve rights and primary-source gates");
   }
+  if (wwwQuery) {
+    check(wwwQuery.reference === "https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf?download=1",
+      "new official www-host query route must retain its exact URL");
+    check(wwwQuery.outcome === "OFFICIAL_WWW_DOWNLOAD_QUERY_ALIAS_INACCESSIBLE_NO_BYTES",
+      "inaccessible www/query route must not claim acquisition or source absence");
+    check(blank(wwwQuery.expected_byte_count) && blank(wwwQuery.observed_byte_count) &&
+      wwwQuery.observed_file_count === "0",
+      "www/query failure must not claim observed PDF bytes or files");
+    check(wwwQuery.evidence_boundary.includes("Internal Error") &&
+      wwwQuery.evidence_boundary.includes("no PDF payload") &&
+      wwwQuery.evidence_boundary.includes("does not establish source absence"),
+      "new route must distinguish reader failure from source absence");
+    check(wwwQuery.next_action.includes("Do not repeat this URL form") &&
+      wwwQuery.next_action.includes("materially new authorized access route") &&
+      wwwQuery.next_action.includes("Do not use a mirror"),
+      "new route must preserve no-repeat and exact-source boundaries");
+  }
   return errors;
 }
 
@@ -251,6 +270,7 @@ async function main() {
   console.log("PASS: related Biology kit manual is not substituted for the registered with-microscope specification");
   console.log("PASS: failed download-client attempt is recorded without claiming source absence or acquired bytes");
   console.log("PASS: official 2018 Biology kit manual is recorded as supplementary only; specification, rights and binary-authentication gates remain open");
+  console.log("PASS: new official www/query URL returned no bytes; no source-absence claim or pointless retry");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {

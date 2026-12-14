@@ -152,3 +152,17 @@ The available download client returned `ERROR: download failed`. No local file w
 - No fresh download or page inspection resulted. The complete-source SHA-256 and both SPEC-047/SPEC-125 detail-page inspections remain prerequisites.
 
 Verification and exact-head CI are recorded in the control documents after the run completes.
+
+ 
+## Additional official www-host download-query route check (2026-12-14)
+
+A distinct official URL form was tried once:
+
+`https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf?download=1`
+
+The route uses the official `www.ncert.nic.in` host alias and the `download=1` query parameter. The web reader returned **Internal Error** and exposed no PDF payload, ETag, byte count, SHA-256 or page image. The local download path could not proceed because the URL payload had not been exposed by the reader; no local file or byte stream was created. This is an inaccessible retrieval-channel result only. It does not establish that the official source does not exist or that all possible authorized routes are unavailable.
+
+- Appended `ZN01-2026-12-14-12` to the existing route ledger; no prior route record or historical fingerprint was changed.
+- The route remains `BIO-KIT-WITH-MICROSCOPE`; it is not the without-microscope variant and does not use a related Biology manual as a substitute.
+- No source hash, byte identity, SPEC-047 detail page, SPEC-125 artwork, reuse right, task candidate, asset, scientific method or safety gate was promoted.
+- Do not repeat this URL form or the same download-client path unless a materially new authorized retrieval channel becomes available. Keep the ZN-01 gate blocked and continue only after receiving the complete exact original, then record filename, full byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145.

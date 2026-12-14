@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-08 recheck ledger has the exact 11-column schema and eleven ordered records", async () => {
+test("2026-12-14 recheck ledger has the exact 11-column schema and twelve ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 11);
+  assert.equal(rows.length, 12);
   assert.deepEqual(validateRows(rows), []);
 });
 
@@ -143,4 +143,26 @@ test("validator requires the manual distribution and source-byte identity bounda
   const rows = cloneRows(await readLedger());
   rows[10].evidence_boundary = rows[10].evidence_boundary.replace("can be distributed only with its kit", "can be freely distributed");
   assert.ok(validateRows(rows).some((error) => /distribution\/byte-identity boundaries missing/i.test(error)));
+});
+
+test("new official www-host download-query route records inaccessible response without claiming source absence", async () => {
+  const rows = cloneRows(await readLedger());
+  const route = rows[11];
+  assert.equal(route.route_check_id, "ZN01-2026-12-14-12");
+  assert.equal(route.source_id, "BIO-KIT-WITH-MICROSCOPE");
+  assert.equal(route.route, "NCERT_OFFICIAL_WWW_DOWNLOAD_QUERY_ALIAS_RETRY");
+  assert.equal(route.reference, "https://www.ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf?download=1");
+  assert.equal(route.outcome, "OFFICIAL_WWW_DOWNLOAD_QUERY_ALIAS_INACCESSIBLE_NO_BYTES");
+  assert.equal(route.observed_file_count, "0");
+  assert.equal(route.observed_byte_count, "");
+  assert.deepEqual(validateRows(rows), []);
+  const acquired = cloneRows(await readLedger());
+  acquired[11].observed_byte_count = "59620970";
+  assert.ok(validateRows(acquired).some((error) => /must not claim observed PDF bytes or files/i.test(error)));
+  const absent = cloneRows(await readLedger());
+  absent[11].outcome = "REGISTERED_SOURCE_DOES_NOT_EXIST";
+  assert.ok(validateRows(absent).some((error) => /must not claim acquisition or source absence/i.test(error)));
+  const retry = cloneRows(await readLedger());
+  retry[11].next_action = "Do not repeat this URL form without a new route.";
+  assert.ok(validateRows(retry).some((error) => /no-repeat and exact-source boundaries/i.test(error)));
 });
