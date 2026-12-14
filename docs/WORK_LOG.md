@@ -1,3 +1,14 @@
+## 2026-12-14 — Phase 4.1 Chromatography Jar follow-up
+
+- Added source ledger/report for `NCERT-MSCL-SPEC-050`. Preserved upload 225×52 mm glass-cover/cork/hook, official manual 200×50 mm rubber-cock/hook, and official procurement annex 215×50 mm plastic/glass-cover/cork/hook as distinct variants.
+- Official NCERT MSCL Experiment 5.1 explicitly names a chromatography jar with cork/hook; Experiment 5.2 uses Petri dishes/cotton/circular paper and is excluded. NCERT evidence only; current RBSE task mapping remains NOT_ESTABLISHED.
+- Solvent/seal compatibility, vapour-tightness, physical stock, procurement equivalence and safety approval remain open. No task link, sourceItemIds, asset or model added.
+- Added deterministic validator and three regression tests, wired into source-data CI. No app/runtime change.
+- Phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-051 — Glazed Tile`; verify its source role and method relevance without inferring heat/chemical resistance or physical stock.
+
+---
+
 ## 2026-12-13 — Phase 4.1 unlinked stockroom follow-ups: KIT-079 and KIT-094
 
 - Two of the 41 records that had no task candidate in the 2026-12-08 reviewed scope have received new item/page/method follow-ups. The original 46-row Dec 8 reconciliation remains unchanged as a historical snapshot; both records remain operationally unlinked.

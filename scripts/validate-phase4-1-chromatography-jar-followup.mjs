@@ -1,0 +1,10 @@
+import {readFileSync} from "node:fs"; import assert from "node:assert/strict";
+const root=new URL("../",import.meta.url), read=p=>readFileSync(new URL(p,root),"utf8");
+const row=read("data/catalogues/phase4_1_unlinked_item_followup_chromatography_jar_2026_12_14.csv");
+assert.equal(row.trim().split("\n").length,2);
+for(const v of ["225x52mm","200x50mm","215x50mm","CONFIRMED_NCERT_ASSOCIATION_ONLY","EXCLUDED_JAR_NOT_LISTED","NOT_ESTABLISHED","NOT_VERIFIED","NOT_AUTHENTICATED","NOT_GRANTED","NONE","NOT_CREATED"]) assert.ok(row.includes(v),v);
+assert.ok(read("data/catalogues/ncert_mscl_spec_items.csv").includes("NCERT-MSCL-SPEC-050"));
+assert.ok(read("data/catalogues/ncert_mscl_manual_apparatus_index.csv").includes("MSCL-MAN-APP-051"));
+assert.ok(read("data/catalogues/ncert_mscl_manual_experiment_index.csv").includes("MSCL-EXP-5.1"));
+assert.ok(read("data/catalogues/ncert_mscl_manual_experiment_index.csv").includes("MSCL-EXP-5.2"));
+console.log("Phase 4.1 Chromatography Jar source-boundary validation: PASS");
