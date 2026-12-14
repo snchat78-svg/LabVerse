@@ -1,3 +1,17 @@
+## 2026-12-14 — Phase 4.1 Tongs evidence and candidate-boundary audit (verification pending)
+
+- Resumed exactly from the Gas Generator handoff and audited NCERT-MSCL-SPEC-053 — A Pair of Tongs.
+- Official NCERT DEK-hosted item 54 describes one metallic, scissor-like pair used to hold glass rods/test tubes. Uploaded specification says chrome-plated steel, 160 mm overall length and 5 mm rod diameter. Official item 54 does not specify dimensions, coating/metal grade, load or temperature rating; exact uploaded variant remains NOT_ESTABLISHED.
+- Kept new official-hosted item 54 separate from older 2018 first-edition item 49 stainless-steel forceps; preserved the upload-to-2018 reconciliation as upload-only.
+- Corrected task candidates in both existing Class XI Chemistry ledgers and the Class XII ledger: removed glassworking PRA-02 and preparation OPT-02/OPT-03; kept PRA-03 as general support-only, PRA-19 as the NCERT Experiment 4.1 method-analogue, and XII QUAL-01 as candidate-only from NCERT Experiment 3.1. No tasks[].sourceItemIds, asset status, task status or execution state was promoted.
+- Added source ledger/report, official item-index entry, deterministic validator, regression tests and exact-path source-data CI wiring. No app/dashboard changes, no 3D asset, no gripping or hot-object simulation.
+- Physical stock NOT_VERIFIED; procurement NOT_AUTHENTICATED; load/temperature limits NOT_SPECIFIED; safety NOT_GRANTED; rights remain ALL_RIGHTS_RESERVED with links/brief paraphrase only.
+- **CI:** pending exact-head run for the implementation commit; do not mark this audit verified until the new validator/test pass.
+- **Phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact item:** NCERT-MSCL-SPEC-054 — Glass Pipette; compare uploaded 5 mL graduated borosilicate pipette with official-hosted manual item 55 and older manual item 42 before any dimension, calibration or procurement decision.
+
+---
+
 ## 2026-12-14 — Gas Generator evidence boundary and false-positive mapping corrected; exact-head source-data CI PASS
 
 - **Gas Generator audit commit:** [e34757f](https://github.com/snchat78-svg/LabVerse/commit/e34757fef0441e543150bfa77814b32153a38846). **Regression-test wording correction:** [da75a1a](https://github.com/snchat78-svg/LabVerse/commit/da75a1ae3b80979a24049993e016c76fa5cfb6bf). **Source-data documentation path coverage:** [b9d509d](https://github.com/snchat78-svg/LabVerse/commit/b9d509dd24fe6e0f162083bb7231064b41aba076). All commits are on main.
