@@ -18,7 +18,7 @@ const ledger=read("data/catalogues/phase4_1_unlinked_item_followup_tongs_2026_12
 const ledgerRows=parseCsv(ledger);
 assert.equal(ledgerRows.length,2,"one Tongs evidence row plus header");
 const item=ledgerRows[1];
-for(const value of ["NCERT-MSCL-SPEC-053","160 mm","5 mm","chrome","item 54","scissor-like","NOT_SPECIFIED","NOT_AUTHENTICATED","NOT_VERIFIED","NOT_GRANTED","NONE; no sourceItemIds","NOT_CREATED"]) assert.ok(ledger.includes(value),value);
+for(const value of ["NCERT-MSCL-SPEC-053","160 mm","5 mm","Chrome-plated steel","item 54","scissor-like","NOT_SPECIFIED","NOT_AUTHENTICATED","NOT_VERIFIED","NOT_GRANTED","NONE; no sourceItemIds","NOT_CREATED"]) assert.ok(ledger.includes(value),value);
 const source=read("data/catalogues/ncert_mscl_spec_items.csv");
 assert.match(source,/"NCERT-MSCL-SPEC-053","53","61","63","A Pair of Tongs","TOOLS","Chrome-plated steel","Overall length 160 mm; steel rod diameter 5 mm/);
 const apparatus=parseCsv(read("data/catalogues/ncert_mscl_manual_apparatus_index.csv"));
