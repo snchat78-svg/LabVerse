@@ -25,7 +25,7 @@ const apparatus=parseCsv(read("data/catalogues/ncert_mscl_manual_apparatus_index
 const current=apparatus.find(r=>r[0]==="MSCL-MAN-APP-055");
 const older=apparatus.find(r=>r[0]==="MSCL-MAN-APP-042");
 assert.ok(current&&current[1]==="55"&&current[3].includes("5 mL")&&current[3].includes("0.05 mL")&&current[4]==="1"&&current[5]==="14");
-assert.ok(older&&older[1]==="42"&&older[3].includes("borosilicate")&&older[4]==="4"&&older[5]==="12","preserve old manual item 42");
+assert.ok(older&&older[1]==="42"&&older[2].toLowerCase().includes("borosilicate")&&older[3].includes("0.05 mL")&&older[4]==="4"&&older[5]==="12","preserve old manual item 42");
 const reconciliation=parseCsv(read("data/catalogues/mscl_manual_to_2025_upload_item_reconciliation.csv"));
 assert.ok(reconciliation.some(r=>r[0]==="MSCL-MAN-APP-042"&&r[3]==="NCERT-MSCL-SPEC-054"&&r[5]==="MATCH_WITH_MISSING_ACCURACY_DETAIL"),"preserve upload-to-2018 mapping unchanged");
 const methods=read("data/catalogues/ncert_mscl_manual_experiment_index.csv");
