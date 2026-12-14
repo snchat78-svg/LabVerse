@@ -539,5 +539,9 @@ jobs:
         run: node scripts/validate-phase4-1-plastic-boxes-followup.mjs
       - name: Test Phase 4.1 Plastic Boxes follow-up
         run: node --test scripts/tests/phase4-1-plastic-boxes-followup.test.mjs
+      - name: Validate Phase 4.1 Chromatography Jar source boundaries
+        run: node scripts/validate-phase4-1-chromatography-jar-followup.mjs
+      - name: Test Phase 4.1 Chromatography Jar follow-up
+        run: node --test scripts/tests/phase4-1-chromatography-jar-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
