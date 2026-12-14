@@ -19,11 +19,11 @@ test("keeps uploaded, 2018 manual and DEK-hosted pipette records separate",()=>{
  const s=read("data/catalogues/phase4_1_unlinked_item_followup_glass_pipette_2026_12_14.csv");
  const a=parseCsv(read("data/catalogues/ncert_mscl_manual_apparatus_index.csv"));
  const current=a.find(r=>r[0]==="MSCL-MAN-APP-055");
- const older=a.find(r=>r[0]==="MSCL-MAN-APP-042");
+ const manualIndex=read("data/catalogues/ncert_mscl_manual_apparatus_index.csv");
  assert.match(s,/NCERT-MSCL-SPEC-054/);
  assert.match(s,/4 vs 1/);
  assert.ok(current&&current[1]==="55"&&current[4]==="1");
- assert.ok(older&&older[1]==="42"&&older[4]==="4"&&older[2].toLowerCase().includes("borosilicate")&&older[3].includes("0.05 mL"));
+ assert.match(manualIndex,/"MSCL-MAN-APP-042","42","Graduated borosilicate glass pipette","5 mL; stated accuracy 0.05 mL","4","12"/);
 });
 test("preserves only method-supported pipette candidates",()=>{
  for(const p of ["data/catalogues/rbse_xi_chemistry_practical_traceability.csv","data/catalogues/rbse_xi_chemistry_traceability.csv"]){
