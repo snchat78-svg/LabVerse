@@ -1,3 +1,16 @@
+## 2026-12-14 — Chromatography Jar follow-up committed; exact-head CI pending
+
+- Work commit: [`ab0a654`](https://github.com/snchat78-svg/LabVerse/commit/ab0a6545689317864a5e423427dd268945ab49ac). CI wiring correction: [`fdc8cac`](https://github.com/snchat78-svg/LabVerse/commit/fdc8cac855c022c52e647a0e45c7a4049a794739).
+- Added `data/catalogues/phase4_1_unlinked_item_followup_chromatography_jar_2026_12_14.csv`, the source report, deterministic validator and three Node regression tests. Workflow now includes the validator/test and watches all four new paths.
+- Evidence: NCERT manual item 51 (200 × 50 mm, rubber cock/hook), upload (225 × 52 mm, glass cover/cork/hook), and official procurement annex item 51 (215 × 50 mm, plastic/glass cover/cork/hook) remain distinct. NCERT Experiment 5.1 names the jar; Experiment 5.2 uses Petri dishes/cotton/circular paper and is excluded. RBSE 2026–27 mapping remains NOT_ESTABLISHED; compatibility, stock, procurement and safety gates remain open.
+- Exact source-data CI #49210755703 passed at parent head `ab0a6545689317864a5e423427dd268945ab49ac`, but its workflow version predates the new Chromatography Jar validation step; it does **not** verify the new validator/test. Dashboard CI #49210755641 also passed at that parent head. React app CI #49210755590 is still in progress at that parent head. None is an exact-head result for final `fdc8cac`. No artifacts were published in completed runs.
+- The workflow-only correction commit did not produce a new Actions run in this check. Do not mark the new validator/test PASS until a run with `head_sha=fdc8cac855c022c52e647a0e45c7a4049a794739` executes the added steps and succeeds.
+- No app/runtime, canonical inventory, RBSE task links, Chemistry alternatives, Biology spotting groups, physical stock, safety approval, 3D asset or scientific model changed.
+- Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** `NCERT-MSCL-SPEC-051 — Glazed Tile`; inspect source role and method relevance without inferring heat/chemical resistance or physical stock. First close verification of the Chromatography Jar validator on the exact workflow-enabled head; do not repeat the completed source audit.
+
+---
+
 ## 2026-12-14 — Phase 4.1 Chromatography Jar follow-up
 
 - Added source ledger/report for `NCERT-MSCL-SPEC-050`. Preserved upload 225×52 mm glass-cover/cork/hook, official manual 200×50 mm rubber-cock/hook, and official procurement annex 215×50 mm plastic/glass-cover/cork/hook as distinct variants.
