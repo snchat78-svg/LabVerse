@@ -5,7 +5,7 @@ const root=new URL("../../",import.meta.url),read=p=>readFileSync(new URL(p,root
 test("separates uploaded Tongs specification, current official item 54 and older Forceps item 49",()=>{
  const s=read("data/catalogues/phase4_1_unlinked_item_followup_tongs_2026_12_14.csv");
  const a=read("data/catalogues/ncert_mscl_manual_apparatus_index.csv");
- assert.match(s,/chrome-plated steel/);
+ assert.match(s,/Chrome-plated steel/);
  assert.match(s,/160 mm/);
  assert.match(s,/5 mm/);
  assert.match(s,/item 54/);
