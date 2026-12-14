@@ -224,6 +224,14 @@ on:
       - "data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv"
       - "scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs"
       - "docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md"
+      - "data/catalogues/phase4_1_unlinked_item_followup_glazed_tile_2026_12_14.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLAZED_TILE_2026_12_14.md"
+      - "scripts/validate-phase4-1-glazed-tile-followup.mjs"
+      - "scripts/tests/phase4-1-glazed-tile-followup.test.mjs"
+      - "data/catalogues/ncert_mscl_spec_items.csv"
+      - "data/catalogues/ncert_mscl_manual_experiment_index.csv"
+      - "data/catalogues/ncert_mscl_manual_to_rbse_chemistry_crosswalk.csv"
+      - "data/catalogues/rbse_xi_chemistry_traceability.csv"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -381,6 +389,14 @@ on:
       - "data/catalogues/stockroom_reagent_reference_task_evidence_audit_2026_12_08.csv"
       - "scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs"
       - "docs/PHASE_4_1_REAGENT_REFERENCE_TASK_EVIDENCE_AUDIT_2026_12_08.md"
+      - "data/catalogues/phase4_1_unlinked_item_followup_glazed_tile_2026_12_14.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLAZED_TILE_2026_12_14.md"
+      - "scripts/validate-phase4-1-glazed-tile-followup.mjs"
+      - "scripts/tests/phase4-1-glazed-tile-followup.test.mjs"
+      - "data/catalogues/ncert_mscl_spec_items.csv"
+      - "data/catalogues/ncert_mscl_manual_experiment_index.csv"
+      - "data/catalogues/ncert_mscl_manual_to_rbse_chemistry_crosswalk.csv"
+      - "data/catalogues/rbse_xi_chemistry_traceability.csv"
   workflow_dispatch:
 
 permissions:
@@ -543,5 +559,9 @@ jobs:
         run: node scripts/validate-phase4-1-chromatography-jar-followup.mjs
       - name: Test Phase 4.1 Chromatography Jar follow-up
         run: node --test scripts/tests/phase4-1-chromatography-jar-followup.test.mjs
+      - name: Validate Phase 4.1 Glazed Tile source/method boundaries
+        run: node scripts/validate-phase4-1-glazed-tile-followup.mjs
+      - name: Test Phase 4.1 Glazed Tile follow-up
+        run: node --test scripts/tests/phase4-1-glazed-tile-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
