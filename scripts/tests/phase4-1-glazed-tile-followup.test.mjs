@@ -5,7 +5,7 @@ const root=new URL("../../",import.meta.url), read=p=>readFileSync(new URL(p,roo
 test("keeps uploaded tile dimensions/material distinct from official manual description",()=>{
  const s=read("data/catalogues/phase4_1_unlinked_item_followup_glazed_tile_2026_12_14.csv");
  assert.match(s,/100 x 100 x 8 mm/);
- assert.match(s,/uploaded dimensions are not independently specified/i);
+ assert.match(s,/uploaded .* variant is not independently specified by the manual/i);
  assert.match(s,/POSSIBLE_NOT_CONFIRMED/);
 });
 test("preserves one item to the two source-backed task candidates only",()=>{
