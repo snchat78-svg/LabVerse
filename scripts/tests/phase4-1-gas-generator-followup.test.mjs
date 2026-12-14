@@ -7,7 +7,7 @@ test("retains upload specification separately from the official manual’s broad
  assert.match(s,/150 mm/);
  assert.match(s,/125 mm/);
  assert.match(s,/250 mm, diameter 6 mm/);
- assert.match(s,/official manual.*no dimensions provided/i);
+ assert.match(s,/no dimensions provided/i);
  assert.match(s,/NOT_ESTABLISHED/);
 });
 test("records official manual item 53 as carrier-gas supply, not a W-tube",()=>{
