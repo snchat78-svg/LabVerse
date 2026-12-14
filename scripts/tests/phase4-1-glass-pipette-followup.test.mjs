@@ -23,7 +23,7 @@ test("keeps uploaded, 2018 manual and DEK-hosted pipette records separate",()=>{
  assert.match(s,/NCERT-MSCL-SPEC-054/);
  assert.match(s,/4 vs 1/);
  assert.ok(current&&current[1]==="55"&&current[4]==="1");
- assert.ok(older&&older[1]==="42"&&older[4]==="4"&&older[3].includes("borosilicate"));
+ assert.ok(older&&older[1]==="42"&&older[4]==="4"&&older[2].toLowerCase().includes("borosilicate")&&older[3].includes("0.05 mL"));
 });
 test("preserves only method-supported pipette candidates",()=>{
  for(const p of ["data/catalogues/rbse_xi_chemistry_practical_traceability.csv","data/catalogues/rbse_xi_chemistry_traceability.csv"]){
