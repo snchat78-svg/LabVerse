@@ -421,14 +421,14 @@ on:
       - "docs/ROADMAP.md"
       - "docs/NEXT_WORK_REGISTER_2026_11_10.md"
       - "docs/WORK_LOG.md"
-  workflow_dispatch:
-
-permissions:
-  contents: read
       - "data/catalogues/phase4_1_unlinked_item_followup_tongs_2026_12_14.csv"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_TONGS_2026_12_14.md"
       - "scripts/validate-phase4-1-tongs-followup.mjs"
       - "scripts/tests/phase4-1-tongs-followup.test.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   source-data-integrity:
