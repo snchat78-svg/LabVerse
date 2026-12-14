@@ -37,7 +37,9 @@ test("preserves only method-supported pipette candidates",()=>{
 });
 test("keeps pipette calibration, procurement, safety and asset gates closed",()=>{
  const s=read("data/catalogues/phase4_1_unlinked_item_followup_glass_pipette_2026_12_14.csv");
- for(const v of ["NOT_VERIFIED","NOT_AUTHENTICATED","NOT_ESTABLISHED","NOT_GRANTED","ALL_RIGHTS_RESERVED","NOT_CREATED","FRAGILE"])assert.ok(s.includes(v));
+ for(const v of ["NOT_VERIFIED","NOT_AUTHENTICATED","NOT_ESTABLISHED","NOT_GRANTED","ALL_RIGHTS_RESERVED","NOT_CREATED"])assert.ok(s.includes(v));
+ const uploaded=parseCsv(read("data/catalogues/ncert_mscl_spec_items.csv")).find(r=>r[0]==="NCERT-MSCL-SPEC-054");
+ assert.ok(uploaded&&uploaded[10]==="FRAGILE","preserve source-recorded fragile-glass flag");
  assert.match(s,/calibration certificate/i);
- assert.match(s,/breakage\/cut hazard/i);
+ assert.match(s,/fragile glass and breakage\/cut hazard/i);
 });
