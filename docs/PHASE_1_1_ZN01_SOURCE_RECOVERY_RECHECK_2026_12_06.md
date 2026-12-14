@@ -166,3 +166,10 @@ The route uses the official `www.ncert.nic.in` host alias and the `download=1` q
 - The route remains `BIO-KIT-WITH-MICROSCOPE`; it is not the without-microscope variant and does not use a related Biology manual as a substitute.
 - No source hash, byte identity, SPEC-047 detail page, SPEC-125 artwork, reuse right, task candidate, asset, scientific method or safety gate was promoted.
 - Do not repeat this URL form or the same download-client path unless a materially new authorized retrieval channel becomes available. Keep the ZN-01 gate blocked and continue only after receiving the complete exact original, then record filename, full byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145.
+
+## Verification (2026-12-14)
+
+- Exact-head source-data Actions [#49249613267](https://github.com/snchat78-svg/LabVerse/actions/runs/49249613267) completed **SUCCESS** at `02f12bd5a5633f094368e4eb8d9b9fa4567354bf`. ZN-01 source-recovery validator/test steps 48/49 passed with twelve ordered route records; all previous source-data validators also passed. The new route records only a reader/download access failure and zero acquired bytes.
+- Dashboard Actions [#49249613243](https://github.com/snchat78-svg/LabVerse/actions/runs/49249613243) completed **SUCCESS** at the same exact head.
+- React app Actions [#49249613253](https://github.com/snchat78-svg/LabVerse/actions/runs/49249613253) completed **SUCCESS** at the same exact head: TypeScript, generated-data check, production build, bundle budget, previews, browser smoke, dashboard parity and full 515/515 item-level stockroom coverage all passed.
+- This CI success validates the route ledger and app; it does not authenticate the missing Biology PDF or close any ZN-01 page/rights/method/safety gate.
