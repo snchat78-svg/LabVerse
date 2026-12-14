@@ -58,5 +58,5 @@ for(const id of ["RBSE-XI-CHEM-PRA-03","RBSE-XII-CHEM-THERMO-02"]){
  const r=matrix.find(x=>x[mi]===id);
  assert.ok(r&&r[apparatusIndex].includes("NCERT-MSCL-SPEC-054"),"matrix "+id+" must retain supported candidate");
 }
-assert.ok(item[31].includes("ALL RIGHTS RESERVED"));
+assert.ok(item[30].includes("ALL RIGHTS RESERVED"),"rights status must remain restricted");
 console.log("Phase 4.1 Glass Pipette source, method and task-boundary validation: PASS");
