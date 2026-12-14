@@ -20,7 +20,7 @@ const item=ledger[1];
 for(const v of ["NCERT-MSCL-SPEC-054","5 mL","NOT_STATED_IN_UPLOAD","MSCL-MAN-APP-042","MSCL-MAN-APP-055","0.05 mL accuracy/least count","4 vs 1","NOT_VERIFIED","NOT_AUTHENTICATED","NOT_ESTABLISHED","NOT_GRANTED","ALL_RIGHTS_RESERVED","NOT_CREATED"])assert.ok(ledger.flat().join("|").includes(v),v);
 const uploaded=parseCsv(read("data/catalogues/ncert_mscl_spec_items.csv"));
 const uploadRow=uploaded.find(r=>r[0]==="NCERT-MSCL-SPEC-054");
-assert.ok(uploadRow&&uploadRow[6]==="Capacity 5 mL"&&uploadRow[8]==="4"&&uploadRow[9].includes("VISUAL_CHECK")&&uploadRow[10]==="FRAGILE");
+assert.ok(uploadRow&&uploadRow[7].includes("Capacity 5 mL") && uploadRow[6].includes("borosilicate")&&uploadRow[8]==="4"&&uploadRow[9].includes("VISUAL_CHECK")&&uploadRow[10]==="FRAGILE");
 const apparatus=parseCsv(read("data/catalogues/ncert_mscl_manual_apparatus_index.csv"));
 const current=apparatus.find(r=>r[0]==="MSCL-MAN-APP-055");
 const older=apparatus.find(r=>r[0]==="MSCL-MAN-APP-042");
