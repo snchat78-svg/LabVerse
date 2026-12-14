@@ -238,6 +238,10 @@ on:
       - "scripts/tests/phase4-1-gas-generator-followup.test.mjs"
       - "data/catalogues/ncert_mscl_manual_apparatus_index.csv"
       - "data/catalogues/rbse_mscl_chemistry_unlinked_task_ncert_index_map_2026_11_11.csv"
+      - "docs/PHASE_STATE.md"
+      - "docs/ROADMAP.md"
+      - "docs/NEXT_WORK_REGISTER_2026_11_10.md"
+      - "docs/WORK_LOG.md"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -409,6 +413,10 @@ on:
       - "scripts/tests/phase4-1-gas-generator-followup.test.mjs"
       - "data/catalogues/ncert_mscl_manual_apparatus_index.csv"
       - "data/catalogues/rbse_mscl_chemistry_unlinked_task_ncert_index_map_2026_11_11.csv"
+      - "docs/PHASE_STATE.md"
+      - "docs/ROADMAP.md"
+      - "docs/NEXT_WORK_REGISTER_2026_11_10.md"
+      - "docs/WORK_LOG.md"
   workflow_dispatch:
 
 permissions:
