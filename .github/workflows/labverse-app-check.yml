@@ -97,6 +97,8 @@ jobs:
         run: npm run test:pwa
       - name: Measure synthetic mobile cold startup and offline resume baseline
         run: npm run test:mobile-baseline
+      - name: Measure synthetic mobile catalogue and analysis interactions
+        run: npm run test:mobile-interaction-baseline
       - name: Verify service-worker update lifecycle and precache failure recovery
         run: npm run test:sw-lifecycle
 
