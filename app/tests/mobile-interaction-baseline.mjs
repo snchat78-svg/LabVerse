@@ -202,6 +202,26 @@ async function main() {
       }
     );
 
+    for (const subject of ["Chemistry", "Biology"]) {
+      results["First Scientific Analysis view (" + subject + ")"] = await measureScenario(
+        browser,
+        "First Scientific Analysis view (" + subject + ")",
+        page => openSubjectCatalogue(page, subject),
+        async page => {
+          await page.getByRole("group", {name: "LabVerse workspaces"})
+            .getByRole("button", {name: "Scientific Analysis"})
+            .tap({timeout: 30000});
+          await page.locator(".analysis-workspace h2").waitFor({state: "visible", timeout: 30000});
+          await page.locator("#observation-notebook-title").waitFor({state: "visible", timeout: 60000});
+          await page.locator(".analysis-workspace .analysis-state strong").waitFor({state: "visible", timeout: 30000});
+          assert.equal(await page.locator(".analysis-workspace > section.panel").count(), 0,
+            subject + " Analysis must not mount Physics calculator panels");
+          assert.equal(await page.getByRole("combobox", {name: "Choose a Physics practical or activity"}).count(), 0,
+            subject + " Analysis must not show the Physics-only worksheet selector");
+        }
+      );
+    }
+
     results["First selected Physics worksheet (Vernier caliper)"] = await measureScenario(
       browser,
       "First selected Physics worksheet (Vernier caliper)",
@@ -227,14 +247,14 @@ async function main() {
   }
 
   const report = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     measurementOnly: true,
     measuredAtUtc: new Date().toISOString(),
     profile: MOBILE_PROFILE,
     longTaskDefinition: "Long Tasks API entries; each entry represents a main-thread task longer than 50 ms.",
     longTaskObservation: "From tap start through 500 ms after the target view became ready.",
     scenarios: results,
-    resourceTiming: "JavaScript requests are captured from tap start through 500 ms after view-ready; encoded/decoded sizes are Resource Timing values. Long-task attribution fields are included when Chromium exposes them.",
+    resourceTiming: "JavaScript requests are captured from tap start through 500 ms after view-ready; encoded/decoded sizes are Resource Timing values. Long-task attribution fields are included when Chromium exposes them. Chemistry/Biology Analysis scenarios measure whether ObservationNotebook is requested and confirm Physics-only calculator panels stay absent.",
     interpretation: "Synthetic Chromium mobile emulation only; not a physical Android device benchmark. No pass/fail performance thresholds were applied."
   };
 
