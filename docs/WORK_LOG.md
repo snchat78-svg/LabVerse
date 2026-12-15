@@ -1,3 +1,16 @@
+## 2026-12-15 — Phase 3 cross-subject Analysis + Notebook isolation VERIFIED
+
+- Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595. React app [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320), matching `head_sha=0d86d69e4f3b0700259afe62fbd09252d8914595`.
+- Detailed measurements and isolation evidence: [Cross-subject Analysis and Notebook isolation report](docs/PHASE_3_CROSS_SUBJECT_ANALYSIS_AND_NOTEBOOK_ISOLATION_2026_12_15.md).
+- Physics, Chemistry and Biology Scientific Analysis all use the shared 13,177-byte ObservationNotebook lazy chunk. Chemistry/Biology Analysis fetch no Physics calculator chunks; the shared raw-observation tool remains available in all three subjects.
+- Actions #514 and #516 measured seven mobile scenarios. #514 Analysis medians: Physics 428.1 ms, Chemistry 415.1 ms, Biology 405.3 ms; #516 repeat: 479.5 / 464.4 / 479.7 ms. The shared Notebook request stayed one 13,177-byte module. Selected Vernier: one additional 13,030-byte calculator module plus 168-byte shared transfer module. Timings varied between runs; no physical Android/APK claim.
+- Notebook isolation is verified end-to-end: Physics → Chemistry → Biology → Physics restores only each subject's own saved raw record. Physics JSON import into Chemistry and Chemistry JSON import into Biology are rejected without overwriting existing notes. Regression suite now **85 groups**.
+- Exact-head CI #516 also passed TypeScript, canonical subject data, production build/bundle, PWA/offline, startup/mobile profiling, service-worker lifecycle, static↔React parity **16 groups**, and stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- CSS gzip remains tight at **11,221 / 11,264 bytes**; avoid adding global CSS without rechecking. Long Tasks attribution arrays were empty; the >50 ms tasks seen in repeat samples cannot yet be tied to a script.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** add feature-detected Long Animation Frames (`long-animation-frame`) attribution to the existing mobile benchmark. Where supported, record frame `duration`/`blockingDuration` and script `sourceURL`, `sourceFunctionName`, `invoker`, `invokerType` and script duration; explicitly record unsupported browsers and keep the Long Tasks fallback. Use evidence to identify >50 ms catalogue/Analysis work before optimizing. Do not infer a source from empty Long Tasks attribution or set arbitrary thresholds.
+- External gates remain open: exact complete `BIO-KIT-WITH-MICROSCOPE` recovery through a materially new authorized route for Phase 1.1; qualified Physics/Biology decisions for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING`, `SAMPLE_CONTAINER` for Phase 4.1. Do not repeat ZN-01 route 12 or enter blocked Phase 2, Phase 5 or Phase 6.
+
 ## 2026-12-15 — Phase 3 selective Physics worksheet loading VERIFIED
 
 - Verified code/test head: https://github.com/snchat78-svg/LabVerse/commit/48ebe626220a2d6b04c15f525b7a0334efa7e8fb. Exact-head React app [Actions #508 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49556002296); matching `head_sha=48ebe626220a2d6b04c15f525b7a0334efa7e8fb`.
