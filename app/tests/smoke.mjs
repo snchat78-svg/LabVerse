@@ -402,6 +402,64 @@ async function main() {
       "the raw observation notebook must remain usable without horizontal overflow on mobile");
     assert.match(await notebookPage.locator(".analysis-workspace").innerText(), /No validated scientific model connected/);
     results.push("Observation notebook delete/import validation and mobile layout; science-model NOT_MODELLED boundary retained");
+
+    await notebookPage.locator(".back-button").click();
+    await notebookPage.locator(".subject-card.amber").click();
+    await notebookPage.getByRole("heading", {name:"Chemistry Lab"}).waitFor();
+    await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await notebookPage.locator("#observation-notebook-title").waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 0,
+      "Chemistry must load its own empty notebook, not Physics readings");
+    await notebookPage.locator("#observation-label").fill("Colour appearance");
+    await notebookPage.locator("#observation-value").fill("Amber");
+    await notebookPage.locator("#observation-notes").fill("Student-entered qualitative note; no substance identification inferred.");
+    await notebookPage.getByRole("button", {name:"Add raw observation"}).click();
+    await notebookPage.getByText(/Observations saved locally on this device/i).waitFor();
+    const chemistryEnvelope = await notebookPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.chemistry") || "null"));
+    const physicsAfterChemistry = await notebookPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(chemistryEnvelope.subject, "chemistry");
+    assert.equal(chemistryEnvelope.records.length, 1);
+    assert.equal(chemistryEnvelope.records[0].label, "Colour appearance");
+    assert.equal(physicsAfterChemistry.records.length, 1);
+    assert.equal(physicsAfterChemistry.records[0].label, "Measured length");
+
+    await notebookPage.locator(".back-button").click();
+    await notebookPage.locator(".subject-card.teal").click();
+    await notebookPage.getByRole("heading", {name:"Biology Lab"}).waitFor();
+    await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await notebookPage.locator("#observation-notebook-title").waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 0,
+      "Biology must load its own empty notebook, not Physics or Chemistry readings");
+    await notebookPage.locator("#observation-label").fill("Specimen appearance");
+    await notebookPage.locator("#observation-value").fill("Brown");
+    await notebookPage.locator("#observation-notes").fill("Student-entered visual description only.");
+    await notebookPage.getByRole("button", {name:"Add raw observation"}).click();
+    await notebookPage.getByText(/Observations saved locally on this device/i).waitFor();
+    const subjectEnvelopes = await notebookPage.evaluate(() => Object.fromEntries(
+      ["physics", "chemistry", "biology"].map(subject => [
+        subject,
+        JSON.parse(localStorage.getItem("labverse.observation-notebook.v1." + subject) || "null")
+      ])
+    ));
+    assert.equal(subjectEnvelopes.biology.subject, "biology");
+    assert.equal(subjectEnvelopes.biology.records.length, 1);
+    assert.equal(subjectEnvelopes.chemistry.records.length, 1);
+    assert.equal(subjectEnvelopes.physics.records.length, 1);
+
+    await notebookPage.locator(".back-button").click();
+    await notebookPage.locator(".subject-card.violet").click();
+    await notebookPage.getByRole("heading", {name:"Physics Lab"}).waitFor();
+    await notebookPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await notebookPage.locator("#observation-notebook-title").waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1,
+      "returning to Physics must restore only its saved record");
+    assert.match(await notebookPage.locator(".observation-record").innerText(), /Measured length[\s\S]*12\.5 cm/);
+    assert.equal(await notebookPage.locator(".observation-record").getByText("Colour appearance").count(), 0);
+    assert.equal(await notebookPage.locator(".observation-record").getByText("Specimen appearance").count(), 0);
+    results.push("Observation Notebook subject isolation and persistence across Physics/Chemistry/Biology navigation");
+
     await notebookPage.close();
 
     // Vernier calculator: least count, signed zero error, corrected readings and mean.
