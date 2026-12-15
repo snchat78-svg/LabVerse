@@ -4,22 +4,31 @@ import {readFile} from "node:fs/promises";
 import {chromium} from "playwright";
 
 const workerTemplate = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8");
-assert.doesNotMatch(workerTemplate, /skipWaiting\s*\(/, "new workers must wait while clients of the active version remain open");
+assert.ok(!workerTemplate.includes("skipWaiting"), "new workers must wait while clients of the active version remain open");
+
+function replaceDeclaration(source, prefix, declaration) {
+  const start = source.indexOf(prefix);
+  if (start < 0) throw new Error(`Missing worker declaration: ${prefix}`);
+  const end = source.indexOf(";", start);
+  if (end < 0) throw new Error(`Unterminated worker declaration: ${prefix}`);
+  return source.slice(0, start) + declaration + source.slice(end + 1);
+}
 
 function workerFor(cacheName, urls) {
-  let source = workerTemplate.replace(
-    /const CACHE_NAME = "labverse-shell-[^"]+";/,
+  let source = replaceDeclaration(
+    workerTemplate,
+    "const CACHE_NAME = ",
     `const CACHE_NAME = ${JSON.stringify(cacheName)};`
   );
-  source = source.replace(
-    /const PRECACHE_URLS = \[\s\S]*?\];/,
+  source = replaceDeclaration(
+    source,
+    "const PRECACHE_URLS = ",
     `const PRECACHE_URLS = ${JSON.stringify(urls)};`
   );
   assert.ok(source.includes(`const CACHE_NAME = ${JSON.stringify(cacheName)};`));
   assert.ok(source.includes(`const PRECACHE_URLS = ${JSON.stringify(urls)};`));
   return source;
 }
-
 const scripts = new Map([
   ["/app/sw-v1.js", workerFor("labverse-shell-v1", ["./", "./index.html", "./assets/old-lazy.js"])],
   ["/app/sw-failed.js", workerFor("labverse-shell-failed", ["./", "./index.html", "./__fail-precache__.js"])],
