@@ -1,3 +1,5 @@
+> **Follow-on checkpoint:** the measurement baseline below was taken before Physics Analysis stopped mounting all calculators by default. The verified selection-based follow-up is documented in [PHASE_3_SELECTIVE_PHYSICS_WORKSHEET_LOADING_2026_12_15.md](PHASE_3_SELECTIVE_PHYSICS_WORKSHEET_LOADING_2026_12_15.md), exact-head CI [#508](https://github.com/snchat78-svg/LabVerse/actions/runs/49556002296). Use the follow-on report for current Analysis loading behavior; retain this file as the original pre-change baseline.
+
 # Phase 3 — Synthetic mobile interaction and main-thread long-task baseline
 
 **Date:** 15 December 2026  
