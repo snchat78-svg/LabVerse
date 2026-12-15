@@ -1,3 +1,16 @@
+## 2026-12-15 — Phase 3 selective Physics worksheet loading VERIFIED
+
+- Verified code/test head: https://github.com/snchat78-svg/LabVerse/commit/48ebe626220a2d6b04c15f525b7a0334efa7e8fb. Exact-head React app [Actions #508 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49556002296); matching `head_sha=48ebe626220a2d6b04c15f525b7a0334efa7e8fb`.
+- Implementation: EXP-01…EXP-16 now mount only when their matching task is selected. A Physics practical/activity chooser uses the existing task catalogue; clearing the choice mounts no Physics calculator. All prior task IDs and worksheet modules remain available.
+- Mobile profile: 360×800, DPR 2.625, 4× CPU, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up), cache disabled, 3 fresh contexts per scenario.
+- Median tap-to-ready: Physics catalogue 245.2 ms; Chemistry 176.9 ms; Biology 204.4 ms; Physics Analysis with no worksheet 425.1 ms; Vernier selection 362.7 ms.
+- Analysis without a worksheet loaded only ObservationNotebook (13,177 resource bytes); selecting Vernier loaded only Vernier (13,030) plus the shared transfer module (168). Both Analysis and selected-worksheet scenarios recorded zero Long Tasks API entries in this run.
+- Exact-head CI: TypeScript/build/bundle/PWA/offline/startup/mobile baseline/service-worker lifecycle PASS; React smoke **84 groups**, static↔React parity **16 groups**, stockroom **515/515 unique IDs + 515/515 cabinet-route memberships**.
+- Full method, limits and sample results: [Selective Physics worksheet-loading report](PHASE_3_SELECTIVE_PHYSICS_WORKSHEET_LOADING_2026_12_15.md). Synthetic Chromium evidence only, not a physical Android/APK benchmark. CSS gzip budget is tight (11,221 / 11,264 bytes); avoid global CSS growth without rechecking.
+- Fixed phase state unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** Next permitted Phase 3 task: extend the same three-sample mobile interaction measurement to the first Chemistry and Biology Scientific Analysis views. Record the lazy JS chunks, resource bytes and long tasks; determine whether the shared Observation Notebook is needed on each route before making any further loading change. Preserve the NOT_MODELLED/no-results boundary.
+- External gates remain open: recover the exact complete `BIO-KIT-WITH-MICROSCOPE` original through a materially new authorized route for Phase 1.1; obtain qualified Physics/Biology decisions for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING` and `SAMPLE_CONTAINER` for Phase 4.1. Do not repeat failed ZN-01 route 12 or enter blocked Phase 2, Phase 5 or Phase 6.
+
 ## 2026-12-15 — Phase 3 mobile interaction/long-task baseline measured; exact-head CI PASS
 
 - **Implementation:** [ccdbaf5](https://github.com/snchat78-svg/LabVerse/commit/ccdbaf5661b4753548d0b40429cb4c43bb3ddb02) adds `app/tests/mobile-interaction-baseline.mjs`, the npm script and a CI measurement step. [5a7b2ed](https://github.com/snchat78-svg/LabVerse/commit/5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f) moves the Analysis setup outside the tap timer.
