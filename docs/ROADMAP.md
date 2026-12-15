@@ -2962,3 +2962,12 @@ Implementation report: `docs/PHASE_3_ROLLING_FRICTION_ACTIVITY_2026_12_11.md`.
 - No application code, candidate IDs, mappings, Chemistry alternatives, Biology spotting groups, physical-stock claims, scientific results, hazards/quantities or 3D/runtime claims were changed or invented. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 - This commit records verification of its parent only. Its own exact-head CI must be checked after the documentation commit lands.
 - **Next exact task:** continue only `RBSE-XI-PHY-ACT-B01` gate closure: retrieve/hash/compare the official RBSE PDF, and obtain/document the outstanding rights, qualified Physics/equipment and lab-safety/supervision decisions. If evidence remains unavailable, retain the blocker; do not implement B01 or jump to B02.
+
+
+## 2026-12-15 — Phase 3 offline uncached-navigation fallback regression
+
+- **Implementation:** [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) extends the existing Playwright PWA acceptance test. After the worker has cached the production app shell and all three subject catalogues have been opened offline, the test navigates to a fresh query URL that is not itself cached and asserts HTTP 200, the dashboard heading and the offline notice. This specifically exercises the service worker's cached index.html fallback rather than a cache hit for the original navigation URL.
+- **Scope:** test-only; no service-worker behavior, app runtime, inventory, practical mapping, Chemistry alternatives, Biology spotting groups, source evidence, physical stock, methods, hazards, rights, approvals, 3D assets or scientific models changed.
+- **Verification:** no workflow run was returned for code head 0e8c6a0e36688542a388827f195c6c036e0a5cd5 at the time of this entry. The new browser assertion is **PENDING exact-head CI**; no pass is claimed.
+- **Fixed phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** inspect the React app Actions run for the final docs-updated main head and confirm its head_sha matches exactly; inspect the “Verify install manifest and offline app shell” step. Correct any failure before claiming the new fallback acceptance. Preserve the primary ZN-01 exact-original source gate and all four pending qualified stockroom-category reviews.
