@@ -308,20 +308,26 @@ async function main() {
     const analysisTaskPicker = notebookPage.getByRole("combobox", {name:"Choose a Physics practical or activity"});
     assert.equal(await analysisTaskPicker.count(), 1, "Physics Analysis must let the learner choose one worksheet");
     await analysisTaskPicker.selectOption("");
-    assert.equal(await notebookPage.locator(".analysis-workspace [id$='-calculator-title']").count(), 0,
+    assert.equal(await notebookPage.locator(".analysis-workspace > section.panel").count(), 0,
       "clearing the practical selection must unmount every calculator worksheet");
     await analysisTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
     await notebookPage.getByRole("heading", {name:"Vernier Caliper Calculator"}).waitFor();
-    assert.equal(await notebookPage.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+    assert.equal(await notebookPage.locator(".analysis-workspace > section.panel").count(), 1,
       "selecting EXP-01 must mount only its Vernier calculator");
     await analysisTaskPicker.selectOption("RBSE-XI-PHY-EXP-02");
     await notebookPage.getByRole("heading", {name:"Screw Gauge Calculator"}).waitFor();
     assert.equal(await notebookPage.locator("#vernier-calculator-title").count(), 0,
       "changing practical must unmount the previous worksheet");
-    assert.equal(await notebookPage.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+    assert.equal(await notebookPage.locator("#screw-gauge-title").count(), 1,
+      "selecting EXP-02 must mount its Screw Gauge worksheet");
+    assert.equal(await notebookPage.locator(".analysis-workspace > section.panel").count(), 1,
       "changing practical must still leave only one calculator mounted");
     await analysisTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
     await notebookPage.getByRole("heading", {name:"Vernier Caliper Calculator"}).waitFor();
+    assert.equal(await notebookPage.locator("#screw-gauge-title").count(), 0,
+      "switching back to EXP-01 must unmount the Screw Gauge worksheet");
+    assert.equal(await notebookPage.locator("#vernier-calculator-title").count(), 1);
+    assert.equal(await notebookPage.locator(".analysis-workspace > section.panel").count(), 1);
     assert.equal(await notebookPage.locator("#observation-practical").inputValue(), "RBSE-XI-PHY-EXP-01");
     results.push("Scientific Analysis worksheet chooser mounts one selected calculator and preserves the Observation Notebook practical link");
     assert.equal(await notebookPage.locator("#observation-practical").inputValue(), "RBSE-XI-PHY-EXP-01");
