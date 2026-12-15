@@ -1340,6 +1340,29 @@ export default function App() {
               <section className="panel analysis-workspace">
                 <div className="eyebrow">SCIENTIFIC ANALYSIS</div>
                 <h2>Evidence and model readiness</h2>
+                {activeSubject === "physics" && (
+                  <div className="analysis-task-picker">
+                    <label htmlFor="analysis-practical-picker">Choose a Physics practical or activity</label>
+                    <select
+                      id="analysis-practical-picker"
+                      aria-label="Choose a Physics practical or activity"
+                      value={selectedTaskId ?? ""}
+                      onChange={(event) => setSelectedTaskId(event.target.value || null)}
+                    >
+                      <option value="">Select a practical or activity to load its worksheet</option>
+                      {activeData.tasks.map((task) => (
+                        <option key={task.id} value={task.id}>
+                          {task.class} · {task.id} — {task.title}
+                        </option>
+                      ))}
+                    </select>
+                    {selectedTaskId === null && (
+                      <p className="analysis-selection-note">
+                        No calculator is loaded yet. Choose the matching practical or activity to open only its worksheet; all other Physics worksheets remain available in this list.
+                      </p>
+                    )}
+                  </div>
+                )}
                 {selectedItem ? (
                   <>
                     <p><strong>{selectedItem.name}</strong> — {statusLabel(selectedItem)}.</p>
@@ -1352,82 +1375,82 @@ export default function App() {
                 ) : (
                   <p>Select an item from the inventory to inspect its evidence and review state.</p>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-01") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-01" && (
                   <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
                     <VernierCaliperCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-02") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-02" && (
                   <Suspense fallback={<p role="status">Loading Screw Gauge calculator…</p>}>
                     <ScrewGaugeCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-03") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-03" && (
                   <Suspense fallback={<p role="status">Loading Spherometer calculator…</p>}>
                     <SpherometerCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-04") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-04" && (
                   <Suspense fallback={<p role="status">Loading Beam Balance calculator…</p>}>
                     <BeamBalanceCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-05") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-05" && (
                   <Suspense fallback={<p role="status">Loading Parallelogram Law calculator…</p>}>
                     <ParallelogramLawCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-06") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-06" && (
                   <Suspense fallback={<p role="status">Loading Simple Pendulum calculator…</p>}>
                     <SimplePendulumCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-07") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-07" && (
                   <Suspense fallback={<p role="status">Loading Limiting Friction calculator…</p>}>
                     <LimitingFrictionCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-08") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-08" && (
                   <Suspense fallback={<p role="status">Loading Inclined Plane calculator…</p>}>
                     <InclinedPlaneCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-09") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-09" && (
                   <Suspense fallback={<p role="status">Loading Searle's apparatus worksheet…</p>}>
                     <SearlesYoungsModulusCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-10") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-10" && (
                   <Suspense fallback={<p role="status">Loading helical-spring worksheet…</p>}>
                     <HelicalSpringCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-11") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-11" && (
                   <Suspense fallback={<p role="status">Loading Boyle’s law worksheet…</p>}>
                     <BoyleLawCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-12") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-12" && (
                   <Suspense fallback={<p role="status">Loading capillary-rise worksheet…</p>}>
                     <CapillaryRiseCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-13") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-13" && (
                   <Suspense fallback={<p role="status">Loading Stokes’ viscosity worksheet…</p>}>
                     <StokesViscosityCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-14") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-14" && (
                   <Suspense fallback={<p role="status">Loading cooling-curve worksheet…</p>}>
                     <CoolingCurveCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-15") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-15" && (
                   <Suspense fallback={<p role="status">Loading sonometer worksheet…</p>}>
                     <SonometerCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
-                {activeSubject === "physics" && (selectedTaskId === null || selectedTaskId === "RBSE-XI-PHY-EXP-16") && (
+                {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-16" && (
                   <Suspense fallback={<p role="status">Loading resonance-tube worksheet…</p>}>
                     <ResonanceTubeCalculator onTransfer={handleInstrumentTransfer} />
                   </Suspense>
