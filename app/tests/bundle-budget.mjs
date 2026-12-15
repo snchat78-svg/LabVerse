@@ -40,7 +40,8 @@ async function main() {
   // practical, so they use the same per-task cap as calculator tools rather
   // than the smaller shared-library cap.
   const calculators = javascript.filter(item => /(?:Calculator|Activity)-[^.]+\.js$/.test(item.name));
-  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item));
+  const notebooks = javascript.filter(item => /^ObservationNotebook-[^.]+\.js$/.test(item.name));
+  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
   const largestSubject = largest(subjects);

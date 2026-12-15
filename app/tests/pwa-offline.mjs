@@ -8,7 +8,7 @@ async function main() {
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
     await page.locator(".hero-row h1").waitFor();
     const notebookLoadedOnDashboard = await page.evaluate(() =>
-      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\\.js(?:\\?|$)/.test(resource.name))
+      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\.js(?:\?|$)/.test(resource.name))
     );
     assert.equal(notebookLoadedOnDashboard,false,"Observation Notebook must stay out of the initial dashboard download");
 
@@ -18,7 +18,7 @@ async function main() {
     await page.locator(".subject-nav.physics").click();
     await page.locator(".analysis-workspace").waitFor();
     await page.waitForFunction(() =>
-      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\\.js(?:\\?|$)/.test(resource.name))
+      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\.js(?:\?|$)/.test(resource.name))
     );
     await page.locator(".brand").click();
     await page.locator(".hero-row h1").waitFor();
