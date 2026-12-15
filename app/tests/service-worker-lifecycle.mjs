@@ -105,26 +105,22 @@ try {
     const expectedScript = new URL("/app/sw-failed.js", location.href).href;
     const statePromise = new Promise((resolve, reject) => {
       const timeout = setTimeout(() => reject(new Error("failed update never reached redundant state")), 15000);
-      const watched = new WeakSet();
-      const cleanup = () => {
-        clearTimeout(timeout);
-        registration.removeEventListener("updatefound", inspect);
-      };
-      const inspect = () => {
-        const worker = [registration.installing, registration.waiting, registration.active]
-          .find(candidate => candidate?.scriptURL === expectedScript);
-        if (!worker) return;
-        if (!watched.has(worker)) {
-          watched.add(worker);
-          worker.addEventListener("statechange", inspect);
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker || worker.scriptURL !== expectedScript) {
+          clearTimeout(timeout);
+          reject(new Error("updatefound did not expose the expected failed worker"));
+          return;
         }
-        if (worker.state === "redundant") {
-          cleanup();
-          resolve(worker.state);
-        }
-      };
-      registration.addEventListener("updatefound", inspect);
-      inspect();
+        const inspect = () => {
+          if (worker.state === "redundant") {
+            clearTimeout(timeout);
+            resolve(worker.state);
+          }
+        };
+        worker.addEventListener("statechange", inspect);
+        inspect();
+      }, {once:true});
     });
     await navigator.serviceWorker.register("/app/sw-failed.js", {scope:"/app/"});
     const state = await statePromise;
@@ -148,29 +144,25 @@ try {
     const expectedScript = new URL("/app/sw-v2.js", location.href).href;
     const statePromise = new Promise((resolve, reject) => {
       const timeout = setTimeout(() => reject(new Error("v2 update never reached installed state")), 15000);
-      const watched = new WeakSet();
-      const cleanup = () => {
-        clearTimeout(timeout);
-        registration.removeEventListener("updatefound", inspect);
-      };
-      const inspect = () => {
-        const worker = [registration.installing, registration.waiting, registration.active]
-          .find(candidate => candidate?.scriptURL === expectedScript);
-        if (!worker) return;
-        if (!watched.has(worker)) {
-          watched.add(worker);
-          worker.addEventListener("statechange", inspect);
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker || worker.scriptURL !== expectedScript) {
+          clearTimeout(timeout);
+          reject(new Error("updatefound did not expose the expected v2 worker"));
+          return;
         }
-        if (["installed", "activated"].includes(worker.state)) {
-          cleanup();
-          resolve(worker.state);
-        } else if (worker.state === "redundant") {
-          cleanup();
-          reject(new Error("v2 update became redundant before installation"));
-        }
-      };
-      registration.addEventListener("updatefound", inspect);
-      inspect();
+        const inspect = () => {
+          if (["installed", "activated"].includes(worker.state)) {
+            clearTimeout(timeout);
+            resolve(worker.state);
+          } else if (worker.state === "redundant") {
+            clearTimeout(timeout);
+            reject(new Error("v2 update became redundant before installation"));
+          }
+        };
+        worker.addEventListener("statechange", inspect);
+        inspect();
+      }, {once:true});
     });
     await navigator.serviceWorker.register("/app/sw-v2.js", {scope:"/app/"});
     const state = await statePromise;
