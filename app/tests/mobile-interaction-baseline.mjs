@@ -88,7 +88,7 @@ async function finishInteraction(page, scenario, sampleIndex) {
     const totalDuration = entries.reduce((sum, entry) => sum + entry.duration, 0);
     const scriptEntries = performance.getEntriesByType("resource").filter(entry => {
       const path = new URL(entry.name).pathname;
-      return entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs && /\\.m?js$/i.test(path);
+      return entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs && /\.m?js$/i.test(path);
     });
     return {
       scenario: scenarioName,
