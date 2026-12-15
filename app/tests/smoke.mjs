@@ -289,7 +289,23 @@ async function main() {
     assert.match(await page.locator(".analysis-workspace").innerText(), /No validated scientific model connected/);
     assert.match(await page.locator(".analysis-workspace").innerText(), /No calculated or predicted result/);
     assert.equal(await page.locator(".bench-panel").count(), 0);
-    results.push("Scientific Analysis NOT_MODELLED boundary");
+    const analysisTaskPicker = page.getByRole("combobox", {name:"Choose a Physics practical or activity"});
+    assert.equal(await analysisTaskPicker.count(), 1, "Physics Analysis must let the learner choose one worksheet");
+    assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 0,
+      "opening Analysis without a selected practical must not mount calculator worksheets");
+    results.push("Scientific Analysis NOT_MODELLED boundary and no eager calculator mounting");
+
+    await analysisTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
+    await page.getByRole("heading", {name:"Vernier Caliper Calculator"}).waitFor();
+    assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+      "selecting EXP-01 must mount only its Vernier calculator");
+    await analysisTaskPicker.selectOption("RBSE-XI-PHY-EXP-02");
+    await page.getByRole("heading", {name:"Screw Gauge Calculator"}).waitFor();
+    assert.equal(await page.locator("#vernier-calculator-title").count(), 0,
+      "changing practical must unmount the previous worksheet");
+    assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+      "changing practical must still leave only one calculator mounted");
+    results.push("Scientific Analysis selection mounts one matching calculator and switches cleanly");
 
     // Raw observations must be recorded as student-entered data, not model output.
     const notebookPage = await browser.newPage({viewport:{width:1280,height:900}});
