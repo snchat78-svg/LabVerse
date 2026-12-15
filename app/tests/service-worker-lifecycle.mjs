@@ -193,18 +193,29 @@ try {
   await page.close();
   const monitor = await context.newPage();
   await monitor.goto(origin + "/monitor", {waitUntil:"domcontentloaded"});
-  await monitor.waitForFunction(async () => {
-    const registration = await navigator.serviceWorker.getRegistration(location.origin + "/app/");
-    const cacheNames = await caches.keys();
-    return registration?.active?.scriptURL.endsWith("/app/sw-v2.js")
-      && registration.active.state === "activated"
-      && cacheNames.includes("labverse-shell-v2")
-      && !cacheNames.includes("labverse-shell-v1");
-  });
   const activated = await monitor.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration(location.origin + "/app/");
-    return {active:registration?.active?.scriptURL ?? null, cacheNames:await caches.keys()};
+    const deadline = Date.now() + 15000;
+    let cacheNames = await caches.keys();
+    while (Date.now() < deadline) {
+      cacheNames = await caches.keys();
+      const active = registration?.active?.scriptURL ?? null;
+      if (
+        active?.endsWith("/app/sw-v2.js")
+        && cacheNames.includes("labverse-shell-v2")
+        && !cacheNames.includes("labverse-shell-v1")
+      ) {
+        return {active, cacheNames, cacheCleanupConfirmed:true};
+      }
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    return {
+      active:registration?.active?.scriptURL ?? null,
+      cacheNames:await caches.keys(),
+      cacheCleanupConfirmed:false
+    };
   });
+  assert.ok(activated.cacheCleanupConfirmed, `v2 activation/cache cleanup did not finish: ${JSON.stringify(activated)}`);
   assert.ok(activated.active?.endsWith("/app/sw-v2.js"), "v2 must become active after old clients close");
   assert.ok(activated.cacheNames.includes("labverse-shell-v2"), "the activated v2 cache must remain");
   assert.ok(!activated.cacheNames.includes("labverse-shell-v1"), `old version cache must be removed after activation: ${JSON.stringify(activated.cacheNames)}`);
