@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "npm run generate:subject-data && vite",
     "typecheck": "npm run generate:subject-data && tsc --noEmit -p tsconfig.json",
-    "build": "npm run generate:subject-data && vite build",
+    "build": "npm run generate:subject-data && vite build && node scripts/generate-pwa-precache.mjs",
     "preview": "vite preview",
     "test:smoke": "node tests/smoke.mjs",
     "test:parity": "node tests/parity.mjs",
     "test:stockroom-coverage": "node tests/stockroom-coverage.mjs",
     "generate:subject-data": "node scripts/generate-subject-data.mjs",
     "test:bundle-budget": "node tests/bundle-budget.mjs",
-    "test:subject-data": "npm run generate:subject-data && node tests/subject-data.mjs"
+    "test:subject-data": "npm run generate:subject-data && node tests/subject-data.mjs",
+    "test:pwa": "node tests/pwa-offline.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
