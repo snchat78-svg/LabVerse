@@ -2792,3 +2792,11 @@ This checkpoint records verification of code head `2aa2161`. The documentation c
 - **Next exact action:** obtain new external evidence for the already-open B01 gates (official PDF bytes via an authorised new route, documented rights decision, qualified Physics/equipment review and qualified lab-safety/supervision decision). Do not start B01 implementation or Phase 5 asset work until the fixed roadmap's prerequisite gates are satisfied.
 
 This checkpoint records verified code head `0d542bfc`. The documentation commit itself must be checked against its own exact Actions `head_sha` after landing.
+
+## 2026-12-15 — Phase 3 offline uncached-navigation fallback regression
+
+- **Implementation:** [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) extends the existing Playwright PWA acceptance test. After the worker has cached the production app shell and all three subject catalogues have been opened offline, the test navigates to a fresh query URL that is not itself cached and asserts HTTP 200, the dashboard heading and the offline notice. This specifically exercises the service worker's cached index.html fallback rather than a cache hit for the original navigation URL.
+- **Scope:** test-only; no service-worker behavior, app runtime, inventory, practical mapping, Chemistry alternatives, Biology spotting groups, source evidence, physical stock, methods, hazards, rights, approvals, 3D assets or scientific models changed.
+- **Verification:** no workflow run was returned for code head 0e8c6a0e36688542a388827f195c6c036e0a5cd5 at the time of this entry. The new browser assertion is **PENDING exact-head CI**; no pass is claimed.
+- **Fixed phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** inspect the React app Actions run for the final docs-updated main head and confirm its head_sha matches exactly; inspect the “Verify install manifest and offline app shell” step. Correct any failure before claiming the new fallback acceptance. Preserve the primary ZN-01 exact-original source gate and all four pending qualified stockroom-category reviews.
