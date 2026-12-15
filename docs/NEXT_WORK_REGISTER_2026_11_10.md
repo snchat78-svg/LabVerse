@@ -1,3 +1,14 @@
+## 2026-12-15 — Latest verified handoff (main 946fa83)
+
+- Exact main head: `946fa8311a272fc70d00d3d85dff9894cc9cdd84`; React Actions [#480 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628); source-data integrity [#279 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660).
+- Observation Notebook now loads only in Scientific Analysis. Entry gzip 90,951 bytes (94,583 baseline; −3,632/~3.8%); Notebook chunk 4,599; worst-case one-subject/one-task path 117,560/122,880. PWA offline and uncached navigation, 83 smoke groups, 16 parity groups and stockroom 515/515 IDs + 515/515 memberships passed. [Report](PHASE_3_STARTUP_PERFORMANCE_2026_12_15.md).
+- **Next exact permitted work:** Phase 3 service-worker update lifecycle, precache failure behavior and already-open-tab requests for old lazy chunks; add regression tests before changing cache policy.
+- **Primary external gate:** exact complete `BIO-KIT-WITH-MICROSCOPE` source via a materially new authorized route, then record bytes/SHA-256 before inspecting SPEC-047 p.54/printed p.59 and SPEC-125 p.140/printed p.145. Never repeat route 12 or substitute a manual/mirror/upload.
+- **Phase 4.1 gate:** qualified review of `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING`, `SAMPLE_CONTAINER` still required.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-15 — Phase 3 offline uncached-navigation fallback regression
 
 - **Implementation:** [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) extends the existing Playwright PWA acceptance test. After the worker has cached the production app shell and all three subject catalogues have been opened offline, the test navigates to a fresh query URL that is not itself cached and asserts HTTP 200, the dashboard heading and the offline notice. This specifically exercises the service worker's cached index.html fallback rather than a cache hit for the original navigation URL.

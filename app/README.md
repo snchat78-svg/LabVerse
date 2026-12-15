@@ -1,3 +1,14 @@
+## 2026-12-15 — Active verified handoff
+
+- [Active handoff and next exact task](../docs/ACTIVE_HANDOFF.md)
+- [Phase 3 startup performance and offline fallback report](../docs/PHASE_3_STARTUP_PERFORMANCE_2026_12_15.md)
+- Latest verified main head: https://github.com/snchat78-svg/LabVerse/commit/946fa8311a272fc70d00d3d85dff9894cc9cdd84
+- Exact-head React app CI #480: https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628 (**SUCCESS**)
+- Exact-head source-data CI #279: https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660 (**SUCCESS**)
+- Initial JS entry: **90,951 gzip bytes** (baseline 94,583); Notebook chunk: **4,599 gzip bytes**; React smoke 83, parity 16, stockroom 515/515 IDs + 515/515 memberships.
+
+---
+
 ## 2026-12-15 — Offline-capable application shell (Phase 3)
 
 The production React build now publishes a web-app manifest and a versioned service worker. The first successful online visit precaches the app shell, manifest, icon, and every built same-origin JavaScript/CSS chunk—including deferred Physics, Chemistry and Biology subject modules and lazy experiment tools. Navigation is network-first with a cached app-shell fallback; built static assets are cache-first. The development server does not register the worker, so HMR remains unaffected.

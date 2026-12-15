@@ -1,3 +1,12 @@
+## 2026-12-15 — Observation Notebook startup optimization and PWA fallback tests verified
+
+- `app/src/App.tsx` lazy-loads `ObservationNotebook` only inside Scientific Analysis. Dashboard does not request the chunk. Bundle budget requires exactly one Notebook chunk under 12 KiB gzip and includes it in worst-case warm path. PWA acceptance also checks a fresh uncached query URL falls back to cached `index.html` offline.
+- Main commits: [33fd837](https://github.com/snchat78-svg/LabVerse/commit/33fd83788b1753369721e9cb71f9138a263fe119) for deferred Notebook; [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) for uncached-navigation fallback. Latest main [946fa83](https://github.com/snchat78-svg/LabVerse/commit/946fa8311a272fc70d00d3d85dff9894cc9cdd84) exact-head React CI [#480](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628) and source-data CI [#279](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660) are SUCCESS.
+- Metrics: entry gzip 90,951 vs 94,583 baseline (−3,632 / ~3.8%); Notebook chunk 4,599; worst path 117,560/122,880. React smoke 83 groups; parity 16; stockroom 515/515 unique IDs and 515/515 cabinet memberships. PWA offline reload and uncached-navigation fallback PASS.
+- No science/curriculum/inventory/method/safety/source state changed. Next: service-worker update lifecycle, precache failure, old hashed chunks in open tabs.
+
+---
+
 ## 2026-12-15 — Phase 3 offline uncached-navigation fallback regression
 
 - **Implementation:** [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) extends the existing Playwright PWA acceptance test. After the worker has cached the production app shell and all three subject catalogues have been opened offline, the test navigates to a fresh query URL that is not itself cached and asserts HTTP 200, the dashboard heading and the offline notice. This specifically exercises the service worker's cached index.html fallback rather than a cache hit for the original navigation URL.

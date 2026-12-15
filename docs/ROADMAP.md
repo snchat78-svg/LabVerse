@@ -1,3 +1,12 @@
+## 2026-12-15 — Phase 3 startup performance slice complete
+
+- Observation Notebook is now lazy-loaded only in Scientific Analysis; dashboard initial request excludes the module. Dedicated 12 KiB gzip cap and browser assertions added. The current worker still precaches emitted chunks for offline use.
+- Exact latest main head [946fa83](https://github.com/snchat78-svg/LabVerse/commit/946fa8311a272fc70d00d3d85dff9894cc9cdd84) passed React app [#480](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628) and source-data [#279](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660). Entry gzip 90,951 bytes (−3,632 vs 94,583 baseline); Notebook chunk 4,599 bytes; worst-case path 117,560/122,880 bytes. Smoke 83, parity 16, stockroom 515/515.
+- Report: [Phase 3 startup performance and offline fallback](PHASE_3_STARTUP_PERFORMANCE_2026_12_15.md).
+- **Next roadmap slice:** service-worker update lifecycle, precache failure and open-tab old-chunk tests. Phase gates unchanged; ZN-01 source acquisition and qualified Phase 4.1 decisions remain open.
+
+---
+
 ## 2026-12-15 — Phase 3 offline uncached-navigation fallback regression
 
 - **Implementation:** [0e8c6a0](https://github.com/snchat78-svg/LabVerse/commit/0e8c6a0e36688542a388827f195c6c036e0a5cd5) extends the existing Playwright PWA acceptance test. After the worker has cached the production app shell and all three subject catalogues have been opened offline, the test navigates to a fresh query URL that is not itself cached and asserts HTTP 200, the dashboard heading and the offline notice. This specifically exercises the service worker's cached index.html fallback rather than a cache hit for the original navigation URL.
