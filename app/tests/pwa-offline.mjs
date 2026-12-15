@@ -55,7 +55,14 @@ async function main() {
     await page.locator(".back-button").click();
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
-    console.log("PWA acceptance: manifest, versioned precache, offline reload and Physics/Chemistry/Biology lazy catalogues PASS.");
+
+    // A fresh query makes this a cache miss for the navigation request.
+    // The worker must recover the cached index.html instead of a network page.
+    const fallbackResponse = await page.goto("http://127.0.0.1:4174/?offline-navigation-check=1",{waitUntil:"domcontentloaded"});
+    assert.equal(fallbackResponse?.status(),200,"uncached offline navigation should fall back to the cached app shell");
+    await page.locator(".hero-row h1").waitFor();
+    await page.locator(".offline-notice").waitFor();
+    console.log("PWA acceptance: manifest, versioned precache, offline reload, all three subject catalogues and uncached-navigation fallback PASS.");
   } finally {
     await context.setOffline(false).catch(() => {});
     await browser.close();
