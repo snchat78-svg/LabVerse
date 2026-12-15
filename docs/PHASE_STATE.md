@@ -1,3 +1,14 @@
+## 2026-12-15 — Phase 3 mobile startup/offline-resume measurement started
+
+- Added a dedicated, measurement-only Playwright baseline: three fresh mobile-emulated cold starts plus a separate cached-app-shell offline navigation measurement. The controlled profile is 360×800, DPR 2.625, 4× CPU throttle and Fast 3G; JS/CSS bytes, browser navigation/paint timings and app UI-ready time are recorded.
+- CI prints machine-readable metrics and a GitHub Actions step summary. No arbitrary performance target/budget is added; this slice remains **measurement pending exact-head CI** until its own run is inspected.
+- Instrumentation/report: [PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md). New test: `app/tests/mobile-startup-baseline.mjs`.
+- Interpretation: this is synthetic Chromium evidence, not a physical Android benchmark or a native process-resume claim. Existing PWA and service-worker lifecycle acceptance remains separate.
+- Fixed statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** inspect the new baseline step on exact-head Actions, capture the three cold-start samples and offline-resume values, then set any target only from those measurements.
+
+---
+
 ## 2026-12-15 — Phase 3 service-worker update lifecycle and precache recovery verified
 
 - **Implementation on main:** [85f5904](https://github.com/snchat78-svg/LabVerse/commit/85f59043ff7790daa7102dbabc03d65bdd360f78) hardens `app/public/sw.js`: failed `cache.addAll(PRECACHE_URLS)` deletes that incomplete version cache and rejects installation; unconditional `skipWaiting()` is removed so existing clients retain the old worker and its lazy chunks until they close. The existing activation handler then removes old caches. Final lifecycle-test hardening: [8687d9a](https://github.com/snchat78-svg/LabVerse/commit/8687d9a44fcb687963727bb3b4a187dce52c90c3).

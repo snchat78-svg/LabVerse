@@ -15,7 +15,8 @@
     "test:bundle-budget": "node tests/bundle-budget.mjs",
     "test:subject-data": "npm run generate:subject-data && node tests/subject-data.mjs",
     "test:pwa": "node tests/pwa-offline.mjs",
-    "test:sw-lifecycle": "node tests/service-worker-lifecycle.mjs"
+    "test:sw-lifecycle": "node tests/service-worker-lifecycle.mjs",
+    "test:mobile-baseline": "node tests/mobile-startup-baseline.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

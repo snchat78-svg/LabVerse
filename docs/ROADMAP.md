@@ -1,3 +1,14 @@
+## 2026-12-15 — Next Phase 3 slice: measure mobile startup and offline resume
+
+- Start a measurement-only baseline with three fresh mobile-emulated cold starts and a separate offline reopen/navigation after the production service worker has populated its cache.
+- Controlled profile: 360×800 CSS px, DPR 2.625, 4× CPU throttle, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up). Capture app UI-ready, navigation/paint timing where available, JS/CSS encoded bytes, and cache counts.
+- No arbitrary budget or physical Android performance claim. First inspect exact-head CI and raw samples; then choose the next optimization from evidence.
+- Implementation/test contract: [PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
+- Phase statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact task:** verify the baseline test at the exact main head and write the actual results into its report; do not repeat PWA or worker lifecycle work.
+
+---
+
 ## 2026-12-15 — Phase 3 worker update lifecycle and precache-failure protection verified
 
 - Service-worker installation now removes its incomplete version cache when any precache request fails and rejects that install; the active worker remains usable. New workers no longer force immediate activation, preserving the old version and its lazy chunks for open tabs. Existing activate-time cleanup removes old caches after the update can proceed.

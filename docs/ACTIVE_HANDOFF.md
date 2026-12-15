@@ -1,5 +1,14 @@
 # LabVerse — active handoff (2026-12-15)
 
+## Latest checkpoint — Phase 3 mobile startup/offline-resume baseline
+
+- Current work: add measurement-only instrumentation for three synthetic mobile cold starts and one cached-app-shell offline reopen/navigation.
+- Report and exact measurement definition: [docs/PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
+- Current status at this commit: implementation committed; exact-head CI result and measurements **PENDING**. Do not report performance as passed until the run head and measurement step are checked.
+- Next exact action: inspect the new mobile-baseline step on the exact main-head Actions run, record its samples and offline-resume values, then select evidence-based optimization only.
+- Fixed phase state remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+
 - Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)
 - Working branch: `main`
 - Latest verified main head: `946fa8311a272fc70d00d3d85dff9894cc9cdd84`
