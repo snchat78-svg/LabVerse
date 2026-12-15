@@ -1,3 +1,13 @@
+## 2026-12-15 — Phase 3 mobile interaction baseline COMPLETE
+
+- Added `app/tests/mobile-interaction-baseline.mjs`, `test:mobile-interaction-baseline`, and a React CI step. It measures three fresh mobile-emulated tap-to-view-ready samples for each subject catalogue and the first Physics Scientific Analysis view, plus Long Tasks API entries (>50 ms). Timer setup excludes the Physics catalogue from the Analysis tap measurement.
+- Controlled synthetic profile: 360×800 CSS px, DPR 2.625, 4× CPU, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up); cache disabled in each new context.
+- Median tap-to-ready: Physics 214.2 ms; Chemistry 208.7 ms; Biology 241.0 ms; first Physics Analysis view 649.6 ms. Median long tasks: Physics 0; Chemistry 0; Biology 1 / 53 ms; Analysis 2 / 272 ms total, maximum 204 ms.
+- Exact-head React app [Actions #498 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49546176058), matching `head_sha=5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f`. Full report: [Phase 3 mobile interaction baseline](PHASE_3_MOBILE_INTERACTION_BASELINE_2026_12_15.md).
+- These are synthetic Chromium measurements, not physical Android results. No arbitrary performance budget was added; app/domain data and runtime behavior were not changed.
+- Fixed gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next roadmap slice:** inspect first Scientific Analysis lazy-module requests and Long Tasks API attribution. Multiple Physics calculator branches may mount when no task is selected; validate actual chunk/mount behavior before a bounded defer/selection optimization. Re-run the same interaction baseline after any change. Preserve the ZN-01 original-source gate and four qualified Phase 4.1 reviews; do not enter blocked phases.
+
 ## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline COMPLETE
 
 - Added a measurement-only Playwright baseline with three isolated cold-start samples plus a service-worker-cached offline reopen. Implementation: [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007); detailed results: [mobile startup/offline-resume report](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).

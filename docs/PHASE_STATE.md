@@ -1,3 +1,15 @@
+## 2026-12-15 — Phase 3 mobile interaction baseline measured and exact-head CI verified
+
+- **Implementation/test commits:** [ccdbaf5](https://github.com/snchat78-svg/LabVerse/commit/ccdbaf5661b4753548d0b40429cb4c43bb3ddb02) adds the Playwright interaction/long-task test, npm script and CI step; [5a7b2ed](https://github.com/snchat78-svg/LabVerse/commit/5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f) isolates the Analysis timer so Physics catalogue setup is excluded.
+- **Exact-head React app CI:** [Actions #498 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49546176058), with `head_sha=5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f`. TypeScript, canonical subject data, build/bundle, PWA, prior startup/offline baseline, new interaction baseline, service-worker lifecycle, smoke **83 groups**, parity **16 groups**, stockroom **515/515 IDs + 515/515 memberships** all passed.
+- **Synthetic mobile profile:** 360×800 CSS px, DPR 2.625, 4× CPU, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up); 3 fresh browser contexts per scenario. Long Tasks API entries are >50 ms and observed until 500 ms after view-ready.
+- **Median tap-to-view-ready:** Physics **214.2 ms**; Chemistry **208.7 ms**; Biology **241.0 ms**; first Physics Scientific Analysis **649.6 ms**.
+- **Main-thread long tasks:** Physics median 0; Chemistry 0; Biology 1 / 53 ms; Analysis 2 / 272 ms combined, with a 204 ms median maximum. Individual samples and method: [mobile interaction baseline report](PHASE_3_MOBILE_INTERACTION_BASELINE_2026_12_15.md).
+- This is synthetic Chromium emulation, not physical Android hardware or APK performance. The Analysis readiness marker waits for the first Vernier calculator and Observation Notebook, not every possible calculator. No arbitrary performance budget was added.
+- Phase state unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- **Next exact task:** profile lazy-module requests and long-task attribution on first Scientific Analysis open; confirm which Physics calculator modules mount when no task is selected. Then design a minimal deferred/selection-based load that preserves access and existing tests, and repeat the same measurement before setting a budget.
+- External gates remain open: exact authorized recovery of `BIO-KIT-WITH-MICROSCOPE` for Phase 1.1; qualified Physics/Biology decisions for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING`, and `SAMPLE_CONTAINER` for Phase 4.1. Do not repeat the failed ZN-01 route 12 or start blocked Phase 2/Phases 5–6.
+
 ## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline measured and verified
 
 - **Implementation/test commit:** [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007).

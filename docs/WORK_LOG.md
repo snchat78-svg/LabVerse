@@ -1,3 +1,14 @@
+## 2026-12-15 — Phase 3 mobile interaction/long-task baseline measured; exact-head CI PASS
+
+- **Implementation:** [ccdbaf5](https://github.com/snchat78-svg/LabVerse/commit/ccdbaf5661b4753548d0b40429cb4c43bb3ddb02) adds `app/tests/mobile-interaction-baseline.mjs`, the npm script and a CI measurement step. [5a7b2ed](https://github.com/snchat78-svg/LabVerse/commit/5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f) moves the Analysis setup outside the tap timer.
+- **Profile:** 360×800 viewport, DPR 2.625, 4× CPU throttling, Fast 3G 150 ms / 1.6 Mbps down / 750 Kbps up, browser cache disabled; three fresh contexts per view.
+- **Tap-to-ready medians:** Physics catalogue 214.2 ms; Chemistry 208.7 ms; Biology 241.0 ms; first Physics Scientific Analysis 649.6 ms.
+- **Long-task medians:** Physics 0; Chemistry 0; Biology 1 task / 53 ms; Analysis 2 tasks / 272 ms total, max 204 ms. Long Tasks API reports main-thread tasks longer than 50 ms; observation continued for 500 ms after view-ready.
+- **Exact-head verification:** [React app Actions #498 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49546176058), exact `head_sha=5a7b2edb6fb0588bbfd71385a7cc6d5993bb157f`. Pinned install, typecheck, generated subject data, Chromium, build, bundle budget, PWA, startup/offline baseline, interaction baseline, service-worker lifecycle, smoke 83, parity 16, stockroom 515/515 IDs and memberships all passed.
+- Full samples and method: [Phase 3 mobile interaction report](PHASE_3_MOBILE_INTERACTION_BASELINE_2026_12_15.md). Synthetic Chromium only, not an Android hardware/APK benchmark. No performance budget was introduced.
+- No science, source, curriculum, practical, stock, method, hazard, safety, rights, approval or model data changed.
+- **Next exact task:** profile the first Scientific Analysis view's deferred modules/long-task attribution and confirm which Physics calculators mount for a null task selection. Choose a narrow loading optimization only if it preserves existing calculator access; repeat the same profile afterward. Fixed phase gates remain unchanged.
+
 ## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline measured; exact-head CI PASS
 
 - **Implementation:** commit [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007) adds `app/tests/mobile-startup-baseline.mjs`, the `test:mobile-baseline` script and a CI measurement step. It measures three fresh mobile-emulated cold starts and a service-worker-cached offline browser reopen.
