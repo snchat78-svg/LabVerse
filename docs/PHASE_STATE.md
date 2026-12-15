@@ -1,3 +1,12 @@
+## 2026-12-15 — Phase 3 offline-capable app shell implemented; exact-head CI verification pending
+
+- Added a production-only service worker, web-app manifest and LabVerse icon. A deterministic post-build generator discovers all built same-origin JS/CSS/static assets, hashes their contents into a versioned cache and writes the precache list; this automatically includes deferred Physics, Chemistry and Biology subject chunks and lazy practical tools.
+- Navigation uses network-first with a cached app-shell fallback; same-origin build assets use cache-first. The app presents an accessible offline status notice. Existing learner drafts remain device-local; no account, cloud sync, API data, task, inventory, method, scientific model, permission, hazard or physical-stock state was changed.
+- Added Playwright coverage and a dedicated React CI step for manifest metadata, service-worker control, precached JS/CSS, offline reload and opening the deferred Physics catalogue. The first exact-code-head React Actions run #464 (head `b4ffdefbeb94597ab3e3f0105dee3b95e5472245`) has passed TypeScript and generated canonical subject-data checks; Chromium installation is still running, so production build, offline browser test and remaining checks are NOT YET VERIFIED.
+- This closes only an independent offline app-shell engineering slice within Phase 3. Phase statuses are unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 and Phase 6 NOT STARTED. It is not an Android APK, full offline content-pack manager, cloud backup, 3D workbench or validated scientific runtime.
+- **Next exact action:** inspect React Actions #464 through its PWA acceptance step and correct any failure before marking this slice complete. Preserve the Phase 1.1 ZN-01 exact-original recovery gate and the four pending qualified stockroom-category reviews; do not repeat the last failed source-retrieval route or make expert decisions without review.
+
+---
 ## 2026-12-14 — ZN-01 source recovery route 12: official www/query variant inaccessible; exact-head CI PASS
 
 - Appended `ZN01-2026-12-14-12` to the existing append-only route ledger for `BIO-KIT-WITH-MICROSCOPE`: official NCERT `www` host alias plus `?download=1`. The web reader returned Internal Error; no PDF payload, bytes, ETag, SHA-256 or image were received. No local file was created.
