@@ -1,0 +1,43 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+async function main() {
+  const browser = await chromium.launch({headless:true});
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  try {
+    await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await page.locator(".hero-row h1").waitFor();
+    assert.equal(await page.locator('link[rel="manifest"]').getAttribute("href"),"./manifest.webmanifest");
+    const manifest = await page.evaluate(async () => { const response=await fetch("./manifest.webmanifest"); if(!response.ok) throw new Error("manifest fetch failed"); return response.json(); });
+    assert.equal(manifest.name,"LabVerse — Scientific Workspace");
+    assert.equal(manifest.display,"standalone");
+    assert.equal(manifest.start_url,"./");
+    assert.ok(manifest.icons.some(icon => icon.src === "./icon.svg"));
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.reload({waitUntil:"networkidle"});
+    assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)),true,"the installed worker must control the production app");
+    const cached = await page.evaluate(async () => {
+      const name=(await caches.keys()).find(item => item.startsWith("labverse-shell-"));
+      if(!name) return {name:null,paths:[]};
+      const cache=await caches.open(name);
+      return {name,paths:(await cache.keys()).map(request => new URL(request.url).pathname)};
+    });
+    assert.ok(cached.name,"versioned app-shell cache should exist");
+    assert.ok(cached.paths.some(path => path.endsWith("/index.html")));
+    assert.ok(cached.paths.some(path => path.includes("/assets/") && path.endsWith(".js")),"deferred JS chunks must be cached");
+    assert.ok(cached.paths.some(path => path.includes("/assets/") && path.endsWith(".css")),"production CSS must be cached");
+    await context.setOffline(true);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator(".hero-row h1").waitFor();
+    await page.locator(".offline-notice").waitFor();
+    assert.match(await page.locator(".offline-notice").innerText(),/Offline mode/);
+    await page.locator(".subject-card.violet").click();
+    await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
+    assert.match(await page.locator(".offline-notice").innerText(),/Saved work stays on this device/);
+    console.log("PWA acceptance: manifest, versioned precache, offline reload and deferred Physics catalogue PASS.");
+  } finally {
+    await context.setOffline(false).catch(() => {});
+    await browser.close();
+  }
+}
+main().catch(error => { console.error(error); process.exitCode=1; });

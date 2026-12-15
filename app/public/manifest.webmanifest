@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "LabVerse — Scientific Workspace",
+  "short_name": "LabVerse",
+  "description": "An offline-capable Physics, Chemistry and Biology learning workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101a2b",
+  "theme_color": "#101a2b",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
