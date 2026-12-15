@@ -108,7 +108,7 @@ async function finishInteraction(page, scenario, sampleIndex) {
   });
 }
 
-async function measureScenario(browser, scenario, openAndWait) {
+async function measureScenario(browser, scenario, preparePage, openAndWait) {
   const samples = [];
   for (let index = 0; index < SAMPLE_COUNT; index += 1) {
     const {context, page} = await createMobileSession(browser);
@@ -116,6 +116,7 @@ async function measureScenario(browser, scenario, openAndWait) {
       const response = await page.goto(BASE_URL, {waitUntil: "load", timeout: 90000});
       assert.equal(response?.status(), 200, "dashboard must return HTTP 200");
       await page.locator(".hero-row h1").waitFor({state: "visible", timeout: 30000});
+      await preparePage(page);
       await beginInteraction(page);
       await openAndWait(page);
       samples.push(await finishInteraction(page, scenario, index));
@@ -154,6 +155,7 @@ async function main() {
       results[subject + " catalogue"] = await measureScenario(
         browser,
         subject + " catalogue",
+        async () => {},
         page => openSubjectCatalogue(page, subject)
       );
     }
@@ -161,8 +163,8 @@ async function main() {
     results["First Scientific Analysis view (Physics)"] = await measureScenario(
       browser,
       "First Scientific Analysis view (Physics)",
+      page => openSubjectCatalogue(page, "Physics"),
       async page => {
-        await openSubjectCatalogue(page, "Physics");
         await page.getByRole("group", {name: "LabVerse workspaces"})
           .getByRole("button", {name: "Scientific Analysis"})
           .tap({timeout: 30000});
