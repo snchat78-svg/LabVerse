@@ -1,13 +1,13 @@
-## 2026-12-15 — Phase 3 mobile startup/offline-resume measurement started
+## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline measured and verified
 
-- Added a dedicated, measurement-only Playwright baseline: three fresh mobile-emulated cold starts plus a separate cached-app-shell offline navigation measurement. The controlled profile is 360×800, DPR 2.625, 4× CPU throttle and Fast 3G; JS/CSS bytes, browser navigation/paint timings and app UI-ready time are recorded.
-- CI prints machine-readable metrics and a GitHub Actions step summary. No arbitrary performance target/budget is added; this slice remains **measurement pending exact-head CI** until its own run is inspected.
-- Instrumentation/report: [PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md). New test: `app/tests/mobile-startup-baseline.mjs`.
-- Interpretation: this is synthetic Chromium evidence, not a physical Android benchmark or a native process-resume claim. Existing PWA and service-worker lifecycle acceptance remains separate.
-- Fixed statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-- **Next exact action:** inspect the new baseline step on exact-head Actions, capture the three cold-start samples and offline-resume values, then set any target only from those measurements.
-
----
+- **Implementation/test commit:** [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007).
+- **Exact-head React app CI:** [Actions #495 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452413), matching `head_sha=3c3429a0f4756cf6080fa561c3dbd17d34644007). New measurement test, PWA, service-worker lifecycle, TypeScript, build/bundle budget, React smoke **83 groups**, parity **16 groups**, stockroom **515/515 IDs and 515/515 memberships** all passed.
+- Source-data integrity [#283 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538453106) and app dependency-lock [#7 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452503) also match the same exact head.
+- Three synthetic mobile cold starts (360×800, DPR 2.625, 4× CPU, Fast 3G): UI-ready median **1,236 ms** (includes 200 ms settle), FCP/LCP **1,028 ms**, DOMContentLoaded **902 ms**. Individual UI-ready samples: 1,250 / 1,236 / 1,226 ms.
+- Offline app-shell reopen: UI-ready **315 ms**, FCP/LCP **108 ms**, response HTTP 200; 36 cached shell entries including 31 JS entries. This is a browser offline-reopen measurement, not native Android process resume or a physical-device benchmark. Full metrics: [mobile baseline report](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
+- No arbitrary performance budget was added; no curriculum/science/inventory/method/physical-stock/safety/rights data changed.
+- Fixed phase state unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- **Next exact task:** measure mobile tap-to-view-ready timing and main-thread long tasks when opening each subject catalogue and the first Scientific Analysis view, using the same synthetic profile; set thresholds only after collecting actual measurements.
 
 ## 2026-12-15 — Phase 3 service-worker update lifecycle and precache recovery verified
 

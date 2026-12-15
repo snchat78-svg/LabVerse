@@ -1,13 +1,11 @@
-## 2026-12-15 — Next Phase 3 slice: measure mobile startup and offline resume
+## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline COMPLETE
 
-- Start a measurement-only baseline with three fresh mobile-emulated cold starts and a separate offline reopen/navigation after the production service worker has populated its cache.
-- Controlled profile: 360×800 CSS px, DPR 2.625, 4× CPU throttle, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up). Capture app UI-ready, navigation/paint timing where available, JS/CSS encoded bytes, and cache counts.
-- No arbitrary budget or physical Android performance claim. First inspect exact-head CI and raw samples; then choose the next optimization from evidence.
-- Implementation/test contract: [PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
-- Phase statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-- **Next exact task:** verify the baseline test at the exact main head and write the actual results into its report; do not repeat PWA or worker lifecycle work.
-
----
+- Added a measurement-only Playwright baseline with three isolated cold-start samples plus a service-worker-cached offline reopen. Implementation: [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007); detailed results: [mobile startup/offline-resume report](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
+- Controlled profile: 360×800 CSS px, DPR 2.625, 4× CPU throttle and Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up). Cold median: UI-ready 1,236 ms, FCP/LCP 1,028 ms, DOMContentLoaded 902 ms. Offline browser reopen: UI-ready 315 ms, FCP/LCP 108 ms, HTTP 200, 36 shell entries including 31 JS entries.
+- Exact React app [#495 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452413), source-data [#283 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538453106), and app dependency-lock [#7 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452503) all have matching `head_sha=3c3429a0f4756cf6080fa561c3dbd17d34644007). App acceptance: PWA + mobile baseline + worker lifecycle PASS; 83 React smoke groups; 16 parity groups; 515/515 stockroom IDs and memberships.
+- Synthetic-only evidence, not physical Android benchmark. UI-ready stopwatch includes a 200 ms post-render settle; offline Resource Timing bytes are cache-served values, not a network-transfer total. No new performance budget set.
+- Fixed statuses unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next roadmap slice:** measurement-only mobile interaction responsiveness for Physics/Chemistry/Biology catalogue entry and first Scientific Analysis view. Capture tap-to-view-ready plus main-thread long tasks with the same profile before selecting optimisation or budget. Do not repeat PWA/worker/startup-baseline tests or enter blocked phases.
 
 ## 2026-12-15 — Phase 3 worker update lifecycle and precache-failure protection verified
 

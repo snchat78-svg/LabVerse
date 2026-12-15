@@ -1,3 +1,16 @@
+## 2026-12-15 — Phase 3 mobile startup/offline-resume baseline measured; exact-head CI PASS
+
+- **Implementation:** commit [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007) adds `app/tests/mobile-startup-baseline.mjs`, the `test:mobile-baseline` script and a CI measurement step. It measures three fresh mobile-emulated cold starts and a service-worker-cached offline browser reopen.
+- **Profile:** 360×800 viewport, DPR 2.625, 4× CPU throttle, Fast 3G with 150 ms latency / 1.6 Mbps down / 750 Kbps up. Cold browser cache disabled for all three samples.
+- **Cold-start median:** UI-ready 1,236 ms (includes explicit 200 ms settle); FCP/LCP 1,028 ms; DOMContentLoaded 902 ms. UI-ready samples: 1,250 / 1,236 / 1,226 ms. JS/CSS Resource Timing encodedBodySize: 91,225 / 11,347 bytes.
+- **Offline browser reopen:** UI-ready 315 ms; FCP/LCP 108 ms; DOMContentLoaded 52 ms; response HTTP 200; app-shell cache 36 entries including 31 JS. Offline Resource Timing encodedBodySize is cache-served and not a network-transfer comparison.
+- **Exact-head React app:** [Actions #495 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452413), `head_sha=3c3429a0f4756cf6080fa561c3dbd17d34644007`. All steps passed: npm install, typecheck, generated subject data, build/budget, PWA, mobile baseline, service-worker lifecycle, React smoke **83 groups**, parity **16 groups**, and stockroom **515/515 IDs + 515/515 memberships**.
+- **Other exact-head checks:** source-data integrity [#283 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538453106); app dependency-lock [#7 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452503).
+- This is synthetic Chromium evidence, not physical Android hardware or native process resume. No performance budget set, and no science, curriculum, stock, method, safety, rights or 3D model data changed.
+- **Next exact task:** measure mobile tap-to-view-ready and main-thread long tasks for the Physics, Chemistry and Biology catalogue entries and first Scientific Analysis view under the same profile. Set any thresholds only after measuring.
+
+---
+
 ## 2026-12-15 — Phase 3 service-worker lifecycle and cache rollback regression verified
 
 - **Implementation:** [85f5904](https://github.com/snchat78-svg/LabVerse/commit/85f59043ff7790daa7102dbabc03d65bdd360f78) hardens `app/public/sw.js`: if `cache.addAll(PRECACHE_URLS)` fails, the failed version cache is deleted and installation rejects; unconditional `skipWaiting()` is removed so open tabs keep the active old worker/cache and its old hashed lazy chunks. Existing activation cleanup removes old caches once the update is eligible to activate.

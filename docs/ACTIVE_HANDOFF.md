@@ -1,20 +1,22 @@
 # LabVerse — active handoff (2026-12-15)
 
-## Latest checkpoint — Phase 3 mobile startup/offline-resume baseline
+## Latest checkpoint — Phase 3 mobile startup/offline-resume baseline VERIFIED
 
-- Current work: add measurement-only instrumentation for three synthetic mobile cold starts and one cached-app-shell offline reopen/navigation.
-- Report and exact measurement definition: [docs/PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
-- Current status at this commit: implementation committed; exact-head CI result and measurements **PENDING**. Do not report performance as passed until the run head and measurement step are checked.
-- Next exact action: inspect the new mobile-baseline step on the exact main-head Actions run, record its samples and offline-resume values, then select evidence-based optimization only.
+- Implementation/test commit: [3c3429a](https://github.com/snchat78-svg/LabVerse/commit/3c3429a0f4756cf6080fa561c3dbd17d34644007).
+- Exact-head React app [Actions #495 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452413); source-data [#283 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538453106); dependency lock [#7 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452503). All three `head_sha` values match commit 3c3429a.
+- Cold-start median under the synthetic 360×800 / DPR 2.625 / 4× CPU / Fast 3G profile: UI-ready 1,236 ms; FCP/LCP 1,028 ms; DOMContentLoaded 902 ms. Samples: 1,250 / 1,236 / 1,226 ms.
+- Offline app-shell reopen: UI-ready 315 ms; FCP/LCP 108 ms; HTTP 200; 36 cache entries including 31 JS. Synthetic browser measurement only—not a physical Android benchmark or native process-resume result.
+- Report: [docs/PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md).
+- Full React suite passed exact head: PWA, mobile baseline, service-worker lifecycle, smoke 83 groups, parity 16 groups and stockroom 515/515 IDs + memberships.
+- Next exact action: build a measurement-only mobile interaction/long-task baseline for each subject catalogue and first Scientific Analysis view. Do not set performance budgets until those measurements are available.
 - Fixed phase state remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-
 
 - Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)
 - Working branch: `main`
-- Latest verified main head: `946fa8311a272fc70d00d3d85dff9894cc9cdd84`
-- Latest React app check: [Actions #480 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628)
-- Latest source-data integrity check: [Actions #279 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660)
-- Detailed report: [Phase 3 startup performance and offline fallback](PHASE_3_STARTUP_PERFORMANCE_2026_12_15.md)
+- Latest verified implementation/test head: `3c3429a0f4756cf6080fa561c3dbd17d34644007`
+- Latest React app check for this engineering slice: [Actions #495 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538452413)
+- Latest source-data integrity check for this engineering slice: [Actions #283 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49538453106)
+- Detailed report: [Phase 3 synthetic mobile startup/offline-resume baseline](PHASE_3_MOBILE_STARTUP_BASELINE_2026_12_15.md)
 
 ## Latest completed engineering work
 
@@ -34,9 +36,9 @@ The exact latest main head passed all React app checks: TypeScript, generated su
 
 ## Next exact task
 
-Continue the permitted Phase 3 fallback: test service-worker update lifecycle with an already-open tab, precache failure behavior, and old hashed lazy-chunk requests after deployment. Add focused regression tests before changing activation or cache cleanup policy.
+Continue the permitted Phase 3 engineering track with mobile interaction responsiveness measurements: record tap-to-view-ready timing and main-thread long tasks for Physics, Chemistry, Biology catalogue entry and the first Scientific Analysis view under the same synthetic mobile profile. Do not set arbitrary budgets before observing results.
 
-Do not repeat the PWA shell or Notebook code-splitting work already verified. Do not enter blocked Phase 2 or start Phase 5/6 without prerequisite gates.
+Do not repeat the completed PWA shell, service-worker lifecycle or mobile startup/offline-resume baseline. Do not enter blocked Phase 2 or start Phase 5/6 without their prerequisite gates.
 
 ## External evidence gates remain open
 
