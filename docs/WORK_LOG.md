@@ -1,3 +1,12 @@
+## 2026-12-15 — Phase 3 offline-capable app shell implementation; exact-head CI pending
+
+- Added `app/public/sw.js`, `manifest.webmanifest`, an SVG LabVerse icon, deterministic `app/scripts/generate-pwa-precache.mjs`, and `app/tests/pwa-offline.mjs`.
+- The production build now generates a content-hash-versioned precache from the actual dist output. It includes the app shell, manifest/icon and same-origin JS/CSS chunks for all deferred subjects and lazy practical modules. The worker uses network-first navigation with an offline app-shell fallback and cache-first static assets; no external origin, API response, or user data is deliberately cached.
+- `app/src/main.tsx` registers the worker in production only and announces offline state accessibly. Existing local-only learner draft behavior is unchanged; there is no cloud sync or Android packaging in this work-unit.
+- Added `test:pwa` and a CI step covering manifest fields, service-worker control, cache contents, offline reload and opening the lazy Physics catalogue. React Actions #464 at exact code head `b4ffdefbeb94597ab3e3f0105dee3b95e5472245` has passed TypeScript and canonical generated subject-data checks; Chromium installation remains in progress at this log entry. Build, bundle, PWA browser acceptance, smoke, parity and stockroom coverage must not be marked PASS until verified.
+- Phase status unchanged. Next action: inspect #464 after the PWA step. If successful, verify the docs-triggered exact-head run and mark only this bounded Phase 3 offline-shell slice complete. Keep ZN-01 source recovery blocked pending a materially new authorized retrieval route and preserve all four stockroom category decisions for qualified review.
+
+---
 ## 2026-12-14 — ZN-01 source recovery route 12: official www/query variant inaccessible; exact-head CI PASS
 
 - Appended `ZN01-2026-12-14-12` to the existing append-only route ledger for `BIO-KIT-WITH-MICROSCOPE`: official NCERT `www` host alias plus `?download=1`. The web reader returned Internal Error; no PDF payload, bytes, ETag, SHA-256 or image were received. No local file was created.

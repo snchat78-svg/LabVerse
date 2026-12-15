@@ -1,3 +1,13 @@
+## 2026-12-15 — Phase 3 offline-shell acceptance is the active engineering verification
+
+- Latest implementation: service worker + manifest + icon, automatic content-hash precache of app shell and all production JS/CSS chunks, accessible offline status banner, and Playwright offline reload/deferred Physics acceptance test.
+- Implementation code commit: `b4ffdefbeb94597ab3e3f0105dee3b95e5472245`. Tracking handoff commit: `8ab533977aeb7b07bc5f0d4c779d8708d8519903`. React Actions run #464 is not yet complete; only TypeScript and canonical subject-data steps are verified at present.
+- **Immediate next action:** inspect Actions #464 until the offline browser test and all existing checks complete; fix a failing step rather than claiming success. Then confirm the docs-triggered exact-head run. Do not repeat finished source audits.
+- **Primary evidence gate still open:** Phase 1.1 `BIO-KIT-WITH-MICROSCOPE` ZN-01. Wait for a materially new authorized route that returns the exact complete original, record bytes/SHA-256, then inspect SPEC-047 p.54 / printed p.59 and SPEC-125 p.140 / printed p.145. Last failed route 12 must not be repeated; no mirror or related manual substitute.
+- **Phase 4.1 gate still open:** qualified Physics/Biology decisions for ALIGNMENT, LIQUID_TRANSFER, DATA_RECORDING and SAMPLE_CONTAINER; the app must continue showing the alternatives. No unilateral taxonomy mutation.
+- Do not advance Phase 2, Phase 5 or Phase 6 until provenance, method, rights, hazard and qualified-review gates permit it. Offline shell is not a 3D lab, physical experiment approval, scientific model, Android APK or cloud backup.
+
+---
 ## 2026-12-14 — ZN-01 source recovery route 12: official www/query variant inaccessible; exact-head CI PASS
 
 - Appended `ZN01-2026-12-14-12` to the existing append-only route ledger for `BIO-KIT-WITH-MICROSCOPE`: official NCERT `www` host alias plus `?download=1`. The web reader returned Internal Error; no PDF payload, bytes, ETag, SHA-256 or image were received. No local file was created.
