@@ -93,6 +93,9 @@ jobs:
           cat /tmp/labverse-static-dashboard.log
           exit 1
 
+      - name: Verify install manifest and offline app shell
+        run: npm run test:pwa
+
       - name: Run React app browser smoke tests
         run: npm run test:smoke
 

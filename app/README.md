@@ -1,3 +1,13 @@
+## 2026-12-15 — Offline-capable application shell (Phase 3)
+
+The production React build now publishes an installable web-app manifest and a versioned service worker. The first successful online visit precaches the app shell, manifest, icon, and every built same-origin JavaScript/CSS chunk—including deferred Physics, Chemistry and Biology subject modules and lazy experiment tools. Navigation is network-first with a cached app-shell fallback; built static assets are cache-first. The development server does not register the worker, so HMR remains unaffected.
+
+When the browser is offline, the app shows an accessible connection-status banner. Learner-created work continues to use the existing local-device storage; this milestone adds no cloud sync and does not upload user data. Offline access requires one successful online visit after a deployment/update. Browser storage can be cleared by the user or operating system, so it is not a substitute for an exported backup. This is an offline web shell, not an Android APK, full content-pack manager, real 3D workbench, or scientific-runtime approval.
+
+Build runs `scripts/generate-pwa-precache.mjs` after Vite. The generator derives the cache list from actual output files and hashes their content into the cache version, so newly generated hashed chunks are included automatically without a hand-maintained asset list. CI exercises worker installation, cache contents, offline reload and opening the deferred Physics catalogue.
+
+---
+
 # LabVerse React application foundation
 
 This directory begins Phase 3 of the master roadmap. It is a separate React + TypeScript + Vite application and does not delete or replace the tested static prototype in `../dashboard/`.

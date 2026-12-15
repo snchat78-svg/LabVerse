@@ -800,3 +800,26 @@
 
 /* EXP-12: reuse instrument worksheet styles; retain a narrow-phone one-column control grid. */
 @media(max-width:420px){.capillary-config-grid{grid-template-columns:1fr}}
+
+/* Accessible connection state; offline use is not blocked by a modal. */
+.offline-notice {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid #d5a63b;
+  background: #fff4d6;
+  color: #4c3510;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.offline-notice__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #b7791f;
+}
