@@ -95,6 +95,8 @@ jobs:
 
       - name: Verify install manifest and offline app shell
         run: npm run test:pwa
+      - name: Verify service-worker update lifecycle and precache failure recovery
+        run: npm run test:sw-lifecycle
 
       - name: Run React app browser smoke tests
         run: npm run test:smoke

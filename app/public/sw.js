@@ -4,8 +4,16 @@ const PRECACHE_URLS = [];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(PRECACHE_URLS);
-    await self.skipWaiting();
+    try {
+      await cache.addAll(PRECACHE_URLS);
+    } catch (error) {
+      // A failed update must not leave an incomplete versioned cache behind.
+      await caches.delete(CACHE_NAME);
+      throw error;
+    }
+    // Do not skip waiting: existing tabs may still need lazy chunks from the
+    // active worker's cache. The browser activates this worker after those
+    // clients have gone away.
   })());
 });
 self.addEventListener("activate", (event) => {

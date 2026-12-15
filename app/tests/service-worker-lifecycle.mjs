@@ -1,0 +1,191 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile} from "node:fs/promises";
+import {chromium} from "playwright";
+
+const workerTemplate = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8");
+assert.doesNotMatch(workerTemplate, /skipWaiting\\s*\\(/, "new workers must wait while clients of the active version remain open");
+
+function workerFor(cacheName, urls) {
+  let source = workerTemplate.replace(
+    /const CACHE_NAME = "labverse-shell-[^"]+";/,
+    `const CACHE_NAME = ${JSON.stringify(cacheName)};`
+  );
+  source = source.replace(
+    /const PRECACHE_URLS = \\[\\s\\S]*?\\];/,
+    `const PRECACHE_URLS = ${JSON.stringify(urls)};`
+  );
+  assert.ok(source.includes(`const CACHE_NAME = ${JSON.stringify(cacheName)};`));
+  assert.ok(source.includes(`const PRECACHE_URLS = ${JSON.stringify(urls)};`));
+  return source;
+}
+
+const scripts = new Map([
+  ["/sw-v1.js", workerFor("labverse-shell-v1", ["./", "./index.html", "./assets/old-lazy.js"])],
+  ["/sw-failed.js", workerFor("labverse-shell-failed", ["./", "./index.html", "./__fail-precache__.js"])],
+  ["/sw-v2.js", workerFor("labverse-shell-v2", ["./", "./index.html", "./assets/new-lazy.js"])]
+]);
+
+const server = createServer((request, response) => {
+  const pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+  response.setHeader("Cache-Control", "no-store");
+  if (scripts.has(pathname)) {
+    response.writeHead(200, {"Content-Type":"text/javascript; charset=utf-8"});
+    response.end(scripts.get(pathname));
+    return;
+  }
+  if (pathname === "/__fail-precache__.js") {
+    response.writeHead(404, {"Content-Type":"text/plain; charset=utf-8"});
+    response.end("deliberate precache failure");
+    return;
+  }
+  if (pathname === "/assets/old-lazy.js" || pathname === "/assets/new-lazy.js") {
+    response.writeHead(200, {"Content-Type":"text/javascript; charset=utf-8"});
+    response.end(pathname.endsWith("old-lazy.js") ? "old-lazy-chunk-v1" : "new-lazy-chunk-v2");
+    return;
+  }
+  if (pathname === "/" || pathname === "/index.html") {
+    response.writeHead(200, {"Content-Type":"text/html; charset=utf-8"});
+    response.end("<!doctype html><html><head><title>SW lifecycle fixture</title></head><body>LabVerse worker lifecycle fixture</body></html>");
+    return;
+  }
+  response.writeHead(200, {"Content-Type":"text/plain; charset=utf-8"});
+  response.end("fixture");
+});
+
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+const address = server.address();
+assert.ok(address && typeof address === "object");
+const origin = `http://127.0.0.1:${address.port}`;
+const browser = await chromium.launch({headless:true});
+const context = await browser.newContext();
+let page;
+try {
+  page = await context.newPage();
+  await page.goto(origin, {waitUntil:"domcontentloaded"});
+
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw-v1.js", {scope:"/"});
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() =>
+    navigator.serviceWorker.controller?.scriptURL.endsWith("/sw-v1.js")
+  );
+
+  const initialCache = await page.evaluate(async () => {
+    const cache = await caches.open("labverse-shell-v1");
+    const response = await cache.match("/assets/old-lazy.js");
+    return {active: (await navigator.serviceWorker.getRegistration("/"))?.active?.scriptURL, oldChunk: response ? await response.text() : null};
+  });
+  assert.ok(initialCache.active?.endsWith("/sw-v1.js"), "v1 must be the active worker before updates");
+  assert.equal(initialCache.oldChunk, "old-lazy-chunk-v1", "the old worker must have its hashed lazy chunk cached");
+
+  // A failed precache must reject installation, keep v1 active, and remove
+  // the incomplete v3 cache instead of displacing the last working version.
+  const failedUpdate = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration("/");
+    const updateFound = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("failed update never entered installing state")), 15000);
+      const capture = () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        clearTimeout(timeout);
+        const finish = () => {
+          if (worker.state === "redundant") resolve(worker.state);
+        };
+        worker.addEventListener("statechange", finish);
+        finish();
+      };
+      registration.addEventListener("updatefound", capture, {once:true});
+      capture();
+    });
+    await navigator.serviceWorker.register("/sw-failed.js", {scope:"/"});
+    const state = await updateFound;
+    return {
+      state,
+      active: registration.active?.scriptURL ?? null,
+      waiting: registration.waiting?.scriptURL ?? null,
+      cacheNames: await caches.keys()
+    };
+  });
+  assert.equal(failedUpdate.state, "redundant", "the worker with a failed precache must become redundant");
+  assert.ok(failedUpdate.active?.endsWith("/sw-v1.js"), "failed precache must leave the current worker active");
+  assert.equal(failedUpdate.waiting, null, "failed precache must not leave a waiting worker");
+  assert.ok(failedUpdate.cacheNames.includes("labverse-shell-v1"), "the previous cache must survive a failed update");
+  assert.ok(!failedUpdate.cacheNames.includes("labverse-shell-failed"), "the incomplete cache must be deleted after precache failure");
+
+  // While v2 waits for existing clients, an old open tab remains controlled
+  // by v1 and can still import its old content-hashed chunk while offline.
+  const successfulUpdate = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration("/");
+    const updateFound = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("v2 update never entered installing state")), 15000);
+      const capture = () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        clearTimeout(timeout);
+        const finish = () => {
+          if (["installed", "activated", "redundant"].includes(worker.state)) resolve(worker.state);
+        };
+        worker.addEventListener("statechange", finish);
+        finish();
+      };
+      registration.addEventListener("updatefound", capture, {once:true});
+      capture();
+    });
+    await navigator.serviceWorker.register("/sw-v2.js", {scope:"/"});
+    const state = await updateFound;
+    return {
+      state,
+      active: registration.active?.scriptURL ?? null,
+      waiting: registration.waiting?.scriptURL ?? null,
+      cacheNames: await caches.keys()
+    };
+  });
+  assert.equal(successfulUpdate.state, "installed", "v2 must wait in the installed state while the v1 page remains open");
+  assert.ok(successfulUpdate.active?.endsWith("/sw-v1.js"), "v1 must remain active for already-open tabs");
+  assert.ok(successfulUpdate.waiting?.endsWith("/sw-v2.js"), "v2 must be waiting rather than taking over open tabs");
+  assert.ok(successfulUpdate.cacheNames.includes("labverse-shell-v1"), "the v1 cache must remain available while v2 waits");
+
+  await context.setOffline(true);
+  const oldChunkWhileWaiting = await page.evaluate(async () => {
+    const response = await fetch("/assets/old-lazy.js");
+    return {status:response.status, body:await response.text(), controller:navigator.serviceWorker.controller?.scriptURL ?? null};
+  });
+  assert.equal(oldChunkWhileWaiting.status, 200, "an already-open v1 tab must still load its old lazy chunk offline");
+  assert.equal(oldChunkWhileWaiting.body, "old-lazy-chunk-v1");
+  assert.ok(oldChunkWhileWaiting.controller?.endsWith("/sw-v1.js"), "the open tab must remain controlled by v1 while v2 waits");
+  await context.setOffline(false);
+
+  // Once the last v1-controlled page closes, the browser may activate v2 and
+  // remove v1's cache. A fresh page must then be controlled by v2.
+  await page.close();
+  page = await context.newPage();
+  await page.goto(origin, {waitUntil:"domcontentloaded"});
+  await page.waitForFunction(() =>
+    navigator.serviceWorker.controller?.scriptURL.endsWith("/sw-v2.js")
+  );
+  const activated = await page.evaluate(async () => ({
+    controller:navigator.serviceWorker.controller?.scriptURL ?? null,
+    cacheNames:await caches.keys()
+  }));
+  assert.ok(activated.controller?.endsWith("/sw-v2.js"), "v2 must become active after old clients close");
+  assert.ok(activated.cacheNames.includes("labverse-shell-v2"), "the activated v2 cache must remain");
+  assert.ok(!activated.cacheNames.includes("labverse-shell-v1"), "old version caches may be cleaned after v2 activates");
+
+  await context.setOffline(true);
+  const newChunk = await page.evaluate(async () => {
+    const response = await fetch("/assets/new-lazy.js");
+    return {status:response.status, body:await response.text()};
+  });
+  assert.equal(newChunk.status, 200, "the current lazy chunk must remain available offline after update");
+  assert.equal(newChunk.body, "new-lazy-chunk-v2");
+  console.log("Service-worker lifecycle: failed-precache rollback, old-tab lazy-chunk continuity, deferred activation and post-activation cache cleanup PASS.");
+} finally {
+  await context.setOffline(false).catch(() => {});
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
