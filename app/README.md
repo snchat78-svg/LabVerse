@@ -4,7 +4,7 @@ The production React build now publishes an installable web-app manifest and a v
 
 When the browser is offline, the app shows an accessible connection-status banner. Learner-created work continues to use the existing local-device storage; this milestone adds no cloud sync and does not upload user data. Offline access requires one successful online visit after a deployment/update. Browser storage can be cleared by the user or operating system, so it is not a substitute for an exported backup. This is an offline web shell, not an Android APK, full content-pack manager, real 3D workbench, or scientific-runtime approval.
 
-Build runs `scripts/generate-pwa-precache.mjs` after Vite. The generator derives the cache list from actual output files and hashes their content into the cache version, so newly generated hashed chunks are included automatically without a hand-maintained asset list. CI exercises worker installation, cache contents, offline reload and opening the deferred Physics catalogue.
+Build runs `scripts/generate-pwa-precache.mjs` after Vite. The generator derives the cache list from actual output files and hashes their content into the cache version, so newly generated hashed chunks are included automatically without a hand-maintained asset list. CI exercises worker installation, cache contents, offline reload and opening all three deferred subject catalogues.
 
 ---
 

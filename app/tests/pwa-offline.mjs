@@ -34,7 +34,13 @@ async function main() {
     await page.locator(".subject-card.violet").click();
     await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
     assert.match(await page.locator(".offline-notice").innerText(),/Saved work stays on this device/);
-    console.log("PWA acceptance: manifest, versioned precache, offline reload and deferred Physics catalogue PASS.");
+    await page.locator(".back-button").click();
+    await page.locator(".subject-card.amber").click();
+    await page.getByRole("heading",{name:"Chemistry Lab"}).waitFor();
+    await page.locator(".back-button").click();
+    await page.locator(".subject-card.teal").click();
+    await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
+    console.log("PWA acceptance: manifest, versioned precache, offline reload and Physics/Chemistry/Biology lazy catalogues PASS.");
   } finally {
     await context.setOffline(false).catch(() => {});
     await browser.close();
