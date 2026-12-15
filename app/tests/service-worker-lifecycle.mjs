@@ -102,23 +102,32 @@ try {
   // the incomplete v3 cache instead of displacing the last working version.
   const failedUpdate = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration("/app/");
-    const updateFound = new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error("failed update never entered installing state")), 15000);
-      const capture = () => {
-        const worker = registration.installing;
-        if (!worker) return;
+    const expectedScript = new URL("/app/sw-failed.js", location.href).href;
+    const statePromise = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("failed update never reached redundant state")), 15000);
+      const watched = new WeakSet();
+      const cleanup = () => {
         clearTimeout(timeout);
-        const finish = () => {
-          if (worker.state === "redundant") resolve(worker.state);
-        };
-        worker.addEventListener("statechange", finish);
-        finish();
+        registration.removeEventListener("updatefound", inspect);
       };
-      registration.addEventListener("updatefound", capture, {once:true});
-      capture();
+      const inspect = () => {
+        const worker = [registration.installing, registration.waiting, registration.active]
+          .find(candidate => candidate?.scriptURL === expectedScript);
+        if (!worker) return;
+        if (!watched.has(worker)) {
+          watched.add(worker);
+          worker.addEventListener("statechange", inspect);
+        }
+        if (worker.state === "redundant") {
+          cleanup();
+          resolve(worker.state);
+        }
+      };
+      registration.addEventListener("updatefound", inspect);
+      inspect();
     });
     await navigator.serviceWorker.register("/app/sw-failed.js", {scope:"/app/"});
-    const state = await updateFound;
+    const state = await statePromise;
     return {
       state,
       active: registration.active?.scriptURL ?? null,
@@ -136,23 +145,35 @@ try {
   // by v1 and can still import its old content-hashed chunk while offline.
   const successfulUpdate = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration("/app/");
-    const updateFound = new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error("v2 update never entered installing state")), 15000);
-      const capture = () => {
-        const worker = registration.installing;
-        if (!worker) return;
+    const expectedScript = new URL("/app/sw-v2.js", location.href).href;
+    const statePromise = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("v2 update never reached installed state")), 15000);
+      const watched = new WeakSet();
+      const cleanup = () => {
         clearTimeout(timeout);
-        const finish = () => {
-          if (["installed", "activated", "redundant"].includes(worker.state)) resolve(worker.state);
-        };
-        worker.addEventListener("statechange", finish);
-        finish();
+        registration.removeEventListener("updatefound", inspect);
       };
-      registration.addEventListener("updatefound", capture, {once:true});
-      capture();
+      const inspect = () => {
+        const worker = [registration.installing, registration.waiting, registration.active]
+          .find(candidate => candidate?.scriptURL === expectedScript);
+        if (!worker) return;
+        if (!watched.has(worker)) {
+          watched.add(worker);
+          worker.addEventListener("statechange", inspect);
+        }
+        if (["installed", "activated"].includes(worker.state)) {
+          cleanup();
+          resolve(worker.state);
+        } else if (worker.state === "redundant") {
+          cleanup();
+          reject(new Error("v2 update became redundant before installation"));
+        }
+      };
+      registration.addEventListener("updatefound", inspect);
+      inspect();
     });
     await navigator.serviceWorker.register("/app/sw-v2.js", {scope:"/app/"});
-    const state = await updateFound;
+    const state = await statePromise;
     return {
       state,
       active: registration.active?.scriptURL ?? null,
