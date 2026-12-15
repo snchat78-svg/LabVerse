@@ -1,3 +1,13 @@
+## 2026-12-15 — Phase 3 offline app shell shipped to main; exact-head CI PASS
+
+- **Code:** `app/public/sw.js`, `app/public/manifest.webmanifest`, `app/public/icon.svg`, `app/scripts/generate-pwa-precache.mjs`, `app/tests/pwa-offline.mjs`; updated `app/package.json`, `app/index.html`, `app/src/main.tsx`, `app/src/styles.css`, and `.github/workflows/labverse-app-check.yml`.
+- Production build recursively enumerates the actual `dist` output and builds a versioned cache from content hashes. It precaches the app shell, manifest/icon, all same-origin JS/CSS and deferred Physics/Chemistry/Biology + lazy practical chunks. Navigation is network-first with offline shell fallback; static same-origin assets are cache-first. The app registers the worker only in production and presents an accessible offline banner.
+- The PWA acceptance test covers metadata, worker control, cache contents, offline reload, and opening the deferred Physics, Chemistry and Biology catalogues while offline. Existing local draft persistence remains device-local. No external-origin/API response or user data is deliberately cached.
+- **Exact-head evidence:** React app Actions [#467](https://github.com/snchat78-svg/LabVerse/actions/runs/49461758395) **SUCCESS**, `head_sha=c9922ed02ab8e7dec349f87b774b060da1ce59a0`. npm ci, TypeScript, canonical subject-data integrity, production build, bundle budget, PWA acceptance, React smoke **83/83 groups**, static/React parity **16/16 groups**, and stockroom coverage **515/515 IDs + 515/515 cabinet memberships** all passed.
+- Offline operation requires one successful online visit after deployment/update; browser/device storage remains clearable. No cloud backup/sync, APK, full offline content-pack manager, real 3D, scientific runtime, experiment procedure or safety approval is claimed. No canonical curriculum/catalogue/source/safety/stock/procurement fields were changed.
+- Overall Phase 3 remains PARTIAL; all fixed phase statuses remain unchanged. Primary source gate: exact `BIO-KIT-WITH-MICROSCOPE` binary recovery only from a materially new authorized route; do not repeat ZN-01 route 12 or substitute an upload/mirror. Four Phase 4.1 category decisions still require qualified Physics/Biology review.
+
+---
 ## 2026-12-15 — Phase 3 offline-capable app shell implementation; exact-head CI pending
 
 - Added `app/public/sw.js`, `manifest.webmanifest`, an SVG LabVerse icon, deterministic `app/scripts/generate-pwa-precache.mjs`, and `app/tests/pwa-offline.mjs`.

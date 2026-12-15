@@ -1,3 +1,13 @@
+## 2026-12-15 — Phase 3 offline app-shell milestone verified; next handoff
+
+- **Verified code head:** `c9922ed02ab8e7dec349f87b774b060da1ce59a0`. **Exact-head CI:** React app Actions #467 SUCCESS — https://github.com/snchat78-svg/LabVerse/actions/runs/49461758395.
+- Acceptance passed: npm ci, TypeScript, generated canonical subject data, production build, bundle budget, PWA manifest/service-worker/offline browser test for all three subject catalogues, 83 React smoke groups, 16 static↔React parity groups and 515/515 stockroom IDs + 515/515 cabinet memberships.
+- Offline shell is ready after one successful online visit per deployment. It caches the shipped app shell and lazy subject/practical JS/CSS; local draft data remains on-device. No cloud sync, Android APK, 3D workbench or scientific runtime is included.
+- **Next primary evidence gate (unchanged):** obtain the complete exact `BIO-KIT-WITH-MICROSCOPE` original via a materially new authorized route, record byte count and SHA-256, then inspect SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145. Never repeat route 12 or substitute a related manual/mirror/upload.
+- **Still pending:** Phase 4.1 qualified Physics/Biology decisions for ALIGNMENT, LIQUID_TRANSFER, DATA_RECORDING and SAMPLE_CONTAINER. Keep the UI's alternative disclosure and taxonomy unchanged until reviewer evidence is recorded.
+- While the external source gate is unavailable, the next permitted technical backlog slice is Phase 3 low-end-device/performance and offline-update hardening, without entering blocked Phase 2 or starting Phase 5/6. Maintain main-only, exact-head CI verification and append-only roadmap handoff.
+
+---
 ## 2026-12-15 — Phase 3 offline-shell acceptance is the active engineering verification
 
 - Latest implementation: service worker + manifest + icon, automatic content-hash precache of app shell and all production JS/CSS chunks, accessible offline status banner, and Playwright offline reload/deferred Physics acceptance test.
