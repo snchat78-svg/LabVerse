@@ -1,23 +1,22 @@
 # LabVerse — active handoff (2026-12-15)
 
-## Latest verified checkpoint — selective Physics worksheet loading
+## Latest verified checkpoint
 
-- Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)
-- Working branch: `main` only.
-- Verified code/test head: https://github.com/snchat78-svg/LabVerse/commit/48ebe626220a2d6b04c15f525b7a0334efa7e8fb.
-- Exact-head React app [Actions #508 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49556002296); matching head SHA 48ebe626220a2d6b04c15f525b7a0334efa7e8fb.
-- Full report: [PHASE_3_SELECTIVE_PHYSICS_WORKSHEET_LOADING_2026_12_15.md](PHASE_3_SELECTIVE_PHYSICS_WORKSHEET_LOADING_2026_12_15.md).
-- EXP-01…EXP-16 no longer mount when Physics Scientific Analysis opens with no selected task. The new Physics practical/activity selector loads only the chosen task's worksheet. Switching practicals unmounts the previous calculator; all existing calculators and activities remain reachable.
-- The Observation Notebook remains available separately. Its raw-observation-only boundary and no-fabricated-results rule are unchanged.
+- Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse); branch `main` only.
+- Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595.
+- Exact-head React CI [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320); matching head SHA `0d86d69e4f3b0700259afe62fbd09252d8914595`.
+- Latest detailed report: [Cross-subject Analysis and Notebook isolation report](docs/PHASE_3_CROSS_SUBJECT_ANALYSIS_AND_NOTEBOOK_ISOLATION_2026_12_15.md).
+- Physics Scientific Analysis now mounts only the calculator for the selected EXP-01…EXP-16 practical. No Physics calculator loads while no task is selected.
+- The shared Observation Notebook loads intentionally in Physics, Chemistry and Biology Analysis. All three request the same 13,177-byte lazy Notebook chunk; Chemistry/Biology do not request Physics calculator chunks.
+- Notebook persistence is subject-isolated and tested in one browser session: Physics → Chemistry → Biology → Physics; each subject restores only its own raw notes. Wrong-subject JSON imports (Physics→Chemistry and Chemistry→Biology) are rejected without overwriting data.
 
 ## Current verified evidence
 
-- Mobile synthetic profile: 360×800, DPR 2.625, 4× CPU, Fast 3G (150 ms latency / 1.6 Mbps down / 750 Kbps up), cache disabled; three fresh contexts per scenario.
-- First Physics Analysis view with no worksheet selected: median **425.1 ms**, zero observed long tasks, one JS request (ObservationNotebook, **13,177 bytes**).
-- Select Vernier: median **362.7 ms**, zero observed long tasks, two JS requests (**13,030 + 168 = 13,198 bytes**). The calculator chunks for unselected practicals do not load on the first Analysis entry.
-- Subject catalogue medians: Physics **245.2 ms**, Chemistry **176.9 ms**, Biology **204.4 ms**.
-- CI run #508: typecheck, generated subject data, build, bundle, PWA/offline shell, startup/offline baseline, interaction baseline, service-worker lifecycle, React smoke **84 groups**, parity **16 groups**, and stockroom **515/515 IDs + 515/515 memberships** all PASS.
-- Synthetic Chromium only; not a physical Android device or APK test. Production CSS gzip is **11,221 / 11,264 bytes**, so avoid unnecessary global CSS additions.
+- Actions #514 and #516: same seven-scenario synthetic mobile profile (360×800, DPR 2.625, 4× CPU, Fast 3G, cache disabled, 3 fresh contexts per scenario). Physics/Chemistry/Biology Analysis median timings varied between runs; see report for both samples and limits.
+- Stable load pattern: each first Analysis view requests the shared ObservationNotebook only (13,177 Resource Timing bytes). Selecting Vernier adds its 13,030-byte calculator chunk and 168-byte transfer helper; no unselected Physics calculator chunk is requested.
+- Actions #516: TypeScript, canonical generated data, production build/bundle budget, PWA/offline shell, startup and mobile baselines, service-worker lifecycle all PASS; React smoke **85 groups**, static↔React parity **16 groups**, stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- CSS gzip is **11,221 / 11,264 bytes**. Do not grow global CSS without a fresh bundle-budget check.
+- All performance data is synthetic Chromium, not a physical Android device or APK benchmark. The repeat run showed timing variance and Long Tasks attribution was empty; no responsible script is inferred.
 
 ## Fixed phase state
 
@@ -31,11 +30,13 @@
 
 ## Next exact task
 
-Next permitted Phase 3 task: extend the same three-sample mobile interaction measurement to the first Chemistry and Biology Scientific Analysis views. Record the lazy JS chunks, resource bytes and long tasks; determine whether the shared Observation Notebook is needed on each route before making any further loading change. Preserve the NOT_MODELLED/no-results boundary.
+Add feature-detected Long Animation Frames (`long-animation-frame`) script attribution to the existing mobile interaction benchmark. When the browser supports it, capture each frame's `duration` and `blockingDuration` and the contributing script fields `sourceURL`, `sourceFunctionName`, `invoker`, `invokerType` and duration. Explicitly record support availability and retain Long Tasks API fallback. Use the result to identify actual >50 ms catalogue/Physics Analysis work before choosing an optimization; do not infer a cause from an empty Long Tasks attribution array or create arbitrary budgets.
+
+Official API references: [Chrome for Developers — Long Animation Frames](https://developer.chrome.com/docs/web-platform/long-animation-frames) and [MDN — Long animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing).
 
 ## Open external evidence gates
 
 1. **Phase 1.1 / ZN-01:** recover the exact complete `BIO-KIT-WITH-MICROSCOPE` original through a materially new authorized route; record full byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145. Do not repeat ZN-01 route 12, request another upload, or substitute a mirror/related manual/kit.
 2. **Phase 4.1:** qualified Physics/Biology decisions remain pending for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING` and `SAMPLE_CONTAINER`. Keep provisional UI alternatives/disclosures.
 
-Do not start blocked Phase 2 or Phases 5–6 while prerequisites remain open. No science source, curriculum, stockroom identity, quantity, method, safety, rights, expert approval or 3D asset was changed in this performance slice. No APK, cloud sync, real 3D environment or validated experiment runtime is claimed.
+Do not start blocked Phase 2 or Phases 5–6 while prerequisites remain open. No scientific source, curriculum, experiment method, hazard, rights, approval, physical-stock identity, quantity or 3D asset changed in this slice. No APK, cloud sync, real 3D environment or validated scientific runtime is claimed.
