@@ -6,12 +6,12 @@ import {chromium} from "playwright";
 const workerTemplate = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8");
 assert.ok(!workerTemplate.includes("skipWaiting"), "new workers must wait while clients of the active version remain open");
 
-function replaceDeclaration(source, prefix, declaration) {
+function replaceDeclaration(source, prefix, declaration, terminator = ";") {
   const start = source.indexOf(prefix);
   if (start < 0) throw new Error(`Missing worker declaration: ${prefix}`);
-  const end = source.indexOf(";", start);
+  const end = source.indexOf(terminator, start);
   if (end < 0) throw new Error(`Unterminated worker declaration: ${prefix}`);
-  return source.slice(0, start) + declaration + source.slice(end + 1);
+  return source.slice(0, start) + declaration + source.slice(end + terminator.length);
 }
 
 function workerFor(cacheName, urls) {
@@ -23,10 +23,16 @@ function workerFor(cacheName, urls) {
   source = replaceDeclaration(
     source,
     "const PRECACHE_URLS = ",
-    `const PRECACHE_URLS = ${JSON.stringify(urls)};`
+    `const PRECACHE_URLS = ${JSON.stringify(urls)};`,
+    "];"
   );
   assert.ok(source.includes(`const CACHE_NAME = ${JSON.stringify(cacheName)};`));
-  assert.ok(source.includes(`const PRECACHE_URLS = ${JSON.stringify(urls)};`));
+  const declarationStart = source.indexOf("const PRECACHE_URLS = ");
+  const declarationEnd = source.indexOf(";", declarationStart);
+  assert.deepEqual(
+    JSON.parse(source.slice(source.indexOf("=", declarationStart) + 1, declarationEnd).trim()),
+    urls
+  );
   return source;
 }
 const scripts = new Map([
