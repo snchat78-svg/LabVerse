@@ -12,6 +12,7 @@ const limits = {
   entryGzip: 96 * KiB,
   subjectGzip: 16 * KiB,
   calculatorGzip: 8 * KiB,
+  notebookGzip: 12 * KiB,
   sharedGzip: 4 * KiB,
   worstCaseTaskPathGzip: 120 * KiB,
   totalCssGzip: 11 * KiB
@@ -44,19 +45,22 @@ async function main() {
   const largestEntry = largest(entry);
   const largestSubject = largest(subjects);
   const largestCalculator = largest(calculators);
+  const largestNotebook = largest(notebooks);
   const largestShared = largest(shared);
   const failures = [];
 
   if (entry.length !== 1) failures.push("expected exactly one initial index entry chunk, found " + entry.length);
   if (subjects.length !== 3) failures.push("expected exactly three lazy subject catalogue chunks, found " + subjects.length);
   if (calculators.length < 1) failures.push("no task-scoped calculator chunks were emitted");
+  if (notebooks.length !== 1) failures.push("expected exactly one analysis-only ObservationNotebook chunk, found " + notebooks.length);
   if (largestEntry && largestEntry.gzip > limits.entryGzip) failures.push("entry gzip " + largestEntry.gzip + " exceeds " + limits.entryGzip);
   for (const item of subjects) if (item.gzip > limits.subjectGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds subject cap " + limits.subjectGzip);
   for (const item of calculators) if (item.gzip > limits.calculatorGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds calculator cap " + limits.calculatorGzip);
+  for (const item of notebooks) if (item.gzip > limits.notebookGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds Observation Notebook cap " + limits.notebookGzip);
   for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
 
   const warmTaskPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
-    (largestCalculator?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+    (largestCalculator?.gzip ?? 0) + (largestNotebook?.gzip ?? 0) + (largestShared?.gzip ?? 0);
   if (warmTaskPath > limits.worstCaseTaskPathGzip) {
     failures.push("worst-case initial + subject + task path gzip " + warmTaskPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
@@ -66,6 +70,7 @@ async function main() {
   console.log("Initial entry: " + (largestEntry ? largestEntry.name + " — " + largestEntry.gzip : "missing") + " gzip bytes.");
   console.log("Largest subject chunk: " + (largestSubject ? largestSubject.name + " — " + largestSubject.gzip : "missing") + " gzip bytes.");
   console.log("Largest task-scoped worksheet/calculator: " + (largestCalculator ? largestCalculator.name + " — " + largestCalculator.gzip : "missing") + " gzip bytes.");
+  console.log("Analysis-only Observation Notebook: " + (largestNotebook ? largestNotebook.name + " — " + largestNotebook.gzip : "missing") + " gzip bytes.");
   console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");

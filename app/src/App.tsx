@@ -3,7 +3,7 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
-import ObservationNotebook from "./ObservationNotebook";
+const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
@@ -1472,6 +1472,7 @@ export default function App() {
                     <PendulumEnergyDissipationActivity onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
+                <Suspense fallback={<p role="status">Loading Observation Notebook…</p>}>
                 <ObservationNotebook
                   subject={activeSubject}
                   tasks={activeData.tasks.map(task => ({id: task.id, title: task.title, class: task.class}))}
@@ -1480,6 +1481,7 @@ export default function App() {
                   pendingTransfer={pendingInstrumentTransfer}
                   onTransferConsumed={() => setPendingInstrumentTransfer(null)}
                 />
+                </Suspense>
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>
                   <p>No calculated or predicted result is generated in this workspace yet. Model scope, assumptions, units, uncertainty and domain review must be implemented before results are shown.</p>

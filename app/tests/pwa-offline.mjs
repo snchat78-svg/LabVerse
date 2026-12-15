@@ -7,6 +7,21 @@ async function main() {
   try {
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
     await page.locator(".hero-row h1").waitFor();
+    const notebookLoadedOnDashboard = await page.evaluate(() =>
+      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\\.js(?:\\?|$)/.test(resource.name))
+    );
+    assert.equal(notebookLoadedOnDashboard,false,"Observation Notebook must stay out of the initial dashboard download");
+
+    // The notebook is an analysis-only capability; load it when the learner
+    // enters Scientific Analysis, then return to the dashboard before offline checks.
+    await page.getByRole("button",{name:/Scientific Analysis/}).click();
+    await page.locator(".subject-nav.physics").click();
+    await page.locator(".analysis-workspace").waitFor();
+    await page.waitForFunction(() =>
+      performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\\.js(?:\\?|$)/.test(resource.name))
+    );
+    await page.locator(".brand").click();
+    await page.locator(".hero-row h1").waitFor();
     assert.equal(await page.locator('link[rel="manifest"]').getAttribute("href"),"./manifest.webmanifest");
     const manifest = await page.evaluate(async () => { const response=await fetch("./manifest.webmanifest"); if(!response.ok) throw new Error("manifest fetch failed"); return response.json(); });
     assert.equal(manifest.name,"LabVerse — Scientific Workspace");
