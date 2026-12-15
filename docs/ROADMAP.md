@@ -1,3 +1,13 @@
+## 2026-12-15 — Phase 3 worker update lifecycle and precache-failure protection implemented
+
+- Service-worker installation now rolls back an incomplete version cache if any precache request fails. New workers no longer force immediate activation, preserving the active version and its old hashed lazy chunks for already-open tabs; old version caches are cleaned by the existing activation handler after the update can activate.
+- Added a dedicated Playwright lifecycle regression and wired it into React app CI. It covers failed-precache rollback, waiting update with an old open tab, offline fetch of the old lazy chunk, post-close activation/cache cleanup and offline fetch of the new chunk. Code/test changes: [85f5904](https://github.com/snchat78-svg/LabVerse/commit/85f59043ff7790daa7102dbabc03d65bdd360f78) through [0a5886a](https://github.com/snchat78-svg/LabVerse/commit/0a5886aded7401b1b3cac0eafb16292590108a87).
+- Exact React app [#491](https://github.com/snchat78-svg/LabVerse/actions/runs/49468922412) targets `0a5886aded7401b1b3cac0eafb16292590108a87`. TypeScript, canonical subject data, production build, bundle budget, previews and existing PWA acceptance have passed; the new lifecycle test and later app regression steps are **PENDING** at this checkpoint. Do not record a complete CI pass until the exact run concludes successfully.
+- Phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. ZN-01 exact-original recovery and four qualified stockroom reviews remain open. No source, data, stock, method, hazard, rights, approval or scientific result was changed.
+- **Next roadmap action:** finish exact-head React #491 verification and resolve any test failure from the step logs. Afterward continue only independent Phase 3 low-end-device/offline hardening; do not repeat completed PWA or lifecycle slices, enter blocked Phase 2, or start Phase 5/6.
+
+---
+
 ## 2026-12-15 — Phase 3 startup performance slice complete
 
 - Observation Notebook is now lazy-loaded only in Scientific Analysis; dashboard initial request excludes the module. Dedicated 12 KiB gzip cap and browser assertions added. The current worker still precaches emitted chunks for offline use.

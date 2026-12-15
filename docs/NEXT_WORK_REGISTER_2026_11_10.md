@@ -1,3 +1,17 @@
+## 2026-12-15 — Active handoff: Phase 3 service-worker lifecycle CI verification
+
+- **Current main code head:** `0a5886aded7401b1b3cac0eafb16292590108a87` — [commit](https://github.com/snchat78-svg/LabVerse/commit/0a5886aded7401b1b3cac0eafb16292590108a87).
+- **Current exact-head React run:** [Actions #491](https://github.com/snchat78-svg/LabVerse/actions/runs/49468922412), `head_sha=0a5886aded7401b1b3cac0eafb16292590108a87`, IN PROGRESS as of this handoff.
+- **Already verified in #491:** pinned dependency install, TypeScript, canonical subject-data integrity, Chromium install, production build, bundle budget, production and static preview startup, existing PWA manifest/offline reload/all-three-subject/offline-navigation acceptance.
+- **Still pending in #491:** dedicated service-worker update/precache rollback/old-tab lazy-chunk test, React smoke, static↔React parity, and complete stockroom coverage. Do not claim them PASS until the same run completes and its `head_sha` matches exactly.
+- **Implementation:** worker install deletes its own incomplete cache and fails installation if precache fails; it no longer calls `skipWaiting()`; existing clients keep the old worker/cache until they close; existing activation code then deletes older worker caches. New test: `app/tests/service-worker-lifecycle.mjs`; test command `npm run test:sw-lifecycle`; workflow step “Verify service-worker update lifecycle and precache failure recovery”. Code implementation starts at [85f5904](https://github.com/snchat78-svg/LabVerse/commit/85f59043ff7790daa7102dbabc03d65bdd360f78), with current fixture hardening at [0a5886a](https://github.com/snchat78-svg/LabVerse/commit/0a5886aded7401b1b3cac0eafb16292590108a87).
+- **Previous failed attempts:** #482 regex syntax error; #483/#484 generated worker fixture assertion; #487/#488 failed worker did not reach redundant because the fixture served the wrong path; #489 old-cache check ran before deletion; #490 test over-asserted the transient worker state. Their logs were inspected; latest fixes are in current head. The current #491 lifecycle step is the authoritative acceptance.
+- **Next exact task:** finish [#491](https://github.com/snchat78-svg/LabVerse/actions/runs/49468922412) at the exact current SHA; inspect logs and every remaining step. Correct failures before closing the Phase 3 slice. If successful, take the next independent Phase 3 low-end-device/offline-hardening task without repeating worker/PWA coverage.
+- **External gates unchanged:** exact authorized `BIO-KIT-WITH-MICROSCOPE` source bytes + SHA-256 before SPEC-047 p.54 / printed p.59 and SPEC-125 p.140 / printed p.145 review; no route-12 retry or related-manual substitution. Four qualified category reviews for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING`, `SAMPLE_CONTAINER` remain open.
+- **Phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-15 — Latest verified handoff (main 946fa83)
 
 - Exact main head: `946fa8311a272fc70d00d3d85dff9894cc9cdd84`; React Actions [#480 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519628); source-data integrity [#279 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49463519660).
