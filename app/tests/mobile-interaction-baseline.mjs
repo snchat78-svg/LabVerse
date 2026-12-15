@@ -86,6 +86,10 @@ async function finishInteraction(page, scenario, sampleIndex) {
       entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs
     );
     const totalDuration = entries.reduce((sum, entry) => sum + entry.duration, 0);
+    const scriptEntries = performance.getEntriesByType("resource").filter(entry => {
+      const path = new URL(entry.name).pathname;
+      return entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs && /\\.m?js$/i.test(path);
+    });
     return {
       scenario: scenarioName,
       sample: sampleNumber,
@@ -97,8 +101,25 @@ async function finishInteraction(page, scenario, sampleIndex) {
       longTaskEntries: entries.map(entry => ({
         offsetFromTapMs: round(entry.startTime - startedAt),
         durationMs: round(entry.duration),
-        name: entry.name
-      }))
+        name: entry.name,
+        attribution: Array.from(entry.attribution || []).map(item => ({
+          name: item.name || null,
+          containerType: item.containerType || null,
+          containerName: item.containerName || null,
+          containerId: item.containerId || null,
+          source: item.src || null
+        }))
+      })),
+      scriptRequests: scriptEntries.map(entry => ({
+        file: new URL(entry.name).pathname.split("/").pop(),
+        initiatorType: entry.initiatorType,
+        durationMs: round(entry.duration),
+        encodedBytes: entry.encodedBodySize || 0,
+        decodedBytes: entry.decodedBodySize || 0
+      })),
+      scriptRequestCount: scriptEntries.length,
+      scriptEncodedBytes: scriptEntries.reduce((sum, entry) => sum + (entry.encodedBodySize || 0), 0),
+      scriptDecodedBytes: scriptEntries.reduce((sum, entry) => sum + (entry.decodedBodySize || 0), 0)
     };
   }, {
     scenarioName: scenario,
@@ -131,7 +152,10 @@ async function measureScenario(browser, scenario, preparePage, openAndWait) {
       tapToViewReadyMs: medianOf("tapToViewReadyMs"),
       mainThreadLongTaskCount: medianOf("mainThreadLongTaskCount"),
       mainThreadLongTaskTotalMs: medianOf("mainThreadLongTaskTotalMs"),
-      mainThreadLongTaskMaxMs: medianOf("mainThreadLongTaskMaxMs")
+      mainThreadLongTaskMaxMs: medianOf("mainThreadLongTaskMaxMs"),
+      scriptRequestCount: medianOf("scriptRequestCount"),
+      scriptEncodedBytes: medianOf("scriptEncodedBytes"),
+      scriptDecodedBytes: medianOf("scriptDecodedBytes")
     },
     samples
   };
@@ -160,18 +184,42 @@ async function main() {
       );
     }
 
-    results["First Scientific Analysis view (Physics)"] = await measureScenario(
+    results["First Scientific Analysis view (Physics; no worksheet selected)"] = await measureScenario(
       browser,
-      "First Scientific Analysis view (Physics)",
+      "First Scientific Analysis view (Physics; no worksheet selected)",
       page => openSubjectCatalogue(page, "Physics"),
       async page => {
         await page.getByRole("group", {name: "LabVerse workspaces"})
           .getByRole("button", {name: "Scientific Analysis"})
           .tap({timeout: 30000});
         await page.locator(".analysis-workspace h2").waitFor({state: "visible", timeout: 30000});
-        await page.locator("#vernier-calculator-title").waitFor({state: "visible", timeout: 60000});
+        await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
+          .waitFor({state: "visible", timeout: 30000});
         await page.locator("#observation-notebook-title").waitFor({state: "visible", timeout: 60000});
         await page.locator(".analysis-workspace .analysis-state strong").waitFor({state: "visible", timeout: 30000});
+        assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 0,
+          "no Physics calculator should mount before a practical is selected");
+      }
+    );
+
+    results["First selected Physics worksheet (Vernier caliper)"] = await measureScenario(
+      browser,
+      "First selected Physics worksheet (Vernier caliper)",
+      async page => {
+        await openSubjectCatalogue(page, "Physics");
+        await page.getByRole("group", {name: "LabVerse workspaces"})
+          .getByRole("button", {name: "Scientific Analysis"})
+          .tap({timeout: 30000});
+        await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
+          .waitFor({state: "visible", timeout: 30000});
+        await page.locator("#observation-notebook-title").waitFor({state: "visible", timeout: 60000});
+      },
+      async page => {
+        await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
+          .selectOption("RBSE-XI-PHY-EXP-01");
+        await page.locator("#vernier-calculator-title").waitFor({state: "visible", timeout: 60000});
+        assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+          "only the selected Vernier worksheet should be mounted");
       }
     );
   } finally {
@@ -179,13 +227,14 @@ async function main() {
   }
 
   const report = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     measurementOnly: true,
     measuredAtUtc: new Date().toISOString(),
     profile: MOBILE_PROFILE,
     longTaskDefinition: "Long Tasks API entries; each entry represents a main-thread task longer than 50 ms.",
     longTaskObservation: "From tap start through 500 ms after the target view became ready.",
     scenarios: results,
+    resourceTiming: "JavaScript requests are captured from tap start through 500 ms after view-ready; encoded/decoded sizes are Resource Timing values. Long-task attribution fields are included when Chromium exposes them.",
     interpretation: "Synthetic Chromium mobile emulation only; not a physical Android device benchmark. No pass/fail performance thresholds were applied."
   };
 
@@ -200,15 +249,17 @@ async function main() {
       "",
       "Long Tasks API entries are main-thread tasks longer than 50 ms. Observation continues for 500 ms after the target view becomes ready.",
       "",
-      "| View | Tap-to-view-ready median (3 samples) | Main-thread long-task count (median) | Long-task total (median) | Long-task max (median) |",
-      "|---|---:|---:|---:|---:|"
+      "| View | Tap-to-ready median | Long tasks (median) | Long-task total | Long-task max | JS requests (median) | JS encoded bytes (median) |",
+      "|---|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       rows.push(
         "| " + name + " | " + result.median.tapToViewReadyMs + " ms | " +
         result.median.mainThreadLongTaskCount + " | " +
         result.median.mainThreadLongTaskTotalMs + " ms | " +
-        result.median.mainThreadLongTaskMaxMs + " ms |"
+        result.median.mainThreadLongTaskMaxMs + " ms | " +
+        result.median.scriptRequestCount + " | " +
+        result.median.scriptEncodedBytes + " |"
       );
     }
     rows.push(
