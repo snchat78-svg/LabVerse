@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {chromium} from "playwright";
 
 const workerTemplate = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8");
-assert.doesNotMatch(workerTemplate, /skipWaiting\\s*\\(/, "new workers must wait while clients of the active version remain open");
+assert.doesNotMatch(workerTemplate, /skipWaiting\s*\(/, "new workers must wait while clients of the active version remain open");
 
 function workerFor(cacheName, urls) {
   let source = workerTemplate.replace(
@@ -12,7 +12,7 @@ function workerFor(cacheName, urls) {
     `const CACHE_NAME = ${JSON.stringify(cacheName)};`
   );
   source = source.replace(
-    /const PRECACHE_URLS = \\[\\s\\S]*?\\];/,
+    /const PRECACHE_URLS = \[\s\S]*?\];/,
     `const PRECACHE_URLS = ${JSON.stringify(urls)};`
   );
   assert.ok(source.includes(`const CACHE_NAME = ${JSON.stringify(cacheName)};`));
