@@ -1341,13 +1341,24 @@ export default function App() {
                 <div className="eyebrow">SCIENTIFIC ANALYSIS</div>
                 <h2>Evidence and model readiness</h2>
                 {activeSubject === "physics" && (
-                  <div className="analysis-task-picker">
-                    <label htmlFor="analysis-practical-picker">Choose a Physics practical or activity</label>
+                  <div style={{
+                    display: "grid", gap: 8, maxWidth: 900, margin: "15px 0 16px",
+                    padding: "13px 14px", border: "1px solid #e2eaf0",
+                    borderRadius: 10, background: "#fbfcfe"
+                  }}>
+                    <label htmlFor="analysis-practical-picker" style={{
+                      fontSize: 9, fontWeight: 900, letterSpacing: ".35px", color: "#536980"
+                    }}>Choose a Physics practical or activity</label>
                     <select
                       id="analysis-practical-picker"
                       aria-label="Choose a Physics practical or activity"
                       value={selectedTaskId ?? ""}
                       onChange={(event) => setSelectedTaskId(event.target.value || null)}
+                      style={{
+                        width: "100%", minWidth: 0, minHeight: 40, border: "1px solid #dce5ed",
+                        borderRadius: 8, background: "#fff", padding: "9px 11px",
+                        color: "#293f56", font: "inherit", fontSize: 10, lineHeight: 1.45
+                      }}
                     >
                       <option value="">Select a practical or activity to load its worksheet</option>
                       {activeData.tasks.map((task) => (
@@ -1357,7 +1368,7 @@ export default function App() {
                       ))}
                     </select>
                     {selectedTaskId === null && (
-                      <p className="analysis-selection-note">
+                      <p style={{margin: 0, color: "#75869a", fontSize: 9, lineHeight: 1.55}}>
                         No calculator is loaded yet. Choose the matching practical or activity to open only its worksheet; all other Physics worksheets remain available in this list.
                       </p>
                     )}
