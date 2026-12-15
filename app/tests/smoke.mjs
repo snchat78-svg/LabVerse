@@ -424,6 +424,15 @@ async function main() {
     assert.equal(chemistryEnvelope.records[0].label, "Colour appearance");
     assert.equal(physicsAfterChemistry.records.length, 1);
     assert.equal(physicsAfterChemistry.records[0].label, "Measured length");
+    await notebookPage.locator(".observation-import-input").setInputFiles(jsonPath);
+    await notebookPage.getByText(/Import rejected/i).waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1,
+      "Chemistry must reject a Physics notebook import without overwriting its own record");
+    const chemistryJsonPromise = notebookPage.waitForEvent("download");
+    await notebookPage.locator(".observation-export-actions").getByRole("button", {name:"Export JSON"}).click();
+    const chemistryJsonDownload = await chemistryJsonPromise;
+    const chemistryJsonPath = await chemistryJsonDownload.path();
+    assert.ok(chemistryJsonPath);
 
     await notebookPage.locator(".back-button").click();
     await notebookPage.locator(".subject-card.teal").click();
@@ -437,6 +446,10 @@ async function main() {
     await notebookPage.locator("#observation-notes").fill("Student-entered visual description only.");
     await notebookPage.getByRole("button", {name:"Add raw observation"}).click();
     await notebookPage.getByText(/Observations saved locally on this device/i).waitFor();
+    await notebookPage.locator(".observation-import-input").setInputFiles(chemistryJsonPath);
+    await notebookPage.getByText(/Import rejected/i).waitFor();
+    assert.equal(await notebookPage.locator(".observation-record").count(), 1,
+      "Biology must reject a Chemistry notebook import without overwriting its own record");
     const subjectEnvelopes = await notebookPage.evaluate(() => Object.fromEntries(
       ["physics", "chemistry", "biology"].map(subject => [
         subject,
