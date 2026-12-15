@@ -53,3 +53,7 @@ Next permitted Phase 3 task: feature-detect the Long Animation Frames (`long-ani
 Open external gates remain unchanged: Phase 1.1 requires exact complete `BIO-KIT-WITH-MICROSCOPE` original recovery through a materially new authorized route, full byte count and SHA-256, then the queued specification-page inspection. Phase 4.1 still requires qualified Physics/Biology decisions for `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING` and `SAMPLE_CONTAINER`. Do not repeat failed ZN-01 route 12 or enter blocked Phase 2, Phase 5 or Phase 6.
 
 All performance figures are synthetic Chromium emulation, not physical Android hardware or APK performance. No curriculum source, experiment method, hazard, rights, scientific result, stockroom identity, quantity, expert approval or 3D asset was changed or created in this slice.
+## Browser API reference for the next measurement
+
+- [Chrome for Developers — Long Animation Frames API](https://developer.chrome.com/docs/web-platform/long-animation-frames): feature detection, 50 ms frame threshold and script attribution fields.
+- [MDN — Long animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing): observer usage and script timing properties. This API is not Baseline across browsers; the implementation must feature-detect it and retain the Long Tasks fallback.
