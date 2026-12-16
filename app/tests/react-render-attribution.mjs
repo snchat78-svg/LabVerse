@@ -184,6 +184,7 @@ function summarizeCpuProfiles(samples) {
     medianSampledDurationMs: median(samples.map(sample => sample.cpuProfile.sampledDurationMs)),
     medianSampleCount: median(samples.map(sample => sample.cpuProfile.sampleCount)),
     intervalMicroseconds: 1000,
+    sourceMapMappedFrameCount: topFrames.filter(frame => frame.originalSource).length,
     topFrames
   };
 }
@@ -314,14 +315,14 @@ async function measureScenario(browser, name, subject, workspace) {
       await context.close();
     }
   }
-  if (workspace === "catalogue") {
+  if (REACT_PROFILER_ENABLED && workspace === "catalogue") {
     for (const stageId of [
       "Stockroom.CabinetCounts.Stage.Aggregation",
       "Stockroom.CabinetCounts.Stage.Sort"
     ]) {
       for (const sample of samples) {
         assert.ok(sample.derivedCalculationsById[stageId]?.count > 0,
-          name + " must record the " + stageId + " diagnostic stage");
+          name + " must record the " + stageId + " diagnostic stage in development profiling");
       }
     }
   }
