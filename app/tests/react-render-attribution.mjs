@@ -33,7 +33,7 @@ async function createSession(browser) {
   await cdp.send("Network.enable");
   await cdp.send("Emulation.setCPUThrottlingRate", {rate: MOBILE.cpuThrottle});
   await cdp.send("Network.setCacheDisabled", {cacheDisabled: MOBILE.cacheDisabled});
-  return {context, page};
+  return {context, page, cdp};
 }
 
 async function waitForHome(page) {
@@ -64,7 +64,71 @@ async function beginCapture(page) {
   });
 }
 
-async function finishCapture(page, name, sampleNumber, startedAt, expectedProfileIds) {
+async function startCpuSampling(cdp) {
+  await cdp.send("Profiler.enable");
+  await cdp.send("Profiler.setSamplingInterval", {interval: 1000});
+  await cdp.send("Profiler.start");
+}
+
+function summarizeCpuProfile(profile) {
+  const nodes = new Map((profile.nodes || []).map(node => [node.id, node]));
+  const frames = new Map();
+  const sampleIds = profile.samples || [];
+  const deltas = profile.timeDeltas || [];
+  for (let index = 0; index < sampleIds.length; index += 1) {
+    const node = nodes.get(sampleIds[index]);
+    if (!node) continue;
+    const callFrame = node.callFrame || {};
+    const functionName = callFrame.functionName || "(anonymous)";
+    const url = callFrame.url || "(native)";
+    const lineNumber = Number.isInteger(callFrame.lineNumber) ? callFrame.lineNumber + 1 : null;
+    const columnNumber = Number.isInteger(callFrame.columnNumber) ? callFrame.columnNumber + 1 : null;
+    const key = [functionName, url, lineNumber, columnNumber].join("|");
+    const current = frames.get(key) || {
+      functionName, url, lineNumber, columnNumber, selfTimeMicroseconds: 0, sampleCount: 0
+    };
+    current.selfTimeMicroseconds += deltas[index] || 0;
+    current.sampleCount += 1;
+    frames.set(key, current);
+  }
+  const topFrames = [...frames.values()]
+    .map(frame => ({...frame, selfTimeMs: Math.round(frame.selfTimeMicroseconds / 10) / 100}))
+    .sort((left, right) => right.selfTimeMicroseconds - left.selfTimeMicroseconds)
+    .slice(0, 15);
+  return {
+    sampleCount: sampleIds.length,
+    sampledDurationMs: Math.round(deltas.reduce((sum, value) => sum + value, 0) / 10) / 100,
+    intervalMicroseconds: 1000,
+    topFrames
+  };
+}
+
+function summarizeCpuProfiles(samples) {
+  const frameKeys = [...new Set(samples.flatMap(sample => sample.cpuProfile.topFrames.map(frame =>
+    [frame.functionName, frame.url, frame.lineNumber, frame.columnNumber].join("|"))))];
+  const topFrames = frameKeys.map(key => {
+    const [functionName, url, lineText, columnText] = key.split("|");
+    const times = samples.map(sample => {
+      const found = sample.cpuProfile.topFrames.find(frame =>
+        [frame.functionName, frame.url, frame.lineNumber, frame.columnNumber].join("|") === key);
+      return found?.selfTimeMs ?? 0;
+    });
+    return {
+      functionName, url,
+      lineNumber: lineText === "null" ? null : Number(lineText),
+      columnNumber: columnText === "null" ? null : Number(columnText),
+      medianSelfTimeMs: median(times)
+    };
+  }).sort((left, right) => (right.medianSelfTimeMs ?? 0) - (left.medianSelfTimeMs ?? 0)).slice(0, 12);
+  return {
+    medianSampledDurationMs: median(samples.map(sample => sample.cpuProfile.sampledDurationMs)),
+    medianSampleCount: median(samples.map(sample => sample.cpuProfile.sampleCount)),
+    intervalMicroseconds: 1000,
+    topFrames
+  };
+}
+
+async function finishCapture(page, name, sampleNumber, startedAt, expectedProfileIds, cdp) {
   const readyAt = await page.evaluate(() => performance.now());
   await page.waitForTimeout(SETTLE_MS);
   const result = await page.evaluate(({scenario, sample, start, ready, settle}) => {
@@ -118,6 +182,10 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
       }))
     };
   }, {scenario: name, sample: sampleNumber, start: startedAt, ready: readyAt, settle: SETTLE_MS});
+  const stoppedProfile = await cdp.send("Profiler.stop");
+  await cdp.send("Profiler.disable");
+  result.cpuProfile = summarizeCpuProfile(stoppedProfile.profile);
+  assert.ok(result.cpuProfile.sampleCount > 0, name + " must produce CPU profile samples");
   assert.ok(result.profilerCommitCount > 0,
     name + " must produce at least one React Profiler commit in the interaction window");
   for (const profileId of expectedProfileIds) {
