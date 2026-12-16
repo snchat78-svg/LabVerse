@@ -1,3 +1,16 @@
+## 2026-12-16 — Phase 3 English-only app language contract added
+
+- User requirement: learner-facing PWA/browser interface and any future Android APK must stay English; Hindi is for project documentation only.
+- Existing React and static-dashboard HTML documents already declare `lang="en"`; the PWA manifest now declares `lang: "en"`.
+- PWA acceptance test now asserts HTML document language and installed manifest language. Requirement FR-20, ADR-011 and UI/UX language rule are recorded.
+- Report: [Phase 3 English UI language contract](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
+- Exact-head CI for the new PWA assertion is pending; do not mark this regression verified until the matching app workflow passes.
+- No native Android APK build pipeline was found in the inspected app package. The English-only rule is accepted for any future APK; no APK build is claimed.
+- No physical handset test was performed. Phase status unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Next exact task remains physical Android PWA acceptance using the [field checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md); record observed results, never estimates.
+
+---
+
 ## 2026-12-16 — हिन्दी handoff और Android field checklist
 
 - [हिन्दी कार्य-स्थिति और अगला कदम](LABVERSE_HINDI_STATUS_AND_HANDOFF.md) तथा [Android PWA की हिन्दी जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) जोड़ी गई।
