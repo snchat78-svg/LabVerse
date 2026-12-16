@@ -1,5 +1,20 @@
 # LabVerse — active handoff (2026-12-16)
 
+## 2026-12-16 — Phase 3 derived-calculation attribution VERIFIED; persistent app-shell profiling next
+
+- Exact-head React app [Actions #534 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49724216097) matched commit `e54864d3b5202e09ae4128c3eb67369c955de7f4`.
+- Full suite passed: TypeScript, canonical data, production build and bundle budget, PWA/offline, synthetic startup and seven-scenario mobile interaction, React Profiler + derived-calculation diagnostics, service-worker, React smoke **85 groups**, parity **16 groups**, stockroom **515/515 IDs + 515/515 cabinet memberships**. CSS gzip remains **11,221 / 11,264 bytes**.
+- Detailed results: [Phase 3 derived calculation attribution report](docs/PHASE_3_DERIVED_CALCULATION_ATTRIBUTION_2026_12_16.md).
+- Catalogue transitions: total measured synchronous derived calculations **17.2 / 17.3 / 17.2 ms** (Physics/Chemistry/Biology). `Stockroom.CabinetCounts` dominates at **16.3 / 15.8 / 16.1 ms total**, max **15.7 / 15.5 / 15.6 ms**, across four development observations. `Inventory.AvailableCategories` max **0.1 / 0.4 / 0.7 ms**; other measured calculations were rounded to 0.0–0.5 ms.
+- Scientific Analysis derived-calculation totals: Physics **0.1 ms**, Chemistry **0.0 ms**, Biology **0.7 ms**; selected Vernier **0.2 ms**. Root App render totals remain much larger (catalogue **174–226 ms**; first Analysis **266–376 ms**). Therefore these measured data derivations do not explain the remaining App render time.
+- No product optimization was applied: cabinet counts are already memoized, and there is no evidence to rewrite inventory filtering/task links/Notebook or calculator formulas. The dev-only timers do not change production calculations.
+- **Next exact Phase 3 task:** add dev-only React Profiler boundaries for `App.Shell`, `App.Sidebar`, `App.Main` and `App.Topbar`; run the same seven scenarios × three fresh contexts. This will separate persistent navigation/header/main-layout work from Subject.View/catalogue/Analysis subtrees. Only choose a targeted optimization after repeatable source-level evidence.
+- Fixed phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Keep the exact Biology original-source gate and qualified category decisions open.
+
+---
+
+
+
 ## 2026-12-16 — Phase 3 nested React subtree attribution VERIFIED; panel-level attribution implementation committed
 
 - Exact-head React app [Actions #527 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374) matched nested-profiler commit `217f571eea9d0ae49339451dd8a7d149e965d925`.
