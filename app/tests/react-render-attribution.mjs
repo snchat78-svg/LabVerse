@@ -99,9 +99,13 @@ async function measureScenario(browser, name, subject, workspace) {
     const {context, page} = await createSession(browser);
     try {
       await waitForHome(page);
-      await openSubjectCatalogue(page, subject);
-      const startedAt = await beginCapture(page);
-      if (workspace === "analysis") {
+      let startedAt;
+      if (workspace === "catalogue") {
+        startedAt = await beginCapture(page);
+        await openSubjectCatalogue(page, subject);
+      } else {
+        await openSubjectCatalogue(page, subject);
+        startedAt = await beginCapture(page);
         await page.getByRole("group", {name: "LabVerse workspaces"})
           .getByRole("button", {name: "Scientific Analysis"})
           .tap({timeout: 30000});
@@ -112,6 +116,7 @@ async function measureScenario(browser, name, subject, workspace) {
           assert.equal(await page.locator(".analysis-workspace > section.panel").count(), 0,
             subject + " Analysis must not mount Physics calculator panels");
         }
+      }
       }
       samples.push(await finishCapture(page, name, index + 1, startedAt));
     } finally {
