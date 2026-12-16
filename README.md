@@ -1,3 +1,9 @@
+## English application language
+
+The learner-facing browser/PWA interface and any future Android APK remain English. Hindi is used only for project documentation and handoff. See [the language contract and regression](docs/PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
+
+---
+
 # हिन्दी में काम की स्थिति और अगला कदम
 
 नई बातचीत में सबसे पहले [हिन्दी handoff](docs/LABVERSE_HINDI_STATUS_AND_HANDOFF.md) पढ़ें। वर्तमान निर्धारित कार्य के लिए [Android PWA हिन्दी field checklist](docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) देखें। यह दस्तावेज़ completed work, blockers और no-repeat नियम दर्ज करता है।
