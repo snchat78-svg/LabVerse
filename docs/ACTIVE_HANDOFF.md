@@ -7,6 +7,13 @@
 
 
 
+## स्थायी App भाषा नियम
+
+- Learner-facing app/PWA और भविष्य के APK की UI भाषा **English only** है। Hindi केवल GitHub project documentation/handoff के लिए है; device locale से auto-switch नहीं होना चाहिए.
+- FR-20 / ADR-011 और PWA manifest/test update: [English UI language contract report](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
+- PWA manifest now declares `lang: en`; browser acceptance test asserts both HTML and manifest language. Exact-head CI must pass before marking this regression verified.
+- इस repo में वर्तमान installable target PWA है; native APK build अभी उपलब्ध नहीं है।
+
 ## Current task — physical Android PWA acceptance (Phase 3)
 
 ### Verified checkpoints
