@@ -870,7 +870,9 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
+      <DevelopmentProfiler id="App.Shell">
       <div className="app-shell">
+      <DevelopmentProfiler id="App.Sidebar">
       <aside className="sidebar">
         <button className="brand" onClick={goHome} aria-label="LabVerse dashboard">
           <span className="brand-mark">LV</span>
@@ -919,8 +921,11 @@ export default function App() {
           <p>LABVERSE · APP FOUNDATION 0.1</p>
         </div>
       </aside>
+      </DevelopmentProfiler>
 
+      <DevelopmentProfiler id="App.Main">
       <main id="main-content" className="main" tabIndex={-1}>
+        <DevelopmentProfiler id="App.Topbar">
         <header className="topbar">
           <div className="crumb">
             <span>LabVerse</span><b>/</b><strong>{activeData?.name ?? "Dashboard"}</strong>
@@ -934,6 +939,7 @@ export default function App() {
             </select>
           </label>
         </header>
+        </DevelopmentProfiler>
 
         {!activeSubject ? (
           <section className="overview">
@@ -1731,7 +1737,9 @@ export default function App() {
           </section>
         )}
       </main>
+      </DevelopmentProfiler>
       </div>
+      </DevelopmentProfiler>
     </>
   );
 }
