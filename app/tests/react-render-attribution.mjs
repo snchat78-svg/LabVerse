@@ -57,8 +57,9 @@ async function openSubjectCatalogue(page, subject) {
 async function beginCapture(page) {
   return page.evaluate(() => {
     const commits = window.__labverseReactCommits || [];
+    const derived = window.__labverseDerivedCalculations || [];
     const startTime = performance.now();
-    window.__labverseReactCapture = {startTime, startIndex: commits.length};
+    window.__labverseReactCapture = {startTime, startIndex: commits.length, derivedStartIndex: derived.length};
     return startTime;
   });
 }
@@ -70,6 +71,19 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
     const capture = window.__labverseReactCapture;
     const commits = (window.__labverseReactCommits || []).slice(capture?.startIndex ?? 0)
       .filter(item => item.commitTime >= start && item.commitTime <= ready + settle);
+    const derivedEntries = (window.__labverseDerivedCalculations || []).slice(capture?.derivedStartIndex ?? 0)
+      .filter(item => item.startTime >= start && item.startTime <= ready + settle);
+    const derivedById = new Map();
+    for (const item of derivedEntries) {
+      const group = derivedById.get(item.id) || [];
+      group.push(item);
+      derivedById.set(item.id, group);
+    }
+    const derivedCalculationsById = Object.fromEntries([...derivedById.entries()].map(([id, entries]) => [id, {
+      count: entries.length,
+      totalDurationMs: Math.round(entries.reduce((sum, item) => sum + item.durationMs, 0) * 100) / 100,
+      maxDurationMs: Math.round(entries.reduce((max, item) => Math.max(max, item.durationMs), 0) * 100) / 100
+    }]));
     const round = value => Math.round(value * 100) / 100;
     const grouped = new Map();
     for (const item of commits) {
@@ -89,6 +103,9 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
       tapToReadyMs: round(ready - start),
       profilerCommitCount: commits.length,
       profileById,
+      derivedCalculationsById,
+      derivedCalculationTotalMs: round(derivedEntries.reduce((sum, item) => sum + item.durationMs, 0)),
+      derivedCalculationMaxMs: round(derivedEntries.reduce((max, item) => Math.max(max, item.durationMs), 0)),
       actualDurationTotalMs: round(commits.reduce((sum, item) => sum + item.actualDuration, 0)),
       actualDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.actualDuration), 0)),
       baseDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.baseDuration), 0)),
@@ -108,6 +125,25 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
       name + " must produce a nested Profiler commit for " + profileId);
   }
   return result;
+}
+
+function summarizeNestedProfiles(samples) {
+  const ids = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
+  return Object.fromEntries(ids.map(id => [id, {
+    commitCount: median(samples.map(sample => sample.profileById[id]?.commitCount ?? 0)),
+    actualDurationTotalMs: median(samples.map(sample => sample.profileById[id]?.actualDurationTotalMs ?? 0)),
+    actualDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.actualDurationMaxMs ?? 0)),
+    baseDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.baseDurationMaxMs ?? 0))
+  }]));
+}
+
+function summarizeDerivedCalculations(samples) {
+  const ids = [...new Set(samples.flatMap(sample => Object.keys(sample.derivedCalculationsById)))];
+  return Object.fromEntries(ids.map(id => [id, {
+    count: median(samples.map(sample => sample.derivedCalculationsById[id]?.count ?? 0)),
+    totalDurationMs: median(samples.map(sample => sample.derivedCalculationsById[id]?.totalDurationMs ?? 0)),
+    maxDurationMs: median(samples.map(sample => sample.derivedCalculationsById[id]?.maxDurationMs ?? 0))
+  }]));
 }
 
 async function measureScenario(browser, name, subject, workspace) {
@@ -144,12 +180,8 @@ async function measureScenario(browser, name, subject, workspace) {
   }
   const medianOf = key => median(samples.map(sample => sample[key]));
   const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
-  const nestedMedians = Object.fromEntries(profileIds.map(id => [id, {
-    commitCount: median(samples.map(sample => sample.profileById[id]?.commitCount ?? 0)),
-    actualDurationTotalMs: median(samples.map(sample => sample.profileById[id]?.actualDurationTotalMs ?? 0)),
-    actualDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.actualDurationMaxMs ?? 0)),
-    baseDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.baseDurationMaxMs ?? 0))
-  }]));
+  const nestedMedians = summarizeNestedProfiles(samples);
+  const derivedMedians = summarizeDerivedCalculations(samples);
   return {
     sampleCount: samples.length,
     median: {
@@ -158,7 +190,10 @@ async function measureScenario(browser, name, subject, workspace) {
       actualDurationTotalMs: medianOf("actualDurationTotalMs"),
       actualDurationMaxMs: medianOf("actualDurationMaxMs"),
       baseDurationMaxMs: medianOf("baseDurationMaxMs"),
-      nestedProfiles: nestedMedians
+      nestedProfiles: nestedMedians,
+      derivedCalculationTotalMs: median(samples.map(sample => sample.derivedCalculationTotalMs)),
+      derivedCalculationMaxMs: median(samples.map(sample => sample.derivedCalculationMaxMs)),
+      derivedCalculations: derivedMedians
     },
     samples
   };
@@ -194,12 +229,8 @@ async function measureSelectedPhysicsWorksheet(browser) {
   }
   const medianOf = key => median(samples.map(sample => sample[key]));
   const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
-  const nestedMedians = Object.fromEntries(profileIds.map(id => [id, {
-    commitCount: median(samples.map(sample => sample.profileById[id]?.commitCount ?? 0)),
-    actualDurationTotalMs: median(samples.map(sample => sample.profileById[id]?.actualDurationTotalMs ?? 0)),
-    actualDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.actualDurationMaxMs ?? 0)),
-    baseDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.baseDurationMaxMs ?? 0))
-  }]));
+  const nestedMedians = summarizeNestedProfiles(samples);
+  const derivedMedians = summarizeDerivedCalculations(samples);
   return {
     sampleCount: samples.length,
     median: {
@@ -208,7 +239,10 @@ async function measureSelectedPhysicsWorksheet(browser) {
       actualDurationTotalMs: medianOf("actualDurationTotalMs"),
       actualDurationMaxMs: medianOf("actualDurationMaxMs"),
       baseDurationMaxMs: medianOf("baseDurationMaxMs"),
-      nestedProfiles: nestedMedians
+      nestedProfiles: nestedMedians,
+      derivedCalculationTotalMs: median(samples.map(sample => sample.derivedCalculationTotalMs)),
+      derivedCalculationMaxMs: median(samples.map(sample => sample.derivedCalculationMaxMs)),
+      derivedCalculations: derivedMedians
     },
     samples
   };
@@ -251,16 +285,16 @@ async function main() {
       "",
       "Vite development build; React Profiler enabled. This identifies render-phase work and must not be interpreted as production latency.",
       "",
-      "| Scenario | Tap-to-ready | Subject view | Inventory panel | Inventory rows | Practical panel | Practical rows | Analysis workspace | Notebook | Worksheet |",
+      "| Scenario | Tap-to-ready | Derived total | Largest derived op | Subject view | Inventory panel | Practical panel | Analysis workspace | Notebook | Worksheet |",
       "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       const p = result.median.nestedProfiles;
       const cell = id => p[id]?.actualDurationTotalMs == null ? "—" : p[id].actualDurationTotalMs + " ms";
       rows.push("| " + name + " | " + result.median.tapToReadyMs + " ms | " +
+        result.median.derivedCalculationTotalMs + " ms | " + result.median.derivedCalculationMaxMs + " ms | " +
         cell("Subject.View") + " | " + cell("Catalogue.InventoryPanel") + " | " +
-        cell("Catalogue.InventoryRows") + " | " + cell("Catalogue.PracticalPanel") + " | " +
-        cell("Catalogue.PracticalRows") + " | " + cell("Analysis.Workspace") + " | " +
+        cell("Catalogue.PracticalPanel") + " | " + cell("Analysis.Workspace") + " | " +
         cell("Analysis.ObservationNotebook") + " | " + cell("Analysis.SelectedWorksheet") + " |");
     }
     rows.push("", "Full per-commit details are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log.");

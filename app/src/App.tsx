@@ -31,6 +31,22 @@ function DevelopmentProfiler({id, children}: {id: string; children: ReactNode}) 
   if (!import.meta.env.DEV) return <>{children}</>;
   return <Profiler id={id} onRender={recordDiagnosticRender}>{children}</Profiler>;
 }
+
+type DerivedCalculationRecord = {id: string; durationMs: number; startTime: number; endTime: number};
+
+function measureDerived<T>(id: string, calculate: () => T): T {
+  if (!import.meta.env.DEV) return calculate();
+  const startTime = performance.now();
+  try {
+    return calculate();
+  } finally {
+    const endTime = performance.now();
+    const telemetry = window as Window & {__labverseDerivedCalculations?: DerivedCalculationRecord[]};
+    const entries = telemetry.__labverseDerivedCalculations ?? [];
+    entries.push({id, durationMs: endTime - startTime, startTime, endTime});
+    telemetry.__labverseDerivedCalculations = entries.slice(-1200);
+  }
+}
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
@@ -529,7 +545,7 @@ export default function App() {
   }, [researchDraft, researchDraftDirty]);
 
 
-  const items = useMemo(() => {
+  const items = useMemo(() => measureDerived("Inventory.FilteredRows", () => {
     if (!activeData) return [];
     const query = search.trim().toLowerCase();
     const catalogueRows = [
@@ -550,25 +566,25 @@ export default function App() {
         ].join(" ").toLowerCase().includes(query);
       return matchesType && matchesCategory && matchesCabinet && matchesQuery;
     });
-  }, [activeData, activeSubject, search, itemTypeFilter, categoryFilter, cabinetFilter]);
+  }), [activeData, activeSubject, search, itemTypeFilter, categoryFilter, cabinetFilter]);
 
-  const availableCategories = useMemo(() => {
+  const availableCategories = useMemo(() => measureDerived("Inventory.AvailableCategories", () => {
     if (!activeData) return [];
     return [...new Set(
       [...activeData.inventory, ...activeData.reagents]
         .map(item => item.category)
         .filter((category): category is string => Boolean(category))
     )].sort();
-  }, [activeData]);
+  }), [activeData]);
 
-  const subjectItems = activeData
+  const subjectItems = measureDerived("Inventory.SubjectRows", () => activeData
     ? [
         ...(activeData.inventory as unknown as CatalogueItem[]),
         ...(activeData.reagents as unknown as CatalogueItem[])
       ]
-    : [];
+    : []);
 
-  const stockroomShelves = useMemo(() => {
+  const stockroomShelves = useMemo(() => measureDerived("Stockroom.CabinetCounts", () => {
     if (!activeData || !activeSubject) return [];
     const counts = new Map<string, { count: number; reviewCategories: string[] }>();
     [...activeData.inventory, ...activeData.reagents].forEach((item) => {
@@ -584,35 +600,35 @@ export default function App() {
     return [...counts.entries()]
       .sort(([left], [right]) => left.localeCompare(right))
       .map(([cabinet, details]) => ({cabinet, ...details}));
-  }, [activeData, activeSubject]);
+  }), [activeData, activeSubject]);
 
-  const stockroomReviewEntries = activeSubject
+  const stockroomReviewEntries = measureDerived("Stockroom.ReviewEntries", () => activeSubject
     ? Object.entries(stockroomReviewBySubject[activeSubject].categories)
-    : [];
+    : []);
 
   const selectedTask = activeData?.tasks.find((task) => task.id === selectedTaskId) ?? null;
-  const selectedTaskItems = selectedTask
+  const selectedTaskItems = measureDerived("Learning.SelectedTaskItemLinks", () => selectedTask
     ? selectedTask.sourceItemIds
         .map((id) => subjectItems.find((item) => item.id === id))
         .filter((item): item is CatalogueItem => item !== undefined)
-    : [];
+    : []);
 
-  const biologyAuditItems = activeSubject === "biology" && activeData
+  const biologyAuditItems = measureDerived("Biology.VisualAuditItems", () => activeSubject === "biology" && activeData
     ? (activeData.inventory as unknown as CatalogueItem[]).filter((item) =>
         item.id.startsWith("NCERT-BIO-WM-SPEC-")
       )
-    : [];
-  const biologyAuditCheckedCount = biologyAuditItems.filter(
+    : []);
+  const biologyAuditCheckedCount = measureDerived("Biology.VisualAuditCounts", () => biologyAuditItems.filter(
     (item) => item.visualAudit?.status === "VISUALLY_CHECKED_CURRENT_UPLOAD"
-  ).length;
+  ).length);
   const biologyAuditPendingCount = biologyAuditItems.length - biologyAuditCheckedCount;
 
-  const taskGroups = useMemo(() => {
+  const taskGroups = useMemo(() => measureDerived("Learning.TaskGroups", () => {
     if (!activeData) return [];
     return [...new Set(activeData.tasks.map((task) => task.group).filter((group): group is string => Boolean(group)))].sort();
-  }, [activeData]);
+  }), [activeData]);
 
-  const tasks = useMemo(() => {
+  const tasks = useMemo(() => measureDerived("Learning.FilteredTasks", () => {
     if (!activeData) return [];
     const query = taskSearch.trim().toLowerCase();
     return activeData.tasks.filter((task) => {
@@ -623,12 +639,12 @@ export default function App() {
         [task.id, task.title, task.group ?? ""].join(" ").toLowerCase().includes(query);
       return matchesClass && matchesGroup && matchesText;
     });
-  }, [activeData, classFilter, taskGroupFilter, taskSearch]);
+  }), [activeData, classFilter, taskGroupFilter, taskSearch]);
 
-  const recentPracticalCards = recentPracticals.flatMap((entry) => {
+  const recentPracticalCards = measureDerived("Dashboard.RecentPracticalCards", () => recentPracticals.flatMap((entry) => {
     const task = findTaskSummary(entry.subject, entry.taskId);
     return task && task.class === entry.class ? [{...entry, task}] : [];
-  });
+  }));
 
   const goHome = () => {
     setMobileOpenSheet(null);
