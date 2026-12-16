@@ -45,14 +45,11 @@ All values are milliseconds. The App column is the top-level `LabVerseApp` profi
 
 Actions #527 exact-head suite passed: TypeScript; canonical generated subject data; Chromium; production build and bundle budget; PWA/offline; synthetic mobile startup and catalogue/Analysis interactions; nested React Profiler diagnostic; service-worker lifecycle; React smoke; static↔React parity; and item-level stockroom coverage. The run finished SUCCESS on the exact nested-instrumentation commit.
 
-## Next exact Phase 3 task
+## Nested attribution result and next Phase 3 task
 
-Add development-only Profiler boundaries around:
-1. The full `Subject.View`.
-2. The entire `Catalogue.InventoryPanel`, including cabinet shelf, filters, evidence/detail panel and row list.
-3. The full `Catalogue.PracticalPanel`, not only its rows.
+Nested boundaries `Catalogue.InventoryRows`, `Catalogue.PracticalRows`, `Analysis.Workspace`, `Analysis.ObservationNotebook` and `Analysis.SelectedWorksheet` passed exact-head [Actions #527 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374); measurements are reported above.
 
-Then measure the same seven scenarios with three samples each. Only if a named boundary repeatedly dominates should the next step profile or memoize its synchronous derived-data calculation. Preserve the production build budget and all existing UI, catalogue and scientific safety boundaries.
+Panel-level boundaries `Subject.View`, `Catalogue.InventoryPanel` and `Catalogue.PracticalPanel` have now been added in [d9ca3e0](https://github.com/snchat78-svg/LabVerse/commit/d9ca3e06c86dd7daa7034b8d771ea02066557c24). Exact-head [Actions #532](https://github.com/snchat78-svg/LabVerse/actions/runs/49723364029) is queued. Once it validates, inspect root vs full-panel measurements. If the remainder remains large, measure App-owned synchronous derived-data calculations before choosing any optimization. Do not tune any row, panel or formula without repeatable evidence.
 
 ## Limitations and phase gates
 

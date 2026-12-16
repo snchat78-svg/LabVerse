@@ -1,5 +1,24 @@
 # LabVerse — active handoff (2026-12-16)
 
+## 2026-12-16 — Phase 3 nested React subtree attribution VERIFIED; panel-level attribution implementation committed
+
+- Exact-head React app [Actions #527 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374) matched nested-profiler commit `217f571eea9d0ae49339451dd8a7d149e965d925`.
+- Full CI passed: TypeScript, canonical subject data, production build/bundle, PWA/offline, synthetic mobile startup and interaction benchmark, nested React Profiler, service-worker lifecycle, React browser smoke **85 groups**, static↔React parity **16 groups**, stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- Detailed measurements and limitations: [Phase 3 nested React subtree attribution report](docs/PHASE_3_REACT_SUBTREE_ATTRIBUTION_2026_12_16.md).
+- Median development-mode subtree actual durations (ms):
+  - Catalogue: `LabVerseApp` Physics/Chemistry/Biology **171.8 / 192.0 / 232.3**; `Catalogue.InventoryRows` **16.4 / 30.2 / 32.5**; `Catalogue.PracticalRows` **11.3 / 10.9 / 7.0**.
+  - First Scientific Analysis: `LabVerseApp` Physics/Chemistry/Biology **259.1 / 316.9 / 368.0**; `Analysis.Workspace` **45.6 / 23.1 / 23.5**; `Analysis.ObservationNotebook` **35.5 / 21.5 / 22.2**.
+  - Selected Physics Vernier worksheet: `Analysis.SelectedWorksheet` **24.5**; `Analysis.Workspace` **40.0**.
+- Parent and nested Profiler values overlap; do not add them. Row/Notebook boundaries do not explain the root render remainder. No optimization has been chosen yet.
+- Panel-level instrumentation commit: [d9ca3e0](https://github.com/snchat78-svg/LabVerse/commit/d9ca3e06c86dd7daa7034b8d771ea02066557c24) adds development-only `Subject.View`, `Catalogue.InventoryPanel` and `Catalogue.PracticalPanel` boundaries and expands the seven-scenario diagnostic to assert/report those IDs. No production UI or domain behavior changed.
+- Exact-head [React app Actions #532](https://github.com/snchat78-svg/LabVerse/actions/runs/49723364029), SHA `d9ca3e06c86dd7daa7034b8d771ea02066557c24`, is queued at this checkpoint. Do not claim panel-level instrumentation is verified until this run passes.
+- **Next after #532 passes:** compare whole-panel/view metrics against the root App profile. If a large remainder persists, measure App-owned synchronous derived-data calculations separately. Optimize only a repeatedly measured source; preserve current production bundle limits and all science/source gates.
+- Fixed phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+
+---
+
+
+
 ## 2026-12-16 — Phase 3 nested React subtree attribution VERIFIED; panel-level profiling next
 
 - Exact-head React app [Actions #527 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374) matched code commit `217f571eea9d0ae49339451dd8a7d149e965d925`.
