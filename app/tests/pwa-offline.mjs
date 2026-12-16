@@ -49,6 +49,38 @@ async function main() {
     await page.locator(".subject-card.violet").click();
     await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
     assert.match(await page.locator(".offline-notice").innerText(),/Saved work stays on this device/);
+
+    // The learner must be able to record and recover raw observations while
+    // fully offline, not merely reopen the cached application shell.
+    await page.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await page.getByRole("heading", {name:"Observation notebook"}).waitFor();
+    await page.locator("#observation-label").fill("Offline observation");
+    await page.locator("#observation-value").fill("18.4");
+    await page.locator("#observation-unit").fill("cm");
+    await page.locator("#observation-notes").fill("Recorded without a network connection.");
+    await page.getByRole("button", {name:"Add raw observation"}).click();
+    await page.locator(".observation-record").waitFor();
+    await page.getByText(/Observations saved locally on this device/i).waitFor();
+    const offlineNotebook = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null")
+    );
+    assert.equal(offlineNotebook?.subject, "physics");
+    assert.equal(offlineNotebook?.records?.length, 1);
+    assert.equal(offlineNotebook.records[0].label, "Offline observation");
+    assert.equal(offlineNotebook.records[0].value, "18.4");
+    assert.equal(offlineNotebook.records[0].unit, "cm");
+
+    // Reload the offline application and prove the local record is restored.
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator(".hero-row h1").waitFor();
+    await page.locator(".offline-notice").waitFor();
+    await page.locator(".subject-card.violet").click();
+    await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
+    await page.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    await page.locator(".observation-record").waitFor();
+    assert.equal(await page.locator(".observation-record").count(), 1);
+    assert.match(await page.locator(".observation-record").innerText(),/Offline observation[\\s\\S]*18\\.4 cm/);
+
     await page.locator(".back-button").click();
     await page.locator(".subject-card.amber").click();
     await page.getByRole("heading",{name:"Chemistry Lab"}).waitFor();
@@ -62,7 +94,15 @@ async function main() {
     assert.equal(fallbackResponse?.status(),200,"uncached offline navigation should fall back to the cached app shell");
     await page.locator(".hero-row h1").waitFor();
     await page.locator(".offline-notice").waitFor();
-    console.log("PWA acceptance: manifest, versioned precache, offline reload, all three subject catalogues and uncached-navigation fallback PASS.");
+
+    // Connection-state UI must recover as soon as the browser reports online,
+    // and reappear if the connection is lost again.
+    await context.setOffline(false);
+    await page.locator(".offline-notice").waitFor({state:"detached"});
+    await context.setOffline(true);
+    await page.locator(".offline-notice").waitFor({state:"visible"});
+
+    console.log("PWA acceptance: manifest, versioned precache, offline reload, offline notebook save/recovery, connection-state transitions, all three subject catalogues and uncached-navigation fallback PASS.");
   } finally {
     await context.setOffline(false).catch(() => {});
     await browser.close();
