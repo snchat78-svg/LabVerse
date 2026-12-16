@@ -1,3 +1,10 @@
+# हिन्दी में काम की स्थिति और अगला कदम
+
+नई बातचीत में सबसे पहले [हिन्दी handoff](docs/LABVERSE_HINDI_STATUS_AND_HANDOFF.md) पढ़ें। वर्तमान निर्धारित कार्य के लिए [Android PWA हिन्दी field checklist](docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) देखें। यह दस्तावेज़ completed work, blockers और no-repeat नियम दर्ज करता है।
+
+---
+
+
 ## 2026-12-15 — Phase 3 cross-subject Analysis + Notebook isolation VERIFIED
 
 - Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595. React app [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320), matching `head_sha=0d86d69e4f3b0700259afe62fbd09252d8914595`.
