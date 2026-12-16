@@ -75,6 +75,20 @@ const RollingBallEnergyActivity = lazy(() => import("./RollingBallEnergyActivity
 const PendulumEnergyDissipationActivity = lazy(() => import("./PendulumEnergyDissipationActivity"));
 
 type SubjectKey = "physics" | "chemistry" | "biology";
+
+function buildCabinetDisplayOrder(subject: SubjectKey): string[] {
+  const configuredCabinets = Object.values(cabinetBySubjectCategory[subject] ?? {});
+  return [...new Set([...configuredCabinets, "Other / Needs review"])]
+    .sort((left, right) => left.localeCompare(right));
+}
+
+// Cabinet labels are fixed taxonomy metadata. Prepare their locale order once at module load,
+// rather than sorting the populated cabinet list on every subject activation.
+const cabinetDisplayOrderBySubject: Record<SubjectKey, string[]> = {
+  physics: buildCabinetDisplayOrder("physics"),
+  chemistry: buildCabinetDisplayOrder("chemistry"),
+  biology: buildCabinetDisplayOrder("biology")
+};
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
 const stockroomReviewBySubject = stockroomReviewData.subjects as Record<SubjectKey, { category_review_count: number; categories: Record<string, StockroomReviewCategory> }>;
 type ClassFilter = "ALL" | "XI" | "XII";
@@ -600,11 +614,10 @@ export default function App() {
       });
       return result;
     });
-    const sortedEntries = measureDerived("Stockroom.CabinetCounts.Stage.Sort", () =>
-      [...counts.entries()].sort(([left], [right]) => left.localeCompare(right))
-    );
     return measureDerived("Stockroom.CabinetCounts.Stage.Project", () =>
-      sortedEntries.map(([cabinet, details]) => ({cabinet, ...details}))
+      cabinetDisplayOrderBySubject[activeSubject]
+        .filter(cabinet => counts.has(cabinet))
+        .map(cabinet => ({cabinet, ...counts.get(cabinet)!}))
     );
   }), [activeData, activeSubject]);
 

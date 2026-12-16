@@ -318,12 +318,13 @@ async function measureScenario(browser, name, subject, workspace) {
   if (REACT_PROFILER_ENABLED && workspace === "catalogue") {
     for (const stageId of [
       "Stockroom.CabinetCounts.Stage.Aggregation",
-      "Stockroom.CabinetCounts.Stage.Sort",
       "Stockroom.CabinetCounts.Stage.Project"
     ]) {
       for (const sample of samples) {
         assert.ok(sample.derivedCalculationsById[stageId]?.count > 0,
           name + " must record the " + stageId + " diagnostic stage in development profiling");
+        assert.equal(sample.derivedCalculationsById["Stockroom.CabinetCounts.Stage.Sort"]?.count ?? 0, 0,
+          name + " must reuse the precomputed cabinet order instead of sorting during subject activation");
       }
     }
   }
