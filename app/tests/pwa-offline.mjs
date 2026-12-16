@@ -134,6 +134,34 @@ async function main() {
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
 
+    // Research Studio's shared schema-v2 planning draft must remain usable
+    // and recoverable while offline. This is note-taking only, not approval.
+    await page.locator(".workspace-tabs button", {hasText:"Research Studio"}).click();
+    await page.locator(".research-workspace").waitFor();
+    const offlineResearchQuestion = "Can a student-entered light-intensity observation be recorded offline?";
+    await page.locator(".research-workspace textarea").nth(0).fill(offlineResearchQuestion);
+    await page.getByText(/Draft saved locally on this device/i).waitFor();
+    await page.getByRole("button", {name:"Preview research draft"}).click();
+    await page.getByText("Research draft preview ready").waitFor();
+    const savedResearchDraft = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null")
+    );
+    assert.equal(savedResearchDraft?.schemaVersion, 2);
+    assert.equal(savedResearchDraft?.draft?.question, offlineResearchQuestion);
+    assert.ok(Number.isFinite(Date.parse(savedResearchDraft.savedAt)));
+
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator(".hero-row h1").waitFor();
+    await page.locator(".offline-notice").waitFor();
+    await page.locator(".subject-card.teal").click();
+    await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
+    await page.locator(".workspace-tabs button", {hasText:"Research Studio"}).click();
+    await page.locator(".research-workspace").waitFor();
+    assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), offlineResearchQuestion);
+    assert.equal(await page.locator(".research-storage-status").innerText(),
+      "Draft saved locally on this device. It is not uploaded or synced.");
+    assert.match(await page.locator(".protocol-safety-boundary").innerText(), /qualified external review is still required/i);
+
     // A fresh query makes this a cache miss for the navigation request.
     // The worker must recover the cached index.html instead of a network page.
     const fallbackResponse = await page.goto("http://127.0.0.1:4174/?offline-navigation-check=1",{waitUntil:"domcontentloaded"});
@@ -148,7 +176,7 @@ async function main() {
     await context.setOffline(true);
     await page.locator(".offline-notice").waitFor({state:"visible"});
 
-    console.log("PWA acceptance: manifest, versioned precache, offline reload, offline notebook and workbench save/recovery, Physics/Chemistry draft isolation, connection-state transitions, all three subject catalogues and uncached-navigation fallback PASS.");
+    console.log("PWA acceptance: manifest, versioned precache, offline reload, offline notebook, workbench and Research Studio save/recovery, Physics/Chemistry workbench isolation, connection-state transitions, all three subject catalogues and uncached-navigation fallback PASS.");
   } finally {
     await context.setOffline(false).catch(() => {});
     await browser.close();
