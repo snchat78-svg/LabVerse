@@ -79,7 +79,9 @@ async function main() {
     await page.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     await page.locator(".observation-record").waitFor();
     assert.equal(await page.locator(".observation-record").count(), 1);
-    assert.match(await page.locator(".observation-record").innerText(),/Offline observation[\\s\\S]*18\\.4 cm/);
+    const restoredObservation = await page.locator(".observation-record").innerText();
+    assert.ok(restoredObservation.includes("Offline observation"));
+    assert.ok(restoredObservation.includes("18.4 cm"));
 
     await page.locator(".back-button").click();
     await page.locator(".subject-card.amber").click();
