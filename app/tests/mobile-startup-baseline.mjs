@@ -71,6 +71,7 @@ async function createMobileSession(browser) {
 async function captureMetrics(page, uiReadyMs) {
   const metrics = await page.evaluate(() => {
     const round = value => Number.isFinite(value) ? Math.round(value) : null;
+    const precise = value => Number.isFinite(value) ? Number(value.toFixed(3)) : null;
     const navigation = performance.getEntriesByType("navigation")[0];
     const resources = performance.getEntriesByType("resource");
     const javascript = resources.filter(item => /\.js(?:\?|$)/i.test(item.name));
@@ -87,8 +88,8 @@ async function captureMetrics(page, uiReadyMs) {
       jsEncodedBytes: bytes(javascript),
       cssResourceCount: stylesheets.length,
       cssEncodedBytes: bytes(stylesheets),
-      appModuleEvaluationMs: round(performance.getEntriesByName("labverse:AppModuleEvaluation").slice(-1)[0]?.duration),
-      cabinetDisplayOrderInitMs: round(performance.getEntriesByName("labverse:Stockroom.CabinetDisplayOrderInit").slice(-1)[0]?.duration)
+      appModuleEvaluationMs: precise(performance.getEntriesByName("labverse:AppModuleEvaluation").slice(-1)[0]?.duration),
+      cabinetDisplayOrderInitMs: precise(performance.getEntriesByName("labverse:Stockroom.CabinetDisplayOrderInit").slice(-1)[0]?.duration)
     };
   });
   return {...metrics, uiReadyMs};
