@@ -3,7 +3,8 @@ import {appendFile} from "node:fs/promises";
 import {chromium} from "playwright";
 
 const BASE_URL = process.env.LABVERSE_PREVIEW_URL ?? "http://127.0.0.1:4174/";
-const SAMPLE_COUNT = 3;
+// Cold-start medians use five fresh contexts to reduce single-run timing noise.
+const SAMPLE_COUNT = 5;
 const MOBILE_PROFILE = {
   label: "synthetic Android-sized mobile profile (not a physical-device benchmark)",
   viewport: {width: 360, height: 800},
