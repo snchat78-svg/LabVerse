@@ -1,6 +1,21 @@
 # LabVerse — active handoff (2026-12-16)
 
-## Current in-progress task — App shell Profiler boundaries
+## 2026-12-16 — Phase 3 App-shell attribution VERIFIED; CDP CPU sampling next
+
+- Exact-head React app [Actions #536 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49725052992) matched commit `26f791862aa3b711f7eec85eac40f4c9f458144f`.
+- Full suite passed: TypeScript, canonical subject data, production build/bundle, PWA/offline, startup + mobile interaction baseline, React App-shell profiler, service-worker, React smoke **85 groups**, parity **16 groups**, stockroom **515/515 IDs + 515/515 cabinet memberships**. CSS gzip remains **11,221 / 11,264 bytes**.
+- Detailed measurements: [Phase 3 App shell attribution report](docs/PHASE_3_APP_SHELL_ATTRIBUTION_2026_12_16.md).
+- Median development-mode App root / App.Shell (ms): Physics catalogue **223.4 / 49.4**; Chemistry catalogue **241.9 / 53.6**; Biology catalogue **300.6 / 63.5**; Physics Analysis **329.3 / 54.4**; Chemistry Analysis **408.1 / 35.7**; Biology Analysis **488.3 / 41.4**; selected Vernier **344.6 / 54.3**.
+- Sidebar was about **0–1.7 ms**, Topbar **0–0.9 ms** in the catalogue transitions (and near-zero in Analysis). Main closely tracks Subject.View. Persistent App shell is not the main root-duration explanation.
+- Prior derived-calculation measurements: catalogue calculation total **17.2–17.3 ms**, chiefly memoized CabinetCounts (~16 ms); Analysis **0.0–0.7 ms**. This also does not explain root App render. Do not optimize sidebar, header, inventory filters or calculator formulas without new evidence.
+- **Next exact Phase 3 task:** run diagnostic-only Chrome DevTools Protocol CPU sampling around the same seven interactions, three fresh samples each. Aggregate sampled self-time by function name, script URL and source line. Separate CPU-sampling diagnostic overhead from React render duration/latency. Use repeatable call stacks to identify any expensive App-owned source function before changing code.
+- Fixed phase gates unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+
+---
+
+
+
+## Superseded checkpoint — App shell Profiler validation
 
 - Latest code commit: [26f7918](https://github.com/snchat78-svg/LabVerse/commit/26f791862aa3b711f7eec85eac40f4c9f458144f), adding development-only React Profiler boundaries `App.Shell`, `App.Sidebar`, `App.Main`, `App.Topbar` and requiring each in the existing seven-scenario × three-sample diagnostic.
 - Exact-head React app validation: [Actions #536](https://github.com/snchat78-svg/LabVerse/actions/runs/49725052992), tested head `26f791862aa3b711f7eec85eac40f4c9f458144f`. At latest checkpoint dependency install, TypeScript, canonical subject-data check and other first setup checks passed; Chromium installation was active. Do not claim shell Profiler results or full CI success until #536 finishes.
