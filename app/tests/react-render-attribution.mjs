@@ -217,18 +217,20 @@ function summarizeDerivedCalculations(samples) {
 async function measureScenario(browser, name, subject, workspace) {
   const samples = [];
   for (let index = 0; index < SAMPLE_COUNT; index += 1) {
-    const {context, page} = await createSession(browser);
+    const {context, page, cdp} = await createSession(browser);
     try {
       await waitForHome(page);
       let startedAt;
       let expectedProfileIds;
       if (workspace === "catalogue") {
         startedAt = await beginCapture(page);
+        await startCpuSampling(cdp);
         await openSubjectCatalogue(page, subject);
         expectedProfileIds = ["App.Shell", "App.Sidebar", "App.Main", "App.Topbar", "Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows", "Catalogue.PracticalPanel", "Catalogue.PracticalRows"];
       } else {
         await openSubjectCatalogue(page, subject);
         startedAt = await beginCapture(page);
+        await startCpuSampling(cdp);
         await page.getByRole("group", {name: "LabVerse workspaces"})
           .getByRole("button", {name: "Scientific Analysis"})
           .tap({timeout: 30000});
@@ -241,7 +243,7 @@ async function measureScenario(browser, name, subject, workspace) {
         }
         expectedProfileIds = ["App.Shell", "App.Sidebar", "App.Main", "App.Topbar", "Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows", "Analysis.Workspace", "Analysis.ObservationNotebook"];
       }
-      samples.push(await finishCapture(page, name, index + 1, startedAt, expectedProfileIds));
+      samples.push(await finishCapture(page, name, index + 1, startedAt, expectedProfileIds, cdp));
     } finally {
       await context.close();
     }
@@ -250,6 +252,7 @@ async function measureScenario(browser, name, subject, workspace) {
   const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
   const nestedMedians = summarizeNestedProfiles(samples);
   const derivedMedians = summarizeDerivedCalculations(samples);
+  const cpuMedians = summarizeCpuProfiles(samples);
   return {
     sampleCount: samples.length,
     median: {
@@ -261,7 +264,8 @@ async function measureScenario(browser, name, subject, workspace) {
       nestedProfiles: nestedMedians,
       derivedCalculationTotalMs: median(samples.map(sample => sample.derivedCalculationTotalMs)),
       derivedCalculationMaxMs: median(samples.map(sample => sample.derivedCalculationMaxMs)),
-      derivedCalculations: derivedMedians
+      derivedCalculations: derivedMedians,
+      cpuProfile: cpuMedians
     },
     samples
   };
@@ -271,7 +275,7 @@ async function measureSelectedPhysicsWorksheet(browser) {
   const name = "Selected Physics worksheet (Vernier)";
   const samples = [];
   for (let index = 0; index < SAMPLE_COUNT; index += 1) {
-    const {context, page} = await createSession(browser);
+    const {context, page, cdp} = await createSession(browser);
     try {
       await waitForHome(page);
       await openSubjectCatalogue(page, "Physics");
@@ -282,6 +286,7 @@ async function measureSelectedPhysicsWorksheet(browser) {
         .waitFor({state: "visible", timeout: 30000});
       await page.locator("#observation-notebook-title").waitFor({state: "visible", timeout: 60000});
       const startedAt = await beginCapture(page);
+      await startCpuSampling(cdp);
       await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
         .selectOption("RBSE-XI-PHY-EXP-01");
       await page.locator("#vernier-calculator-title").waitFor({state: "visible", timeout: 60000});
@@ -291,7 +296,7 @@ async function measureSelectedPhysicsWorksheet(browser) {
         "App.Shell", "App.Sidebar", "App.Main", "App.Topbar",
         "Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows",
         "Analysis.Workspace", "Analysis.SelectedWorksheet", "Analysis.ObservationNotebook"
-      ]));
+      ], cdp));
     } finally {
       await context.close();
     }
@@ -300,6 +305,7 @@ async function measureSelectedPhysicsWorksheet(browser) {
   const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
   const nestedMedians = summarizeNestedProfiles(samples);
   const derivedMedians = summarizeDerivedCalculations(samples);
+  const cpuMedians = summarizeCpuProfiles(samples);
   return {
     sampleCount: samples.length,
     median: {
@@ -311,7 +317,8 @@ async function measureSelectedPhysicsWorksheet(browser) {
       nestedProfiles: nestedMedians,
       derivedCalculationTotalMs: median(samples.map(sample => sample.derivedCalculationTotalMs)),
       derivedCalculationMaxMs: median(samples.map(sample => sample.derivedCalculationMaxMs)),
-      derivedCalculations: derivedMedians
+      derivedCalculations: derivedMedians,
+      cpuProfile: cpuMedians
     },
     samples
   };
@@ -340,7 +347,8 @@ async function main() {
     schemaVersion: 1,
     diagnosticOnly: true,
     measuredAtUtc: new Date().toISOString(),
-    environment: "Vite development server with React Profiler enabled; not production latency or bundle-size evidence.",
+    environment: "Vite development server with React Profiler, derived-calculation timers and CDP CPU sampling enabled; diagnostic only, not production latency or bundle-size evidence.",
+    cpuSampling: "Chrome DevTools Profiler sampled at 1,000 microseconds around each interaction. Sampling adds diagnostic overhead; interpret sampled self-time as call-stack evidence, not latency.",
     profile: MOBILE,
     settleWindowMs: SETTLE_MS,
     scenarios: results
@@ -354,20 +362,24 @@ async function main() {
       "",
       "Vite development build; React Profiler enabled. This identifies render-phase work and must not be interpreted as production latency.",
       "",
-      "| Scenario | Tap-to-ready | Derived total | Largest derived op | Shell | Sidebar | Main | Topbar | Subject view | Inventory panel | Practical panel | Analysis workspace | Notebook | Worksheet |",
-      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+      "| Scenario | Tap-to-ready | CPU sampled | Top sampled function | Derived total | Largest derived op | Shell | Sidebar | Main | Topbar | Subject view | Inventory panel | Practical panel | Analysis workspace | Notebook | Worksheet |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       const p = result.median.nestedProfiles;
       const cell = id => p[id]?.actualDurationTotalMs == null ? "—" : p[id].actualDurationTotalMs + " ms";
+      const cpuTop = result.median.cpuProfile.topFrames[0];
+      const cpuLabel = cpuTop ? cpuTop.functionName + " (" + cpuTop.url.split("/").pop() + ":" + (cpuTop.lineNumber ?? "?") + ")" : "—";
       rows.push("| " + name + " | " + result.median.tapToReadyMs + " ms | " +
+        result.median.cpuProfile.medianSampledDurationMs + " ms | " + cpuLabel + " | " +
         result.median.derivedCalculationTotalMs + " ms | " + result.median.derivedCalculationMaxMs + " ms | " +
         cell("App.Shell") + " | " + cell("App.Sidebar") + " | " + cell("App.Main") + " | " + cell("App.Topbar") + " | " +
         cell("Subject.View") + " | " + cell("Catalogue.InventoryPanel") + " | " +
         cell("Catalogue.PracticalPanel") + " | " + cell("Analysis.Workspace") + " | " +
         cell("Analysis.ObservationNotebook") + " | " + cell("Analysis.SelectedWorksheet") + " |");
     }
-    rows.push("", "Full per-commit details are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log.");
+    rows.push("", "Full per-commit and CDP CPU self-time data are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log under cpuProfile.topFrames.");
+    rows.push("CDP CPU sampling interval: 1,000 microseconds. Sampling adds diagnostic overhead; use function/source locations for attribution only.");
     await appendFile(process.env.GITHUB_STEP_SUMMARY, rows.join("\n") + "\n\n");
   }
 }
