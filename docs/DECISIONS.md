@@ -35,3 +35,12 @@ Status: Accepted (user decision, 2026-10-31).
 - The virtual lab/workbench is learner-paced; users may run, inspect, repeat and record an experiment without the scientific simulation being coupled to an exam countdown.
 - This is a product configuration, not an official RBSE syllabus correction. RBSE Class XI Physics PDF p.114 retains its source-level Hindi 4-hour / English 3-hour discrepancy in the audit record.
 - Timer expiry may end a timed assessment session, but must not corrupt experiment state, erase notebook data or alter calculated scientific outcomes.
+
+
+## ADR-011 — English learner-facing application language
+Status: Accepted (user decision, 2026-12-16).
+
+- The LabVerse browser/PWA interface and any future Android APK remain English-only.
+- The HTML document and installed PWA manifest declare `en`; system/browser language must not silently change the UI to Hindi.
+- Hindi is permitted for project handoff, roadmap, work log and engineering documentation. Original-language source material may be preserved as source evidence, clearly distinguished from UI labels.
+- Regression acceptance checks document and manifest language. This decision does not claim that a native Android APK build pipeline currently exists.
