@@ -4,6 +4,10 @@ import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 
+const moduleInitProfileEnabled = typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("labverse-module-init-profile") === "1";
+const appModuleEvaluationStart = moduleInitProfileEnabled ? performance.now() : null;
+
 type DiagnosticRenderRecord = {
   id: string;
   phase: "mount" | "update" | "nested-update";
@@ -84,11 +88,18 @@ function buildCabinetDisplayOrder(subject: SubjectKey): string[] {
 
 // Cabinet labels are fixed taxonomy metadata. Prepare their locale order once at module load,
 // rather than sorting the populated cabinet list on every subject activation.
+const cabinetDisplayOrderInitStart = moduleInitProfileEnabled ? performance.now() : null;
 const cabinetDisplayOrderBySubject: Record<SubjectKey, string[]> = {
   physics: buildCabinetDisplayOrder("physics"),
   chemistry: buildCabinetDisplayOrder("chemistry"),
   biology: buildCabinetDisplayOrder("biology")
 };
+if (cabinetDisplayOrderInitStart !== null) {
+  performance.measure("labverse:Stockroom.CabinetDisplayOrderInit", {
+    start: cabinetDisplayOrderInitStart,
+    end: performance.now()
+  });
+}
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
 const stockroomReviewBySubject = stockroomReviewData.subjects as Record<SubjectKey, { category_review_count: number; categories: Record<string, StockroomReviewCategory> }>;
 type ClassFilter = "ALL" | "XI" | "XII";
@@ -1761,4 +1772,13 @@ export default function App() {
       </DevelopmentProfiler>
     </>
   );
+}
+
+// This mark is opt-in from the synthetic startup diagnostic URL only. It measures
+// synchronous App.tsx module-body evaluation; imported dependency evaluation is separate.
+if (appModuleEvaluationStart !== null) {
+  performance.measure("labverse:AppModuleEvaluation", {
+    start: appModuleEvaluationStart,
+    end: performance.now()
+  });
 }
