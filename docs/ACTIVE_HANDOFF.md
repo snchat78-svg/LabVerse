@@ -1,4 +1,25 @@
-# LabVerse — active handoff (2026-12-15)
+# LabVerse — active handoff (2026-12-16)
+
+## Current session checkpoint — LoAF attribution implementation committed; exact-head CI pending
+
+- Repository/branch: `snchat78-svg/LabVerse`, `main` only.
+- Implementation commit: [854dba1](https://github.com/snchat78-svg/LabVerse/commit/854dba180ad2d6fe77fa455bbb07acdedf4e6dcc) adds feature-detected Long Animation Frames observation to `app/tests/mobile-interaction-baseline.mjs`.
+- Follow-up formatting commit: [7cd1268](https://github.com/snchat78-svg/LabVerse/commit/7cd1268305942de6bb1f186d656301dd8f13d7e2) aligns the GitHub step-summary table with the added metrics. This is the current main HEAD.
+- Exact-head CI: [React app Actions #523](https://github.com/snchat78-svg/LabVerse/actions/runs/49716855939), head `7cd1268305942de6bb1f186d656301dd8f13d7e2`. At this checkpoint it is in progress. Earlier [Actions #522](https://github.com/snchat78-svg/LabVerse/actions/runs/49716824349) is running the implementation commit before the summary-header-only follow-up.
+- Checks completed on #522: dependency install, TypeScript typecheck, canonical generated subject-data verification, Chromium install, production build, bundle budget, preview startup, PWA/offline shell and synthetic mobile cold-start/offline-resume baseline. The mobile catalogue/Analysis interaction benchmark was still running; no pass or LoAF observation result is claimed yet.
+- Checks completed on #523 at this checkpoint: dependency install, TypeScript typecheck, canonical generated subject-data verification. Chromium install was in progress.
+- New per-sample instrumentation records Long Tasks API support (required fallback), LoAF support availability, LoAF frame duration/blockingDuration, and script sourceURL/sourceFunctionName/invoker/invokerType/duration. It retains the existing seven mobile scenarios and the 500 ms post-ready observation window. Schema version is 4.
+- No performance optimization has been selected yet. A missing LoAF entry or unsupported browser must not be interpreted as proof that there is no expensive work. Measurements remain synthetic Chromium, not physical Android/APK measurements.
+
+### Exact continuation steps (do not repeat the implementation)
+
+1. Inspect Actions #523 until completion and verify its head SHA exactly matches `7cd1268305942de6bb1f186d656301dd8f13d7e2`.
+2. Read the job's synthetic mobile interaction baseline output (`LABVERSE_MOBILE_INTERACTION_BASELINE`) and Actions step summary. Verify LoAF support counts and inspect scenario-level `longAnimationFrameEntries`; confirm script attribution fields are present where supported. Do not infer attribution if the API is unsupported or no entries were observed.
+3. If Actions #523 fails, inspect the failed step/log, make the smallest targeted correction, commit to `main`, and rerun exact-head CI. Do not advance the performance task based on partial checks.
+4. Once exact-head CI passes, update `docs/PHASE_STATE.md`, `docs/ACTIVE_HANDOFF.md` and `docs/WORK_LOG.md` with the actual LoAF support/result evidence, CI link/head, and next evidence-led Phase 3 task. Choose the next optimization only if attribution identifies a real source; otherwise record that the current benchmark did not establish a cause and select the next permitted measurement task.
+
+---
+
 
 ## Latest verified checkpoint
 
