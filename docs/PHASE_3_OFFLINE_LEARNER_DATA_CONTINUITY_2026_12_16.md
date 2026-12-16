@@ -37,6 +37,10 @@ Both exact-head workflows include the full PWA acceptance path: manifest, versio
 - The service-worker browser tests do not establish Android WebView behaviour, installed APK behaviour, native background-process resume, low-memory process recreation, or battery/network policy behaviour.
 - Synthetic Chromium mobile emulation is not a physical Android device test. Do not describe its timings as handset performance.
 
+## Physical-device test procedure
+
+A reproducible manual procedure has been prepared at [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md). It is a checklist only; no physical handset result is claimed.
+
 ## Remaining work
 
 1. Verify Actions #566 against its exact head; update this report only after a successful completed run.
