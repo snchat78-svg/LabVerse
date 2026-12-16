@@ -354,8 +354,8 @@ async function main() {
       "",
       "Long Tasks API remains the fallback. Long Animation Frames is feature-detected per sample; when supported it records >50 ms frame duration, blockingDuration and contributing script attribution. Observation continues for 500 ms after the target view becomes ready.",
       "",
-      "| View | Tap-to-ready median | Long tasks (median) | Long-task total | LoAF supported | LoAF frames (median) | LoAF duration (median) | LoAF blocking (median) | JS requests (median) | JS encoded bytes (median) |",
-      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+      "| View | Tap-to-ready median | Long tasks (median) | Long-task total | Long-task max | LoAF supported | LoAF frames (median) | LoAF duration (median) | LoAF blocking (median) | JS requests (median) | JS encoded bytes (median) |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       rows.push(
