@@ -1,7 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const profileSourceMaps = process.env.LABVERSE_PROFILE_SOURCEMAPS === "1";
+const profileProcess = (globalThis as unknown as {process?: {env?: Record<string, string | undefined>}}).process;
+const profileSourceMaps = profileProcess?.env?.LABVERSE_PROFILE_SOURCEMAPS === "1";
 
 export default defineConfig({
   base: "./",
