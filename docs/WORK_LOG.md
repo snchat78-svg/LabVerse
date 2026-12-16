@@ -1,3 +1,16 @@
+## 2026-12-16 — हिन्दी continuity handoff और Android field checklist
+
+- **काम:** `docs/LABVERSE_HINDI_STATUS_AND_HANDOFF.md` में नवीनतम सत्यापित स्थिति, Phase status, completed evidence, खुले blockers और अगला एकमात्र task हिन्दी में दर्ज किया।
+- **काम:** `docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md` में पहले से स्वीकृत physical Android PWA checklist का हिन्दी संस्करण जोड़ा; इसमें device/build रिकॉर्ड, A1–A12 offline checks और पाँच-पाँच startup samples हैं।
+- **Navigation:** README, ACTIVE_HANDOFF और PHASE_STATE में हिन्दी handoff के links जोड़े।
+- **Verification boundary:** यह documentation/continuity work है। वास्तविक Android handset उपलब्ध न होने से physical field test NOT RUN है। कोई device result, APK validation या native lifecycle pass दावा नहीं है।
+- **No-repeat:** पहले से सफल Notebook/Workbench/Research Studio synthetic offline workflows, CPU attribution या browser PWA tests को बिना नए failure/evidence के दोबारा न चलाएँ।
+- **Phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED।
+- **अगला एकमात्र task:** असली Android handset पर हिन्दी field checklist चलाकर observed results दर्ज करना; repeatable defect मिले तभी targeted fix + regression + exact-head CI।
+
+---
+
+
 ## 2026-12-16 — All three offline learner draft workflows verified in exact-head CI
 
 - Source-mapped CPU attribution: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact head 024f8b997b342c01cacefe68912d04027e10aa0c. Full report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). No recurring large App-owned source hotspot; no speculative runtime optimization selected.
