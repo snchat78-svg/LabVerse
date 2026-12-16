@@ -1,13 +1,19 @@
 # LabVerse — active handoff (2026-12-16)
 
-## Current in-progress task — production-preview CPU call-stack sampling
+## Current in-progress task — verify precomputed stockroom cabinet display order (Phase 3)
 
-- Previous dev-only CDP CPU run [Actions #539 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49726042776), exact code head `ce7305b9826ba408b4053dec19e83eded52f0509`, completed the full 23-step CI suite.
-- Dev-mode CPU profile showed Vite/React development frames dominated by `exports.jsxDEV` (`react_jsx-dev-runtime.js`) and browser `idle/program` time. A possible anonymous frame at `App.tsx:569` was about 17.8–17.9 ms, but separate `Inventory.FilteredRows` timing was only 0.2–0.6 ms; this is not established as a bottleneck. See [development CPU attribution report](docs/PHASE_3_CPU_PROFILE_ATTRIBUTION_2026_12_16.md).
-- Production-only CPU mode now exists in `app/tests/react-render-attribution.mjs`: set `LABVERSE_CPU_PROFILE_ONLY=1` and `LABVERSE_PROFILE_URL=http://127.0.0.1:4174/`. It skips React Profiler requirements and samples the built production bundle at 1,000 µs around the same seven interaction scenarios. The workflow step is after production preview and before development diagnostics.
-- Code/workflow commit: [ee0b747](https://github.com/snchat78-svg/LabVerse/commit/ee0b74757c577c03abdabe64de7c065adbf0f13b).
-- Exact-head React CI [Actions #540](https://github.com/snchat78-svg/LabVerse/actions/runs/49727121262), head `ee0b74757c577c03abdabe64de7c065adbf0f13b`, is in progress. At latest checkpoint dependency install, TypeScript and canonical subject-data checks passed; Chromium install was active. No production CPU result or full CI pass is claimed yet.
-- **Next:** read #540's production CPU report. Exclude browser idle/program and classify Vite development JSX frames (they should not be present). Look for repeatable app-owned production frames by function/script/source line across at least 3 fresh samples. Map minified frames through available source maps before attributing a source component. Do not optimize unless the same function/source region is repeatably significant.
+- Latest fully verified baseline: [Actions #547 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49731906700), exact tested head [9f279ce](https://github.com/snchat78-svg/LabVerse/commit/9f279ce7c4d52708f1c4b72ea3791986cf4e3f57). All 27 workflow steps passed, including TypeScript, generated subject data, production build/bundle budget, PWA/offline, seven-scenario synthetic mobile benchmark, React Profiler, service-worker lifecycle, React smoke, static-dashboard parity, and stockroom **515/515** coverage.
+- The source-map CPU profile summary now reports **29 mapped frames** (earlier summary aggregation incorrectly displayed 0). Long Tasks and Long Animation Frames were both available in **21/21** synthetic mobile samples.
+- Stage measurements isolated the repeated catalogue cost: runtime cabinet sort **14.6–15.5 ms** across Physics/Chemistry/Biology; aggregation **0.2–1.4 ms**; output projection **0.0–0.1 ms**. Full before-method and mobile reference are in [Phase 3 stockroom cabinet sort report](docs/PHASE_3_STOCKROOM_CABINET_SORT_OPTIMIZATION_2026_12_16.md).
+- Optimization on `main`: [9d77087](https://github.com/snchat78-svg/LabVerse/commit/9d77087db1756aaf29708d2140e9e295c7e99d3c). Each subject's cabinet order is now precomputed once at module load with the same `localeCompare` ordering and `Other / Needs review` fallback. Subject activation aggregates counts and filters/maps in that precomputed order; the runtime sort is removed. No visible dashboard layout, taxonomy content, inventory data, experiment model, or safety state was changed.
+- Development diagnostics assert that Aggregation and Projection run and the runtime Sort stage is absent.
+- Exact-head post-optimization full CI is [Actions #548](https://github.com/snchat78-svg/LabVerse/actions/runs/49732798563), currently running against commit `9d77087db1756aaf29708d2140e9e295c7e99d3c). **Do not mark the optimization verified until this run passes and its post-change profiling/mobile outputs are checked.**
+- **Next exact task:** inspect #548 logs. Compare CabinetCounts parent duration, catalogue LoAF, tap-to-ready medians, startup/offline, React smoke, parity, and 515/515 stockroom coverage with the report's pre-change values. Keep the change only if the full suite passes and results show no material regression; otherwise refine or revert.
+
+## Fixed roadmap boundaries
+
+Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Continue Phase 3 only. Do not bypass the exact Biology source-original gate or the qualified Physics/Biology category-decision gates for Phase 4.1.
+
 
 ---
 
