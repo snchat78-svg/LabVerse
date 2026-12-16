@@ -1,3 +1,15 @@
+## 2026-12-16 — English-only application language contract
+
+- **User requirement:** LabVerse app/PWA interface and future Android APK remain English; Hindi is used only for project handoff and engineering documentation.
+- **Implementation:** `app/public/manifest.webmanifest` now declares `lang: "en"`. The React app and static dashboard HTML already declared `lang="en"`; no language switching feature was introduced.
+- **Regression:** `app/tests/pwa-offline.mjs` now asserts HTML document language and installed PWA manifest language during the existing offline acceptance run.
+- **Governance:** added FR-20 to REQUIREMENTS, ADR-011 to DECISIONS and an English-only language section to UI_UX_SPEC. Report: [PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
+- **Boundary:** current app target is installable PWA; no native Android/Capacitor build pipeline is present in the inspected repository package. This establishes the future APK language requirement but does not claim an APK build. No physical Android testing was performed.
+- **Verification:** exact-head React CI for the new PWA assertion is pending; retain NOT VERIFIED until it passes.
+- **Next exact task:** run the physical Android PWA field acceptance checklist on a real handset; do not repeat prior synthetic offline workflows without a new failure/evidence.
+
+---
+
 ## 2026-12-16 — हिन्दी continuity handoff और Android field checklist
 
 - **काम:** `docs/LABVERSE_HINDI_STATUS_AND_HANDOFF.md` में नवीनतम सत्यापित स्थिति, Phase status, completed evidence, खुले blockers और अगला एकमात्र task हिन्दी में दर्ज किया।
