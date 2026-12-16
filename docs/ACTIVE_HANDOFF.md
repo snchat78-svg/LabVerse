@@ -1,28 +1,25 @@
 # LabVerse — active handoff (2026-12-16)
 
-## Current task — isolate module-load startup contribution (Phase 3)
+## Current task — verify offline Observation Notebook continuity (Phase 3)
 
-- Cabinet-sort optimization remains VERIFIED and kept: code commit [9d77087](https://github.com/snchat78-svg/LabVerse/commit/9d77087db1756aaf29708d2140e9e295c7e99d3c); exact-head [Actions #548 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49732798563), all 27/27 workflow steps passed. The 14.6–15.5 ms runtime sort was removed from subject activation; post-change CabinetCounts parent totals were 1.2 ms Physics / 0.7 ms Chemistry / 1.0 ms Biology. No dashboard layout, taxonomy, inventory, experiment behavior or safety logic changed.
-- Five-sample cold-start confirmation [Actions #549 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49733778527), exact benchmark commit [998473e](https://github.com/snchat78-svg/LabVerse/commit/998473ee1539fefc2624d66a0835dc695bff5741). Synthetic 360×800, DPR 2.625, 4× CPU, Fast 3G, cache-disabled Chromium profile (not a physical Android test):
-  - Cold-start UI-ready raw samples: **1412, 1375, 1392, 1347, 1376 ms**; median **1376 ms**.
-  - FCP/LCP raw samples: **1192, 1160, 1180, 1132, 1164 ms**; median **1164 ms**.
-  - DOM interactive median **187 ms**; DOMContentLoaded median **972 ms**.
-  - Offline browser reopen UI-ready **363 ms**, FCP/LCP **152 ms**, HTTP 200, 36 service-worker cache entries / 31 JavaScript entries. This is browser navigation/reopen, not native Android process resume.
-- Comparison with separate hosted runs: #547 median UI-ready **1203 ms**, FCP/LCP **1000 ms**, offline reopen **293 ms**; #548 **1250 / 1044 / 301 ms**; #549 **1376 / 1164 / 363 ms**. #549 five samples are consistently slower than #547/#548, but separate CI runs do not prove code causation. JS/CSS encoded bytes in #548/#549 are identical (**92,003 / 11,347 bytes**). Do not make another optimization based only on these timings.
-- To follow the handoff instruction to isolate module-load initialization before any further runtime/generation change, added opt-in User Timing instrumentation:
-  - [3af06ff](https://github.com/snchat78-svg/LabVerse/commit/3af06ffa506e58e82c9cd256a0f95c08edd003e9) captures synchronous App.tsx module-body evaluation.
-  - [7e25c65](https://github.com/snchat78-svg/LabVerse/commit/7e25c6535f78f011c1fc030c1b16b40007f92324) extends the five-sample benchmark and asserts both timings exist.
-  - [82ae160](https://github.com/snchat78-svg/LabVerse/commit/82ae160030e2b04837c125e5245ea7fbc35e224b) keeps the diagnostic query guard lightweight.
-  - [51ec902](https://github.com/snchat78-svg/LabVerse/commit/51ec90238a81961715ce93d9daf80ceff162f337) retains sub-millisecond timings to 3 decimal places.
-  - The two captured metrics are App.tsx module-body evaluation (imported dependency evaluation is excluded) and the cabinet display-order precomputation specifically. Instrumentation runs only when the synthetic URL contains `labverse-module-init-profile=1`; it does not change dashboard UI or scientific behavior.
-- Exact-head [Actions #555 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49735299951) passed all 27/27 steps, but its first User Timing numeric-options output showed nearly identical App-module and cabinet intervals (~18 ms). Those numbers are rejected as invalid output and must not be used.
-- Corrected with [1d8e161](https://github.com/snchat78-svg/LabVerse/commit/1d8e161c6eebe57ca8abd67b5c010958ea8afa83) (explicit named start/end marks) and [024f8b9](https://github.com/snchat78-svg/LabVerse/commit/024f8b997b342c01cacefe68912d04027e10aa0c) (direct mark-timestamp deltas plus a nested-duration assertion). Latest exact-head [Actions #559](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), head `024f8b997b342c01cacefe68912d04027e10aa0c`, is **IN PROGRESS**; no failures reported at latest check. Parse its completed log marker `LABVERSE_MOBILE_STARTUP_BASELINE=` and require cabinet duration <= App module-body duration before accepting the measurements.
-- **Next exact action:** inspect #555 raw module-body and cabinet-precompute timings plus five cold-start samples; then inspect remaining exact-head regression steps. If the precompute and App module-body timings are negligible, make no further startup/runtime optimization from these cross-run timings; close this measured cabinet optimization slice and continue only permitted independent Phase 3 low-end/offline hardening while the external source/approval gates remain open. If module evaluation is material, isolate the exact source contribution before changing code.
-- The source-mapped profile after the cabinet optimization mapped 25 frames; the previous 14–15 ms App.tsx:604 frame was no longer a top frame. Remaining leading App-owned catalogue entry was App at App.tsx:443 (~2.9–4.7 ms); most remaining top frames were browser/React DOM. Do not rewrite unrelated panels without new source-level evidence.
+- Completed evidence-led performance diagnosis: [Actions #559 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact diagnostic head `024f8b997b342c01cacefe68912d04027e10aa0c`, 27/27 workflow steps passed. See [source-mapped CPU attribution report](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md).
+- Seven production-preview routes were sampled three times each with CDP CPU profiles and source maps. No repeatable large App-owned source function was found. Physics catalogue App frame 5.10 ms and Biology 2.85 ms were small; other top frames were browser/native or React DOM. Do not optimize shell, inventory, calculations or calculators from these data.
+- Correct module timing medians: App.tsx module-body **17.0 ms**; cabinet display-order initialization **16.4 ms**. Five-sample synthetic cold-start UI-ready median **1,269 ms**, FCP/LCP **1,060 ms**; offline browser reopen **316 ms** UI-ready / **108 ms** FCP/LCP. Not a native Android resume or physical-device measurement.
+- New offline end-to-end test is committed: [b5d8afd](https://github.com/snchat78-svg/LabVerse/commit/b5d8afd0eded00d0572da919085bdfea002cda0f). It writes a Physics raw observation while offline, verifies local persistence, reloads offline and verifies recovery, then checks the offline banner disappears/reappears on online/offline transitions. Previous test commit: [8c16cc5](https://github.com/snchat78-svg/LabVerse/commit/8c16cc566e69d64d385625adacbc6f9cea4f1e44).
+- Exact-head app [Actions #563](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), head `b5d8afd0eded00d0572da919085bdfea002cda0f`, is **IN PROGRESS**. TypeScript, canonical generated data, Chromium setup, production build, bundle budget and preview startup have passed at latest inspection. PWA offline save/recovery and final checks are still pending. Do not claim success yet.
+- Older run #562 tested the first assertion draft; #563 is the corrected exact-head check. Verify #563 rather than repeating the earlier attempt.
 
 ## Fixed roadmap boundaries
 
-Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Continue Phase 3 only while the five-sample confirmation is pending. Do not bypass the exact Biology source-original gate or the qualified Physics/Biology category-decision gates for Phase 4.1.
+Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phase 5 **NOT STARTED**; Phase 6 **NOT STARTED**.
+
+## Exact continuation
+
+1. Inspect Actions #563 through completion and confirm its `head_sha` equals `b5d8afd0eded00d0572da919085bdfea002cda0f`. In particular, check “Verify install manifest and offline app shell” for the new PWA flow and inspect the final smoke, parity, stockroom and service-worker steps.
+2. If it fails, fix only the failing assertion/implementation, commit to `main`, and verify the new exact-head run. Never mark the offline test complete from TypeScript/build alone.
+3. Once green, extend offline continuity to the saved Virtual Experiment Lab workbench draft: preserve subject isolation and item instance IDs across offline reload. Do not change catalogue identities, scientific status, or claim real 3D simulation.
+4. Keep “Offline operation and low-end Android performance” unchecked until offline draft coverage is broader and a real physical Android device is tested. Synthetic Chromium is not a substitute.
+5. Continue only permitted independent Phase 3 work while preserving all open external source and qualified-review gates.
 
 
 ---
@@ -198,9 +195,8 @@ Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigat
 
 ## Next exact task
 
-Add feature-detected Long Animation Frames (`long-animation-frame`) script attribution to the existing mobile interaction benchmark. When the browser supports it, capture each frame's `duration` and `blockingDuration` and the contributing script fields `sourceURL`, `sourceFunctionName`, `invoker`, `invokerType` and duration. Explicitly record support availability and retain Long Tasks API fallback. Use the result to identify actual >50 ms catalogue/Physics Analysis work before choosing an optimization; do not infer a cause from an empty Long Tasks attribution array or create arbitrary budgets.
+After the offline Notebook test passes at exact head, extend the same PWA browser workflow to persist and restore a saved Virtual Experiment Lab workbench draft across offline reload. Verify subject isolation and retained source item IDs/instance IDs. Preserve all existing drag/drop and tap-to-add behavior; do not infer 3D simulation or physical apparatus validation.
 
-Official API references: [Chrome for Developers — Long Animation Frames](https://developer.chrome.com/docs/web-platform/long-animation-frames) and [MDN — Long animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing).
 
 ## Open external evidence gates
 

@@ -1,13 +1,14 @@
-## 2026-12-16 — Phase 3 App-shell attribution VERIFIED; CDP CPU sampling next
+## 2026-12-16 — Phase 3 CPU attribution complete; offline learner persistence regression added
 
-- Exact-head React app [Actions #536 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49725052992) matched commit `26f791862aa3b711f7eec85eac40f4c9f458144f`.
-- Full suite passed: TypeScript, canonical subject data, production build/bundle, PWA/offline, startup + mobile interaction baseline, React App-shell profiler, service-worker, React smoke **85 groups**, parity **16 groups**, stockroom **515/515 IDs + 515/515 cabinet memberships**. CSS gzip remains **11,221 / 11,264 bytes**.
-- Detailed measurements: [Phase 3 App shell attribution report](docs/PHASE_3_APP_SHELL_ATTRIBUTION_2026_12_16.md).
-- Median development-mode App root / App.Shell (ms): Physics catalogue **223.4 / 49.4**; Chemistry catalogue **241.9 / 53.6**; Biology catalogue **300.6 / 63.5**; Physics Analysis **329.3 / 54.4**; Chemistry Analysis **408.1 / 35.7**; Biology Analysis **488.3 / 41.4**; selected Vernier **344.6 / 54.3**.
-- Sidebar was about **0–1.7 ms**, Topbar **0–0.9 ms** in the catalogue transitions (and near-zero in Analysis). Main closely tracks Subject.View. Persistent App shell is not the main root-duration explanation.
-- Prior derived-calculation measurements: catalogue calculation total **17.2–17.3 ms**, chiefly memoized CabinetCounts (~16 ms); Analysis **0.0–0.7 ms**. This also does not explain root App render. Do not optimize sidebar, header, inventory filters or calculator formulas without new evidence.
-- **Next exact Phase 3 task:** run diagnostic-only Chrome DevTools Protocol CPU sampling around the same seven interactions, three fresh samples each. Aggregate sampled self-time by function name, script URL and source line. Separate CPU-sampling diagnostic overhead from React render duration/latency. Use repeatable call stacks to identify any expensive App-owned source function before changing code.
-- Fixed phase gates unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- Exact-head app [Actions #559 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), matching `024f8b997b342c01cacefe68912d04027e10aa0c`; 27/27 steps passed.
+- Source-mapped production-preview CPU report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). Seven scenarios × three fresh contexts; 21 mapped frames overall; no repeatable large App-owned hotspot. The largest sampled App frame was 5.10 ms in Physics catalogue and 2.85 ms in Biology catalogue. No code optimization selected.
+- Corrected timing and startup evidence: App module body 17.0 ms; nested cabinet display order 16.4 ms; cold-start UI-ready median 1,269 ms; FCP/LCP 1,060 ms; offline browser reopen 316 ms UI-ready / 108 ms FCP-LCP. Synthetic Chromium only.
+- Added offline Observation Notebook integration coverage in [b5d8afd](https://github.com/snchat78-svg/LabVerse/commit/b5d8afd0eded00d0572da919085bdfea002cda0f): save a raw observation offline, reload offline, restore the record, then test online/offline banner transitions.
+- Exact-head app [Actions #563](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), tested head `b5d8afd0eded00d0572da919085bdfea002cda0f`, is **IN PROGRESS**. The offline browser assertions and final suite are not yet verified. Preserve this as pending until the run completes.
+- Next: verify #563; if green, extend offline continuity to saved Virtual Workbench drafts. Keep the broad offline/low-end backlog open until a physical Android test and remaining persistence cases are completed.
+- Fixed phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Do not promote scientific sources, methods, hazards, inventory IDs or expert approvals.
+
+---
 
 ---
 
