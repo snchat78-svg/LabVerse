@@ -43,11 +43,36 @@ Commit [9d77087](https://github.com/snchat78-svg/LabVerse/commit/9d77087db1756aa
 
 The visible shelf order and data shape are intended to remain unchanged. No inventory record, taxonomy mapping, experiment method, safety state, subject dashboard layout, or scientific result was changed. The development diagnostic now asserts that Aggregation and Projection run and that the runtime Sort stage stays absent.
 
-## Post-optimization verification
+## Post-optimization verification — VERIFIED
 
-- [Actions #548](https://github.com/snchat78-svg/LabVerse/actions/runs/49732798563) is running against the optimization commit. Do not call the optimization verified until its full CI and post-change profiler/mobile results are available.
-- Compare the post-change cabinet-count parent duration, catalogue LoAF, tap-to-ready medians, mobile startup/offline checks, browser smoke, parity, and 515/515 stockroom coverage against the reference above.
-- Keep the optimization only if the stage assertions and complete CI pass and the measurements do not show a material regression. Revisit or revert if the runtime profile does not improve.
+- Exact-head code commit: [9d77087](https://github.com/snchat78-svg/LabVerse/commit/9d77087db1756aaf29708d2140e9e295c7e99d3c).
+- Full exact-head CI: [Actions #548 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49732798563), all **27/27** steps passed: TypeScript, canonical generated subject data, production build and bundle budget, production CPU/source-map profiling, PWA/offline shell, startup and seven-scenario mobile interaction, React Profiler, service-worker lifecycle, browser smoke, static-dashboard parity, and full stockroom coverage.
+- Post-change development Profiler results (three fresh samples per scenario):
+
+| Catalogue | CabinetCounts parent total | Aggregation total / max | Runtime sort | Projection total / max |
+|---|---:|---:|---:|---:|
+| Physics | 1.2 ms | 0.7 / 0.7 ms | **absent** | 0.3 / 0.3 ms |
+| Chemistry | 0.7 ms | 0.2 / 0.1 ms | **absent** | 0.6 / 0.6 ms |
+| Biology | 1.0 ms | 0.9 / 0.6 ms | **absent** | 0.1 / 0.1 ms |
+
+  Parent CabinetCounts reduced from **15.2–16.1 ms** to **0.7–1.2 ms**. The dev test also asserts Aggregation and Projection run and that a runtime Sort diagnostic entry is absent.
+- Production source-map CPU sampling mapped **25 frames**. Before optimization, the same catalogue profiles repeatedly attributed about **14.6–15.2 ms** to an anonymous app function at `App.tsx:604` (the previous combined sort/project path). After optimization that frame is no longer a top frame; the leading app-owned catalogue frame is the App component entry at `App.tsx:443`, about **2.9–4.7 ms** in these samples. Browser idle/program and React DOM frames were excluded from app-owned bottleneck claims.
+- Post-change synthetic mobile measurements (same 360×800, DPR 2.625, 4× CPU, Fast 3G, cache-disabled methodology; 3 fresh contexts per interaction scenario):
+
+| Scenario | Pre tap-to-ready | Post tap-to-ready | Pre LoAF duration | Post LoAF duration | Post LoAF blocking |
+|---|---:|---:|---:|---:|---:|
+| Physics catalogue | 206.2 ms | 189.8 ms | 74.4 ms | 66.4 ms | 10.9 ms |
+| Chemistry catalogue | 199.5 ms | 182.6 ms | 58.4 ms | 62.4 ms | 0 ms |
+| Biology catalogue | 189.2 ms | 211.0 ms | 65.8 ms | 59.1 ms | 9.1 ms |
+| Physics Analysis | 413.3 ms | 409.0 ms | 0 | 0 | 0 |
+| Chemistry Analysis | 390.3 ms | 416.0 ms | 0 | 0 | 0 |
+| Biology Analysis | 387.4 ms | 410.5 ms | 0 | 0 | 0 |
+| Selected Physics Vernier worksheet | 368.2 ms | 362.1 ms | 0 | 0 | 0 |
+
+  Long Tasks and Long Animation Frames were supported in **21/21** post-change samples. No Long Task entries were recorded in those post-change interaction samples. Catalogue tap-to-ready is mixed (Physics/Chemistry improved; Biology was 21.8 ms slower); do not describe every interaction as faster. LoAF blocking duration fell in all three catalogue medians, while Chemistry's total LoAF duration increased slightly.
+- Synthetic cold-start comparison (three fresh contexts in #547 and #548): median app UI-ready **1,203 → 1,250 ms** (+47 ms); FCP/LCP **1,000 → 1,044 ms** (+44 ms). Offline browser navigation/reopen **293 → 301 ms** (+8 ms; not a native Android background-process resume). Encoded JS bytes differed by only 37 bytes and CSS bytes were unchanged. These are observations from separate hosted CI runs, not proof the module-level precomputation caused the timing shift.
+- Decision: **keep the measured cabinet-sort optimization**. It removes the repeatedly expensive 14–15 ms sort from every catalogue activation, reduces the measured cabinet-count calculation by about 92–96%, and passes the complete regression suite. Continue watching cold-start medians rather than claiming a global speed-up.
+- Follow-up measurement hardening: [commit 998473e](https://github.com/snchat78-svg/LabVerse/commit/998473ee1539fefc2624d66a0835dc695bff5741) increases the cold-start baseline from three to **five** fresh contexts. [Actions #549](https://github.com/snchat78-svg/LabVerse/actions/runs/49733778527) is running; its five-sample cold-start result is not yet available.
 
 ## Fixed roadmap boundaries
 
