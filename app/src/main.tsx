@@ -1,7 +1,37 @@
-import { StrictMode, useEffect, useState } from "react";
+import { Profiler, StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+
+type LabVerseReactCommit = {
+  id: string;
+  phase: "mount" | "update" | "nested-update";
+  actualDuration: number;
+  baseDuration: number;
+  startTime: number;
+  commitTime: number;
+};
+
+declare global {
+  interface Window {
+    __labverseReactCommits?: LabVerseReactCommit[];
+  }
+}
+
+// Development-only render attribution. Production renders the same App tree
+// without the Profiler callback or any global instrumentation.
+function recordAppRender(
+  id: string,
+  phase: LabVerseReactCommit["phase"],
+  actualDuration: number,
+  baseDuration: number,
+  startTime: number,
+  commitTime: number
+) {
+  const commits = window.__labverseReactCommits ?? [];
+  commits.push({id, phase, actualDuration, baseDuration, startTime, commitTime});
+  window.__labverseReactCommits = commits.slice(-250);
+}
 
 // Production-only registration: local development and HMR remain network-driven.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -38,7 +68,13 @@ createRoot(rootElement).render(
   <StrictMode>
     <>
       <OfflineNotice />
-      <App />
+      {import.meta.env.DEV ? (
+        <Profiler id="LabVerseApp" onRender={recordAppRender}>
+          <App />
+        </Profiler>
+      ) : (
+        <App />
+      )}
     </>
   </StrictMode>
 );

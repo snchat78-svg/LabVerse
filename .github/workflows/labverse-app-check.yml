@@ -93,12 +93,27 @@ jobs:
           cat /tmp/labverse-static-dashboard.log
           exit 1
 
+      - name: Start Vite development server for React Profiler diagnostics
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4175 --strictPort > /tmp/labverse-react-profiler.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then
+              echo "React Profiler diagnostic server ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/labverse-react-profiler.log
+          exit 1
+
       - name: Verify install manifest and offline app shell
         run: npm run test:pwa
       - name: Measure synthetic mobile cold startup and offline resume baseline
         run: npm run test:mobile-baseline
       - name: Measure synthetic mobile catalogue and analysis interactions
         run: npm run test:mobile-interaction-baseline
+      - name: Attribute catalogue and Analysis render work with React Profiler (diagnostic only)
+        run: npm run test:react-render-attribution
       - name: Verify service-worker update lifecycle and precache failure recovery
         run: npm run test:sw-lifecycle
 
