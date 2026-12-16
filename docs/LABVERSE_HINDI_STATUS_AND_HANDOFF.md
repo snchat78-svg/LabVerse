@@ -11,6 +11,12 @@ LabVerse का React app आधार, तीनों विषयों क�
 
 लेकिन यह अभी पूर्ण 3D Virtual Science Lab नहीं है। वास्तविक 3D apparatus manipulation, वैज्ञानिक नियमों पर आधारित पूर्ण live simulation और advanced research workflow अभी शेष हैं। Browser में सफल परीक्षण को असली Android या वैज्ञानिक मान्यता का प्रमाण न माना जाए।
 
+## APK और App की भाषा — स्थायी नियम
+
+- Learner-facing App/PWA interface और भविष्य में बनने वाले APK की भाषा **English ही रहेगी**। Navigation, buttons, labels, error messages, offline notice और install metadata English होंगे; device locale के आधार पर अपने-आप Hindi switch नहीं होगा।
+- Hindi केवल GitHub handoff, roadmap, work log और engineering documentation में इस्तेमाल होगी।
+- Requirement: [FR-20 / English application language decision](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md)। Native Android APK build pipeline इस repository में अभी उपलब्ध नहीं है; इसे बना हुआ न बताएं।
+
 ## 2. नवीनतम सत्यापित स्थिति
 
 - **सत्यापित code baseline:** `84738f4e5616a5241c22e795ea741703d00722bf`
