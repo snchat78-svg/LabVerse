@@ -70,6 +70,9 @@ Virtual-only boundary for hazardous content; tiered risk labels; reject unsuppor
 ### FR-19 — Extensibility
 New scientific domains enter via typed content/rule/data packs with source, schema, tests, licence, safety review and versioning. No hard-coded assumption that the system covers all science.
 
+### FR-20 — English application language
+The learner-facing LabVerse application interface must remain English in the browser/PWA and in any future Android APK. This includes navigation, workspace names, buttons, labels, dialogs, validation and error messages, accessibility names, offline notices, and install metadata. The application document and PWA manifest declare `en`; the interface must not automatically switch to Hindi based on the device or browser locale. Project handoff, roadmap and engineering documentation may be written in Hindi. Original-language source material may remain in a clearly identified source record when scientifically necessary, but it must not silently change the application interface language.
+
 ## Non-functional requirements
 
 - Scientific results deterministic where the model is deterministic.
