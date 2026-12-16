@@ -1,12 +1,14 @@
-## 2026-12-16 — Phase 3 CPU attribution complete; offline learner persistence regression added
+## 2026-12-16 — Offline learner continuity tests extended; Research Studio exact-head CI pending
 
-- Exact-head app [Actions #559 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), matching `024f8b997b342c01cacefe68912d04027e10aa0c`; 27/27 steps passed.
-- Source-mapped production-preview CPU report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). Seven scenarios × three fresh contexts; 21 mapped frames overall; no repeatable large App-owned hotspot. The largest sampled App frame was 5.10 ms in Physics catalogue and 2.85 ms in Biology catalogue. No code optimization selected.
-- Corrected timing and startup evidence: App module body 17.0 ms; nested cabinet display order 16.4 ms; cold-start UI-ready median 1,269 ms; FCP/LCP 1,060 ms; offline browser reopen 316 ms UI-ready / 108 ms FCP-LCP. Synthetic Chromium only.
-- Added offline Observation Notebook integration coverage in [b5d8afd](https://github.com/snchat78-svg/LabVerse/commit/b5d8afd0eded00d0572da919085bdfea002cda0f): save a raw observation offline, reload offline, restore the record, then test online/offline banner transitions.
-- Exact-head app [Actions #563](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), tested head `b5d8afd0eded00d0572da919085bdfea002cda0f`, is **IN PROGRESS**. The offline browser assertions and final suite are not yet verified. Preserve this as pending until the run completes.
-- Next: verify #563; if green, extend offline continuity to saved Virtual Workbench drafts. Keep the broad offline/low-end backlog open until a physical Android test and remaining persistence cases are completed.
-- Fixed phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Do not promote scientific sources, methods, hazards, inventory IDs or expert approvals.
+- CPU/source attribution and corrected startup timing are verified by [Actions #559 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), head 024f8b997b342c01cacefe68912d04027e10aa0c. Report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). No repeatable large App-owned hotspot was found; no speculative optimization selected.
+- Offline Observation Notebook save/recovery and connection-state transitions: [Actions #563 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
+- Offline Virtual Experiment Lab draft save/recovery, exact source/instance ID retention and Physics/Chemistry separation: [Actions #565 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6.
+- Offline continuity report: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md).
+- Added Research Studio offline schema-v2 draft save/reload and safety-boundary check in [commit 480487e](https://github.com/snchat78-svg/LabVerse/commit/480487ec55099a6d8a6679992c8a9ba25c4f4078). [Actions #566](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530) is in progress; its PWA acceptance and final exact-head suite are not yet verified.
+- Next exact task: verify #566 against head 480487ec55099a6d8a6679992c8a9ba25c4f4078. If a test fails, fix only its cause and rerun the exact head; if it passes, update the offline continuity report and handoff. Keep physical Android/WebView validation open.
+- Fixed phase states remain: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No new scientific approval, method, hazard, physical-stock identity, 3D asset or Android APK is claimed.
+
+---
 
 ---
 

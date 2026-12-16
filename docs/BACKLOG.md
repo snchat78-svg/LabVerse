@@ -58,7 +58,7 @@ Implementation report: docs/PHASE_3_SCREW_GAUGE_CALCULATOR_2026_12_09.md. Compon
 - [ ] Physics instrument readings and calculations (partial: Class XI EXP-01 through EXP-04 calculation tools are implemented; remaining practicals, apparatus review and validated scientific models remain open).
 - [ ] Biology microscope/specimen interactions.
 - [ ] Guided/free/exam modes and observation notebook.
-- [ ] Offline operation and low-end Android performance (PWA app-shell/offline navigation and worker-update lifecycle verified; offline Observation Notebook save/recovery integration test is in exact-head CI #563; physical Android validation and broader offline draft coverage remain open).
+- [ ] Offline operation and low-end Android performance (PWA app-shell/offline navigation and worker-update lifecycle verified; Notebook offline save/recovery verified by exact-head #563; Workbench offline draft/source+instance ID recovery verified by exact-head #565; Research Studio draft recovery pending exact-head #566; physical Android/WebView and native background-resume validation remain open).
 
 ## Later
 
