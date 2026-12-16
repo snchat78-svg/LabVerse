@@ -84,6 +84,50 @@ async function main() {
     assert.ok(restoredObservation.includes("18.4 cm"));
 
     await page.locator(".back-button").click();
+
+    // Candidate workbench drafts must also survive an offline browser reload.
+    // This stores catalogue identity + instance identity, not a simulated 3D object.
+    await page.locator(".subject-card.violet").click();
+    await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    await page.locator(".content-grid .search").first().fill("Vernier caliper");
+    const vernierItem = page.locator(".item").filter({
+      has:page.locator("strong", {hasText:/^Vernier caliper$/})
+    });
+    await vernierItem.click();
+    await page.locator(".detail-panel").getByRole("button", {name:"Add selected item as candidate placeholder"}).click();
+    await page.getByText("Setup saved on this device").waitFor();
+    const savedWorkbench = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.virtual-workbench.v1.physics") || "null")
+    );
+    assert.equal(savedWorkbench?.schemaVersion, 1);
+    assert.equal(savedWorkbench?.subject, "physics");
+    assert.equal(savedWorkbench?.entries?.length, 1);
+    assert.equal(savedWorkbench.entries[0].sourceItemId, "NCERT-PHY-KIT-003");
+    assert.ok(savedWorkbench.entries[0].instanceId.startsWith("NCERT-PHY-KIT-003::"));
+
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator(".hero-row h1").waitFor();
+    await page.locator(".offline-notice").waitFor();
+    await page.locator(".subject-card.violet").click();
+    await page.getByRole("heading",{name:"Physics Lab"}).waitFor();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    await page.locator(".bench-item").waitFor();
+    assert.equal(await page.locator(".bench-item").count(), 1);
+    const restoredWorkbench = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.virtual-workbench.v1.physics") || "null")
+    );
+    assert.equal(restoredWorkbench.entries[0].instanceId, savedWorkbench.entries[0].instanceId);
+    assert.equal(await page.locator(".bench-item").getAttribute("data-source-id"), "NCERT-PHY-KIT-003");
+    await page.locator(".back-button").click();
+
+    await page.locator(".subject-card.amber").click();
+    await page.getByRole("heading",{name:"Chemistry Lab"}).waitFor();
+    await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
+    assert.equal(await page.locator(".bench-item").count(), 0,
+      "Chemistry must not inherit the Physics draft during offline use");
+    await page.getByText("No saved setup for this subject").waitFor();
+    await page.locator(".back-button").click();
     await page.locator(".subject-card.amber").click();
     await page.getByRole("heading",{name:"Chemistry Lab"}).waitFor();
     await page.locator(".back-button").click();
@@ -104,7 +148,7 @@ async function main() {
     await context.setOffline(true);
     await page.locator(".offline-notice").waitFor({state:"visible"});
 
-    console.log("PWA acceptance: manifest, versioned precache, offline reload, offline notebook save/recovery, connection-state transitions, all three subject catalogues and uncached-navigation fallback PASS.");
+    console.log("PWA acceptance: manifest, versioned precache, offline reload, offline notebook and workbench save/recovery, Physics/Chemistry draft isolation, connection-state transitions, all three subject catalogues and uncached-navigation fallback PASS.");
   } finally {
     await context.setOffline(false).catch(() => {});
     await browser.close();
