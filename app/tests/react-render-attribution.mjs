@@ -117,7 +117,6 @@ async function measureScenario(browser, name, subject, workspace) {
             subject + " Analysis must not mount Physics calculator panels");
         }
       }
-      }
       samples.push(await finishCapture(page, name, index + 1, startedAt));
     } finally {
       await context.close();
