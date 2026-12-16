@@ -208,6 +208,10 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
       totalDurationMs: Math.round(entries.reduce((sum, item) => sum + item.durationMs, 0) * 100) / 100,
       maxDurationMs: Math.round(entries.reduce((max, item) => Math.max(max, item.durationMs), 0) * 100) / 100
     }]));
+    // Stage timings are nested inside CabinetCounts; exclude them from aggregate totals to avoid double counting.
+    const topLevelDerivedEntries = derivedEntries.filter(item =>
+      !item.id.startsWith("Stockroom.CabinetCounts.Stage.")
+    );
     const round = value => Math.round(value * 100) / 100;
     const grouped = new Map();
     for (const item of commits) {
@@ -228,8 +232,8 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
       profilerCommitCount: commits.length,
       profileById,
       derivedCalculationsById,
-      derivedCalculationTotalMs: round(derivedEntries.reduce((sum, item) => sum + item.durationMs, 0)),
-      derivedCalculationMaxMs: round(derivedEntries.reduce((max, item) => Math.max(max, item.durationMs), 0)),
+      derivedCalculationTotalMs: round(topLevelDerivedEntries.reduce((sum, item) => sum + item.durationMs, 0)),
+      derivedCalculationMaxMs: round(topLevelDerivedEntries.reduce((max, item) => Math.max(max, item.durationMs), 0)),
       actualDurationTotalMs: round(commits.reduce((sum, item) => sum + item.actualDuration, 0)),
       actualDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.actualDuration), 0)),
       baseDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.baseDuration), 0)),
@@ -308,6 +312,17 @@ async function measureScenario(browser, name, subject, workspace) {
       samples.push(await finishCapture(page, name, index + 1, startedAt, expectedProfileIds, cdp));
     } finally {
       await context.close();
+    }
+  }
+  if (workspace === "catalogue") {
+    for (const stageId of [
+      "Stockroom.CabinetCounts.Stage.Aggregation",
+      "Stockroom.CabinetCounts.Stage.Sort"
+    ]) {
+      for (const sample of samples) {
+        assert.ok(sample.derivedCalculationsById[stageId]?.count > 0,
+          name + " must record the " + stageId + " diagnostic stage");
+      }
     }
   }
   const medianOf = key => median(samples.map(sample => sample[key]));
