@@ -72,6 +72,11 @@ async function captureMetrics(page, uiReadyMs) {
   const metrics = await page.evaluate(() => {
     const round = value => Number.isFinite(value) ? Math.round(value) : null;
     const precise = value => Number.isFinite(value) ? Number(value.toFixed(3)) : null;
+    const elapsedBetweenMarks = (startName, endName) => {
+      const start = performance.getEntriesByName(startName).slice(-1)[0]?.startTime;
+      const end = performance.getEntriesByName(endName).slice(-1)[0]?.startTime;
+      return Number.isFinite(start) && Number.isFinite(end) ? precise(end - start) : null;
+    };
     const navigation = performance.getEntriesByType("navigation")[0];
     const resources = performance.getEntriesByType("resource");
     const javascript = resources.filter(item => /\.js(?:\?|$)/i.test(item.name));
@@ -88,8 +93,8 @@ async function captureMetrics(page, uiReadyMs) {
       jsEncodedBytes: bytes(javascript),
       cssResourceCount: stylesheets.length,
       cssEncodedBytes: bytes(stylesheets),
-      appModuleEvaluationMs: precise(performance.getEntriesByName("labverse:AppModuleEvaluation").slice(-1)[0]?.duration),
-      cabinetDisplayOrderInitMs: precise(performance.getEntriesByName("labverse:Stockroom.CabinetDisplayOrderInit").slice(-1)[0]?.duration)
+      appModuleEvaluationMs: elapsedBetweenMarks("labverse:AppModuleEvaluation:start", "labverse:AppModuleEvaluation:end"),
+      cabinetDisplayOrderInitMs: elapsedBetweenMarks("labverse:Stockroom.CabinetDisplayOrderInit:start", "labverse:Stockroom.CabinetDisplayOrderInit:end")
     };
   });
   return {...metrics, uiReadyMs};
@@ -124,6 +129,8 @@ async function main() {
           "cold-start sample must capture App.tsx module-body evaluation");
         assert.ok(Number.isFinite(sample.cabinetDisplayOrderInitMs),
           "cold-start sample must capture cabinet display-order initialization");
+        assert.ok(sample.cabinetDisplayOrderInitMs <= sample.appModuleEvaluationMs,
+          "cabinet display-order initialization must be contained within App.tsx module-body evaluation");
         coldSamples.push(sample);
       } finally {
         await context.close();
