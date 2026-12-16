@@ -1,3 +1,15 @@
+## 2026-12-16 — Phase 3 React PWA GitHub Pages deployment prepared
+
+- The physical Android field checklist requires the current React PWA, because it covers offline Observation Notebook, Virtual Experiment Lab and Research Studio drafts.
+- Deployment audit found the previous Pages workflow published only the older static `dashboard/`, not the React app under `app/`.
+- Reworked the manual Pages workflow to install pinned Node dependencies, run TypeScript and canonical subject-data checks, build the PWA, enforce the bundle budget, run the PWA browser acceptance suite, and publish `app/dist`.
+- Preserved the previous static dashboard under `/dashboard/`; the React PWA will occupy the project-site root.
+- **Deployment NOT RUN / live URL NOT VERIFIED.** GitHub Pages must be configured to use GitHub Actions in repository Settings → Pages; then run the workflow on `main`.
+- **Next exact task:** enable Pages → run the deployment workflow → verify the returned HTTPS URL → run the existing physical Android checklist. Phase 3 remains PARTIAL until actual handset observations are recorded.
+- No native APK, cloud sync, Android lifecycle pass, 3D apparatus, or scientific runtime is claimed. Phase 1.1, Phase 2, Phase 4.1 and Phase 5/6 gates remain unchanged.
+
+---
+
 ## 2026-12-16 — English-only learner interface contract
 
 - User-selected language rule: the learner-facing PWA/browser interface and future Android APK must remain English; Hindi is used only for project progress and engineering documentation.

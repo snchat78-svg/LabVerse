@@ -1,3 +1,14 @@
+## 2026-12-16 — Phase 3 deployment prerequisite prepared for physical Android acceptance
+
+- The current Phase 3 acceptance target is the React PWA in `app/`, not only the older static prototype in `dashboard/`.
+- The previous Pages workflow deployed only `dashboard/`; it could not expose the offline Notebook, Workbench and Research Studio workflows required by the handset checklist.
+- The Pages workflow now builds and tests the React PWA and publishes it at the site root, while retaining the static dashboard at `/dashboard/`.
+- **Not deployed:** GitHub Pages must be set to GitHub Actions in Settings → Pages and the manual deployment workflow must complete successfully.
+- **Next exact task:** enable Pages, run the deployment from `main`, then run the existing physical Android checklist. No handset result is inferred from CI.
+- Phase state remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-16 — Phase 3 English-only app language contract added
 
 - User requirement: learner-facing PWA/browser interface and any future Android APK must stay English; Hindi is for project documentation only.

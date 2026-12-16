@@ -7,6 +7,16 @@
 
 
 
+## Current task — make the React PWA available for Phase 3 handset acceptance
+
+- Audit found that the former Pages workflow uploaded only `dashboard/` (the older static prototype), not the current React PWA in `app/`. The physical-device checklist depends on the React PWA because it covers Notebook, Workbench and Research Studio offline drafts.
+- Updated `.github/workflows/deploy-labverse-dashboard.yml` to build the React PWA, run TypeScript, canonical subject-data, production build, bundle-budget and PWA browser acceptance checks, then publish `app/dist` to GitHub Pages.
+- Kept the older static dashboard in the same Pages artifact at `/dashboard/`; the React PWA is the project-site root.
+- Expected main PWA URL after a successful deployment: https://snchat78-svg.github.io/LabVerse/
+- **Not deployed yet:** GitHub Pages must first be set to **GitHub Actions** in repository Settings → Pages, then the workflow must be run manually on `main`. No live HTTPS URL or physical handset result is claimed.
+- **Next exact action:** enable the Pages source and run **Deploy LabVerse PWA and static dashboard** from Actions on `main`. After it succeeds, perform the existing physical Android checklist and record observations. Keep Phase 3 PARTIAL until that evidence exists.
+- Fixed phase order is unchanged; do not skip to Phase 5/6 or change science/source/review gates.
+
 ## स्थायी App भाषा नियम
 
 - Learner-facing app/PWA और भविष्य के APK की UI भाषा **English only** है। Hindi केवल GitHub project documentation/handoff के लिए है; device locale से auto-switch नहीं होना चाहिए.
@@ -14,7 +24,7 @@
 - PWA manifest now declares `lang: en`; browser acceptance test asserts both HTML and manifest language. Exact-head CI must pass before marking this regression verified.
 - इस repo में वर्तमान installable target PWA है; native APK build अभी उपलब्ध नहीं है।
 
-## Current task — physical Android PWA acceptance (Phase 3)
+## Previous physical Android acceptance checkpoint — run after React PWA hosting is live
 
 ### Verified checkpoints
 
@@ -36,7 +46,7 @@ It must be run on a real Android handset using the deployed HTTPS build. Record 
 
 Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phase 5 **NOT STARTED**; Phase 6 **NOT STARTED**.
 
-## Exact continuation
+## Previous continuation — superseded by the React PWA Pages deployment prerequisite
 
 1. Run the [Android PWA field acceptance checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md) on the physical device and record observed values rather than estimates.
 2. If a physical test exposes a repeatable defect, fix only that specific issue, add a regression test, and verify its exact main-branch head.

@@ -1,3 +1,15 @@
+## 2026-12-16 — Phase 3 React PWA Pages deployment path corrected
+
+- **Finding:** the former `.github/workflows/deploy-labverse-dashboard.yml` uploaded only the legacy static `dashboard/` directory. The active Android field checklist exercises the React PWA's Notebook, Workbench and Research Studio, so the published artifact had to contain `app/`.
+- **Implementation:** replaced the Pages workflow with a manual `main` deployment that installs the pinned app lockfile, runs TypeScript, canonical subject-data validation, production build and bundle-budget checks, installs Chromium and runs the PWA browser acceptance test.
+- **Artifact:** uploads `app/dist` as the Pages root and copies the existing static dashboard to `/dashboard/`, preserving the prior prototype.
+- **Path audit:** Vite uses relative base paths; the PWA manifest uses relative id/start_url/scope and production service-worker registration uses `./sw.js`, suitable for the GitHub project-site path.
+- **Documentation:** updated the Pages publishing guide, active handoff, roadmap, phase state, Hindi status handoff and Android field checklist precondition.
+- **Verification boundary:** the workflow definition is committed, but GitHub Pages activation and manual deployment are NOT RUN here. No live URL, physical Android install, offline handset resume, APK or handset performance is claimed.
+- **Next exact action:** in repository Settings → Pages select GitHub Actions; then Actions → Deploy LabVerse PWA and static dashboard → Run workflow on `main`. Once successful, execute the existing physical Android checklist. Keep Phase 3 PARTIAL until real observations are reviewed.
+
+---
+
 ## 2026-12-16 — English-only application language contract
 
 - **User requirement:** LabVerse app/PWA interface and future Android APK remain English; Hindi is used only for project handoff and engineering documentation.

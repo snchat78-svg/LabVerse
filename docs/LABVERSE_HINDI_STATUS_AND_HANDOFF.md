@@ -41,25 +41,22 @@ LabVerse का React app आधार, तीनों विषयों क�
 
 ## 4. इस समय का एकमात्र अगला कार्य
 
-**Phase 3 — असली Android फोन पर PWA field acceptance चलाना।**
+**Phase 3 — वर्तमान React PWA को GitHub Pages पर उपलब्ध कराना, फिर वास्तविक Android field test करना।**
 
-इसके लिए हिन्दी checklist:
-[ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
+जाँच में पता चला कि पुराना Pages workflow केवल पुराने static `dashboard/` को publish करता था, जबकि Android checklist को React PWA चाहिए जिसमें Observation Notebook, Virtual Experiment Lab और Research Studio के offline drafts मौजूद हैं।
 
-मूल checklist:
-[ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md)
+इस सत्र में workflow ठीक किया गया है:
+- React PWA `app/` की pinned dependencies, TypeScript, canonical subject-data, production build और bundle-budget checks चलेंगे।
+- Chromium के साथ PWA browser acceptance test चलेगा।
+- React PWA site root पर publish होगी: `https://snchat78-svg.github.io/LabVerse/`
+- पुराना static dashboard सुरक्षित रहेगा: `https://snchat78-svg.github.io/LabVerse/dashboard/`
 
-फोन पर ये वास्तविक परिणाम दर्ज करने हैं:
-1. फोन का model, Android version, browser version और deployed Git commit SHA।
-2. PWA install/open और Physics, Chemistry, Biology navigation।
-3. Notebook में test reading save करके Airplane mode में reload के बाद वही reading वापस मिलना।
-4. Virtual Experiment Lab का Vernier candidate placeholder और उसका source/instance ID सुरक्षित मिलना।
-5. Chemistry में Physics draft न दिखना।
-6. Biology Research Studio draft वापस मिलना और safety-review disclaimer बने रहना।
-7. Offline/online banner, app relaunch, screen lock/background cycle और drafts की continuity।
-8. Cold, warm, offline launch तथा subject/Analysis readiness के पाँच-पाँच manual samples।
+**यह अभी live/deployed नहीं है।** अगला एकमात्र कदम:
+1. [Repository Settings → Pages](https://github.com/snchat78-svg/LabVerse/settings/pages) खोलकर **Source = GitHub Actions** चुनें।
+2. [GitHub Actions](https://github.com/snchat78-svg/LabVerse/actions) में **Deploy LabVerse PWA and static dashboard** चुनें और branch `main` से **Run workflow** करें।
+3. Workflow SUCCESS और HTTPS URL मिलने के बाद ही Android फोन पर field checklist चलाएँ: [हिन्दी Android PWA checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)।
 
-**सीमा:** यह चरण वास्तविक handset के बिना पूरा घोषित नहीं किया जा सकता। Synthetic Chromium test Android WebView, native APK, low-memory process recreation या cloud backup का विकल्प नहीं है। LocalStorage device/browser-local है।
+जब तक असली handset के परिणाम नहीं मिलते, Phase 3 **PARTIAL** रहेगा। CI/Chromium को Android फोन का परीक्षण न मानें।
 
 ## 5. खुले हुए बाद के कार्य — अभी शुरू नहीं करने हैं
 
@@ -85,9 +82,10 @@ Phase 5/6 को केवल आकर्षक UI या animation के आ�
 
 ## 7. इस सत्र का परिणाम
 
-- हिन्दी में यह स्थायी कार्य-स्थिति/handoff फ़ाइल बनाई गई।
-- Android field acceptance checklist का हिन्दी रूप बनाया गया।
-- मौजूदा phase status नहीं बदला गया; कोई physical Android test fabricated नहीं किया गया।
-- अगला काम: ऊपर दिए गए हिन्दी Android checklist को वास्तविक फोन पर चलाकर observed परिणाम दर्ज करना।
+- पता लगाया कि पुराना GitHub Pages workflow React PWA के बजाय केवल static dashboard publish करता था।
+- Workflow को बदला: React PWA build, TypeScript/data/build/bundle checks, PWA browser acceptance और Pages artifact में React app root पर + पुराना dashboard `/dashboard/` पर।
+- Publishing guide, roadmap, phase state, work log, active handoff और Hindi Android checklist का precondition अद्यतन किया।
+- **अभी deployment नहीं हुआ:** GitHub Pages source setting और manual workflow run शेष हैं। कोई live URL या physical Android result नहीं बनाया गया।
+- अगला कदम: Pages source को GitHub Actions चुनकर deployment चलाना; सफल URL मिलने पर वास्तविक Android checklist पूरी करना।
 
 ---

@@ -6,7 +6,7 @@
 
 ## 1. जाँच से पहले की तैयारी
 
-1. GitHub `main` branch का नवीनतम सफल build सामान्य HTTPS website पर deploy करें। deployed commit SHA लिखें और सुनिश्चित करें कि वह सफल offline PWA test वाले commit जितना नया या उससे नया है।
+1. पहले [Pages publishing guide](DASHBOARD_PUBLISHING.md) के अनुसार repository Settings → Pages में Source = GitHub Actions चुनें और Actions में `Deploy LabVerse PWA and static dashboard` को `main` branch से चलाएँ। Workflow SUCCESS होने के बाद मुख्य React PWA `https://snchat78-svg.github.io/LabVerse/` पर खुलेगी। यही React PWA जाँचें; पुराना static prototype `/dashboard/` पर है। deployed commit SHA लिखें और सुनिश्चित करें कि वह सफल offline PWA test वाले commit जितना नया या उससे नया है।
 2. वास्तविक Android फोन और सामान्य Chrome-based browser इस्तेमाल करें। फोन model, Android version, browser version, display size और उपलब्ध storage लिखें।
 3. Internet चालू रखें। LabVerse website खोलें और dashboard पूरी तरह load होने दें। Service worker ready होने के बाद browser के Install / Add to Home screen विकल्प से PWA install करें।
 4. Home-screen icon से installed app एक बार online खोलें। Physics, Chemistry और Biology खोलें। Notebook, Virtual Experiment Lab और Research Studio भी एक बार खोलें ताकि उनके app chunks पहले load हो जाएँ।

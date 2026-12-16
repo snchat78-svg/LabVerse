@@ -1,26 +1,34 @@
-# Publish the LabVerse dashboard with GitHub Pages
+# Publish the LabVerse PWA and static dashboard with GitHub Pages
 
-The repository is public and a static dashboard is available in `dashboard/`. A no-backend, no-paid-API publishing workflow is prepared. The repository currently reports `has_pages: false`, so the site is **not live yet**.
+**Primary learner-facing site:** the React + TypeScript PWA in `app/`.  
+**Preserved static prototype:** published separately at `/dashboard/`.  
+**Hosting:** GitHub Pages; no paid API or application backend is required for this static deployment.
 
-## One-time setup
+## One-time GitHub Pages setup
 
-1. Open [LabVerse repository settings](https://github.com/snchat78-svg/LabVerse/settings/pages).
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+1. Open [LabVerse → Settings → Pages](https://github.com/snchat78-svg/LabVerse/settings/pages).
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
 3. Open [GitHub Actions](https://github.com/snchat78-svg/LabVerse/actions).
-4. Select **Deploy LabVerse dashboard**, then **Run workflow** on branch `main`.
+4. Select **Deploy LabVerse PWA and static dashboard**.
+5. Select branch `main` and choose **Run workflow**.
+6. Wait for the deployment workflow to complete successfully. Only then use the published address.
 
-The deployment workflow publishes the contents of `dashboard/` at the repository Pages root. The expected project-site address is:
+## Published routes
 
-`https://snchat78-svg.github.io/LabVerse/`
+- Main React PWA: `https://snchat78-svg.github.io/LabVerse/`
+- Preserved static dashboard: `https://snchat78-svg.github.io/LabVerse/dashboard/`
 
-Do not share that address as live until the deployment workflow completes successfully and GitHub Pages exposes the site.
+The Vite app uses relative asset paths, and the PWA manifest and service-worker registration are relative to the project-site root. The deploy workflow builds `app/`, runs TypeScript, canonical subject-data, production build, bundle-budget and PWA browser acceptance checks, then uploads `app/dist`. It copies the existing `dashboard/` into the artifact's `dashboard/` subdirectory so the older prototype is not lost.
 
-## Ongoing updates
+## Deployment status and limitations
 
-The deployment workflow is manual-dispatch only. After changing dashboard files, run it again from Actions. This avoids failed deploy attempts before the one-time Pages setting is enabled.
+- The repository previously reported GitHub Pages disabled (`has_pages: false`); no live URL should be assumed until the one-time setting is enabled and the workflow succeeds.
+- The deployment workflow is manual-dispatch only. After future changes to the React app, run it again from Actions on `main`.
+- The app and future APK learner-facing UI must remain **English**. Hindi is reserved for project documentation and handoff.
+- This publishes an installable web PWA, **not a native Android APK**. The repository still has no native Android/Capacitor build pipeline.
+- Notebook, Workbench and Research Studio drafts remain local to the browser/device. This deployment does not add cloud sync, account backup or multi-device recovery.
+- A successful GitHub Pages deployment is only the prerequisite for physical-device testing. It does not prove Android installation, offline process recovery, battery behaviour or handset performance.
 
-## What is published
+## Next acceptance step
 
-The static site includes the subject dashboard, source-based inventory read model, class selector, practical task list and placeholder workbench. It contains no backend, secrets or user sign-in.
-
-It does **not** publish the complete PDF binaries. It publishes catalogue labels/metadata and UI code only. Candidate evidence states remain visible, and the workbench remains a placeholder until later 3D and scientific-model phases.
+After the workflow exposes the main PWA URL, use [the Android PWA field checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) on a real handset. Record the actual device/browser/build and observed results. Do not mark the physical-device gate complete from GitHub Actions or synthetic Chromium tests.
