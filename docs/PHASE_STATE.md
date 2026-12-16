@@ -1,3 +1,16 @@
+## 2026-12-16 — Phase 3 React render baseline VERIFIED; subtree attribution IN PROGRESS
+
+- The exact-head React app workflow [Actions #526 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49718137274) matched commit `689d93b028eeb24ae6edf3cc526b3783ee1a7d12`.
+- All existing checks passed at #526: TypeScript, generated subject data, production build and bundle budget, PWA/offline shell, synthetic startup and mobile interaction baseline, development Profiler diagnostic, service-worker lifecycle, React smoke, static↔React parity and complete stockroom coverage.
+- Detailed root-level React Profiler data: [Phase 3 React render attribution report](docs/PHASE_3_REACT_RENDER_ATTRIBUTION_2026_12_16.md).
+- Development-mode App actual-duration medians: Physics catalogue **209.7 ms** (max commit 195.8 ms); Chemistry catalogue **221.8 ms** (208.2 ms); Biology catalogue **273.7 ms** (259.7 ms); Physics Analysis **327.1 ms** (290.8 ms); Chemistry Analysis **394.2 ms** (375.8 ms); Biology Analysis **474.2 ms** (452.6 ms). Three samples per scenario. These are React development render measurements, not production latency.
+- The top-level Profiler proves substantial App-level render work, but does not identify the responsible subtree. No production behavior or performance budget was changed.
+- **Next exact Phase 3 task:** attribute costs to nested `Catalogue.InventoryRows`, `Catalogue.PracticalRows`, `Analysis.Workspace`, `Analysis.ObservationNotebook`, and `Analysis.SelectedWorksheet` boundaries. Add three samples for a selected Physics Vernier worksheet; report per-boundary commit count, actual-duration total/max and base-duration max. Only optimize after a named subtree is repeatedly evidenced as expensive.
+- Nested instrumentation commit: [217f571](https://github.com/snchat78-svg/LabVerse/commit/217f571eea9d0ae49339451dd8a7d149e965d925). Exact-head React CI [Actions #527](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374) is in progress; at latest checkpoint dependency install, TypeScript and canonical inventory verification passed, Chromium install was active. Do not claim nested attribution passed until the Profiler and full suite complete.
+- Fixed phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Keep the exact Biology source-original gate and four qualified category decisions open; do not enter blocked phases.
+
+---
+
 ## 2026-12-15 — Phase 3 cross-subject Analysis + Notebook isolation VERIFIED
 
 - Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595. React app [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320), matching `head_sha=0d86d69e4f3b0700259afe62fbd09252d8914595`.
