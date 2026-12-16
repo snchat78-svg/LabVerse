@@ -1,18 +1,14 @@
-## 2026-12-16 — Phase 3 cabinet-sort optimization VERIFIED; cold-start repeat next
+## 2026-12-16 — Phase 3 cabinet optimization cold-start follow-up; module-init diagnostic in progress
 
-- Exact-head production and regression validation: [Actions #548 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49732798563), code commit [9d77087](https://github.com/snchat78-svg/LabVerse/commit/9d77087db1756aaf29708d2140e9e295c7e99d3c); 27/27 workflow steps passed.
-- Repeatable pre-change bottleneck: stockroom cabinet sorting 14.6–15.5 ms across the three catalogues. Aggregation was 0.2–1.4 ms and projection 0.0–0.1 ms.
-- Optimization precomputes the locale-sorted cabinet labels once at module load and uses them to project populated counts on subject activation. Post-change CabinetCounts parent: Physics 1.2 ms, Chemistry 0.7 ms, Biology 1.0 ms; runtime Sort stage absent in development Profiler assertions. No visible dashboard or experiment behavior changed.
-- Production source maps reported 25 mapped frames. The former 14–15 ms App.tsx:604 frame is no longer a top frame; no new comparably expensive App-owned source function was identified.
-- Post-change mobile interaction checks: Physics/Chemistry catalogue tap-to-ready improved; Biology was 21.8 ms slower. LoAF blocking medians improved from 24.5/8.4/15.8 ms to 10.9/0/9.1 ms (Physics/Chemistry/Biology). These remain synthetic Chromium measurements, not device results.
-- Cold-start three-sample medians moved from 1,203 to 1,250 ms UI-ready and 1,000 to 1,044 ms FCP/LCP; offline browser reopen 293 to 301 ms. Treat as a signal to verify, not proof of causation.
-- Detailed before/after results: [Phase 3 stockroom cabinet sort report](docs/PHASE_3_STOCKROOM_CABINET_SORT_OPTIMIZATION_2026_12_16.md).
-- Startup benchmark was increased to five fresh contexts by [commit 998473e](https://github.com/snchat78-svg/LabVerse/commit/998473ee1539fefc2624d66a0835dc695bff5741). Exact-head [Actions #549](https://github.com/snchat78-svg/LabVerse/actions/runs/49733778527) is running. Next: inspect its five-sample cold UI-ready/FCP/LCP measurements, then decide whether the observed startup shift persists. Do not make a second optimization without new measured evidence.
-- Fixed phase states: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Preserve exact Biology original-source and qualified Physics/Biology category-decision gates.
-
+- Five-sample startup confirmation [Actions #549 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49733778527), exact benchmark commit [998473e](https://github.com/snchat78-svg/LabVerse/commit/998473ee1539fefc2624d66a0835dc695bff5741).
+- Synthetic 360×800 / DPR 2.625 / 4× CPU / Fast 3G cold-start UI-ready samples: **1412, 1375, 1392, 1347, 1376 ms** (median **1376 ms**); FCP/LCP samples **1192, 1160, 1180, 1132, 1164 ms** (median **1164 ms**). Offline browser reopen UI-ready **363 ms**, FCP/LCP **152 ms**, HTTP 200, 36 cached shell entries / 31 JavaScript entries. Synthetic Chromium only; not native Android resume.
+- Compare separate hosted runs: #547 UI-ready/FCP/offline **1203/1000/293 ms**; #548 **1250/1044/301 ms**; #549 **1376/1164/363 ms**. The five #549 samples are consistently slower, but cross-run timings do not prove code causation. #548/#549 production encoded JS/CSS bytes match at **92,003 / 11,347 bytes**.
+- Added opt-in module initialization measurements: [3af06ff](https://github.com/snchat78-svg/LabVerse/commit/3af06ffa506e58e82c9cd256a0f95c08edd003e9) measures App.tsx module-body evaluation; [7e25c65](https://github.com/snchat78-svg/LabVerse/commit/7e25c6535f78f011c1fc030c1b16b40007f92324) adds cold-start capture/assertions; [82ae160](https://github.com/snchat78-svg/LabVerse/commit/82ae160030e2b04837c125e5245ea7fbc35e224b) keeps the query guard lightweight; [51ec902](https://github.com/snchat78-svg/LabVerse/commit/51ec90238a81961715ce93d9daf80ceff162f337) records sub-millisecond values to 3 decimals. Metrics distinguish App.tsx synchronous module body (not imported dependency evaluation) from the cabinet-order precompute itself; they run only with the diagnostic query flag.
+- Latest exact-code Actions [#555](https://github.com/snchat78-svg/LabVerse/actions/runs/49735299951), head `51ec90238a81961715ce93d9daf80ceff162f337`, is **IN PROGRESS**. No failed step was reported; TypeScript, canonical inventory, production build/bundle, source-map profiling and startup measurement steps passed/completed. React Profiler diagnostics were active at the latest check. Parse the completed job log marker `LABVERSE_MOBILE_STARTUP_BASELINE=` and verify the remaining smoke/parity/stockroom/service-worker steps before closing this slice.
+- Do not infer that cabinet precomputation caused the cross-run cold-start shift. Do not make another generation/runtime optimization without a measured source contribution.
+- Fixed states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Preserve exact Biology original-source and four qualified Physics/Biology category-decision gates.
 
 ---
-
 
 ## 2026-12-16 — Phase 3 derived-calculation attribution VERIFIED; persistent app-shell profiling next
 
