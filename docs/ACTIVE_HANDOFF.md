@@ -1,6 +1,23 @@
 # LabVerse — active handoff (2026-12-16)
 
-## Current latest checkpoint — subtree profiling running
+## 2026-12-16 — Phase 3 nested React subtree attribution VERIFIED; panel-level profiling next
+
+- Exact-head React app [Actions #527 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49722578374) matched code commit `217f571eea9d0ae49339451dd8a7d149e965d925`.
+- Full CI passed: TypeScript, canonical generated subject data, production build/bundle budget, PWA/offline, synthetic mobile startup + interaction benchmark, nested React Profiler, service-worker lifecycle, React browser smoke **85 groups**, static↔React parity **16 groups**, stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- Detailed measurements: [Phase 3 nested React subtree attribution report](docs/PHASE_3_REACT_SUBTREE_ATTRIBUTION_2026_12_16.md).
+- Median development-mode subtree actual durations (ms):
+  - Catalogue: `LabVerseApp` Physics/Chemistry/Biology **171.8 / 192.0 / 232.3**; `Catalogue.InventoryRows` **16.4 / 30.2 / 32.5**; `Catalogue.PracticalRows` **11.3 / 10.9 / 7.0**.
+  - First Scientific Analysis: `LabVerseApp` Physics/Chemistry/Biology **259.1 / 316.9 / 368.0**; `Analysis.Workspace` **45.6 / 23.1 / 23.5**; `Analysis.ObservationNotebook` **35.5 / 21.5 / 22.2**.
+  - Selected Physics Vernier worksheet: `Analysis.SelectedWorksheet` **24.5**; `Analysis.Workspace` **40.0**.
+- Interpretation: named row and workspace subtrees are not the dominant portion of root App render in these samples. Nested Profiler totals overlap with parent totals and must not be added. Most root duration remains in unprofiled subject-view/panel chrome and other App-owned work; no single culprit is yet proven. Do not optimise the rows/Notebook merely because the top-level value is high.
+- **Next exact Phase 3 task:** add development-only Profiler boundaries for the complete `Subject.View`, complete `Catalogue.InventoryPanel` (cabinet shelf, filters, evidence/detail panel and rows) and complete `Catalogue.PracticalPanel` (not just rows). Run the same seven scenarios × three fresh samples. If these named panels still fail to explain the root duration, measure App-owned synchronous derived-data calculations separately. Only then choose a targeted optimization.
+- Nested-profiler code remains [217f571](https://github.com/snchat78-svg/LabVerse/commit/217f571eea9d0ae49339451dd8a7d149e965d925); report committed as [892bd65](https://github.com/snchat78-svg/LabVerse/commit/892bd656cdf19a3cba98a7db2f2e3c2f55b49930).
+- Fixed phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Preserve the exact Biology source-original gate and four qualified category decisions. Do not enter blocked phases.
+
+---
+
+
+## Superseded checkpoint — root-level profiler baseline
 
 ## 2026-12-16 — Phase 3 React render baseline VERIFIED; subtree attribution IN PROGRESS
 
