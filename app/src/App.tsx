@@ -4,8 +4,9 @@ import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 
+// Normal app visits only perform this inexpensive opt-in query-string guard.
 const moduleInitProfileEnabled = typeof window !== "undefined" &&
-  new URLSearchParams(window.location.search).get("labverse-module-init-profile") === "1";
+  window.location.search.includes("labverse-module-init-profile=1");
 const appModuleEvaluationStart = moduleInitProfileEnabled ? performance.now() : null;
 
 type DiagnosticRenderRecord = {
