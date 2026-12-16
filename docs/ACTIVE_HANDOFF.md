@@ -18,7 +18,7 @@ Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Pha
 1. Inspect Actions #566 and confirm head 480487ec55099a6d8a6679992c8a9ba25c4f4078. Check the PWA install/offline step and final React smoke, parity and stockroom steps.
 2. If #566 fails, diagnose the first failing assertion and fix only the relevant test/implementation; commit on main and rerun the exact new head.
 3. If #566 passes, update the offline continuity report and docs to mark Research Studio offline persistence verified. Keep all these data stores explicitly local-only; no cloud sync is implied.
-4. Prepare/continue a real-device acceptance pass for Android PWA/WebView: install/open, cold start, airplane-mode relaunch, Notebook writes, Workbench instance identity, Research Studio draft restore, online recovery and low-memory/background-resume behaviour. Do not record results until tested on a physical Android device.
+4. Use the prepared [Android PWA field acceptance checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md) for a real-device pass: install/open, cold start, airplane-mode relaunch, Notebook writes, Workbench instance identity, Research Studio draft restore, online recovery and low-memory/background-resume behaviour. Do not record results until tested on a physical Android device.
 5. Keep “Offline operation and low-end Android performance” unchecked until physical device validation and remaining platform checks are completed.
 
 ## Open external evidence gates
