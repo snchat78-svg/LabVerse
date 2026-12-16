@@ -63,7 +63,7 @@ async function beginCapture(page) {
   });
 }
 
-async function finishCapture(page, name, sampleNumber, startedAt) {
+async function finishCapture(page, name, sampleNumber, startedAt, expectedProfileIds) {
   const readyAt = await page.evaluate(() => performance.now());
   await page.waitForTimeout(SETTLE_MS);
   const result = await page.evaluate(({scenario, sample, start, ready, settle}) => {
@@ -71,11 +71,24 @@ async function finishCapture(page, name, sampleNumber, startedAt) {
     const commits = (window.__labverseReactCommits || []).slice(capture?.startIndex ?? 0)
       .filter(item => item.commitTime >= start && item.commitTime <= ready + settle);
     const round = value => Math.round(value * 100) / 100;
+    const grouped = new Map();
+    for (const item of commits) {
+      const current = grouped.get(item.id) || [];
+      current.push(item);
+      grouped.set(item.id, current);
+    }
+    const profileById = Object.fromEntries([...grouped.entries()].map(([id, entries]) => [id, {
+      commitCount: entries.length,
+      actualDurationTotalMs: round(entries.reduce((sum, item) => sum + item.actualDuration, 0)),
+      actualDurationMaxMs: round(entries.reduce((max, item) => Math.max(max, item.actualDuration), 0)),
+      baseDurationMaxMs: round(entries.reduce((max, item) => Math.max(max, item.baseDuration), 0))
+    }]));
     return {
       scenario,
       sample,
       tapToReadyMs: round(ready - start),
       profilerCommitCount: commits.length,
+      profileById,
       actualDurationTotalMs: round(commits.reduce((sum, item) => sum + item.actualDuration, 0)),
       actualDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.actualDuration), 0)),
       baseDurationMaxMs: round(commits.reduce((max, item) => Math.max(max, item.baseDuration), 0)),
@@ -90,6 +103,10 @@ async function finishCapture(page, name, sampleNumber, startedAt) {
   }, {scenario: name, sample: sampleNumber, start: startedAt, ready: readyAt, settle: SETTLE_MS});
   assert.ok(result.profilerCommitCount > 0,
     name + " must produce at least one React Profiler commit in the interaction window");
+  for (const profileId of expectedProfileIds) {
+    assert.ok(result.profileById[profileId]?.commitCount > 0,
+      name + " must produce a nested Profiler commit for " + profileId);
+  }
   return result;
 }
 
@@ -100,9 +117,11 @@ async function measureScenario(browser, name, subject, workspace) {
     try {
       await waitForHome(page);
       let startedAt;
+      let expectedProfileIds;
       if (workspace === "catalogue") {
         startedAt = await beginCapture(page);
         await openSubjectCatalogue(page, subject);
+        expectedProfileIds = ["Catalogue.InventoryRows", "Catalogue.PracticalRows"];
       } else {
         await openSubjectCatalogue(page, subject);
         startedAt = await beginCapture(page);
@@ -116,13 +135,21 @@ async function measureScenario(browser, name, subject, workspace) {
           assert.equal(await page.locator(".analysis-workspace > section.panel").count(), 0,
             subject + " Analysis must not mount Physics calculator panels");
         }
+        expectedProfileIds = ["Analysis.Workspace", "Analysis.ObservationNotebook"];
       }
-      samples.push(await finishCapture(page, name, index + 1, startedAt));
+      samples.push(await finishCapture(page, name, index + 1, startedAt, expectedProfileIds));
     } finally {
       await context.close();
     }
   }
   const medianOf = key => median(samples.map(sample => sample[key]));
+  const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
+  const nestedMedians = Object.fromEntries(profileIds.map(id => [id, {
+    commitCount: median(samples.map(sample => sample.profileById[id]?.commitCount ?? 0)),
+    actualDurationTotalMs: median(samples.map(sample => sample.profileById[id]?.actualDurationTotalMs ?? 0)),
+    actualDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.actualDurationMaxMs ?? 0)),
+    baseDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.baseDurationMaxMs ?? 0))
+  }]));
   return {
     sampleCount: samples.length,
     median: {
@@ -130,7 +157,57 @@ async function measureScenario(browser, name, subject, workspace) {
       profilerCommitCount: medianOf("profilerCommitCount"),
       actualDurationTotalMs: medianOf("actualDurationTotalMs"),
       actualDurationMaxMs: medianOf("actualDurationMaxMs"),
-      baseDurationMaxMs: medianOf("baseDurationMaxMs")
+      baseDurationMaxMs: medianOf("baseDurationMaxMs"),
+      nestedProfiles: nestedMedians
+    },
+    samples
+  };
+}
+
+async function measureSelectedPhysicsWorksheet(browser) {
+  const name = "Selected Physics worksheet (Vernier)";
+  const samples = [];
+  for (let index = 0; index < SAMPLE_COUNT; index += 1) {
+    const {context, page} = await createSession(browser);
+    try {
+      await waitForHome(page);
+      await openSubjectCatalogue(page, "Physics");
+      await page.getByRole("group", {name: "LabVerse workspaces"})
+        .getByRole("button", {name: "Scientific Analysis"})
+        .tap({timeout: 30000});
+      await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
+        .waitFor({state: "visible", timeout: 30000});
+      await page.locator("#observation-notebook-title").waitFor({state: "visible", timeout: 60000});
+      const startedAt = await beginCapture(page);
+      await page.getByRole("combobox", {name: "Choose a Physics practical or activity"})
+        .selectOption("RBSE-XI-PHY-EXP-01");
+      await page.locator("#vernier-calculator-title").waitFor({state: "visible", timeout: 60000});
+      assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
+        "only the selected Vernier worksheet should be mounted");
+      samples.push(await finishCapture(page, name, index + 1, startedAt, [
+        "Analysis.Workspace", "Analysis.SelectedWorksheet", "Analysis.ObservationNotebook"
+      ]));
+    } finally {
+      await context.close();
+    }
+  }
+  const medianOf = key => median(samples.map(sample => sample[key]));
+  const profileIds = [...new Set(samples.flatMap(sample => Object.keys(sample.profileById)))];
+  const nestedMedians = Object.fromEntries(profileIds.map(id => [id, {
+    commitCount: median(samples.map(sample => sample.profileById[id]?.commitCount ?? 0)),
+    actualDurationTotalMs: median(samples.map(sample => sample.profileById[id]?.actualDurationTotalMs ?? 0)),
+    actualDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.actualDurationMaxMs ?? 0)),
+    baseDurationMaxMs: median(samples.map(sample => sample.profileById[id]?.baseDurationMaxMs ?? 0))
+  }]));
+  return {
+    sampleCount: samples.length,
+    median: {
+      tapToReadyMs: medianOf("tapToReadyMs"),
+      profilerCommitCount: medianOf("profilerCommitCount"),
+      actualDurationTotalMs: medianOf("actualDurationTotalMs"),
+      actualDurationMaxMs: medianOf("actualDurationMaxMs"),
+      baseDurationMaxMs: medianOf("baseDurationMaxMs"),
+      nestedProfiles: nestedMedians
     },
     samples
   };
@@ -150,6 +227,7 @@ async function main() {
         browser, subject + " Scientific Analysis", subject, "analysis"
       );
     }
+    results["Selected Physics worksheet (Vernier)"] = await measureSelectedPhysicsWorksheet(browser);
   } finally {
     await browser.close();
   }
@@ -172,13 +250,16 @@ async function main() {
       "",
       "Vite development build; React Profiler enabled. This identifies render-phase work and must not be interpreted as production latency.",
       "",
-      "| Scenario | Tap-to-ready median | React commits (median) | Actual render total (median) | Longest actual render (median) | Base duration max (median) |",
-      "|---|---:|---:|---:|---:|---:|"
+      "| Scenario | Tap-to-ready median | Root actual total | Inventory rows | Practical rows | Analysis panel | Observation Notebook | Selected worksheet |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
+      const p = result.median.nestedProfiles;
+      const cell = id => p[id]?.actualDurationTotalMs == null ? "—" : p[id].actualDurationTotalMs + " ms";
       rows.push("| " + name + " | " + result.median.tapToReadyMs + " ms | " +
-        result.median.profilerCommitCount + " | " + result.median.actualDurationTotalMs + " ms | " +
-        result.median.actualDurationMaxMs + " ms | " + result.median.baseDurationMaxMs + " ms |");
+        result.median.actualDurationTotalMs + " ms | " + cell("Catalogue.InventoryRows") + " | " +
+        cell("Catalogue.PracticalRows") + " | " + cell("Analysis.Workspace") + " | " +
+        cell("Analysis.ObservationNotebook") + " | " + cell("Analysis.SelectedWorksheet") + " |");
     }
     rows.push("", "Full per-commit details are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log.");
     await appendFile(process.env.GITHUB_STEP_SUMMARY, rows.join("\n") + "\n\n");

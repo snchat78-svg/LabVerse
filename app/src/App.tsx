@@ -1,8 +1,36 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent } from "react";
+import { lazy, Profiler, Suspense, useEffect, useMemo, useState, type ChangeEvent as ReactChangeEvent, type DragEvent as ReactDragEvent, type ReactNode } from "react";
 import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
+
+type DiagnosticRenderRecord = {
+  id: string;
+  phase: "mount" | "update" | "nested-update";
+  actualDuration: number;
+  baseDuration: number;
+  startTime: number;
+  commitTime: number;
+};
+
+function recordDiagnosticRender(
+  id: string,
+  phase: DiagnosticRenderRecord["phase"],
+  actualDuration: number,
+  baseDuration: number,
+  startTime: number,
+  commitTime: number
+) {
+  const telemetry = window as Window & {__labverseReactCommits?: DiagnosticRenderRecord[]};
+  const commits = telemetry.__labverseReactCommits ?? [];
+  commits.push({id, phase, actualDuration, baseDuration, startTime, commitTime});
+  telemetry.__labverseReactCommits = commits.slice(-600);
+}
+
+function DevelopmentProfiler({id, children}: {id: string; children: ReactNode}) {
+  if (!import.meta.env.DEV) return <>{children}</>;
+  return <Profiler id={id} onRender={recordDiagnosticRender}>{children}</Profiler>;
+}
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
@@ -1110,6 +1138,7 @@ export default function App() {
                     </select>
                   </label>
                 </div>
+                <DevelopmentProfiler id="Catalogue.InventoryRows">
                 <div className="item-list">
                   {items.map((item) => (
                     <button
@@ -1134,6 +1163,7 @@ export default function App() {
                   ))}
                   {items.length === 0 && <p className="empty">No items match this search.</p>}
                 </div>
+                </DevelopmentProfiler>
                 </div>
               </section>
 
@@ -1228,6 +1258,7 @@ export default function App() {
                   ))}
                 </select>
               </div>
+              <DevelopmentProfiler id="Catalogue.PracticalRows">
               <div className="task-list">
                 {tasks.map((task) => {
                   const mappedCount = task.sourceItemIds.length;
@@ -1283,6 +1314,7 @@ export default function App() {
                   );
                 })}
               </div>
+              </DevelopmentProfiler>
             </section>}
 
             {activeWorkspace === "virtual" && (
@@ -1337,6 +1369,7 @@ export default function App() {
             )}
 
             {activeWorkspace === "analysis" && (
+              <DevelopmentProfiler id="Analysis.Workspace">
               <section className="panel analysis-workspace">
                 <div className="eyebrow">SCIENTIFIC ANALYSIS</div>
                 <h2>Evidence and model readiness</h2>
@@ -1386,6 +1419,7 @@ export default function App() {
                 ) : (
                   <p>Select an item from the inventory to inspect its evidence and review state.</p>
                 )}
+                <DevelopmentProfiler id="Analysis.SelectedWorksheet">
                 {activeSubject === "physics" && selectedTaskId === "RBSE-XI-PHY-EXP-01" && (
                   <Suspense fallback={<p role="status">Loading Vernier caliper calculator…</p>}>
                     <VernierCaliperCalculator onTransfer={handleInstrumentTransfer} />
@@ -1506,6 +1540,8 @@ export default function App() {
                     <PendulumEnergyDissipationActivity onTransfer={handleInstrumentTransfer} />
                   </Suspense>
                 )}
+                </DevelopmentProfiler>
+                <DevelopmentProfiler id="Analysis.ObservationNotebook">
                 <Suspense fallback={<p role="status">Loading Observation Notebook…</p>}>
                 <ObservationNotebook
                   subject={activeSubject}
@@ -1516,11 +1552,13 @@ export default function App() {
                   onTransferConsumed={() => setPendingInstrumentTransfer(null)}
                 />
                 </Suspense>
+                </DevelopmentProfiler>
                 <div className="analysis-state">
                   <strong>No validated scientific model connected</strong>
                   <p>No calculated or predicted result is generated in this workspace yet. Model scope, assumptions, units, uncertainty and domain review must be implemented before results are shown.</p>
                 </div>
               </section>
+              </DevelopmentProfiler>
             )}
 
             {activeWorkspace === "research" && (
