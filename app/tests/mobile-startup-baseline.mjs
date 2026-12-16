@@ -86,7 +86,9 @@ async function captureMetrics(page, uiReadyMs) {
       jsResourceCount: javascript.length,
       jsEncodedBytes: bytes(javascript),
       cssResourceCount: stylesheets.length,
-      cssEncodedBytes: bytes(stylesheets)
+      cssEncodedBytes: bytes(stylesheets),
+      appModuleEvaluationMs: round(performance.getEntriesByName("labverse:AppModuleEvaluation").slice(-1)[0]?.duration),
+      cabinetDisplayOrderInitMs: round(performance.getEntriesByName("labverse:Stockroom.CabinetDisplayOrderInit").slice(-1)[0]?.duration)
     };
   });
   return {...metrics, uiReadyMs};
@@ -96,7 +98,7 @@ function summarize(samples) {
   const keys = [
     "uiReadyMs", "responseStartMs", "domInteractiveMs", "domContentLoadedMs",
     "loadEventEndMs", "fcpMs", "lcpMs", "jsResourceCount", "jsEncodedBytes",
-    "cssResourceCount", "cssEncodedBytes"
+    "cssResourceCount", "cssEncodedBytes", "appModuleEvaluationMs", "cabinetDisplayOrderInitMs"
   ];
   return Object.fromEntries(keys.map(key => [key, median(samples.map(sample => sample[key]))]));
 }
@@ -104,17 +106,24 @@ function summarize(samples) {
 async function main() {
   const browser = await chromium.launch({headless: true});
   const coldSamples = [];
+  const coldStartUrl = new URL(BASE_URL);
+  coldStartUrl.searchParams.set("labverse-module-init-profile", "1");
   let offlineResume;
   try {
     for (let index = 0; index < SAMPLE_COUNT; index += 1) {
       const {context, page} = await createMobileSession(browser);
       try {
         const startedAt = Date.now();
-        const response = await page.goto(BASE_URL, {waitUntil: "load", timeout: 90000});
+        const response = await page.goto(coldStartUrl.href, {waitUntil: "load", timeout: 90000});
         assert.equal(response?.status(), 200, "cold mobile preview must return HTTP 200");
         await page.locator(".hero-row h1").waitFor({timeout: 30000});
         await page.waitForTimeout(200);
-        coldSamples.push(await captureMetrics(page, Date.now() - startedAt));
+        const sample = await captureMetrics(page, Date.now() - startedAt);
+        assert.ok(Number.isFinite(sample.appModuleEvaluationMs),
+          "cold-start sample must capture App.tsx module-body evaluation");
+        assert.ok(Number.isFinite(sample.cabinetDisplayOrderInitMs),
+          "cold-start sample must capture cabinet display-order initialization");
+        coldSamples.push(sample);
       } finally {
         await context.close();
       }
@@ -149,6 +158,7 @@ async function main() {
 
       const offlineUrl = new URL(BASE_URL);
       offlineUrl.searchParams.set("mobile-offline-resume-baseline", "1");
+      offlineUrl.searchParams.set("labverse-module-init-profile", "1");
       await context.setOffline(true);
       const resumeStartedAt = Date.now();
       const offlineResponse = await page.goto(offlineUrl.href, {waitUntil: "domcontentloaded", timeout: 30000});
@@ -202,9 +212,13 @@ async function main() {
       "| DOM content loaded | " + cold.domContentLoadedMs + " ms | " + offlineResume.domContentLoadedMs + " ms |",
       "| JavaScript encoded bytes | " + cold.jsEncodedBytes + " | " + offlineResume.jsEncodedBytes + " |",
       "| CSS encoded bytes | " + cold.cssEncodedBytes + " | " + offlineResume.cssEncodedBytes + " |",
+      "| App.tsx module-body initialization | " + cold.appModuleEvaluationMs + " ms | " + offlineResume.appModuleEvaluationMs + " ms |",
+      "| Cabinet display-order precomputation | " + cold.cabinetDisplayOrderInitMs + " ms | " + offlineResume.cabinetDisplayOrderInitMs + " ms |",
       "| Cached shell entries before offline reopen | — | " + offlineResume.cacheEntryCount + " |",
       "",
-      "This is a synthetic Chromium profile, not a physical-device benchmark. No pass/fail performance budget is inferred from this first baseline."
+      "Module timings are opt-in User Timing measurements; App.tsx module-body timing excludes evaluation of its imported dependencies.",
+      "",
+      "This is a synthetic Chromium profile, not a physical-device benchmark. No pass/fail performance budget is inferred from this baseline."
     ].join("\n");
     await appendFile(process.env.GITHUB_STEP_SUMMARY, rows + "\n\n");
   }
