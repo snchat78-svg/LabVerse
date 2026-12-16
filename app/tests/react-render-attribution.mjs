@@ -121,7 +121,7 @@ async function measureScenario(browser, name, subject, workspace) {
       if (workspace === "catalogue") {
         startedAt = await beginCapture(page);
         await openSubjectCatalogue(page, subject);
-        expectedProfileIds = ["Catalogue.InventoryRows", "Catalogue.PracticalRows"];
+        expectedProfileIds = ["Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows", "Catalogue.PracticalPanel", "Catalogue.PracticalRows"];
       } else {
         await openSubjectCatalogue(page, subject);
         startedAt = await beginCapture(page);
@@ -135,7 +135,7 @@ async function measureScenario(browser, name, subject, workspace) {
           assert.equal(await page.locator(".analysis-workspace > section.panel").count(), 0,
             subject + " Analysis must not mount Physics calculator panels");
         }
-        expectedProfileIds = ["Analysis.Workspace", "Analysis.ObservationNotebook"];
+        expectedProfileIds = ["Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows", "Analysis.Workspace", "Analysis.ObservationNotebook"];
       }
       samples.push(await finishCapture(page, name, index + 1, startedAt, expectedProfileIds));
     } finally {
@@ -185,6 +185,7 @@ async function measureSelectedPhysicsWorksheet(browser) {
       assert.equal(await page.locator(".analysis-workspace [id$='-calculator-title']").count(), 1,
         "only the selected Vernier worksheet should be mounted");
       samples.push(await finishCapture(page, name, index + 1, startedAt, [
+        "Subject.View", "Catalogue.InventoryPanel", "Catalogue.InventoryRows",
         "Analysis.Workspace", "Analysis.SelectedWorksheet", "Analysis.ObservationNotebook"
       ]));
     } finally {
@@ -250,14 +251,15 @@ async function main() {
       "",
       "Vite development build; React Profiler enabled. This identifies render-phase work and must not be interpreted as production latency.",
       "",
-      "| Scenario | Tap-to-ready median | Root actual total | Inventory rows | Practical rows | Analysis panel | Observation Notebook | Selected worksheet |",
-      "|---|---:|---:|---:|---:|---:|---:|---:|"
+      "| Scenario | Tap-to-ready | Subject view | Inventory panel | Inventory rows | Practical panel | Practical rows | Analysis workspace | Notebook | Worksheet |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       const p = result.median.nestedProfiles;
       const cell = id => p[id]?.actualDurationTotalMs == null ? "—" : p[id].actualDurationTotalMs + " ms";
       rows.push("| " + name + " | " + result.median.tapToReadyMs + " ms | " +
-        result.median.actualDurationTotalMs + " ms | " + cell("Catalogue.InventoryRows") + " | " +
+        cell("Subject.View") + " | " + cell("Catalogue.InventoryPanel") + " | " +
+        cell("Catalogue.InventoryRows") + " | " + cell("Catalogue.PracticalPanel") + " | " +
         cell("Catalogue.PracticalRows") + " | " + cell("Analysis.Workspace") + " | " +
         cell("Analysis.ObservationNotebook") + " | " + cell("Analysis.SelectedWorksheet") + " |");
     }

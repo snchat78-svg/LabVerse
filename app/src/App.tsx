@@ -1017,6 +1017,7 @@ export default function App() {
             )}
           </section>
         ) : activeData && loadedSubject === activeSubject ? (
+          <DevelopmentProfiler id="Subject.View">
           <section className={activeWorkspace === "virtual" ? "subject-view virtual-workspace" : "subject-view"}>
             <button className="back-button" onClick={goHome}>← Dashboard</button>
             <div className="eyebrow">{subjectMeta[activeSubject].short}</div>
@@ -1038,6 +1039,7 @@ export default function App() {
             </div>
 
             {activeWorkspace !== "research" && <div className="content-grid">
+              <DevelopmentProfiler id="Catalogue.InventoryPanel">
               <section className="panel inventory-sheet" data-mobile-collapsed={mobileOpenSheet !== "inventory"}>
                 <div className="panel-head mobile-sheet-head">
                   <div><div className="eyebrow">SOURCE CATALOGUE</div><h2>Instrument & material inventory</h2></div>
@@ -1166,6 +1168,7 @@ export default function App() {
                 </DevelopmentProfiler>
                 </div>
               </section>
+              </DevelopmentProfiler>
 
               <section className="panel detail-panel analysis-sheet" data-mobile-collapsed={mobileOpenSheet !== "analysis"}>
                 <div className="panel-head mobile-sheet-head">
@@ -1227,7 +1230,7 @@ export default function App() {
               </section>
             </div>}
 
-            {activeWorkspace === "learning" && <section className="panel practical-panel">
+            {activeWorkspace === "learning" && <DevelopmentProfiler id="Catalogue.PracticalPanel"><section className="panel practical-panel">
               <div className="eyebrow">TASK / SOURCE COVERAGE</div>
               <div className="coverage-note">
                 <strong>{inventorySummary.traceabilityCoverage[activeSubject].tasksWithSourceItemLinks}/{inventorySummary.traceabilityCoverage[activeSubject].taskCount} tasks linked</strong>
@@ -1315,7 +1318,7 @@ export default function App() {
                 })}
               </div>
               </DevelopmentProfiler>
-            </section>}
+            </section></DevelopmentProfiler>}
 
             {activeWorkspace === "virtual" && (
               <section
@@ -1697,6 +1700,7 @@ export default function App() {
               <p>Inventory records retain their evidence status. This React scaffold does not run an experiment, calculate a result or turn candidate data into approved physical-use instructions.</p>
             </div>
           </section>
+          </DevelopmentProfiler>
         ) : (
           <section className="subject-view subject-loading" aria-busy={subjectLoadStatus === "loading"}>
             {subjectLoadStatus === "error" ? (
