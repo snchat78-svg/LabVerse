@@ -1,3 +1,14 @@
+## 2026-12-16 — हिन्दी handoff और Android field checklist
+
+- [हिन्दी कार्य-स्थिति और अगला कदम](LABVERSE_HINDI_STATUS_AND_HANDOFF.md) तथा [Android PWA की हिन्दी जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) जोड़ी गई।
+- यह दस्तावेज़ी/continuity deliverable है; इससे किसी phase का status नहीं बदला।
+- वास्तविक Android फोन का परीक्षण अभी NOT RUN है। Phase 3 को PARTIAL ही रखें।
+- अगला एकमात्र कार्य: वास्तविक Android handset पर हिन्दी checklist चलाकर observed परिणाम दर्ज करना; कोई अनुमान न भरें।
+
+---
+
+
+
 ## 2026-12-16 — Phase 3 offline learner data continuity verified; physical Android validation next
 
 - Phase 3 CPU/source attribution remains verified: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact diagnostic head 024f8b997b342c01cacefe68912d04027e10aa0c. No recurring large App-owned CPU hotspot was found, so no speculative runtime/UI optimization was applied.
