@@ -600,9 +600,12 @@ export default function App() {
       });
       return result;
     });
-    return measureDerived("Stockroom.CabinetCounts.Stage.Sort", () => [...counts.entries()]
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([cabinet, details]) => ({cabinet, ...details})));
+    const sortedEntries = measureDerived("Stockroom.CabinetCounts.Stage.Sort", () =>
+      [...counts.entries()].sort(([left], [right]) => left.localeCompare(right))
+    );
+    return measureDerived("Stockroom.CabinetCounts.Stage.Project", () =>
+      sortedEntries.map(([cabinet, details]) => ({cabinet, ...details}))
+    );
   }), [activeData, activeSubject]);
 
   const stockroomReviewEntries = measureDerived("Stockroom.ReviewEntries", () => activeSubject
