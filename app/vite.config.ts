@@ -1,6 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+const profileSourceMaps = process.env.LABVERSE_PROFILE_SOURCEMAPS === "1";
+
 export default defineConfig({
   base: "./",
   plugins: [react()],
@@ -11,7 +13,8 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: "../dist",
-    emptyOutDir: true
+    outDir: profileSourceMaps ? "../dist-profile" : "../dist",
+    emptyOutDir: true,
+    sourcemap: profileSourceMaps ? "hidden" : false
   }
 });

@@ -86,6 +86,35 @@ jobs:
           LABVERSE_CPU_PROFILE_ONLY: "1"
         run: node tests/react-render-attribution.mjs
 
+      - name: Build isolated source-mapped production profiling bundle
+        env:
+          LABVERSE_PROFILE_SOURCEMAPS: "1"
+        run: |
+          npm run generate:subject-data
+          npx vite build --sourcemap hidden
+
+      - name: Start source-mapped production CPU profile preview
+        env:
+          LABVERSE_PROFILE_SOURCEMAPS: "1"
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4176 > /tmp/labverse-profile-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4176/ > /dev/null; then
+              echo "Source-mapped production profile preview ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/labverse-profile-preview.log
+          exit 1
+
+      - name: Map production CPU frames to original source locations
+        env:
+          LABVERSE_PROFILE_URL: http://127.0.0.1:4176/
+          LABVERSE_CPU_PROFILE_ONLY: "1"
+          LABVERSE_SOURCE_MAP_DIR: ../dist-profile/assets
+        run: node tests/react-render-attribution.mjs
+
       - name: Start static dashboard preview
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory .. > /tmp/labverse-static-dashboard.log 2>&1 &

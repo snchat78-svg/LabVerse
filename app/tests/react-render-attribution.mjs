@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
-import {appendFile} from "node:fs/promises";
+import {appendFile, readFile} from "node:fs/promises";
+import {basename, join, resolve} from "node:path";
+import {createRequire} from "node:module";
 import {chromium} from "playwright";
+
+const require = createRequire(import.meta.url);
+const {SourceMapConsumer} = require("source-map-js");
+const SOURCE_MAP_DIR = process.env.LABVERSE_SOURCE_MAP_DIR
+  ? resolve(process.cwd(), process.env.LABVERSE_SOURCE_MAP_DIR)
+  : null;
+const sourceMapCache = new Map();
 
 const BASE_URL = process.env.LABVERSE_PROFILE_URL ?? "http://127.0.0.1:4175/";
 const SAMPLE_COUNT = 3;
@@ -73,6 +82,48 @@ async function startCpuSampling(cdp) {
   await cdp.send("Profiler.start");
 }
 
+async function loadSourceMapForUrl(url) {
+  if (!SOURCE_MAP_DIR || !url || !url.startsWith("http")) return null;
+  let filename;
+  try {
+    filename = basename(new URL(url).pathname) + ".map";
+  } catch {
+    return null;
+  }
+  if (!sourceMapCache.has(filename)) {
+    sourceMapCache.set(filename, (async () => {
+      try {
+        const raw = await readFile(join(SOURCE_MAP_DIR, filename), "utf8");
+        return new SourceMapConsumer(JSON.parse(raw));
+      } catch {
+        return null;
+      }
+    })());
+  }
+  return sourceMapCache.get(filename);
+}
+
+async function mapCpuProfileSources(summary) {
+  if (!SOURCE_MAP_DIR) return summary;
+  const topFrames = await Promise.all(summary.topFrames.map(async frame => {
+    const consumer = await loadSourceMapForUrl(frame.url);
+    if (!consumer || !Number.isFinite(frame.lineNumber)) return frame;
+    const original = consumer.originalPositionFor({
+      line: frame.lineNumber,
+      column: Math.max(0, (frame.columnNumber ?? 1) - 1)
+    });
+    if (!original?.source || !Number.isFinite(original.line)) return frame;
+    return {
+      ...frame,
+      originalSource: original.source,
+      originalLine: original.line,
+      originalColumn: original.column == null ? null : original.column + 1,
+      originalName: original.name ?? null
+    };
+  }));
+  return {...summary, sourceMapMappedFrameCount: topFrames.filter(frame => frame.originalSource).length, topFrames};
+}
+
 function summarizeCpuProfile(profile) {
   const nodes = new Map((profile.nodes || []).map(node => [node.id, node]));
   const frames = new Map();
@@ -116,10 +167,16 @@ function summarizeCpuProfiles(samples) {
         [frame.functionName, frame.url, frame.lineNumber, frame.columnNumber].join("|") === key);
       return found?.selfTimeMs ?? 0;
     });
+    const mappedFrame = samples.flatMap(sample => sample.cpuProfile.topFrames).find(frame =>
+      [frame.functionName, frame.url, frame.lineNumber, frame.columnNumber].join("|") === key && frame.originalSource);
     return {
       functionName, url,
       lineNumber: lineText === "null" ? null : Number(lineText),
       columnNumber: columnText === "null" ? null : Number(columnText),
+      originalSource: mappedFrame?.originalSource ?? null,
+      originalLine: mappedFrame?.originalLine ?? null,
+      originalColumn: mappedFrame?.originalColumn ?? null,
+      originalName: mappedFrame?.originalName ?? null,
       medianSelfTimeMs: median(times)
     };
   }).sort((left, right) => (right.medianSelfTimeMs ?? 0) - (left.medianSelfTimeMs ?? 0)).slice(0, 12);
@@ -187,7 +244,7 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
   }, {scenario: name, sample: sampleNumber, start: startedAt, ready: readyAt, settle: SETTLE_MS});
   const stoppedProfile = await cdp.send("Profiler.stop");
   await cdp.send("Profiler.disable");
-  result.cpuProfile = summarizeCpuProfile(stoppedProfile.profile);
+  result.cpuProfile = await mapCpuProfileSources(summarizeCpuProfile(stoppedProfile.profile));
   assert.ok(result.cpuProfile.sampleCount > 0, name + " must produce CPU profile samples");
   if (REACT_PROFILER_ENABLED) {
     assert.ok(result.profilerCommitCount > 0,
@@ -358,6 +415,8 @@ async function main() {
       ? "Vite development server with React Profiler, derived-calculation timers and CDP CPU sampling enabled; diagnostic only."
       : "Vite production preview; no development JSX transform or React Profiler instrumentation. CDP sampling still adds diagnostic overhead; not physical Android/APK latency.",
     cpuSampling: "Chrome DevTools Profiler sampled at 1,000 microseconds around each interaction. Sampling adds diagnostic overhead; interpret sampled self-time as call-stack evidence, not latency.",
+    sourceMapDirectory: SOURCE_MAP_DIR,
+    sourceMapFramesMapped: Object.values(results).reduce((sum, scenario) => sum + (scenario.median.cpuProfile.sourceMapMappedFrameCount ?? 0), 0),
     profile: MOBILE,
     settleWindowMs: SETTLE_MS,
     scenarios: results
@@ -384,12 +443,14 @@ async function main() {
     for (const [name, result] of Object.entries(results)) {
       const cpuTop = result.median.cpuProfile.topFrames[0];
       if (!REACT_PROFILER_ENABLED) {
+        const mappedTop = result.median.cpuProfile.topFrames.find(frame => frame.originalSource);
+        const top = mappedTop ?? cpuTop;
         rows.push("| " + name + " | " +
           result.median.cpuProfile.medianSampledDurationMs + " ms | " +
           result.median.cpuProfile.medianSampleCount + " | " +
-          (cpuTop?.functionName ?? "—") + " | " +
-          (cpuTop?.url ?? "—") + " | " +
-          (cpuTop?.lineNumber ?? "—") + " |");
+          (top?.functionName ?? "—") + " | " +
+          (top?.originalSource ?? top?.url ?? "—") + " | " +
+          (top?.originalLine ?? top?.lineNumber ?? "—") + " |");
         continue;
       }
       const p = result.median.nestedProfiles;
