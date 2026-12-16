@@ -1,5 +1,30 @@
 # LabVerse — active handoff (2026-12-16)
 
+## Current session — React source-level render attribution added; CI in progress
+
+- Repository/branch: `snchat78-svg/LabVerse`, `main` only.
+- Last completed exact-head app suite: [Actions #523 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49716855939), tested head `7cd1268305942de6bb1f186d656301dd8f13d7e2`.
+- #523 full suite passed: TypeScript; generated canonical subject data; production build and bundle budget; PWA/offline shell; synthetic startup/offline and seven-scenario mobile interaction baseline; service-worker lifecycle; React browser smoke **85 groups**; static↔React parity **16 groups**; stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- #523 LoAF attribution: API support was present in **21/21 samples**. Median catalogue metrics:
+  - Physics: **86.6 ms** frame duration / **36.6 ms** blocking duration.
+  - Chemistry: **73.3 ms** / **23.2 ms**.
+  - Biology: **87.4 ms** / **36.7 ms**.
+  - All three catalogue scenarios attributed to the same minified Vite entry `index-DHYlUZ7P.js`, function `w`, invoker `MessagePort.onmessage`; script durations were 47–59 ms. This points to a common scheduled entry callback, but does not identify which App render work caused the cost. Physics/Chemistry/Biology Scientific Analysis did not show a recurring LoAF frame in these samples. Treat diagnostic data as synthetic Chromium only.
+- New implementation commit: [f95e52b](https://github.com/snchat78-svg/LabVerse/commit/f95e52b057e9e0984cca334431fbf61a823d0ece). It adds a **development-only** React Profiler wrapper around `App`, a Playwright diagnostic for the Physics/Chemistry/Biology catalogues and their Scientific Analysis views, and CI steps to start Vite dev server and report render commit actual/base duration. Production branch renders the same `App` without the Profiler wrapper/callback. No product behaviour, subject data, science rules, or production performance budgets were changed.
+- Exact-head validation is running:
+  - [React app Actions #524](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689713), head `f95e52b057e9e0984cca334431fbf61a823d0ece`.
+  - [Dependency-lock check #9](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689707), same head; package scripts changed but dependencies did not.
+- At the latest checkpoint, #524 was setting up Node; #9 was generating/verifying the lock. No pass/fail result for the new Profiler diagnostic is claimed yet.
+
+### Exact continuation (do not repeat the LoAF or Profiler implementation)
+
+1. Check Actions #524 and dependency-lock #9 to completion; confirm tested head remains `f95e52b057e9e0984cca334431fbf61a823d0ece`. Inspect logs for `LABVERSE_REACT_RENDER_ATTRIBUTION=` and the diagnostic Actions summary.
+2. Confirm at least one React Profiler commit appears in all six scenarios. Compare median actual render totals/maxima and commit counts, and inspect individual commits. State explicitly that these are development-mode React render diagnostics, not production timings.
+3. If CI fails, inspect the exact failed step and make a minimal fix on `main`; rerun exact-head checks. Do not introduce an optimization based only on the minified `MessagePort` LoAF callback.
+4. Once verified, create `docs/PHASE_3_REACT_RENDER_ATTRIBUTION_2026_12_16.md` with actual measurements and limitations. Update `docs/PHASE_STATE.md`, `docs/WORK_LOG.md` and this handoff with exact CI head/result and the next evidence-led task. Only then decide whether any specific render path warrants code optimization; retain the current production bundle limits and all science/source approval gates.
+
+---
+
 ## Current session checkpoint — LoAF attribution implementation committed; exact-head CI pending
 
 - Repository/branch: `snchat78-svg/LabVerse`, `main` only.
