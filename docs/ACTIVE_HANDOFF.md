@@ -1,5 +1,12 @@
 # LabVerse — active handoff (2026-12-16)
 
+## हिन्दी कार्य-स्थिति और अगला कदम
+
+- [हिन्दी कार्य-स्थिति / स्थायी handoff](LABVERSE_HINDI_STATUS_AND_HANDOFF.md)
+- [Android PWA की हिन्दी जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
+
+
+
 ## Current task — physical Android PWA acceptance (Phase 3)
 
 ### Verified checkpoints
