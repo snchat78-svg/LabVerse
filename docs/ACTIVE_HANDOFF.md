@@ -1,5 +1,17 @@
 # LabVerse — active handoff (2026-12-16)
 
+## Current in-progress task — production-preview CPU call-stack sampling
+
+- Previous dev-only CDP CPU run [Actions #539 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49726042776), exact code head `ce7305b9826ba408b4053dec19e83eded52f0509`, completed the full 23-step CI suite.
+- Dev-mode CPU profile showed Vite/React development frames dominated by `exports.jsxDEV` (`react_jsx-dev-runtime.js`) and browser `idle/program` time. A possible anonymous frame at `App.tsx:569` was about 17.8–17.9 ms, but separate `Inventory.FilteredRows` timing was only 0.2–0.6 ms; this is not established as a bottleneck. See [development CPU attribution report](docs/PHASE_3_CPU_PROFILE_ATTRIBUTION_2026_12_16.md).
+- Production-only CPU mode now exists in `app/tests/react-render-attribution.mjs`: set `LABVERSE_CPU_PROFILE_ONLY=1` and `LABVERSE_PROFILE_URL=http://127.0.0.1:4174/`. It skips React Profiler requirements and samples the built production bundle at 1,000 µs around the same seven interaction scenarios. The workflow step is after production preview and before development diagnostics.
+- Code/workflow commit: [ee0b747](https://github.com/snchat78-svg/LabVerse/commit/ee0b74757c577c03abdabe64de7c065adbf0f13b).
+- Exact-head React CI [Actions #540](https://github.com/snchat78-svg/LabVerse/actions/runs/49727121262), head `ee0b74757c577c03abdabe64de7c065adbf0f13b`, is in progress. At latest checkpoint dependency install, TypeScript and canonical subject-data checks passed; Chromium install was active. No production CPU result or full CI pass is claimed yet.
+- **Next:** read #540's production CPU report. Exclude browser idle/program and classify Vite development JSX frames (they should not be present). Look for repeatable app-owned production frames by function/script/source line across at least 3 fresh samples. Map minified frames through available source maps before attributing a source component. Do not optimize unless the same function/source region is repeatably significant.
+
+---
+
+
 ## 2026-12-16 — Phase 3 App-shell attribution VERIFIED; CDP CPU sampling next
 
 - Exact-head React app [Actions #536 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49725052992) matched commit `26f791862aa3b711f7eec85eac40f4c9f458144f`.
