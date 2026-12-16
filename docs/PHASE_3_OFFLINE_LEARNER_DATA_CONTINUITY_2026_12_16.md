@@ -20,31 +20,33 @@
 - While offline, the test selects Vernier caliper and saves it as a catalogue candidate placeholder. It confirms the local draft contains source item NCERT-PHY-KIT-003 and an instance identifier.
 - Following an offline page reload, the same source item and exact instanceId are restored.
 - Chemistry is opened separately and remains empty; the Physics draft is not inherited by another subject.
-- This verifies draft identity and storage only. It does not create or verify a 3D object, apparatus, physical setup or scientific simulation.
+- This verifies candidate-placeholder identity and local storage only. It does not create or verify a 3D object, apparatus, physical setup or scientific simulation.
+
+### Research Studio — verified
+
+- Test commit: [480487e](https://github.com/snchat78-svg/LabVerse/commit/480487ec55099a6d8a6679992c8a9ba25c4f4078).
+- Exact-head [Actions #566 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530); head 480487ec55099a6d8a6679992c8a9ba25c4f4078; **27/27** steps passed.
+- The PWA browser test creates a schema-v2 Research Studio draft while offline, checks the saved schema/question, reloads offline and verifies the research question is restored.
+- The test confirms that the explicit external safety-review boundary remains visible. It does not claim that any method, source or safety status is verified or approved.
 
 ## Shared PWA/offline acceptance
 
-Both exact-head workflows include the full PWA acceptance path: manifest, versioned app-shell cache, offline reload, all three subject catalogues, uncached-navigation fallback and service-worker lifecycle/update recovery. They also run TypeScript, canonical subject-data integrity, production build, bundle budget, synthetic mobile benchmarks, React smoke, static↔React parity and 515/515 stockroom ID plus 515/515 cabinet-membership coverage.
-
-## Newly added; awaiting exact-head verification
-
-- [480487e](https://github.com/snchat78-svg/LabVerse/commit/480487ec55099a6d8a6679992c8a9ba25c4f4078) adds a Research Studio test that saves a schema-v2 draft while offline, reloads offline, verifies the research question is restored, and checks that the explicit external safety-review boundary remains visible.
-- Exact-head [Actions #566](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530), head 480487ec55099a6d8a6679992c8a9ba25c4f4078, was **IN PROGRESS** at report creation. It is not counted as verified until the PWA step and all final workflow checks succeed.
+All three exact-head app workflows include the PWA acceptance path: manifest, versioned app-shell cache, offline reload, all three subject catalogues, uncached-navigation fallback and service-worker lifecycle/update recovery. The complete workflows also run TypeScript, canonical subject-data integrity, production build, bundle budget, synthetic mobile benchmarks, React smoke, static↔React parity and **515/515** stockroom item IDs plus **515/515** cabinet memberships.
 
 ## Storage and platform limits
 
-- These features use browser localStorage. The data remains on that browser/device profile; no cloud upload, cross-device sync, account backup, encryption-at-rest claim or recovery after clearing site data is provided by these tests.
+- These features use browser localStorage. Data remains on that browser/device profile; no cloud upload, cross-device sync, account backup, encryption-at-rest claim or recovery after clearing site data is provided by these tests.
 - The service-worker browser tests do not establish Android WebView behaviour, installed APK behaviour, native background-process resume, low-memory process recreation, or battery/network policy behaviour.
 - Synthetic Chromium mobile emulation is not a physical Android device test. Do not describe its timings as handset performance.
 
 ## Physical-device test procedure
 
-A reproducible manual procedure has been prepared at [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md). It is a checklist only; no physical handset result is claimed.
+A reproducible manual procedure is prepared at [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md). It is a checklist only; **no physical handset result is claimed**.
 
 ## Remaining work
 
-1. Verify Actions #566 against its exact head; update this report only after a successful completed run.
-2. Conduct an explicitly observed physical Android PWA/WebView acceptance pass, including airplane-mode relaunch, local writes, saved workbench instance identity, Research Studio recovery, connectivity recovery and background/low-memory behaviour.
+1. Conduct an explicitly observed physical Android PWA/WebView acceptance pass: install/open, airplane-mode relaunch, Notebook writes, Workbench instance identity, Research Studio draft restore, online recovery, background/low-memory behaviour and five startup samples.
+2. Review actual device observations; fix repeatable defects only and add regression tests.
 3. Keep the broad “Offline operation and low-end Android performance” backlog open until physical device validation is completed.
 
 ## Unchanged roadmap gates

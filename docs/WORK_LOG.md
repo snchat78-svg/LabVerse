@@ -1,12 +1,15 @@
-## 2026-12-16 — Offline learner continuity tests extended; Research Studio exact-head CI pending
+## 2026-12-16 — All three offline learner draft workflows verified in exact-head CI
 
-- CPU/source attribution and corrected startup timing are verified by [Actions #559 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), head 024f8b997b342c01cacefe68912d04027e10aa0c. Report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). No repeatable large App-owned hotspot was found; no speculative optimization selected.
-- Offline Observation Notebook save/recovery and connection-state transitions: [Actions #563 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
-- Offline Virtual Experiment Lab draft save/recovery, exact source/instance ID retention and Physics/Chemistry separation: [Actions #565 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6.
-- Offline continuity report: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md).
-- Added Research Studio offline schema-v2 draft save/reload and safety-boundary check in [commit 480487e](https://github.com/snchat78-svg/LabVerse/commit/480487ec55099a6d8a6679992c8a9ba25c4f4078). [Actions #566](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530) is in progress; its PWA acceptance and final exact-head suite are not yet verified.
-- Next exact task: verify #566 against head 480487ec55099a6d8a6679992c8a9ba25c4f4078. If a test fails, fix only its cause and rerun the exact head; if it passes, update the offline continuity report and handoff. Keep physical Android/WebView validation open.
-- Fixed phase states remain: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No new scientific approval, method, hazard, physical-stock identity, 3D asset or Android APK is claimed.
+- Source-mapped CPU attribution: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact head 024f8b997b342c01cacefe68912d04027e10aa0c. Full report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). No recurring large App-owned source hotspot; no speculative runtime optimization selected.
+- Observation Notebook offline raw-observation save/reload/restore and network banner transitions: [Actions #563 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
+- Virtual Experiment Lab workbench offline save/reload/restore, retained sourceItemId + instanceId, and Physics/Chemistry isolation: [Actions #565 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6.
+- Research Studio schema-v2 offline draft save/reload/restore with safety-review boundary retained: [Actions #566 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530), exact head 480487ec55099a6d8a6679992c8a9ba25c4f4078.
+- Offline continuity report: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md). Physical handset test procedure: [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md).
+- All three exact-head app workflows completed **27/27** steps; service worker/PWA, synthetic mobile diagnostics, React smoke, dashboard parity and 515/515 stockroom item and cabinet coverage passed.
+- Next exact task: run the documented field checklist on a physical Android handset using the deployed HTTPS build, then record actual device/browser versions, offline reopen, local draft retention, background lifecycle and five startup samples. Do not mark this backlog item complete from synthetic Chromium.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No new science/source/safety approval, physical-stock identity, 3D simulation, or APK is claimed.
+
+---
 
 ---
 

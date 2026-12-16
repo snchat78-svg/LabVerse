@@ -1,13 +1,22 @@
 # LabVerse — active handoff (2026-12-16)
 
-## Current task — verify Research Studio offline draft continuity (Phase 3)
+## Current task — physical Android PWA acceptance (Phase 3)
 
-- Verified CPU/source attribution: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact code head 024f8b997b342c01cacefe68912d04027e10aa0c. See [source-mapped CPU report](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md). No repeatable large App-owned hotspot was found; do not apply speculative UI/runtime optimizations.
-- Corrected synthetic startup medians: App module-body **17.0 ms**, cabinet display-order initialization **16.4 ms**; cold UI-ready **1,269 ms**, FCP/LCP **1,060 ms**; browser offline reopen **316 ms** UI-ready / **108 ms** FCP-LCP. Not physical Android or native background-resume measurements.
-- Offline Observation Notebook save → offline reload → restore and connection banner transitions: [Actions #563 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
-- Offline Virtual Experiment Lab workbench draft save → offline reload → restore: [Actions #565 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6. It verifies the same source item ID and instance ID after reload and confirms Physics draft isolation from Chemistry.
-- Coverage report: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md).
-- Research Studio offline draft persistence added in [commit 480487e](https://github.com/snchat78-svg/LabVerse/commit/480487ec55099a6d8a6679992c8a9ba25c4f4078). The test saves schema-v2 planning text offline, reloads offline, checks restoration and keeps the safety-review disclaimer visible. Exact-head [Actions #566](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530) is **IN PROGRESS**; verify it before claiming this workflow is complete.
+### Verified checkpoints
+
+- Source-mapped CPU attribution: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact head 024f8b997b342c01cacefe68912d04027e10aa0c. No repeatable large App-owned CPU hotspot was identified. Do not make speculative UI/runtime changes. Report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md).
+- Observation Notebook offline save → offline reload → restore, including online/offline banner transitions: [Actions #563 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
+- Virtual Experiment Lab candidate draft offline save → reload → restore, exact source/instance IDs and Physics/Chemistry isolation: [Actions #565 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6.
+- Research Studio schema-v2 offline draft save → reload → restore, retaining the qualified external safety-review boundary: [Actions #566 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530), exact head 480487ec55099a6d8a6679992c8a9ba25c4f4078.
+- Full combined evidence: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md).
+
+### Physical-device step
+
+A field procedure is ready: [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md).
+
+It must be run on a real Android handset using the deployed HTTPS build. Record device model, Android/browser versions and deployed commit; install/open the PWA; warm the subject/workspace routes online; enable Airplane mode; verify Notebook, Workbench and Research Studio draft restore; test all three subject directions, online/offline banner transitions and normal background/screen-lock/relaunch; record five manual cold/warm/offline startup samples.
+
+**No physical-device results are claimed.** Synthetic Chromium is not a substitute for Android WebView, a native APK, native background-process resume or low-memory process recreation. Keep the broad offline/low-end Android backlog open until actual device observations are recorded and reviewed. LocalStorage is not cloud sync or multi-device backup.
 
 ## Fixed roadmap boundaries
 
@@ -15,15 +24,14 @@ Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Pha
 
 ## Exact continuation
 
-1. Inspect Actions #566 and confirm head 480487ec55099a6d8a6679992c8a9ba25c4f4078. Check the PWA install/offline step and final React smoke, parity and stockroom steps.
-2. If #566 fails, diagnose the first failing assertion and fix only the relevant test/implementation; commit on main and rerun the exact new head.
-3. If #566 passes, update the offline continuity report and docs to mark Research Studio offline persistence verified. Keep all these data stores explicitly local-only; no cloud sync is implied.
-4. Use the prepared [Android PWA field acceptance checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md) for a real-device pass: install/open, cold start, airplane-mode relaunch, Notebook writes, Workbench instance identity, Research Studio draft restore, online recovery and low-memory/background-resume behaviour. Do not record results until tested on a physical Android device.
-5. Keep “Offline operation and low-end Android performance” unchecked until physical device validation and remaining platform checks are completed.
+1. Run the [Android PWA field acceptance checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md) on the physical device and record observed values rather than estimates.
+2. If a physical test exposes a repeatable defect, fix only that specific issue, add a regression test, and verify its exact main-branch head.
+3. Reassess “Offline operation and low-end Android performance” only after physical install, airplane-mode, draft-recovery, connectivity and background lifecycle results are available.
+4. Preserve external source and qualified-review gates; no blocked Phase 2, Phase 5 or Phase 6 work is authorised by these offline tests.
 
 ## Open external evidence gates
 
-1. **Phase 1.1 / ZN-01:** recover the exact complete BIO-KIT-WITH-MICROSCOPE original through a materially new authorized route; record byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145. Do not repeat route 12 or substitute a mirror/related kit.
+1. **Phase 1.1 / ZN-01:** recover the exact complete BIO-KIT-WITH-MICROSCOPE original through a materially new authorised route; record byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145. Do not repeat route 12 or substitute a mirror/related kit.
 2. **Phase 4.1:** qualified Physics/Biology decisions remain pending for ALIGNMENT, LIQUID_TRANSFER, DATA_RECORDING and SAMPLE_CONTAINER. Keep provisional UI alternatives/disclosures.
 
 Do not start blocked Phase 2 or Phases 5–6 while prerequisites remain open. No scientific source, curriculum, experiment method, hazard, rights, approval, physical-stock identity, quantity or 3D asset changed in this slice. No APK, cloud sync, real 3D environment or validated scientific runtime is claimed.
