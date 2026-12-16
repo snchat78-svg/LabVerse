@@ -43,6 +43,41 @@ function installLongTaskObserver() {
   }
 }
 
+function installLongAnimationFrameObserver() {
+  window.__labverseLongAnimationFrames = [];
+  window.__labverseLongAnimationFrameSupported = false;
+  try {
+    const supported = PerformanceObserver.supportedEntryTypes || [];
+    window.__labverseLongAnimationFrameSupported = supported.includes("long-animation-frame");
+    if (!window.__labverseLongAnimationFrameSupported) return;
+    const observer = new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        window.__labverseLongAnimationFrames.push({
+          startTime: entry.startTime,
+          duration: entry.duration,
+          blockingDuration: Number.isFinite(entry.blockingDuration) ? entry.blockingDuration : null,
+          scripts: Array.from(entry.scripts || []).map(script => ({
+            startTime: script.startTime,
+            executionStart: Number.isFinite(script.executionStart) ? script.executionStart : null,
+            duration: script.duration,
+            forcedStyleAndLayoutDuration: Number.isFinite(script.forcedStyleAndLayoutDuration)
+              ? script.forcedStyleAndLayoutDuration
+              : null,
+            pauseDuration: Number.isFinite(script.pauseDuration) ? script.pauseDuration : null,
+            sourceURL: script.sourceURL || null,
+            sourceFunctionName: script.sourceFunctionName || null,
+            invoker: script.invoker || null,
+            invokerType: script.invokerType || null
+          }))
+        });
+      }
+    });
+    observer.observe({type: "long-animation-frame", buffered: true});
+  } catch {
+    window.__labverseLongAnimationFrameSupported = false;
+  }
+}
+
 async function createMobileSession(browser) {
   const context = await browser.newContext({
     viewport: MOBILE_PROFILE.viewport,
@@ -65,15 +100,20 @@ async function createMobileSession(browser) {
   });
   await cdp.send("Network.setCacheDisabled", {cacheDisabled: true});
   await page.addInitScript(installLongTaskObserver);
+  await page.addInitScript(installLongAnimationFrameObserver);
   return {context, page};
 }
 
 async function beginInteraction(page) {
-  const supported = await page.evaluate(() => {
+  const support = await page.evaluate(() => {
     window.__labverseInteractionStartMs = performance.now();
-    return window.__labverseLongTaskSupported === true;
+    return {
+      longTasks: window.__labverseLongTaskSupported === true,
+      longAnimationFrames: window.__labverseLongAnimationFrameSupported === true
+    };
   });
-  assert.ok(supported, "Chromium must expose the Long Tasks PerformanceObserver entry type");
+  assert.ok(support.longTasks, "Chromium must expose the Long Tasks PerformanceObserver entry type as the fallback");
+  return support;
 }
 
 async function finishInteraction(page, scenario, sampleIndex) {
@@ -86,6 +126,11 @@ async function finishInteraction(page, scenario, sampleIndex) {
       entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs
     );
     const totalDuration = entries.reduce((sum, entry) => sum + entry.duration, 0);
+    const loafEntries = (window.__labverseLongAnimationFrames || []).filter(entry =>
+      entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs
+    );
+    const loafTotalDuration = loafEntries.reduce((sum, entry) => sum + entry.duration, 0);
+    const loafBlockingDuration = loafEntries.reduce((sum, entry) => sum + (entry.blockingDuration || 0), 0);
     const scriptEntries = performance.getEntriesByType("resource").filter(entry => {
       const path = new URL(entry.name).pathname;
       return entry.startTime >= startedAt && entry.startTime <= readyTime + settleMs && /\.m?js$/i.test(path);
@@ -95,9 +140,35 @@ async function finishInteraction(page, scenario, sampleIndex) {
       sample: sampleNumber,
       tapToViewReadyMs: round(readyTime - startedAt),
       longTaskObservationWindowMs: round(readyTime - startedAt + settleMs),
+      observerSupport: {
+        longTasks: window.__labverseLongTaskSupported === true,
+        longAnimationFrames: window.__labverseLongAnimationFrameSupported === true
+      },
       mainThreadLongTaskCount: entries.length,
       mainThreadLongTaskTotalMs: round(totalDuration),
       mainThreadLongTaskMaxMs: round(entries.reduce((max, entry) => Math.max(max, entry.duration), 0)),
+      mainThreadLongAnimationFrameCount: loafEntries.length,
+      mainThreadLongAnimationFrameTotalMs: round(loafTotalDuration),
+      mainThreadLongAnimationFrameBlockingTotalMs: round(loafBlockingDuration),
+      mainThreadLongAnimationFrameMaxMs: round(loafEntries.reduce((max, entry) => Math.max(max, entry.duration), 0)),
+      longAnimationFrameEntries: loafEntries.map(entry => ({
+        offsetFromTapMs: round(entry.startTime - startedAt),
+        durationMs: round(entry.duration),
+        blockingDurationMs: round(entry.blockingDuration),
+        scripts: entry.scripts.map(script => ({
+          offsetFromTapMs: Number.isFinite(script.startTime) ? round(script.startTime - startedAt) : null,
+          executionStartOffsetFromTapMs: Number.isFinite(script.executionStart)
+            ? round(script.executionStart - startedAt)
+            : null,
+          durationMs: round(script.duration),
+          forcedStyleAndLayoutDurationMs: round(script.forcedStyleAndLayoutDuration),
+          pauseDurationMs: round(script.pauseDuration),
+          sourceURL: script.sourceURL,
+          sourceFunctionName: script.sourceFunctionName,
+          invoker: script.invoker,
+          invokerType: script.invokerType
+        }))
+      })),
       longTaskEntries: entries.map(entry => ({
         offsetFromTapMs: round(entry.startTime - startedAt),
         durationMs: round(entry.duration),
@@ -153,6 +224,10 @@ async function measureScenario(browser, scenario, preparePage, openAndWait) {
       mainThreadLongTaskCount: medianOf("mainThreadLongTaskCount"),
       mainThreadLongTaskTotalMs: medianOf("mainThreadLongTaskTotalMs"),
       mainThreadLongTaskMaxMs: medianOf("mainThreadLongTaskMaxMs"),
+      mainThreadLongAnimationFrameCount: medianOf("mainThreadLongAnimationFrameCount"),
+      mainThreadLongAnimationFrameTotalMs: medianOf("mainThreadLongAnimationFrameTotalMs"),
+      mainThreadLongAnimationFrameBlockingTotalMs: medianOf("mainThreadLongAnimationFrameBlockingTotalMs"),
+      mainThreadLongAnimationFrameMaxMs: medianOf("mainThreadLongAnimationFrameMaxMs"),
       scriptRequestCount: medianOf("scriptRequestCount"),
       scriptEncodedBytes: medianOf("scriptEncodedBytes"),
       scriptDecodedBytes: medianOf("scriptDecodedBytes")
@@ -246,16 +321,26 @@ async function main() {
     await browser.close();
   }
 
+  const allSamples = Object.values(results).flatMap(result => result.samples);
+  const supportCount = key => ({
+    supportedSamples: allSamples.filter(sample => sample.observerSupport[key]).length,
+    unsupportedSamples: allSamples.filter(sample => !sample.observerSupport[key]).length
+  });
   const report = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     measurementOnly: true,
     measuredAtUtc: new Date().toISOString(),
     profile: MOBILE_PROFILE,
-    longTaskDefinition: "Long Tasks API entries; each entry represents a main-thread task longer than 50 ms.",
-    longTaskObservation: "From tap start through 500 ms after the target view became ready.",
+    observerSupport: {
+      longTasks: supportCount("longTasks"),
+      longAnimationFrames: supportCount("longAnimationFrames")
+    },
+    longTaskDefinition: "Long Tasks API entries; each entry represents a main-thread task longer than 50 ms and remains the fallback when Long Animation Frames is unavailable.",
+    longAnimationFrameDefinition: "Long Animation Frames API entries; each entry represents a rendering frame delayed beyond 50 ms. Where supported, frame duration, blockingDuration and contributing script attribution are captured.",
+    observationWindow: "From tap start through 500 ms after the target view became ready.",
     scenarios: results,
-    resourceTiming: "JavaScript requests are captured from tap start through 500 ms after view-ready; encoded/decoded sizes are Resource Timing values. Long-task attribution fields are included when Chromium exposes them. Chemistry/Biology Analysis scenarios measure whether ObservationNotebook is requested and confirm Physics-only calculator panels stay absent.",
-    interpretation: "Synthetic Chromium mobile emulation only; not a physical Android device benchmark. No pass/fail performance thresholds were applied."
+    resourceTiming: "JavaScript requests are captured from tap start through 500 ms after view-ready; encoded/decoded sizes are Resource Timing values. Long Tasks attribution is retained. Where supported, Long Animation Frames records include frame duration/blockingDuration and script sourceURL, sourceFunctionName, invoker, invokerType and duration. Chemistry/Biology Analysis scenarios measure whether ObservationNotebook is requested and confirm Physics-only calculator panels stay absent.",
+    interpretation: "Synthetic Chromium mobile emulation only; not a physical Android device benchmark. LoAF support is reported explicitly; absence of LoAF entries is not treated as proof that no expensive work occurred. No pass/fail performance thresholds were applied."
   };
 
   console.log("LABVERSE_MOBILE_INTERACTION_BASELINE=" + JSON.stringify(report));
@@ -267,10 +352,10 @@ async function main() {
       "",
       "Profile: 360×800 viewport, DPR 2.625, 4× CPU throttling, Fast 3G (150 ms / 1.6 Mbps down / 750 Kbps up), browser cache disabled in fresh contexts.",
       "",
-      "Long Tasks API entries are main-thread tasks longer than 50 ms. Observation continues for 500 ms after the target view becomes ready.",
+      "Long Tasks API remains the fallback. Long Animation Frames is feature-detected per sample; when supported it records >50 ms frame duration, blockingDuration and contributing script attribution. Observation continues for 500 ms after the target view becomes ready.",
       "",
-      "| View | Tap-to-ready median | Long tasks (median) | Long-task total | Long-task max | JS requests (median) | JS encoded bytes (median) |",
-      "|---|---:|---:|---:|---:|---:|---:|"
+      "| View | Tap-to-ready median | Long tasks (median) | Long-task total | LoAF supported | LoAF frames (median) | LoAF duration (median) | LoAF blocking (median) | JS requests (median) | JS encoded bytes (median) |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
       rows.push(
@@ -278,12 +363,20 @@ async function main() {
         result.median.mainThreadLongTaskCount + " | " +
         result.median.mainThreadLongTaskTotalMs + " ms | " +
         result.median.mainThreadLongTaskMaxMs + " ms | " +
+        (result.samples.every(sample => sample.observerSupport.longAnimationFrames) ? "yes" : "no/partial") + " | " +
+        result.median.mainThreadLongAnimationFrameCount + " | " +
+        result.median.mainThreadLongAnimationFrameTotalMs + " ms | " +
+        result.median.mainThreadLongAnimationFrameBlockingTotalMs + " ms | " +
         result.median.scriptRequestCount + " | " +
         result.median.scriptEncodedBytes + " |"
       );
     }
     rows.push(
       "",
+      "",
+      "Long Tasks API support: " + JSON.stringify(report.observerSupport.longTasks) +
+        "; Long Animation Frames API support: " + JSON.stringify(report.observerSupport.longAnimationFrames) + ".",
+      "LoAF script fields are preserved in the LABVERSE_MOBILE_INTERACTION_BASELINE JSON log for attribution review.",
       "No arbitrary performance budget was introduced. This is synthetic Chromium evidence, not a physical Android benchmark."
     );
     await appendFile(process.env.GITHUB_STEP_SUMMARY, rows.join("\n") + "\n\n");
