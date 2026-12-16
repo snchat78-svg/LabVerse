@@ -1,5 +1,15 @@
 # LabVerse — active handoff (2026-12-16)
 
+## Current in-progress task — App shell Profiler boundaries
+
+- Latest code commit: [26f7918](https://github.com/snchat78-svg/LabVerse/commit/26f791862aa3b711f7eec85eac40f4c9f458144f), adding development-only React Profiler boundaries `App.Shell`, `App.Sidebar`, `App.Main`, `App.Topbar` and requiring each in the existing seven-scenario × three-sample diagnostic.
+- Exact-head React app validation: [Actions #536](https://github.com/snchat78-svg/LabVerse/actions/runs/49725052992), tested head `26f791862aa3b711f7eec85eac40f4c9f458144f`. At latest checkpoint dependency install, TypeScript, canonical subject-data check and other first setup checks passed; Chromium installation was active. Do not claim shell Profiler results or full CI success until #536 finishes.
+- Predecessor evidence: [Actions #534 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49724216097), exact head `e54864d3b5202e09ae4128c3eb67369c955de7f4`. Derived calculation results: catalogue total timings 17.2–17.3 ms; `Stockroom.CabinetCounts` largest at about 15.5–15.7 ms max per calculation; other measured derived data work was below 1 ms in the analysis routes. Report: [Phase 3 derived calculation attribution](docs/PHASE_3_DERIVED_CALCULATION_ATTRIBUTION_2026_12_16.md).
+- **Next after #536:** inspect median shell/sidebar/main/topbar subtree durations; compare them with Subject.View and LabVerseApp totals. If shell values are modest too, instrument other source-level App branches or commit/update pathways before choosing any optimization. Preserve production bundle limit and all scientific source/safety/approval gates.
+
+---
+
+
 ## 2026-12-16 — Phase 3 derived-calculation attribution VERIFIED; persistent app-shell profiling next
 
 - Exact-head React app [Actions #534 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49724216097) matched commit `e54864d3b5202e09ae4128c3eb67369c955de7f4`.
