@@ -5,6 +5,7 @@
 - Repository/branch: `snchat78-svg/LabVerse`, `main` only.
 - Last completed exact-head app suite: [Actions #523 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49716855939), tested head `7cd1268305942de6bb1f186d656301dd8f13d7e2`.
 - #523 full suite passed: TypeScript; generated canonical subject data; production build and bundle budget; PWA/offline shell; synthetic startup/offline and seven-scenario mobile interaction baseline; service-worker lifecycle; React browser smoke **85 groups**; static↔React parity **16 groups**; stockroom **515/515 unique IDs + 515/515 cabinet memberships**.
+- Detailed measured results and limits: [Phase 3 LoAF attribution report](PHASE_3_LOAF_ATTRIBUTION_2026_12_16.md).
 - #523 LoAF attribution: API support was present in **21/21 samples**. Median catalogue metrics:
   - Physics: **86.6 ms** frame duration / **36.6 ms** blocking duration.
   - Chemistry: **73.3 ms** / **23.2 ms**.
@@ -13,7 +14,7 @@
 - Initial implementation commit: [f95e52b](https://github.com/snchat78-svg/LabVerse/commit/f95e52b057e9e0984cca334431fbf61a823d0ece) added the development-only `App` Profiler and diagnostic job. QA then found that catalogue capture started after navigation; fixed in [a7613bb](https://github.com/snchat78-svg/LabVerse/commit/a7613bbb41734d68cffb50710d418cadd1a71af1) so catalogue capture starts immediately before the subject tap, while Analysis capture starts after subject setup and immediately before the Analysis tap. The latest code head is `a7613bbb41734d68cffb50710d418cadd1a71af1`.
 - Exact-head validation:
   - Earlier [React app Actions #524](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689713) and [dependency-lock check #9](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689707) target the pre-correction `f95e52b` commit; do not use them to approve the final capture-window change.
-  - Corrected exact-head [React app Actions #525](https://github.com/snchat78-svg/LabVerse/actions/runs/49717844566), head `a7613bbb41734d68cffb50710d418cadd1a71af1`, is queued.
+  - Corrected exact-head [React app Actions #525](https://github.com/snchat78-svg/LabVerse/actions/runs/49717844566), head `a7613bbb41734d68cffb50710d418cadd1a71af1`, is running. At the latest check it had passed dependency setup, TypeScript, canonical subject data, Chromium install, production build, bundle budget, preview startup, Vite diagnostic server startup, PWA/offline and mobile startup baseline; the seven-scenario interaction baseline was active. The new React Profiler diagnostic had not run yet.
 - TypeScript and canonical generated subject-data verification passed on pre-correction #524; the corrected code still requires exact-head validation. No pass/fail result for the new Profiler diagnostic is claimed yet.
 
 ### Exact continuation (do not repeat the LoAF or Profiler implementation)
