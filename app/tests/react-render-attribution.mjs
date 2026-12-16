@@ -5,6 +5,7 @@ import {chromium} from "playwright";
 const BASE_URL = process.env.LABVERSE_PROFILE_URL ?? "http://127.0.0.1:4175/";
 const SAMPLE_COUNT = 3;
 const SETTLE_MS = 250;
+const REACT_PROFILER_ENABLED = process.env.LABVERSE_CPU_PROFILE_ONLY !== "1";
 const MOBILE = {
   viewport: {width: 360, height: 800},
   deviceScaleFactor: 2.625,
@@ -40,8 +41,10 @@ async function waitForHome(page) {
   const response = await page.goto(BASE_URL, {waitUntil: "load", timeout: 90000});
   assert.equal(response?.status(), 200, "Vite diagnostic server must return HTTP 200");
   await page.locator(".hero-row h1").waitFor({state: "visible", timeout: 60000});
-  await page.waitForFunction(() => Array.isArray(window.__labverseReactCommits),
-    null, {timeout: 30000});
+  if (REACT_PROFILER_ENABLED) {
+    await page.waitForFunction(() => Array.isArray(window.__labverseReactCommits),
+      null, {timeout: 30000});
+  }
 }
 
 async function openSubjectCatalogue(page, subject) {
@@ -186,11 +189,13 @@ async function finishCapture(page, name, sampleNumber, startedAt, expectedProfil
   await cdp.send("Profiler.disable");
   result.cpuProfile = summarizeCpuProfile(stoppedProfile.profile);
   assert.ok(result.cpuProfile.sampleCount > 0, name + " must produce CPU profile samples");
-  assert.ok(result.profilerCommitCount > 0,
-    name + " must produce at least one React Profiler commit in the interaction window");
-  for (const profileId of expectedProfileIds) {
-    assert.ok(result.profileById[profileId]?.commitCount > 0,
-      name + " must produce a nested Profiler commit for " + profileId);
+  if (REACT_PROFILER_ENABLED) {
+    assert.ok(result.profilerCommitCount > 0,
+      name + " must produce at least one React Profiler commit in the interaction window");
+    for (const profileId of expectedProfileIds) {
+      assert.ok(result.profileById[profileId]?.commitCount > 0,
+        name + " must produce a nested Profiler commit for " + profileId);
+    }
   }
   return result;
 }
@@ -347,7 +352,11 @@ async function main() {
     schemaVersion: 1,
     diagnosticOnly: true,
     measuredAtUtc: new Date().toISOString(),
-    environment: "Vite development server with React Profiler, derived-calculation timers and CDP CPU sampling enabled; diagnostic only, not production latency or bundle-size evidence.",
+    diagnosticMode: REACT_PROFILER_ENABLED ? "development React Profiler + CDP CPU sampling" : "production-preview CDP CPU sampling only",
+    reactProfilerEnabled: REACT_PROFILER_ENABLED,
+    environment: REACT_PROFILER_ENABLED
+      ? "Vite development server with React Profiler, derived-calculation timers and CDP CPU sampling enabled; diagnostic only."
+      : "Vite production preview; no development JSX transform or React Profiler instrumentation. CDP sampling still adds diagnostic overhead; not physical Android/APK latency.",
     cpuSampling: "Chrome DevTools Profiler sampled at 1,000 microseconds around each interaction. Sampling adds diagnostic overhead; interpret sampled self-time as call-stack evidence, not latency.",
     profile: MOBILE,
     settleWindowMs: SETTLE_MS,
@@ -357,18 +366,34 @@ async function main() {
   console.log("React Profiler source-level attribution completed; no performance budgets or product behavior changed.");
 
   if (process.env.GITHUB_STEP_SUMMARY) {
-    const rows = [
-      "## LabVerse React render attribution (diagnostic-only)",
+    const rows = REACT_PROFILER_ENABLED ? [
+      "## LabVerse React render attribution (development diagnostic only)",
       "",
-      "Vite development build; React Profiler enabled. This identifies render-phase work and must not be interpreted as production latency.",
+      "Vite development build; React Profiler, derived calculation timers and CDP CPU sampling enabled. This is not production latency.",
       "",
       "| Scenario | Tap-to-ready | CPU sampled | Top sampled function | Derived total | Largest derived op | Shell | Sidebar | Main | Topbar | Subject view | Inventory panel | Practical panel | Analysis workspace | Notebook | Worksheet |",
       "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+    ] : [
+      "## LabVerse production-preview CPU profile (diagnostic-only)",
+      "",
+      "Production bundle served by Vite preview. Development React Profiler and development JSX transform are absent. CDP sampling adds overhead; sampled self-time is call-stack attribution, not latency.",
+      "",
+      "| Scenario | CPU sampled duration | Median sample count | Top sampled function | Top script URL | Source line |",
+      "|---|---:|---:|---|---|---:|"
     ];
     for (const [name, result] of Object.entries(results)) {
+      const cpuTop = result.median.cpuProfile.topFrames[0];
+      if (!REACT_PROFILER_ENABLED) {
+        rows.push("| " + name + " | " +
+          result.median.cpuProfile.medianSampledDurationMs + " ms | " +
+          result.median.cpuProfile.medianSampleCount + " | " +
+          (cpuTop?.functionName ?? "—") + " | " +
+          (cpuTop?.url ?? "—") + " | " +
+          (cpuTop?.lineNumber ?? "—") + " |");
+        continue;
+      }
       const p = result.median.nestedProfiles;
       const cell = id => p[id]?.actualDurationTotalMs == null ? "—" : p[id].actualDurationTotalMs + " ms";
-      const cpuTop = result.median.cpuProfile.topFrames[0];
       const cpuLabel = cpuTop ? cpuTop.functionName + " (" + cpuTop.url.split("/").pop() + ":" + (cpuTop.lineNumber ?? "?") + ")" : "—";
       rows.push("| " + name + " | " + result.median.tapToReadyMs + " ms | " +
         result.median.cpuProfile.medianSampledDurationMs + " ms | " + cpuLabel + " | " +
@@ -378,7 +403,7 @@ async function main() {
         cell("Catalogue.PracticalPanel") + " | " + cell("Analysis.Workspace") + " | " +
         cell("Analysis.ObservationNotebook") + " | " + cell("Analysis.SelectedWorksheet") + " |");
     }
-    rows.push("", "Full per-commit and CDP CPU self-time data are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log under cpuProfile.topFrames.");
+    rows.push("", "Full sampled CPU self-time details are available in the LABVERSE_REACT_RENDER_ATTRIBUTION JSON job log under cpuProfile.topFrames.");
     rows.push("CDP CPU sampling interval: 1,000 microseconds. Sampling adds diagnostic overhead; use function/source locations for attribution only.");
     await appendFile(process.env.GITHUB_STEP_SUMMARY, rows.join("\n") + "\n\n");
   }

@@ -80,6 +80,12 @@ jobs:
           cat /tmp/labverse-app-preview.log
           exit 1
 
+      - name: Attribute production JavaScript CPU stacks (sampling diagnostic only)
+        env:
+          LABVERSE_PROFILE_URL: http://127.0.0.1:4174/
+          LABVERSE_CPU_PROFILE_ONLY: "1"
+        run: node tests/react-render-attribution.mjs
+
       - name: Start static dashboard preview
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory .. > /tmp/labverse-static-dashboard.log 2>&1 &
