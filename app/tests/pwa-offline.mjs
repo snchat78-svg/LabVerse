@@ -7,6 +7,8 @@ async function main() {
   try {
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
     await page.locator(".hero-row h1").waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), "en",
+      "the learner-facing application language must remain English");
     const notebookLoadedOnDashboard = await page.evaluate(() =>
       performance.getEntriesByType("resource").some(resource => /ObservationNotebook-[^/]+\.js(?:\?|$)/.test(resource.name))
     );
@@ -25,6 +27,7 @@ async function main() {
     assert.equal(await page.locator('link[rel="manifest"]').getAttribute("href"),"./manifest.webmanifest");
     const manifest = await page.evaluate(async () => { const response=await fetch("./manifest.webmanifest"); if(!response.ok) throw new Error("manifest fetch failed"); return response.json(); });
     assert.equal(manifest.name,"LabVerse — Scientific Workspace");
+    assert.equal(manifest.lang,"en","the installed PWA must declare English as its language");
     assert.equal(manifest.display,"standalone");
     assert.equal(manifest.start_url,"./");
     assert.ok(manifest.icons.some(icon => icon.src === "./icon.svg"));
