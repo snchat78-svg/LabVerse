@@ -586,20 +586,23 @@ export default function App() {
 
   const stockroomShelves = useMemo(() => measureDerived("Stockroom.CabinetCounts", () => {
     if (!activeData || !activeSubject) return [];
-    const counts = new Map<string, { count: number; reviewCategories: string[] }>();
-    [...activeData.inventory, ...activeData.reagents].forEach((item) => {
-      const category = item.category ?? "";
-      const cabinet = cabinetBySubjectCategory[activeSubject]?.[category] ?? "Other / Needs review";
-      const existing = counts.get(cabinet) ?? { count: 0, reviewCategories: [] };
-      existing.count += 1;
-      if (stockroomReviewBySubject[activeSubject]?.categories[category]?.status === "CONFLICTING_PROPOSALS_REVIEW_REQUIRED" && !existing.reviewCategories.includes(category)) {
-        existing.reviewCategories.push(category);
-      }
-      counts.set(cabinet, existing);
+    const counts = measureDerived("Stockroom.CabinetCounts.Stage.Aggregation", () => {
+      const result = new Map<string, { count: number; reviewCategories: string[] }>();
+      [...activeData.inventory, ...activeData.reagents].forEach((item) => {
+        const category = item.category ?? "";
+        const cabinet = cabinetBySubjectCategory[activeSubject]?.[category] ?? "Other / Needs review";
+        const existing = result.get(cabinet) ?? { count: 0, reviewCategories: [] };
+        existing.count += 1;
+        if (stockroomReviewBySubject[activeSubject]?.categories[category]?.status === "CONFLICTING_PROPOSALS_REVIEW_REQUIRED" && !existing.reviewCategories.includes(category)) {
+          existing.reviewCategories.push(category);
+        }
+        result.set(cabinet, existing);
+      });
+      return result;
     });
-    return [...counts.entries()]
+    return measureDerived("Stockroom.CabinetCounts.Stage.Sort", () => [...counts.entries()]
       .sort(([left], [right]) => left.localeCompare(right))
-      .map(([cabinet, details]) => ({cabinet, ...details}));
+      .map(([cabinet, details]) => ({cabinet, ...details})));
   }), [activeData, activeSubject]);
 
   const stockroomReviewEntries = measureDerived("Stockroom.ReviewEntries", () => activeSubject
