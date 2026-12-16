@@ -1,3 +1,12 @@
+## 2026-12-16 — English-only learner interface contract
+
+- User-selected language rule: the learner-facing PWA/browser interface and future Android APK must remain English; Hindi is used only for project progress and engineering documentation.
+- Added PWA manifest `lang: en` and a PWA acceptance regression that checks document `lang="en"` plus manifest `lang: "en"`. See [Phase 3 language contract report](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
+- This is a bounded Phase 3 reliability/acceptance update. It does not close physical Android testing or change phase status.
+- **Next exact task:** execute the physical Android PWA checklist on a real handset, record observed values, and only fix evidenced defects. Do not skip to Phase 5/6 while upstream gates remain open.
+
+---
+
 ## 2026-12-16 — Phase 3 offline learner data continuity verified; physical Android validation next
 
 - Phase 3 CPU/source attribution remains verified: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact diagnostic head 024f8b997b342c01cacefe68912d04027e10aa0c. No recurring large App-owned CPU hotspot was found, so no speculative runtime/UI optimization was applied.
