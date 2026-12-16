@@ -10,11 +10,11 @@
   - Chemistry: **73.3 ms** / **23.2 ms**.
   - Biology: **87.4 ms** / **36.7 ms**.
   - All three catalogue scenarios attributed to the same minified Vite entry `index-DHYlUZ7P.js`, function `w`, invoker `MessagePort.onmessage`; script durations were 47–59 ms. This points to a common scheduled entry callback, but does not identify which App render work caused the cost. Physics/Chemistry/Biology Scientific Analysis did not show a recurring LoAF frame in these samples. Treat diagnostic data as synthetic Chromium only.
-- New implementation commit: [f95e52b](https://github.com/snchat78-svg/LabVerse/commit/f95e52b057e9e0984cca334431fbf61a823d0ece). It adds a **development-only** React Profiler wrapper around `App`, a Playwright diagnostic for the Physics/Chemistry/Biology catalogues and their Scientific Analysis views, and CI steps to start Vite dev server and report render commit actual/base duration. Production branch renders the same `App` without the Profiler wrapper/callback. No product behaviour, subject data, science rules, or production performance budgets were changed.
-- Exact-head validation is running:
-  - [React app Actions #524](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689713), head `f95e52b057e9e0984cca334431fbf61a823d0ece`.
-  - [Dependency-lock check #9](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689707), same head; package scripts changed but dependencies did not.
-- At the latest checkpoint, #524 was setting up Node; #9 was generating/verifying the lock. No pass/fail result for the new Profiler diagnostic is claimed yet.
+- Initial implementation commit: [f95e52b](https://github.com/snchat78-svg/LabVerse/commit/f95e52b057e9e0984cca334431fbf61a823d0ece) added the development-only `App` Profiler and diagnostic job. QA then found that catalogue capture started after navigation; fixed in [a7613bb](https://github.com/snchat78-svg/LabVerse/commit/a7613bbb41734d68cffb50710d418cadd1a71af1) so catalogue capture starts immediately before the subject tap, while Analysis capture starts after subject setup and immediately before the Analysis tap. The latest code head is `a7613bbb41734d68cffb50710d418cadd1a71af1`.
+- Exact-head validation:
+  - Earlier [React app Actions #524](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689713) and [dependency-lock check #9](https://github.com/snchat78-svg/LabVerse/actions/runs/49717689707) target the pre-correction `f95e52b` commit; do not use them to approve the final capture-window change.
+  - Corrected exact-head [React app Actions #525](https://github.com/snchat78-svg/LabVerse/actions/runs/49717844566), head `a7613bbb41734d68cffb50710d418cadd1a71af1`, is queued.
+- TypeScript and canonical generated subject-data verification passed on pre-correction #524; the corrected code still requires exact-head validation. No pass/fail result for the new Profiler diagnostic is claimed yet.
 
 ### Exact continuation (do not repeat the LoAF or Profiler implementation)
 
