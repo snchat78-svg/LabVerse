@@ -318,7 +318,8 @@ async function measureScenario(browser, name, subject, workspace) {
   if (REACT_PROFILER_ENABLED && workspace === "catalogue") {
     for (const stageId of [
       "Stockroom.CabinetCounts.Stage.Aggregation",
-      "Stockroom.CabinetCounts.Stage.Sort"
+      "Stockroom.CabinetCounts.Stage.Sort",
+      "Stockroom.CabinetCounts.Stage.Project"
     ]) {
       for (const sample of samples) {
         assert.ok(sample.derivedCalculationsById[stageId]?.count > 0,
