@@ -7,7 +7,7 @@ import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
 // Normal app visits only perform this inexpensive opt-in query-string guard.
 const moduleInitProfileEnabled = typeof window !== "undefined" &&
   window.location.search.includes("labverse-module-init-profile=1");
-const appModuleEvaluationStart = moduleInitProfileEnabled ? performance.now() : null;
+if (moduleInitProfileEnabled) performance.mark("labverse:AppModuleEvaluation:start");
 
 type DiagnosticRenderRecord = {
   id: string;
@@ -89,17 +89,19 @@ function buildCabinetDisplayOrder(subject: SubjectKey): string[] {
 
 // Cabinet labels are fixed taxonomy metadata. Prepare their locale order once at module load,
 // rather than sorting the populated cabinet list on every subject activation.
-const cabinetDisplayOrderInitStart = moduleInitProfileEnabled ? performance.now() : null;
+if (moduleInitProfileEnabled) performance.mark("labverse:Stockroom.CabinetDisplayOrderInit:start");
 const cabinetDisplayOrderBySubject: Record<SubjectKey, string[]> = {
   physics: buildCabinetDisplayOrder("physics"),
   chemistry: buildCabinetDisplayOrder("chemistry"),
   biology: buildCabinetDisplayOrder("biology")
 };
-if (cabinetDisplayOrderInitStart !== null) {
-  performance.measure("labverse:Stockroom.CabinetDisplayOrderInit", {
-    start: cabinetDisplayOrderInitStart,
-    end: performance.now()
-  });
+if (moduleInitProfileEnabled) {
+  performance.mark("labverse:Stockroom.CabinetDisplayOrderInit:end");
+  performance.measure(
+    "labverse:Stockroom.CabinetDisplayOrderInit",
+    "labverse:Stockroom.CabinetDisplayOrderInit:start",
+    "labverse:Stockroom.CabinetDisplayOrderInit:end"
+  );
 }
 type StockroomReviewCategory = { status: string; taxonomy_cabinet: string; desk_review_candidate: string; member_ids: string[]; desk_review_status: string };
 const stockroomReviewBySubject = stockroomReviewData.subjects as Record<SubjectKey, { category_review_count: number; categories: Record<string, StockroomReviewCategory> }>;
@@ -1777,9 +1779,11 @@ export default function App() {
 
 // This mark is opt-in from the synthetic startup diagnostic URL only. It measures
 // synchronous App.tsx module-body evaluation; imported dependency evaluation is separate.
-if (appModuleEvaluationStart !== null) {
-  performance.measure("labverse:AppModuleEvaluation", {
-    start: appModuleEvaluationStart,
-    end: performance.now()
-  });
+if (moduleInitProfileEnabled) {
+  performance.mark("labverse:AppModuleEvaluation:end");
+  performance.measure(
+    "labverse:AppModuleEvaluation",
+    "labverse:AppModuleEvaluation:start",
+    "labverse:AppModuleEvaluation:end"
+  );
 }
