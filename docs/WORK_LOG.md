@@ -1,6 +1,6 @@
 ## 2026-12-17 — नवीनतम main पर exact-commit CI पुनः सत्यापित
 
-- Repository: `snchat78-svg/LabVerse`; branch: `main`; reviewed commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- Repository: `snchat78-svg/LabVerse`; branch: `main`; latest tested application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
 - `fetch_commit_workflow_runs` से इसी commit से जुड़े दोनों workflows की पुष्टि की: React app checks [#576 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) और scientific source-data integrity [#315 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707)।
 - React job के सभी reported steps सफल: dependency install, TypeScript, canonical generated data, production build, bundle budget, source-mapped CPU diagnostics, PWA/offline, service-worker update/recovery, React smoke, static dashboard parity और item-level stockroom coverage।
 - Source-data job के सभी reported steps सफल: Physics crosswalks, Chemistry apparatus/reagent validations, Biology source/candidate adjudication, ZN-01 evidence-ledger validators और Phase 4.1 storage/candidate/no-link follow-up validators।
