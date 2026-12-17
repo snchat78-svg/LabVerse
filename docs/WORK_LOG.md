@@ -1,3 +1,15 @@
+## 2026-12-17 — नवीनतम main पर exact-commit CI पुनः सत्यापित
+
+- Repository: `snchat78-svg/LabVerse`; branch: `main`; reviewed commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- `fetch_commit_workflow_runs` से इसी commit से जुड़े दोनों workflows की पुष्टि की: React app checks [#576 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) और scientific source-data integrity [#315 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707)।
+- React job के सभी reported steps सफल: dependency install, TypeScript, canonical generated data, production build, bundle budget, source-mapped CPU diagnostics, PWA/offline, service-worker update/recovery, React smoke, static dashboard parity और item-level stockroom coverage।
+- Source-data job के सभी reported steps सफल: Physics crosswalks, Chemistry apparatus/reagent validations, Biology source/candidate adjudication, ZN-01 evidence-ledger validators और Phase 4.1 storage/candidate/no-link follow-up validators।
+- Deployment workflow और app CI अलग हैं। Pages manual deployment dispatch नहीं हुआ; Pages source setting/live URL independently verified नहीं। इस सत्र के connected GitHub tools में Pages settings या workflow dispatch mutation उपलब्ध नहीं थी।
+- Physical Android field checklist **NOT RUN**; कोई handset/APK परिणाम नहीं गढ़ा गया। Phase state unchanged; Phase 5/6 शुरू नहीं किए।
+- **अगला एकमात्र कदम:** GitHub Settings → Pages में GitHub Actions source चुनना, फिर manual Pages deployment run करना; successful live URL के बाद actual handset checklist चलाना।
+
+---
+
 ## 2026-12-16 — Phase 3 React PWA Pages deployment path corrected
 
 - **Finding:** the former `.github/workflows/deploy-labverse-dashboard.yml` uploaded only the legacy static `dashboard/` directory. The active Android field checklist exercises the React PWA's Notebook, Workbench and Research Studio, so the published artifact had to contain `app/`.
