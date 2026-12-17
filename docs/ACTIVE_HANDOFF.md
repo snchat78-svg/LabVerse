@@ -1,4 +1,4 @@
-# LabVerse — active handoff (2026-12-16)
+# LabVerse — active handoff (2026-12-17)
 
 ## हिन्दी कार्य-स्थिति और अगला कदम
 
@@ -7,15 +7,15 @@
 
 
 
-## Current task — make the React PWA available for Phase 3 handset acceptance
+## Current task — deploy the verified React PWA, then perform physical Android acceptance
 
-- Audit found that the former Pages workflow uploaded only `dashboard/` (the older static prototype), not the current React PWA in `app/`. The physical-device checklist depends on the React PWA because it covers Notebook, Workbench and Research Studio offline drafts.
-- Updated `.github/workflows/deploy-labverse-dashboard.yml` to build the React PWA, run TypeScript, canonical subject-data, production build, bundle-budget and PWA browser acceptance checks, then publish `app/dist` to GitHub Pages.
-- Kept the older static dashboard in the same Pages artifact at `/dashboard/`; the React PWA is the project-site root.
-- Expected main PWA URL after a successful deployment: https://snchat78-svg.github.io/LabVerse/
-- **Not deployed yet:** GitHub Pages must first be set to **GitHub Actions** in repository Settings → Pages, then the workflow must be run manually on `main`. No live HTTPS URL or physical handset result is claimed.
-- **Next exact action:** enable the Pages source and run **Deploy LabVerse PWA and static dashboard** from Actions on `main`. After it succeeds, perform the existing physical Android checklist and record observations. Keep Phase 3 PARTIAL until that evidence exists.
-- Fixed phase order is unchanged; do not skip to Phase 5/6 or change science/source/review gates.
+- Current reviewed `main` checkpoint: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb).
+- Exact-commit React app validation: [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772). The `app-foundation` job completed successfully, including pinned install, TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity and stockroom coverage.
+- Exact-commit scientific source-data validation: [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), including Physics/Chemistry/Biology source-data and Phase 4.1 validation steps.
+- These runs validate the commit; they do **not** deploy GitHub Pages. The separate Pages workflow is manual `workflow_dispatch`. Pages Source and the live URL were not independently verified in this session; the connected GitHub actions available here do not expose a Pages-settings mutation or workflow-dispatch action.
+- Physical Android field acceptance remains **NOT RUN**. Do not infer device results from CI. No native APK, cloud sync, native lifecycle pass, real 3D apparatus or validated scientific runtime is claimed.
+- Phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** in repository Settings → Pages choose **GitHub Actions**; then Actions → **Deploy LabVerse PWA and static dashboard** → Run workflow on `main`. After SUCCESS and a verified HTTPS URL, execute [the existing Android PWA field checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md). Keep Phase 3 PARTIAL until actual handset observations are reviewed.
 
 ## स्थायी App भाषा नियम
 
