@@ -1,6 +1,6 @@
 ## 2026-12-17 — exact-main CI प्रमाण अद्यतन; deployment gate खुला
 
-- जाँचा गया `main` commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- CI में जाँचा गया application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
 - React app [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) और scientific source-data integrity [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707) इसी commit से जुड़े मिले।
 - React app foundation, TypeScript, canonical data, production build/bundle, PWA/offline, service-worker, React smoke, dashboard parity और stockroom checks सफल; source-data/Phase 4.1 validators भी सफल।
 - Pages deployment अलग manual workflow है। Pages Source setting, successful deployment और public URL अभी verify नहीं हुए; वास्तविक Android acceptance **NOT RUN** है।
