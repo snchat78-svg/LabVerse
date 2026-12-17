@@ -24,7 +24,7 @@
 
 ## Verification status
 
-- Source corrections are prepared for commit on `main`; exact-head CI for this correction is pending.
+- Code, workflow and regression-test corrections were committed to `main` as [`da5763498dd82125665f285b8afee256ebbbd484`](https://github.com/snchat78-svg/LabVerse/commit/da5763498dd82125665f285b8afee256ebbbd484); exact-head React CI is still in progress, while source-data CI #323 is SUCCESS.
 - Existing app and source-data CI at pre-fix commit `5ebed298d0baf5a417025274146632d43c3a9d7e` both passed (#583 and #322), but they do not validate these new corrections.
 - The failed Pages run did not reach `actions/configure-pages`, artifact upload or deployment. GitHub Pages configuration and live deployment URL remain unverified.
 - No Android handset acceptance, native APK, 3D apparatus, or full scientific runtime is claimed.
