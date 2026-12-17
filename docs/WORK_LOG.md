@@ -1,3 +1,14 @@
+## 2026-12-17 — Phase 3 Pages deployment gate recheck
+
+- Current main HEAD inspected: `ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`. Compare from application baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` shows 15 commits ahead with changes restricted to README/docs; no app source, tests or workflow YAML changed.
+- Latest observed React app #582 and scientific source-data #321 both completed SUCCESS at `98374a7bf99912f7824b564388e067afed01f895`; every reported job step passed. Current later HEAD is documentation-only; no separate exact-head run observed.
+- Deployment workflow remains manual `workflow_dispatch`; no deployment run appeared in latest 100 repository Actions runs inspected. Pages source/live URL remain unverified; this connection cannot mutate Pages settings or dispatch workflows.
+- Physical Android field acceptance remains NOT RUN. Phase gates unchanged. No code/experiment/source/asset claims changed.
+- Created `docs/PHASE_3_PAGES_DEPLOYMENT_RECHECK_2026_12_17.md` and refreshed English/Hindi handoffs.
+- **Next exact action:** owner selects Settings → Pages → Source = GitHub Actions, runs `Deploy LabVerse PWA and static dashboard` on `main`, verifies HTTPS URL, then completes the real-device Android checklist.
+
+---
+
 ## 2026-12-17 — नवीनतम main पर exact-commit CI पुनः सत्यापित
 
 - Repository: `snchat78-svg/LabVerse`; branch: `main`; latest tested application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
