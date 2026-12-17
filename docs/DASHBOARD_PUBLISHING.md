@@ -1,5 +1,14 @@
 # Publish the LabVerse PWA and static dashboard with GitHub Pages
 
+## 2026-12-17 — verification note
+
+- The current reviewed main commit `3c5228ac33cae6ba8978a27f080e381e6994fbdb` passed React app checks [#576](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) and scientific source-data integrity [#315](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707).
+- These checks do not publish the Pages site. The manual deployment workflow has not been run/verified in this session; current Pages Source and the live HTTPS URL remain unverified.
+- After selecting GitHub Actions under Settings → Pages, run the deployment workflow on `main`. Only then use the HTTPS URL and start the physical Android checklist.
+
+---
+
+
 **Primary learner-facing site:** the React + TypeScript PWA in `app/`.  
 **Preserved static prototype:** published separately at `/dashboard/`.  
 **Hosting:** GitHub Pages; no paid API or application backend is required for this static deployment.
