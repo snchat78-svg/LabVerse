@@ -9,7 +9,7 @@
 
 ## Current task — deploy the verified React PWA, then perform physical Android acceptance
 
-- Current reviewed `main` checkpoint: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb).
+- Latest tested application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
 - Exact-commit React app validation: [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772). The `app-foundation` job completed successfully, including pinned install, TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity and stockroom coverage.
 - Exact-commit scientific source-data validation: [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), including Physics/Chemistry/Biology source-data and Phase 4.1 validation steps.
 - These runs validate the commit; they do **not** deploy GitHub Pages. The separate Pages workflow is manual `workflow_dispatch`. Pages Source and the live URL were not independently verified in this session; the connected GitHub actions available here do not expose a Pages-settings mutation or workflow-dispatch action.
