@@ -1,3 +1,11 @@
+## 2026-12-17 — latest main verification
+
+- Reviewed main checkpoint: [`3c5228a`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb).
+- React app checks [#576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) and scientific source-data integrity [#315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707) are associated with this commit.
+- **Not a Pages deployment:** deployment and physical Android acceptance are still unverified. Resume from [Hindi handoff](docs/LABVERSE_HINDI_STATUS_AND_HANDOFF.md) and [phase state](docs/PHASE_STATE.md).
+
+---
+
 ## English application language
 
 The learner-facing browser/PWA interface and any future Android APK remain English. Hindi is used only for project documentation and handoff. See [the language contract and regression](docs/PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
