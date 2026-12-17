@@ -1,6 +1,6 @@
 ## 2026-12-17 — Phase 3 latest main CI revalidated; Pages deployment still pending
 
-- Reviewed main commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb).
+- Latest tested application/source-data baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
 - Exact-commit React app workflow [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772); exact-commit scientific source-data workflow [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707).
 - All reported React foundation/PWA/offline/production build and source-data/Phase 4.1 validation steps passed.
 - This does not close the Pages deployment or physical Android acceptance gate. The Pages workflow is manual-dispatch; Pages source/live URL were not independently verified in this session. Physical handset checklist remains NOT RUN.
