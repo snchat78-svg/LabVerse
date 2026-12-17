@@ -1,3 +1,13 @@
+## 2026-12-17 — Phase 3 latest main CI revalidated; Pages deployment still pending
+
+- Reviewed main commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb).
+- Exact-commit React app workflow [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772); exact-commit scientific source-data workflow [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707).
+- All reported React foundation/PWA/offline/production build and source-data/Phase 4.1 validation steps passed.
+- This does not close the Pages deployment or physical Android acceptance gate. The Pages workflow is manual-dispatch; Pages source/live URL were not independently verified in this session. Physical handset checklist remains NOT RUN.
+- Next: set Pages source to GitHub Actions, run the manual deployment on main, verify the HTTPS URL, then perform the existing physical Android checklist. Do not start Phase 5/6 or change external science/reviewer gates.
+
+---
+
 ## 2026-12-16 — Phase 3 React PWA GitHub Pages deployment prepared
 
 - The physical Android field checklist requires the current React PWA, because it covers offline Observation Notebook, Virtual Experiment Lab and Research Studio drafts.
