@@ -5,60 +5,22 @@
 - [हिन्दी कार्य-स्थिति / स्थायी handoff](LABVERSE_HINDI_STATUS_AND_HANDOFF.md)
 - [Android PWA की हिन्दी जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
 
-
-
 ## Current task — deploy the verified React PWA, then perform physical Android acceptance
 
-- Latest tested application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
-- Exact-commit React app validation: [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772). The `app-foundation` job completed successfully, including pinned install, TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity and stockroom coverage.
-- Exact-commit scientific source-data validation: [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), including Physics/Chemistry/Biology source-data and Phase 4.1 validation steps.
-- These runs validate the commit; they do **not** deploy GitHub Pages. The separate Pages workflow is manual `workflow_dispatch`. Pages Source and the live URL were not independently verified in this session; the connected GitHub actions available here do not expose a Pages-settings mutation or workflow-dispatch action.
+- Current main HEAD at the latest repository recheck: [`ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`](https://github.com/snchat78-svg/LabVerse/commit/ef2d6115e9b4d1f24e53e6e6833c611aef140ce8). The compare from tested app baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` reports 15 commits ahead, with changes limited to README/docs; no app source, tests, or workflow YAML changed.
+- Latest observed exact-head checks on the same application tree: React app [Actions #582 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983213) and scientific source-data [Actions #321 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983102), both at `98374a7bf99912f7824b564388e067afed01f895`. Every reported job step passed. Current `ef2d611` is later and documentation-only; no separate exact-head run for that HEAD was observed.
+- The verification details and scope are recorded in [Phase 3 Pages deployment recheck](PHASE_3_PAGES_DEPLOYMENT_RECHECK_2026_12_17.md).
+- These CI runs do **not** deploy GitHub Pages. The Pages workflow is manual `workflow_dispatch`; no such deployment run appeared in the latest 100 repository Actions runs inspected. Pages Source and a live URL remain unverified.
+- The connected GitHub interface does not expose a Pages-settings mutation or Actions workflow-dispatch operation. Repository owner action remains: Settings → Pages → Source = **GitHub Actions**, then Actions → **Deploy LabVerse PWA and static dashboard** → Run workflow on `main`.
 - Physical Android field acceptance remains **NOT RUN**. Do not infer device results from CI. No native APK, cloud sync, native lifecycle pass, real 3D apparatus or validated scientific runtime is claimed.
 - Phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-- **Next exact action:** in repository Settings → Pages choose **GitHub Actions**; then Actions → **Deploy LabVerse PWA and static dashboard** → Run workflow on `main`. After SUCCESS and a verified HTTPS URL, execute [the existing Android PWA field checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md). Keep Phase 3 PARTIAL until actual handset observations are reviewed.
+- **Next exact action:** enable GitHub Actions as the Pages source and run the manual deployment on `main`. After SUCCESS and a verified HTTPS URL, execute the existing Hindi Android PWA field checklist on a real handset.
 
 ## स्थायी App भाषा नियम
 
 - Learner-facing app/PWA और भविष्य के APK की UI भाषा **English only** है। Hindi केवल GitHub project documentation/handoff के लिए है; device locale से auto-switch नहीं होना चाहिए.
-- FR-20 / ADR-011 और PWA manifest/test update: [English UI language contract report](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md).
-- PWA manifest now declares `lang: en`; browser acceptance test asserts both HTML and manifest language. Exact-head CI must pass before marking this regression verified.
-- इस repo में वर्तमान installable target PWA है; native APK build अभी उपलब्ध नहीं है।
+- वर्तमान installable target PWA है; native APK build pipeline अभी उपलब्ध नहीं है।
 
-## Previous physical Android acceptance checkpoint — run after React PWA hosting is live
-
-### Verified checkpoints
-
-- Source-mapped CPU attribution: [Actions #559 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49736049585), exact head 024f8b997b342c01cacefe68912d04027e10aa0c. No repeatable large App-owned CPU hotspot was identified. Do not make speculative UI/runtime changes. Report: [PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md](PHASE_3_SOURCE_MAPPED_CPU_ATTRIBUTION_2026_12_16.md).
-- Observation Notebook offline save → offline reload → restore, including online/offline banner transitions: [Actions #563 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739440616), exact head b5d8afd0eded00d0572da919085bdfea002cda0f.
-- Virtual Experiment Lab candidate draft offline save → reload → restore, exact source/instance IDs and Physics/Chemistry isolation: [Actions #565 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49739896935), exact head 49ec508d5490a74c5111f51cf4ddea93dd762ec6.
-- Research Studio schema-v2 offline draft save → reload → restore, retaining the qualified external safety-review boundary: [Actions #566 — SUCCESS, 27/27](https://github.com/snchat78-svg/LabVerse/actions/runs/49740508530), exact head 480487ec55099a6d8a6679992c8a9ba25c4f4078.
-- Full combined evidence: [PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md](PHASE_3_OFFLINE_LEARNER_DATA_CONTINUITY_2026_12_16.md).
-
-### Physical-device step
-
-A field procedure is ready: [ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md).
-
-It must be run on a real Android handset using the deployed HTTPS build. Record device model, Android/browser versions and deployed commit; install/open the PWA; warm the subject/workspace routes online; enable Airplane mode; verify Notebook, Workbench and Research Studio draft restore; test all three subject directions, online/offline banner transitions and normal background/screen-lock/relaunch; record five manual cold/warm/offline startup samples.
-
-**No physical-device results are claimed.** Synthetic Chromium is not a substitute for Android WebView, a native APK, native background-process resume or low-memory process recreation. Keep the broad offline/low-end Android backlog open until actual device observations are recorded and reviewed. LocalStorage is not cloud sync or multi-device backup.
-
-## Fixed roadmap boundaries
-
-Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phase 5 **NOT STARTED**; Phase 6 **NOT STARTED**.
-
-## Previous continuation — superseded by the React PWA Pages deployment prerequisite
-
-1. Run the [Android PWA field acceptance checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_2026_12_16.md) on the physical device and record observed values rather than estimates.
-2. If a physical test exposes a repeatable defect, fix only that specific issue, add a regression test, and verify its exact main-branch head.
-3. Reassess “Offline operation and low-end Android performance” only after physical install, airplane-mode, draft-recovery, connectivity and background lifecycle results are available.
-4. Preserve external source and qualified-review gates; no blocked Phase 2, Phase 5 or Phase 6 work is authorised by these offline tests.
-
-## Open external evidence gates
-
-1. **Phase 1.1 / ZN-01:** recover the exact complete BIO-KIT-WITH-MICROSCOPE original through a materially new authorised route; record byte count and SHA-256 before inspecting SPEC-047 PDF p.54 / printed p.59 and SPEC-125 PDF p.140 / printed p.145. Do not repeat route 12 or substitute a mirror/related kit.
-2. **Phase 4.1:** qualified Physics/Biology decisions remain pending for ALIGNMENT, LIQUID_TRANSFER, DATA_RECORDING and SAMPLE_CONTAINER. Keep provisional UI alternatives/disclosures.
-
-Do not start blocked Phase 2 or Phases 5–6 while prerequisites remain open. No scientific source, curriculum, experiment method, hazard, rights, approval, physical-stock identity, quantity or 3D asset changed in this slice. No APK, cloud sync, real 3D environment or validated scientific runtime is claimed.
 
 ---
 
