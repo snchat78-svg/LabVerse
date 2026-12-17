@@ -1,6 +1,19 @@
 # LabVerse — हिन्दी कार्य-स्थिति और अगला कदम
 
-**अंतिम अद्यतन:** 16 दिसंबर 2026  
+## 2026-12-17 — नवीनतम main सत्यापन और अगला काम
+
+- **वर्तमान main checkpoint:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- **React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर। TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity और stockroom coverage सफल।
+- **Scientific source-data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर। Physics/Chemistry/Biology और Phase 4.1 source-data validators सफल।
+- **सीमा:** ये CI runs हैं, GitHub Pages deployment नहीं। Pages की Source setting और live URL इस सत्र में verify नहीं हुए। Deployment workflow manual है; इस सत्र के GitHub connection में Pages setting बदलने या workflow dispatch करने की सुविधा उपलब्ध नहीं थी।
+- **असली Android handset test:** NOT RUN। Chromium test को Android फोन/APK test न मानें।
+- **Phase स्थिति नहीं बदली:** 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 navigation DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED।
+- **अगला एकमात्र काम:** Settings → Pages → Source = GitHub Actions; फिर Actions में `Deploy LabVerse PWA and static dashboard` को `main` से Run करें। सफल deployment और verified URL के बाद Hindi Android checklist पर असली फोन से A1–A12 परीक्षण करें।
+
+---
+
+
+**अंतिम अद्यतन:** 17 दिसंबर 2026  
 **रिपॉजिटरी:** `snchat78-svg/LabVerse`  
 **अनिवार्य शाखा:** `main`  
 **उद्देश्य:** बातचीत अटकने या नई बातचीत शुरू होने पर इसी फ़ाइल से काम आगे बढ़ाना। पुराने पूरे हो चुके काम को दोबारा शुरू नहीं करना।
@@ -19,9 +32,9 @@ LabVerse का React app आधार, तीनों विषयों क�
 
 ## 2. नवीनतम सत्यापित स्थिति
 
-- **सत्यापित code baseline:** `84738f4e5616a5241c22e795ea741703d00722bf`
-- **नवीनतम React App CI:** [Actions #568 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49741433216), exact head यही code baseline।
-- **नवीनतम Scientific Source Data CI:** [Actions #309 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49741433364), exact head यही code baseline।
+- **वर्तमान सत्यापित main checkpoint:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- **नवीनतम React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर।
+- **नवीनतम Scientific Source Data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर।
 - Browser smoke: **85 groups**; static dashboard ↔ React parity: **16 groups**।
 - Stockroom: **515 unique inventory IDs** और **515/515 cabinet memberships** जाँचे गए। इसका अर्थ वास्तविक उपकरणों का भौतिक stock सत्यापित होना नहीं है।
 - Notebook, Virtual Experiment Lab candidate draft और Research Studio draft के offline save/reload/restore के exact-head browser tests सफल हैं।
