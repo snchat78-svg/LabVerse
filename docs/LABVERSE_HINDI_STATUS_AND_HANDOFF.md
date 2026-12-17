@@ -2,13 +2,17 @@
 
 ## 2026-12-17 — नवीनतम main सत्यापन और अगला काम
 
-- **CI में जाँचा गया app/code baseline:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। इसके बाद 17 दिसंबर को main पर केवल documentation/handoff files बदली गईं; app source, test code या workflow YAML नहीं बदले। नवीनतम docs-only head के लिए अलग CI run नहीं मिला।
-- **React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर। TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity और stockroom coverage सफल।
-- **Scientific source-data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर। Physics/Chemistry/Biology और Phase 4.1 source-data validators सफल।
-- **सीमा:** ये CI runs हैं, GitHub Pages deployment नहीं। Pages की Source setting और live URL इस सत्र में verify नहीं हुए। Deployment workflow manual है; इस सत्र के GitHub connection में Pages setting बदलने या workflow dispatch करने की सुविधा उपलब्ध नहीं थी।
-- **असली Android handset test:** NOT RUN। Chromium test को Android फोन/APK test न मानें।
-- **Phase स्थिति नहीं बदली:** 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 navigation DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED।
-- **अगला एकमात्र काम:** Settings → Pages → Source = GitHub Actions; फिर Actions में `Deploy LabVerse PWA and static dashboard` को `main` से Run करें। सफल deployment और verified URL के बाद Hindi Android checklist पर असली फोन से A1–A12 परीक्षण करें।
+- **वर्तमान main HEAD:** [`ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`](https://github.com/snchat78-svg/LabVerse/commit/ef2d6115e9b4d1f24e53e6e6833c611aef140ce8)।
+- **Code baseline:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। इस baseline के बाद current main तक 15 commits का compare किया; बदलाव केवल README/docs में हैं। App source, test code और workflow YAML नहीं बदले।
+- **नवीनतम देखे गए सफल checks:** React app [Actions #582 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983213) और scientific source-data [Actions #321 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983102), दोनों `98374a7bf99912f7824b564388e067afed01f895` पर। दोनों jobs के सभी reported steps सफल रहे। Current HEAD docs-only है; उसका अलग exact-head run इस जाँच में नहीं मिला।
+- **विस्तृत प्रमाण:** [Phase 3 Pages deployment recheck](PHASE_3_PAGES_DEPLOYMENT_RECHECK_2026_12_17.md)।
+- **Deployment अभी बाकी:** Pages workflow केवल manual `workflow_dispatch` है। देखे गए latest 100 Actions runs में इसका deployment run नहीं मिला। Pages Source और live URL verify नहीं हुए।
+- **हाथ से करना बाकी:** Settings → Pages → Source = **GitHub Actions** चुनें; फिर Actions → **Deploy LabVerse PWA and static dashboard** → branch `main` से **Run workflow** करें। Connected GitHub interface से मैं Pages setting या workflow dispatch नहीं कर सकता।
+- **असली Android handset test:** NOT RUN। Chromium CI को Android फोन/APK test न मानें।
+- **Phase स्थिति अपरिवर्तित:** 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 navigation DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED।
+- **अगला एकमात्र काम:** Pages को GitHub Actions से deploy करें। सफल HTTPS URL verify होने के बाद वास्तविक Android फोन पर Hindi checklist के A1–A12 परीक्षण करें।
+
+---
 
 ---
 
