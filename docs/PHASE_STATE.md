@@ -1,3 +1,14 @@
+## 2026-12-17 — exact-main CI प्रमाण अद्यतन; deployment gate खुला
+
+- जाँचा गया `main` commit: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- React app [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) और scientific source-data integrity [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707) इसी commit से जुड़े मिले।
+- React app foundation, TypeScript, canonical data, production build/bundle, PWA/offline, service-worker, React smoke, dashboard parity और stockroom checks सफल; source-data/Phase 4.1 validators भी सफल।
+- Pages deployment अलग manual workflow है। Pages Source setting, successful deployment और public URL अभी verify नहीं हुए; वास्तविक Android acceptance **NOT RUN** है।
+- **अगला कार्य:** Pages Source = GitHub Actions → manual deployment on `main` → successful URL के बाद physical Android checklist। Phase 3 **PARTIAL** रहेगा जब तक handset evidence review न हो।
+- स्थायी phase gates अपरिवर्तित: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED।
+
+---
+
 ## 2026-12-16 — Phase 3 deployment prerequisite prepared for physical Android acceptance
 
 - The current Phase 3 acceptance target is the React PWA in `app/`, not only the older static prototype in `dashboard/`.
