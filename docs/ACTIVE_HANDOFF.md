@@ -5,22 +5,23 @@
 - [हिन्दी कार्य-स्थिति / स्थायी handoff](LABVERSE_HINDI_STATUS_AND_HANDOFF.md)
 - [Android PWA की हिन्दी जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
 
-## Current task — deploy the verified React PWA, then perform physical Android acceptance
+## Current task — correct and complete the React PWA Pages deployment
 
-- Current main HEAD at the latest repository recheck: [`ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`](https://github.com/snchat78-svg/LabVerse/commit/ef2d6115e9b4d1f24e53e6e6833c611aef140ce8). The compare from tested app baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` reports 15 commits ahead, with changes limited to README/docs; no app source, tests, or workflow YAML changed.
-- Latest observed exact-head checks on the same application tree: React app [Actions #582 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983213) and scientific source-data [Actions #321 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983102), both at `98374a7bf99912f7824b564388e067afed01f895`. Every reported job step passed. Current `ef2d611` is later and documentation-only; no separate exact-head run for that HEAD was observed.
-- The verification details and scope are recorded in [Phase 3 Pages deployment recheck](PHASE_3_PAGES_DEPLOYMENT_RECHECK_2026_12_17.md).
-- These CI runs do **not** deploy GitHub Pages. The Pages workflow is manual `workflow_dispatch`; no such deployment run appeared in the latest 100 repository Actions runs inspected. Pages Source and a live URL remain unverified.
-- The connected GitHub interface does not expose a Pages-settings mutation or Actions workflow-dispatch operation. Repository owner action remains: Settings → Pages → Source = **GitHub Actions**, then Actions → **Deploy LabVerse PWA and static dashboard** → Run workflow on `main`.
-- Physical Android field acceptance remains **NOT RUN**. Do not infer device results from CI. No native APK, cloud sync, native lifecycle pass, real 3D apparatus or validated scientific runtime is claimed.
-- Phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
-- **Next exact action:** enable GitHub Actions as the Pages source and run the manual deployment on `main`. After SUCCESS and a verified HTTPS URL, execute the existing Hindi Android PWA field checklist on a real handset.
+- Failed manual deployment: [Pages workflow run #1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994), commit `5ebed298d0baf5a417025274146632d43c3a9d7e`. It stopped at Chromium installation because `ubuntu-latest` resolved to Ubuntu 26.04, which is unsupported by pinned Playwright 1.56.1.
+- The build and bundle-budget steps passed; PWA browser acceptance, artifact upload and deployment were skipped.
+- A second defect was found before retry: Vite outputs production files to repository-root `dist/` (`app/vite.config.ts` uses `outDir: ../dist`), but the old workflow copied and uploaded `app/dist`. This would not publish the React PWA at the site root.
+- Correction committed in the current change: pin deployment runner to `ubuntu-24.04`; copy static dashboard into `../dist/dashboard`; upload root `dist`; add a Pages workflow contract test to React CI.
+- Detailed failure/fix record: [Phase 3 deployment failure analysis](PHASE_3_PAGES_DEPLOYMENT_FAILURE_AND_FIX_2026_12_17.md).
+- Exact-head CI for the correction is **PENDING**. Pre-fix app #583 and source-data #322 passed at the previous commit; they are not proof of this correction.
+- The failed Pages run did **not** reach Pages configuration, artifact upload or deployment. Pages source/live URL are not yet verified. Do not call the PWA deployed.
+- Physical Android acceptance remains **NOT RUN**. No native APK, cloud sync, native Android lifecycle pass, real 3D apparatus or validated scientific runtime is claimed.
+- Fixed phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** verify exact-main React CI, especially `test:pages-workflow`; then manually rerun Pages deployment on `main`. Confirm the PWA root and `/dashboard/` route before physical Android field acceptance.
 
 ## स्थायी App भाषा नियम
 
 - Learner-facing app/PWA और भविष्य के APK की UI भाषा **English only** है। Hindi केवल GitHub project documentation/handoff के लिए है; device locale से auto-switch नहीं होना चाहिए.
 - वर्तमान installable target PWA है; native APK build pipeline अभी उपलब्ध नहीं है।
-
 
 ---
 

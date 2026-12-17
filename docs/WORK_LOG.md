@@ -1,3 +1,15 @@
+## 2026-12-17 — GitHub Pages deployment failure diagnosed; workflow and regression guard corrected
+
+- Failed deployment run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994), pre-fix HEAD `5ebed298d0baf5a417025274146632d43c3a9d7e`, failed at Chromium install. Runner resolved from `ubuntu-latest` to Ubuntu 26.04; pinned Playwright 1.56.1 emitted `Playwright does not support chromium on ubuntu26.04-x64`. Build and bundle budget had passed; later deployment steps were skipped.
+- Source inspection found a second artifact defect: Vite writes to repo-root `../dist`, but old workflow copied dashboard into `app/dist` and uploaded `app/dist`. Fix both defects together.
+- Pin runner `ubuntu-24.04`; copy legacy dashboard into `../dist/dashboard`; upload root `dist`.
+- Added `app/tests/pages-workflow-contract.mjs`, npm script `test:pages-workflow`, app CI step and path trigger for Pages workflow changes.
+- Exact-head CI for the correction is pending. Pre-fix #583 and #322 SUCCESS do not verify these changes.
+- Updated deployment guide, active handoff and Hindi status. PWA deployment and physical Android acceptance remain unverified/NOT RUN.
+- **Next exact task:** verify correction commit CI and Pages contract test, then rerun manual Pages deployment on main and verify the PWA root plus `/dashboard/`.
+
+---
+
 ## 2026-12-17 — Phase 3 Pages deployment gate recheck
 
 - Current main HEAD inspected: `ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`. Compare from application baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` shows 15 commits ahead with changes restricted to README/docs; no app source, tests or workflow YAML changed.

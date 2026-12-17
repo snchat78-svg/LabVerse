@@ -1,10 +1,14 @@
 # Publish the LabVerse PWA and static dashboard with GitHub Pages
 
-## 2026-12-17 — verification note
+## 2026-12-17 — deployment failure and correction
 
-- The latest tested application/code baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` passed React app checks [#576](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) and scientific source-data integrity [#315](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
-- These checks do not publish the Pages site. The manual deployment workflow has not been run/verified in this session; current Pages Source and the live HTTPS URL remain unverified.
-- After selecting GitHub Actions under Settings → Pages, run the deployment workflow on `main`. Only then use the HTTPS URL and start the physical Android checklist.
+- Manual deployment [run #1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994) failed while installing Chromium. `ubuntu-latest` resolved to Ubuntu 26.04, which is unsupported by the pinned Playwright 1.56.1. Production build and bundle-budget checks passed; subsequent preview/acceptance/upload/deploy steps were skipped.
+- The old workflow also targeted the wrong artifact directory: Vite writes to repository-root `dist/` (from `app/vite.config.ts`), not `app/dist`.
+- Workflow correction: use `ubuntu-24.04`; preserve the legacy dashboard under `../dist/dashboard`; upload repository-root `dist`.
+- Added a Pages workflow contract regression test to React app CI. Exact-head verification is pending.
+- **Deployment status: NOT DEPLOYED by run #1.** The workflow did not reach Pages configuration, artifact upload or deploy. Do not treat the intended URL as live until a successful deployment run and direct URL check.
+
+---
 
 ---
 

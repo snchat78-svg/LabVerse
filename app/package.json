@@ -15,6 +15,7 @@
     "test:bundle-budget": "node tests/bundle-budget.mjs",
     "test:subject-data": "npm run generate:subject-data && node tests/subject-data.mjs",
     "test:pwa": "node tests/pwa-offline.mjs",
+    "test:pages-workflow": "node tests/pages-workflow-contract.mjs",
     "test:sw-lifecycle": "node tests/service-worker-lifecycle.mjs",
     "test:mobile-baseline": "node tests/mobile-startup-baseline.mjs",
     "test:mobile-interaction-baseline": "node tests/mobile-interaction-baseline.mjs",

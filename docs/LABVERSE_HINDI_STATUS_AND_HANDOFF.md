@@ -1,16 +1,21 @@
 # LabVerse — हिन्दी कार्य-स्थिति और अगला कदम
 
-## 2026-12-17 — नवीनतम main सत्यापन और अगला काम
+## 2026-12-17 — GitHub Pages deployment failure की जाँच और सुधार
 
-- **वर्तमान main HEAD:** [`ef2d6115e9b4d1f24e53e6e6833c611aef140ce8`](https://github.com/snchat78-svg/LabVerse/commit/ef2d6115e9b4d1f24e53e6e6833c611aef140ce8)।
-- **Code baseline:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। इस baseline के बाद current main तक 15 commits का compare किया; बदलाव केवल README/docs में हैं। App source, test code और workflow YAML नहीं बदले।
-- **नवीनतम देखे गए सफल checks:** React app [Actions #582 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983213) और scientific source-data [Actions #321 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50008983102), दोनों `98374a7bf99912f7824b564388e067afed01f895` पर। दोनों jobs के सभी reported steps सफल रहे। Current HEAD docs-only है; उसका अलग exact-head run इस जाँच में नहीं मिला।
-- **विस्तृत प्रमाण:** [Phase 3 Pages deployment recheck](PHASE_3_PAGES_DEPLOYMENT_RECHECK_2026_12_17.md)।
-- **Deployment अभी बाकी:** Pages workflow केवल manual `workflow_dispatch` है। देखे गए latest 100 Actions runs में इसका deployment run नहीं मिला। Pages Source और live URL verify नहीं हुए।
-- **हाथ से करना बाकी:** Settings → Pages → Source = **GitHub Actions** चुनें; फिर Actions → **Deploy LabVerse PWA and static dashboard** → branch `main` से **Run workflow** करें। Connected GitHub interface से मैं Pages setting या workflow dispatch नहीं कर सकता।
-- **असली Android handset test:** NOT RUN। Chromium CI को Android फोन/APK test न मानें।
+- **Failed deployment:** [Pages workflow run #1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994), commit `5ebed298d0baf5a417025274146632d43c3a9d7e`। Chromium installation पर workflow fail हुआ।
+- **कारण 1:** `ubuntu-latest` runner Ubuntu 26.04 पर चला, लेकिन pinned Playwright 1.56.1 वहाँ Chromium dependencies install नहीं कर पाया। Error: `Playwright does not support chromium on ubuntu26.04-x64`।
+- **कारण 2:** Vite build repository-root `dist/` में बनता है (`app/vite.config.ts` में `outDir: ../dist`), जबकि workflow `app/dist` को upload कर रहा था। केवल runner ठीक करने से PWA publish नहीं होती।
+- **सुधार:** runner `ubuntu-24.04` पर pin; static dashboard को `../dist/dashboard` में copy; GitHub Pages artifact में root `dist` upload; नया Pages workflow contract test React CI में जोड़ा।
+- **नई regression test:** `app/tests/pages-workflow-contract.mjs`; npm command `npm run test:pages-workflow`; app CI trigger अब Pages workflow edits को भी पकड़ता है।
+- **सुधार commit के exact-head CI:** अभी PENDING। पुराने #583 और #322 pre-fix commit पर सफल थे; उन्हें नए fix का प्रमाण न मानें।
+- **PWA deployed नहीं मानी जाएगी:** Failed run Chromium step के बाद रुका; PWA acceptance, artifact upload और deployment steps SKIPPED रहे। Pages setting और live URL अभी verify नहीं।
+- **Android handset test:** NOT RUN। Native APK, वास्तविक 3D apparatus और full scientific runtime अभी उपलब्ध/verified नहीं माने जाएँ।
 - **Phase स्थिति अपरिवर्तित:** 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 navigation DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED।
-- **अगला एकमात्र काम:** Pages को GitHub Actions से deploy करें। सफल HTTPS URL verify होने के बाद वास्तविक Android फोन पर Hindi checklist के A1–A12 परीक्षण करें।
+- **अगला एकमात्र काम:** नए commit का exact-main React CI पास verify करना, फिर Pages workflow को `main` से manual rerun करना। इसके बाद root PWA और `/dashboard/` route जाँचकर Android checklist चलानी है।
+
+विस्तृत रिपोर्ट: [Phase 3 deployment failure analysis और fix](PHASE_3_PAGES_DEPLOYMENT_FAILURE_AND_FIX_2026_12_17.md)。
+
+---
 
 ---
 

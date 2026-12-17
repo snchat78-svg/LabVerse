@@ -10,6 +10,7 @@ on:
       - "dashboard/data/inventory.json"
       - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
+      - ".github/workflows/deploy-labverse-dashboard.yml"
       - "data/catalogues/rbse_xi_physics_traceability.csv"
       - "docs/PHASE_STATE.md"
       - "docs/ROADMAP.md"
@@ -143,6 +144,8 @@ jobs:
 
       - name: Verify install manifest and offline app shell
         run: npm run test:pwa
+      - name: Verify GitHub Pages deployment contract
+        run: npm run test:pages-workflow
       - name: Measure synthetic mobile cold startup and offline resume baseline
         run: npm run test:mobile-baseline
       - name: Measure synthetic mobile catalogue and analysis interactions
