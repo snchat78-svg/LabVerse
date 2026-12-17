@@ -2,7 +2,7 @@
 
 ## 2026-12-17 — verification note
 
-- The current reviewed main commit `3c5228ac33cae6ba8978a27f080e381e6994fbdb` passed React app checks [#576](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) and scientific source-data integrity [#315](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707).
+- The latest tested application/code baseline `3c5228ac33cae6ba8978a27f080e381e6994fbdb` passed React app checks [#576](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772) and scientific source-data integrity [#315](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
 - These checks do not publish the Pages site. The manual deployment workflow has not been run/verified in this session; current Pages Source and the live HTTPS URL remain unverified.
 - After selecting GitHub Actions under Settings → Pages, run the deployment workflow on `main`. Only then use the HTTPS URL and start the physical Android checklist.
 
