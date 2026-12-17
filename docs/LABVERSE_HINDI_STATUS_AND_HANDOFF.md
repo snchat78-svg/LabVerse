@@ -2,7 +2,7 @@
 
 ## 2026-12-17 — नवीनतम main सत्यापन और अगला काम
 
-- **वर्तमान main checkpoint:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- **वर्तमान main checkpoint:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। इसके बाद 17 दिसंबर को main पर केवल documentation/handoff files बदली गईं; app source, test code या workflow YAML नहीं बदले। नवीनतम docs-only head के लिए अलग CI run नहीं मिला।
 - **React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर। TypeScript, canonical subject data, production build, bundle budget, PWA/offline acceptance, service-worker lifecycle, React smoke, static↔React parity और stockroom coverage सफल।
 - **Scientific source-data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर। Physics/Chemistry/Biology और Phase 4.1 source-data validators सफल।
 - **सीमा:** ये CI runs हैं, GitHub Pages deployment नहीं। Pages की Source setting और live URL इस सत्र में verify नहीं हुए। Deployment workflow manual है; इस सत्र के GitHub connection में Pages setting बदलने या workflow dispatch करने की सुविधा उपलब्ध नहीं थी।
@@ -32,7 +32,7 @@ LabVerse का React app आधार, तीनों विषयों क�
 
 ## 2. नवीनतम सत्यापित स्थिति
 
-- **वर्तमान सत्यापित main checkpoint:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
+- **CI में जाँचा गया application/code baseline:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
 - **नवीनतम React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर।
 - **नवीनतम Scientific Source Data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर।
 - Browser smoke: **85 groups**; static dashboard ↔ React parity: **16 groups**।
