@@ -43,9 +43,10 @@ test("KIT-022 is a source-backed partial supporting scale candidate, not a promo
  assert.equal(unlinked.promotion_status,"NOT_PROMOTED");
  assert.equal(unlinked.catalogue_mutated,"FALSE");
  assert.equal(unlinked.task_link_added,"FALSE");
- assert.equal(stockroom.candidate_relationship,"PARTIAL_ANALOGUE");
- assert.equal(stockroom.promotion_status,"NOT_PROMOTED");
- assert.equal(stockroom.task_link_state,"NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL");
+ assert.equal(stockroom.candidate_relationships,"PARTIAL_ANALOGUE");
+ assert.equal(stockroom.catalogue_promotion_status,"NOT_PROMOTED");
+ assert.equal(stockroom.current_task_link_count,"0");
+ assert.equal(stockroom.reconciliation_status,"SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED");
  assert.ok(!task.candidate_ncert_source_item_ids.split(";").includes("NCERT-PHY-KIT-022"));
  assert.equal(evidence.physical_stock_status,"NOT_VERIFIED");
  assert.equal(evidence.procurement_authentication_status,"NOT_AUTHENTICATED");
@@ -56,7 +57,7 @@ test("KIT-022 method role requires pointer and scale but does not prescribe the 
  const evidence=parseCsv(await read("data/catalogues/phase4_1_physics_kit_022_helical_spring_scale_evidence_2026_12_18.csv"))[0];
  assert.ok(evidence.method_required_measurement.includes("vertical measuring scale"));
  assert.ok(evidence.method_scale_setup.includes("pointer must move freely"));
- assert.ok(evidence.method_scale_setup.includes("rest position"));
+ assert.ok(evidence.method_scale_setup.includes("equilibrium position"));
  assert.ok(evidence.relationship_decision.includes("PARTIAL_ANALOGUE"));
 });
 test("KIT-022 report preserves source, rights and visual-verification boundaries",async()=>{
