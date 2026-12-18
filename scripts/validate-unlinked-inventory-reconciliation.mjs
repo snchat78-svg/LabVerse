@@ -66,6 +66,9 @@ for (const row of rows) {
     assert.equal(row.promotion_status, "NOT_PROMOTED");
     assert.ok(row.candidate_relationship_class.length);
     assert.ok(row.existing_candidate_decision.length);
+    if (row.item_id === "NCERT-PHY-KIT-016") {
+      assert.equal(row.candidate_relationship_class, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-016 is an alternate NCERT kit method only");
+    }
   } else {
     assert.equal(row.reconciliation_status, "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE");
     assert.equal(row.existing_candidate_task_ids, "");

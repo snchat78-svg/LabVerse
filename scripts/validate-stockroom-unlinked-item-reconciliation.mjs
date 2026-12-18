@@ -90,6 +90,12 @@ for (const row of candidates) {
   if (!candidateMap.has(row.candidate_item_id)) candidateMap.set(row.candidate_item_id, []);
   candidateMap.get(row.candidate_item_id).push(row);
 }
+
+const kit016Candidate = candidateMap.get("NCERT-PHY-KIT-016") ?? [];
+assert.equal(kit016Candidate.length, 1, "KIT-016 must have one reviewed candidate record");
+assert.equal(kit016Candidate[0].analogue_strength, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-016 must remain an alternate kit-method candidate, not a direct RBSE method analogue");
+assert.equal(kit016Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
+assert.equal(kit016Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
 const unlinked = metadata.filter(row =>
   row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
 );

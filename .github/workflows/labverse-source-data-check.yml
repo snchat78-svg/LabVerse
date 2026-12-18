@@ -169,6 +169,8 @@ on:
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
+      - "data/catalogues/phase4_1_physics_kit_016_boyle_method_boundary_2026_12_18.csv"
+      - "scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
       - "data/catalogues/phase4_1_unlinked_item_followup_sand_emery_paper_2026_12_13.csv"
       - "data/catalogues/phase4_1_unlinked_item_followup_kit_box_2026_12_13.csv"
@@ -356,6 +358,10 @@ on:
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
+      - "data/catalogues/phase4_1_physics_kit_016_boyle_method_boundary_2026_12_18.csv"
+      - "data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv"
+      - "scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs"
+      - "scripts/validate-unlinked-inventory-reconciliation.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
       - "data/catalogues/phase4_1_unlinked_item_followup_sand_emery_paper_2026_12_13.csv"
       - "data/catalogues/phase4_1_unlinked_item_followup_kit_box_2026_12_13.csv"
@@ -547,6 +553,8 @@ jobs:
         run: node scripts/validate-unlinked-inventory-reconciliation.mjs
       - name: Validate unlinked stockroom item reconciliation
         run: node scripts/validate-stockroom-unlinked-item-reconciliation.mjs
+      - name: Test Phase 4.1 KIT-016 Boyle method boundary
+        run: node --test scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs
       - name: Validate Phase 4.1 Maganin wire candidate-only follow-up
         run: node scripts/validate-phase4-1-maganin-wire-followup.mjs
       - name: Test Phase 4.1 Maganin wire follow-up
