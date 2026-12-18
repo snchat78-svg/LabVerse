@@ -1,3 +1,16 @@
+## 2026-12-18 — GitHub Pages PWA deployment verified; Android field acceptance is next
+
+- Repository: `snchat78-svg/LabVerse`; default branch: `main`; deployment source commit: [`1b34a2c1faf9250d847d4f6c40c3c9466e292873`](https://github.com/snchat78-svg/LabVerse/commit/1b34a2c1faf9250d847d4f6c40c3c9466e292873).
+- User-provided Settings → Pages screenshot confirms Source = **GitHub Actions** and GitHub displays the site as live at https://snchat78-svg.github.io/LabVerse/.
+- Manual deployment [workflow run #2 / 50060459581](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581) completed SUCCESS on `main` with exact `head_sha=1b34a2c1faf9250d847d4f6c40c3c9466e292873`. Every deployment job step passed, including Node setup, pinned dependencies, TypeScript, generated subject-data validation, PWA production build, bundle budget, Chromium install, production preview, manifest/English/offline browser acceptance, preservation of `/dashboard/`, artifact upload and GitHub Pages deploy.
+- Inspected published artifact `github-pages` (338,243-byte ZIP; extracted tar has 51 entries / 1,800,716 uncompressed bytes). It contains root `index.html`, `manifest.webmanifest` (`lang: en`), `sw.js`, built React assets and `dashboard/index.html`. The old dashboard remains under `/dashboard/`; root artifact is the React PWA. This inspection does not substitute for handset testing.
+- The deployment job ran build and PWA acceptance checks at the exact deployment HEAD. The separate React push workflow [#584](https://github.com/snchat78-svg/LabVerse/actions/runs/50059056410) passed at parent `da5763498dd82125665f285b8afee256ebbbd484`; no separate push-triggered React run is claimed at `1b34a2c`. The deployment run is the exact-head build/deployment evidence.
+- Physical Android field acceptance remains **NOT RUN**. Phase 3 stays **PARTIAL** until the existing `docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md` is completed on an actual handset and reviewed. Record device/browser details, deployed SHA, A1–A12 observations and five-sample timings. Do not clear site data, uninstall the PWA or use Incognito during this test because drafts are device-local.
+- Fixed phase gates remain unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Scientific source/method, rights, hazard and qualified-review gates remain open.
+- **Next exact task:** perform and record the existing real-Android PWA field checklist against deployed SHA `1b34a2c1faf9250d847d4f6c40c3c9466e292873`. Fix only repeatable, observed defects with targeted regression tests. Do not infer field PASS from Chromium CI or artifact contents.
+
+---
+
 ## 2026-12-17 — exact-main CI प्रमाण अद्यतन; deployment gate खुला
 
 - CI में जाँचा गया application/code baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)। The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.

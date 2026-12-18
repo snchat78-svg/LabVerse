@@ -1,3 +1,13 @@
+## 2026-12-18 — Latest deployment status
+
+- GitHub Pages is configured with Source = **GitHub Actions** (confirmed by repository-owner screenshot).
+- Successful current deployment: [run #2](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581), exact `main` source SHA `1b34a2c1faf9250d847d4f6c40c3c9466e292873`; all deployment steps passed.
+- Public root PWA: https://snchat78-svg.github.io/LabVerse/ . Preserved static prototype: https://snchat78-svg.github.io/LabVerse/dashboard/ .
+- Artifact `github-pages` was inspected: root PWA `index.html`, English manifest, service worker, built assets and `dashboard/index.html` are present.
+- **Current gate:** deployment is complete; actual Android PWA field acceptance is still NOT RUN. Use `docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md`. This is a PWA deployment, not a native Android APK or cloud-sync release.
+
+---
+
 # Publish the LabVerse PWA and static dashboard with GitHub Pages
 
 ## 2026-12-17 — deployment failure and correction

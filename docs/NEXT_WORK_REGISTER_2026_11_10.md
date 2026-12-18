@@ -1,3 +1,15 @@
+## 2026-12-18 — Deployment verified; active next task is real Android acceptance
+
+- Live `main` deployment source: [`1b34a2c1faf9250d847d4f6c40c3c9466e292873`](https://github.com/snchat78-svg/LabVerse/commit/1b34a2c1faf9250d847d4f6c40c3c9466e292873).
+- Owner's Settings → Pages screenshot shows Source = GitHub Actions and site marked live.
+- Exact-head manual Pages workflow [run #2](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581) = SUCCESS; every job step passed. Artifact `github-pages` inspected: ZIP 338,243 bytes; 51-entry tar contains React PWA root files/assets, English manifest, service worker and preserved `dashboard/index.html`.
+- This new Phase 3 deployment handoff supersedes the older 2026-12-15 Long Animation Frames instrumentation pointer as the immediate next task. Do not start that benchmark before completing the current physical-device acceptance gate; revisit it only when PHASE_STATE.md / ROADMAP.md next point there.
+- **Active next task:** run `docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md` on the live root PWA at https://snchat78-svg.github.io/LabVerse/ using a normal Android Chrome-based browser. Record the deployed SHA above, phone model, Android/browser version, A1–A12 PASS/FAIL/NOT RUN observations, local-save/offline/relaunch/subject-isolation outcomes, and five samples for each listed timing. Do not use Incognito, clear site storage or uninstall before results are collected; drafts are device-local.
+- Chromium acceptance and archive inspection are not handset evidence. Keep Phase 3 PARTIAL until the actual field record is reviewed. No Android APK, cloud sync, real 3D apparatus, scientific runtime or field performance is claimed.
+- Other gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Do not invent source evidence, approvals, physical stock, scientific values or 3D/runtime capabilities.
+
+---
+
 ## 2026-12-15 — Phase 3 cross-subject Analysis + Notebook isolation VERIFIED
 
 - Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595. React app [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320), matching `head_sha=0d86d69e4f3b0700259afe62fbd09252d8914595`.

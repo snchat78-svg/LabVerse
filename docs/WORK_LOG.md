@@ -1,3 +1,16 @@
+## 2026-12-18 — GitHub Pages deployment verified and artifact inspected
+
+- Inspected live default branch `main`: deployment source HEAD `1b34a2c1faf9250d847d4f6c40c3c9466e292873` (parent of this handoff-only commit).
+- Owner-supplied GitHub Settings → Pages screenshot shows Source = GitHub Actions and GitHub's “Your site is live” notice for https://snchat78-svg.github.io/LabVerse/.
+- Exact-source deployment workflow [run #2 / 50060459581](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581), event `workflow_dispatch`, branch `main`, `head_sha=1b34a2c1faf9250d847d4f6c40c3c9466e292873`, conclusion SUCCESS. Job `deploy` and all 18 reported steps (including setup/teardown) completed successfully; key work steps included TypeScript, canonical subject data, PWA production build, bundle budget, Chromium, production preview, manifest/English/offline acceptance, preservation of `/dashboard/`, artifact upload and Pages deployment.
+- Downloaded and inspected artifact `github-pages` (ID 17118614190): 338,243-byte ZIP containing one `artifact.tar`; tar expands to 51 entries / 1,800,716 bytes. Verified root `index.html`, `manifest.webmanifest` with `lang: en`, `sw.js`, built asset modules and `dashboard/index.html`.
+- Separate React app push workflow [#584](https://github.com/snchat78-svg/LabVerse/actions/runs/50059056410) was SUCCESS at parent `da5763498dd82125665f285b8afee256ebbbd484`; do not mislabel it exact to `1b34a2c`. Exact-head build/acceptance/deploy evidence is workflow #2.
+- User has not yet supplied any physical handset results. Android PWA checklist remains NOT RUN; Phase 3 remains PARTIAL. No runtime access to the live browser session was available here and no UI behaviour on the handset is inferred.
+- No application source, data, catalogue IDs, methods, quantities, concentrations, hazards, approvals, scientific results or physical stock were changed. No real 3D/runtime feature is claimed. Other gates remain: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next action:** owner performs the existing Android PWA field checklist at the root published PWA using a normal Chrome-based Android browser; record deployed SHA `1b34a2c`, A1–A12 and five-sample timings before any targeted fixes.
+
+---
+
 ## 2026-12-17 — GitHub Pages deployment failure diagnosed; workflow and regression guard corrected
 
 - Failed deployment run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994), pre-fix HEAD `5ebed298d0baf5a417025274146632d43c3a9d7e`, failed at Chromium install. Runner resolved from `ubuntu-latest` to Ubuntu 26.04; pinned Playwright 1.56.1 emitted `Playwright does not support chromium on ubuntu26.04-x64`. Build and bundle budget had passed; later deployment steps were skipped.

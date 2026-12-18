@@ -1,3 +1,15 @@
+## 2026-12-18 — Phase 3 deployment completed; physical Android acceptance is the next gate
+
+- GitHub Pages Settings screenshot supplied by the repository owner confirms Source = GitHub Actions and the public site is marked live.
+- [Deploy LabVerse PWA and static dashboard — run #2](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581) is SUCCESS on `main` at exact `head_sha=1b34a2c1faf9250d847d4f6c40c3c9466e292873`. All steps passed: TypeScript, canonical subject data, production PWA build, bundle budget, Chromium setup, production preview, manifest/English/offline workflow acceptance, dashboard preservation, artifact upload and Pages deploy.
+- Artifact inspection confirms root React PWA assets, English manifest and service worker plus preserved `/dashboard/index.html`. Published root: https://snchat78-svg.github.io/LabVerse/ ; preserved static dashboard: https://snchat78-svg.github.io/LabVerse/dashboard/.
+- Deployment is complete; the next gate is not another Pages setting change. Complete `docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md` on a real Android handset. Record actual device/browser details, deployed commit SHA, A1–A12, lifecycle/offline/local-draft observations and five timing samples. Keep drafts safe; do not clear site data or uninstall before collecting evidence.
+- Phase 3 remains **PARTIAL** until field results are recorded and reviewed. This deployment artifact and Chromium browser acceptance do not prove Android install, offline process recovery, background lifecycle, low-memory behaviour, battery/thermal behaviour or handset performance.
+- Phase state is unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Preserve the scientific evidence, rights, hazards and qualified reviewer gates; do not move into blocked phases.
+- **Next exact action:** owner runs the existing Android field checklist on the live root PWA and supplies observed results/screenshots. Then update the acceptance record and fix only reproducible defects.
+
+---
+
 ## 2026-12-17 — Phase 3 latest main CI revalidated; Pages deployment still pending
 
 - Latest tested application/source-data baseline: [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb). The subsequent 17 December commits updated documentation/handoff files only; no application source, test code or workflow YAML changed. No separate CI run was returned for the latest documentation-only head.
