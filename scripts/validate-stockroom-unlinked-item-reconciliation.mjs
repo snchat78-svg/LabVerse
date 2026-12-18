@@ -101,6 +101,21 @@ assert.equal(kit022Candidate.length, 1, "KIT-022 must have one reviewed candidat
 assert.equal(kit022Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-022 is a supporting scale candidate, not an exact apparatus link");
 assert.equal(kit022Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
 assert.equal(kit022Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+const kit038Candidates = candidateMap.get("NCERT-PHY-KIT-038") ?? [];
+assert.equal(kit038Candidates.length, 5, "KIT-038 must retain five source-backed task-candidate rows");
+assert.deepEqual(
+  unique(kit038Candidates.map(row => row.curriculum_record_id)),
+  ["RBSE-XI-PHY-ACT-A02", "RBSE-XI-PHY-ACT-A04", "RBSE-XI-PHY-ACT-A06", "RBSE-XI-PHY-EXP-07", "RBSE-XI-PHY-EXP-08"],
+  "KIT-038 candidate task scope must not silently expand or shrink"
+);
+for (const row of kit038Candidates) {
+  assert.equal(row.analogue_strength, "DIRECT_ANALOGUE", "KIT-038 is direct only within its NCERT method context");
+  assert.equal(row.adjudication_class, "EXPLICIT_NCERT_METHOD_COMPONENT_NOT_RBSE_PROVEN");
+  assert.equal(row.catalogue_link_promotion_status, "NOT_PROMOTED");
+  assert.equal(row.decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+  assert.equal(row.rbse_method_scope_status, "RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE");
+}
+
 const unlinked = metadata.filter(row =>
   row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
 );
