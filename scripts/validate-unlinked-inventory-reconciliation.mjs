@@ -69,6 +69,12 @@ for (const row of rows) {
     if (row.item_id === "NCERT-PHY-KIT-016") {
       assert.equal(row.candidate_relationship_class, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-016 is an alternate NCERT kit method only");
     }
+    if (row.item_id === "NCERT-PHY-KIT-047") {
+      assert.equal(row.candidate_relationship_class, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-047 grease belongs to the alternate NCERT syringe method only");
+      assert.equal(row.existing_candidate_decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+      assert.ok(row.reconciliation_note.includes("2025-26 mercury U-tube method"));
+      assert.equal(row.promotion_status, "NOT_PROMOTED");
+    }
     if (row.item_id === "NCERT-PHY-KIT-022") {
       assert.equal(row.candidate_relationship_class, "PARTIAL_ANALOGUE", "KIT-022 is supporting measuring-scale evidence only");
       assert.equal(row.existing_candidate_decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");

@@ -96,6 +96,12 @@ assert.equal(kit016Candidate.length, 1, "KIT-016 must have one reviewed candidat
 assert.equal(kit016Candidate[0].analogue_strength, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-016 must remain an alternate kit-method candidate, not a direct RBSE method analogue");
 assert.equal(kit016Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
 assert.equal(kit016Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+const kit047Candidate = candidateMap.get("NCERT-PHY-KIT-047") ?? [];
+assert.equal(kit047Candidate.length, 1, "KIT-047 must have one reviewed Boyle-method candidate record");
+assert.equal(kit047Candidate[0].analogue_strength, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-047 grease is an alternate NCERT syringe-method component only");
+assert.equal(kit047Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
+assert.equal(kit047Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+assert.ok(kit047Candidate[0].ncert_method_evidence.includes("greases the syringe piston"));
 const kit022Candidate = candidateMap.get("NCERT-PHY-KIT-022") ?? [];
 assert.equal(kit022Candidate.length, 1, "KIT-022 must have one reviewed candidate record");
 assert.equal(kit022Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-022 is a supporting scale candidate, not an exact apparatus link");
