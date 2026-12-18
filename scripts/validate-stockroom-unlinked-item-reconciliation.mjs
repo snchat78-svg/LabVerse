@@ -112,7 +112,14 @@ for (const row of kit038Candidates) {
   assert.equal(row.analogue_strength, "DIRECT_ANALOGUE", "KIT-038 is direct only within its NCERT method context");
   assert.equal(row.adjudication_class, "EXPLICIT_NCERT_METHOD_COMPONENT_NOT_RBSE_PROVEN");
   assert.equal(row.catalogue_link_promotion_status, "NOT_PROMOTED");
-  assert.equal(row.decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+  const expectedDecisionByTask = {
+    "RBSE-XI-PHY-EXP-07": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+    "RBSE-XI-PHY-EXP-08": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+    "RBSE-XI-PHY-ACT-A02": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+    "RBSE-XI-PHY-ACT-A04": "SOURCE_SUPPORTED_NCERT_ANALOGUE_CANDIDATE_ONLY",
+    "RBSE-XI-PHY-ACT-A06": "SOURCE_SUPPORTED_NCERT_ANALOGUE_CANDIDATE_ONLY"
+  };
+  assert.equal(row.decision, expectedDecisionByTask[row.curriculum_record_id]);
   assert.equal(row.rbse_method_scope_status, "RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE");
 }
 

@@ -53,7 +53,14 @@ test("KIT-038 retains the five existing candidate-task relationships and is not 
     assert.equal(candidate.analogue_strength, "DIRECT_ANALOGUE");
     assert.equal(candidate.adjudication_class, "EXPLICIT_NCERT_METHOD_COMPONENT_NOT_RBSE_PROVEN");
     assert.equal(candidate.catalogue_link_promotion_status, "NOT_PROMOTED");
-    assert.equal(candidate.decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+    const expectedDecisionByTask = {
+      "RBSE-XI-PHY-EXP-07": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+      "RBSE-XI-PHY-EXP-08": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+      "RBSE-XI-PHY-ACT-A02": "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY",
+      "RBSE-XI-PHY-ACT-A04": "SOURCE_SUPPORTED_NCERT_ANALOGUE_CANDIDATE_ONLY",
+      "RBSE-XI-PHY-ACT-A06": "SOURCE_SUPPORTED_NCERT_ANALOGUE_CANDIDATE_ONLY"
+    };
+    assert.equal(candidate.decision, expectedDecisionByTask[candidate.curriculum_record_id]);
     assert.equal(candidate.rbse_method_scope_status, "RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE");
   }
   for (const row of evidence) {
