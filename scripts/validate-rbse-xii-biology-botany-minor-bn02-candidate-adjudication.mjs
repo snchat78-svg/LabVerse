@@ -25,10 +25,11 @@ check(ledger.filter(x=>x.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS
 for(const id of ["NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009"])check(queue.some(x=>x.source_id===id),id+" remains in detail audit queue");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-031")?.safety_or_review_note.includes("Sharp point"),"forceps sharp-point hazard retained");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-176")?.index_record_class==="MICROSCOPE_ITEM_INDEX_HEADING_MISMATCH","SPEC-176 microscope/index mismatch retained");
-const row=register.split(/\r?\n/).find(x=>x.includes("RBSE-XII-BIO-BN-02"))||"";
-check(row.includes(",27,")&&row.includes("ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK")&&row.includes(ids.join(";")),"register row 27 and ten source IDs match");
-const nx=cross.split(/\r?\n/).find(x=>x.startsWith('"RBSE-XII-BIO-BN-03"'))||"",ng=gap.split(/\r?\n/).find(x=>x.startsWith('"RBSE-XII-BIO-BN-03"'))||"",nr=register.split(/\r?\n/).find(x=>x.includes("RBSE-XII-BIO-BN-03"))||"";
-check(nx.includes("Meiosis stages using permanent slides")&&ng.includes("Meiosis stages using permanent slides")&&nr.includes(",28,"),"next canonical BN-03 is row 28");
+const registerRows=csv(register),crossRows=csv(cross),gapRows=csv(gap);
+const row=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-02")||{};
+check(row.source_register_subject_row_ordinal==="27"&&row.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"&&row.candidate_source_item_ids===ids.join(";"),"register row 27 and ten source IDs match");
+const nx=crossRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-03")||{},ng=gapRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-03")||{},nr=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-03")||{};
+check(nx.canonical_task_title==="Meiosis stages using permanent slides"&&ng.task_title==="Meiosis stages using permanent slides"&&nr.source_register_subject_row_ordinal==="28","next canonical BN-03 is row 28");
 check(phase.includes("data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv")&&phase.includes("scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs")&&road.includes("data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv")&&road.includes("scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs"),"Phase State/Roadmap link BN-02 artifacts");
 check(workflow.includes("data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv")&&workflow.includes("scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs")&&workflow.includes("node scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs"),"source-data CI invokes BN-02 validator");
 check(report.includes("data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv")&&report.includes("Two detail pages remain explicitly uninspected (007 and 009)"),"report links ledger and states two pending detail checks");
