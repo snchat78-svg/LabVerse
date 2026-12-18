@@ -40,7 +40,7 @@ check(ledger.filter(x=>x.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS
 for(const id of pending)check(queue.some(x=>x.source_id===id),id+" remains in detail audit queue");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-031")?.safety_or_review_note.includes("Sharp point"),"forceps sharp-point hazard retained");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-176")?.index_record_class==="MICROSCOPE_ITEM_INDEX_HEADING_MISMATCH","SPEC-176 microscope/index-heading mismatch retained");
-const row=registerRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-01")||{};
+const row=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01")||{};
 check(row.source_register_subject_row_ordinal==="26"&&row.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"&&row.candidate_source_item_ids===ids.join(";"),"register row 26 and ten source IDs match");
 const next=crossRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-02")||{},ng=gapRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-02")||{},nr=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-02")||{};
 check(next.task_title==="Pollen-tube development on flower stigma"&&ng.task_title==="Pollen-tube development on flower stigma"&&nr.source_register_subject_row_ordinal==="27","next canonical BN-02 is row 27");
