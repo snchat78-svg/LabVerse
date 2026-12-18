@@ -1,3 +1,16 @@
+## 2026-12-18 — Phase 4.1 KIT-038 Spirit level multi-task evidence added
+
+- Reviewed the five existing candidate relationships for NCERT-PHY-KIT-038: RBSE-XI-PHY-EXP-07, EXP-08, ACT-A02, ACT-A04 and ACT-A06.
+- NCERT kit-manual procedure evidence explicitly identifies spirit-level use for EXP-07 (table-top horizontal), EXP-08 (inclined plane on horizontal surface), ACT-A04 (horizontal rolling surface) and ACT-A06 (horizontal experimental table). For ACT-A02, the 2018 kit-manual lists the item but does not separately spell out the leveling step; a separate 2025–26 NCERT Physics Laboratory Manual Activity 2 explicitly uses it to level the wedge.
+- RBSE source pages 117–118 in the reviewed register provide task titles only, not detailed apparatus lists. All five remain candidate-only and NOT_PROMOTED; no task sourceItemIds, operational link, canonical inventory change or asset was added.
+- Added the five-row evidence ledger, report, two-test Node regression file and KIT-038 assertions in the canonical stockroom reconciliation validator.
+- Code/data commit: [0193e0b](https://github.com/snchat78-svg/LabVerse/commit/0193e0bea3fdb4e0285dda4b92e317021bcb5a1a). Source-data Action [#332](https://github.com/snchat78-svg/LabVerse/actions/runs/50299721327) and dashboard Action [#327](https://github.com/snchat78-svg/LabVerse/actions/runs/50299721310) were queued at handoff time; do not mark CI verified until exact-head completion is confirmed.
+- Physical stock/variant, procurement authenticity, rights and qualified Physics/safety review remain open. PDF screenshot endpoint was unavailable for selected pages; no image/variant verification is claimed.
+- **Next engineering candidate:** NCERT-PHY-KIT-047 — Grease 10g. Review the Boyle's-law syringe-method use against current RBSE/NCERT traceability; do not promote without method evidence and expert review.
+- Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-18 — Phase 4.1 KIT-016 Boyle-method boundary corrected and CI verified
 
 - Reconciled NCERT-PHY-KIT-016 against two distinct NCERT methods: kit-manual Experiment 10 uses the syringe/wooden-block Boyle's-law setup; current RBSE-XI-PHY-EXP-11 traceability follows the 2025–26 Physics Manual Experiment 11 mercury U-tube method. The reviewed RBSE source page gives the task title only, not an apparatus list.

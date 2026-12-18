@@ -1,44 +1,37 @@
 # LabVerse — हिन्दी कार्य-स्थिति और अगला कदम
 
-**अंतिम सत्यापन:** 18 दिसंबर 2026  
+**अंतिम repository review:** 18 दिसंबर 2026  
 **रिपॉजिटरी:** [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)  
-**कार्य शाखा:** main  
+**कार्य शाखा:** `main`  
 **लाइव PWA:** https://snchat78-svg.github.io/LabVerse/
 
-## 1. ताज़ा वास्तविक प्रगति
+## 1. नवीनतम वास्तविक काम
 
-- नवीनतम main में KIT-016 का source/method boundary correction पूरा है: [implementation commit a48f427](https://github.com/snchat78-svg/LabVerse/commit/a48f427ca39267b531be195fb5dc2b0e6da41ec7) और reconciliation snapshot fix [2381e9d](https://github.com/snchat78-svg/LabVerse/commit/2381e9d5c122f44eb9c29476b070d16e6a82ac03)।
-- Scientific Source-Data CI [Actions #328 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50294681825) exact head 2381e9d पर पास हुआ; सभी 89 steps सफल।
-- पुराने NCERT Kit Manual Experiment 10 में Boyle's law के लिए syringe/wooden-block method है, जबकि वर्तमान LabVerse EXP-11 traceability 2025–26 NCERT Experiment 11 के mercury U-tube method से जुड़ी है। RBSE source page पर task title है, detailed apparatus list नहीं।
-- KIT-016 का पुराना DIRECT_ANALOGUE label बदलकर ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT किया। यह candidate-only और NOT_PROMOTED है।
-- नया evidence ledger, विस्तृत report, तीन regression tests, दोनों inventory reconciliation validators में guards और मुख्य Physics crosswalk validator में KIT-016 specific exception जोड़ा।
-- CI #326 में hidden DIRECT_ANALOGUE assumption और #327 में generated stockroom wording mismatch मिला; दोनों ठीक करने के बाद #328 में complete source-data suite पास हुआ।
-- किसी task sourceItemIds, operational link, canonical inventory item, asset या simulation को नहीं जोड़ा। Physical stock, procurement, rights और qualified safety/Physics review अभी pending हैं।
+- KIT-016 का Boyle-method boundary correction पूरा और exact-head source-data CI #328 सफल है। पुराने NCERT syringe/wooden-block method को current mercury U-tube traceability के बराबर नहीं माना गया; item candidate-only है।
+- KIT-022 का helical-spring scale review पूरा। इसे supporting-scale PARTIAL_ANALOGUE रखा गया; exact mirror-backed assembly को method में अनिवार्य नहीं बताया गया। Source-data CI #331 ने latest prior main head पर SUCCESS दिया।
+- **इस session में KIT-038 Spirit level पर नया वास्तविक काम किया गया।** पाँच मौजूदा task candidates — EXP-07, EXP-08, ACT-A02, ACT-A04 और ACT-A06 — का NCERT source/method evidence जाँचा और पाँच-row ledger, detailed report तथा regression tests जोड़े।
+- Experiment 7/8 और Activity 4/6 में NCERT procedure spirit level से surface/table को horizontal करने का स्पष्ट निर्देश देता है। Activity 2 में 2018 kit manual इसे apparatus में सूचीबद्ध करता है; उसका procedure leveling step अलग से स्पष्ट नहीं करता। 2025–26 NCERT Physics manual की Activity 2 में wedge को spirit level से horizontal करने का निर्देश supplementary evidence के रूप में दर्ज है।
+- RBSE के reviewed pages 117–118 पर task titles हैं, detailed apparatus lists नहीं। इसलिए पाँचों relationships **candidate-only / NOT_PROMOTED** रखे। कोई `sourceItemIds`, operational task link, canonical stock claim, asset या simulation नहीं जोड़ा।
+- Code/data commit: [0193e0b](https://github.com/snchat78-svg/LabVerse/commit/0193e0bea3fdb4e0285dda4b92e317021bcb5a1a)। Exact-head source-data Action [#332](https://github.com/snchat78-svg/LabVerse/actions/runs/50299721327) और dashboard Action [#327](https://github.com/snchat78-svg/LabVerse/actions/runs/50299721310) queue हुई हैं; उसी commit की SUCCESS जाँचने के बाद ही CI verified लिखें।
 
-## 2. क्या अभी भी खुला है?
+## 2. अगला engineering task
 
-- Phase 4.1 IN PROGRESS है। चार qualified cabinet decisions बाकी हैं।
-- Phase 3 PARTIAL है। PWA install और basic offline use user-reported हैं, लेकिन A2–A4 तथा A5–A12 handset checks और five-sample real-device timings अभी नहीं हुए।
-- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; bounded Phase 4 DONE; Phases 5–6 NOT STARTED।
+अगला अलग candidate **NCERT-PHY-KIT-047 — Grease 10g** है। इसे Boyle's-law syringe method में grease की भूमिका और current RBSE/NCERT traceability के साथ compare करना है। KIT-016/022/038 दोबारा नहीं करने और पर्याप्त RBSE evidence, rights, procurement तथा qualified review के बिना promote नहीं करने का नियम जारी रहेगा।
 
-## 3. अगला काम — दो अलग tracks
+## 3. फोन पर अलग pending काम
 
-**अगला engineering item:** NCERT-PHY-KIT-022 — Plane mirror strips with scale। इसका proposed RBSE-XI-PHY-EXP-10 relationship source/method के विरुद्ध जाँचना है। Exact method component, ancillary role या unresolved candidate में फर्क स्पष्ट करना है। पर्याप्त RBSE evidence, procurement, rights और qualified review के बिना task link promote नहीं करना। KIT-016 दोबारा नहीं करना।
+PWA install और basic offline use user-reported हैं, पर detailed Android validation बाकी है। [Hindi Android checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) में A2–A4 online local saves और A5–A12 offline restore/isolation/lifecycle checks करके phone/browser metadata तथा पाँच timing samples दर्ज करें। Test से पहले site data clear, uninstall या Incognito न करें; drafts इसी device/browser में सेव हैं।
 
-**आपके फोन पर अलग field task:** [हिन्दी Android PWA checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) के A2–A4 online local saves और A5–A12 offline restore/isolation/lifecycle checks चलाकर वास्तविक device/browser metadata और पाँच-पाँच timing samples दर्ज करें। Site data clear, uninstall या Incognito न चलाएँ; drafts device-local हैं।
-
-## 4. स्थायी Roadmap स्थिति
+## 4. स्थायी roadmap gates — कोई बदलाव नहीं
 
 | चरण | स्थिति |
 |---|---|
 | Phase 1.1 — स्रोत और उपकरण प्रमाण | IN PROGRESS |
 | Phase 2 — Scientific source/data pipeline | BLOCKED |
 | Phase 3 — App engineering/offline/performance | PARTIAL |
-| Phase 4 — सीमित workspace navigation | DONE |
-| Phase 4.1 — Stockroom/equipment review | IN PROGRESS |
+| Bounded Phase 4 — workspace navigation | DONE |
+| Phase 4.1 — stockroom/equipment review | IN PROGRESS |
 | Phase 5 — वास्तविक 3D workbench | NOT STARTED |
 | Phase 6 — advanced simulation/research | NOT STARTED |
 
-## 5. नई बातचीत के लिए continuity
-
-सबसे पहले यह फ़ाइल, docs/ACTIVE_HANDOFF.md, docs/ROADMAP.md, docs/PHASE_STATE.md, docs/WORK_LOG.md और live main HEAD/Actions जाँचें। KIT-016, Pages deployment या पहले से सफल tests बिना नई वजह दोबारा न करें। अब KIT-022 के source/method review से आगे बढ़ें। सभी phase gates और English-only learner UI नियम यथावत रखें।
+Learner-facing UI English-only रहेगी। Native APK या cloud sync का दावा नहीं है। अगली बातचीत में पहले latest `main`, यह handoff, ACTIVE_HANDOFF, PHASE_STATE, ROADMAP, WORK_LOG और exact-head CI देखें; KIT-038 CI verify करने के बाद KIT-047 से आगे बढ़ें।
