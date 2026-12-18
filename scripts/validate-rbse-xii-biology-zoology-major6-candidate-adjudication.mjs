@@ -37,10 +37,11 @@ check(ledger.every(x=>!x.detail_pdf_page_checked),"no uninspected item is presen
 check(cw[0]?.includes("No calibrated air sampler, flow meter, PM monitor or conditioning protocol")&&gp[0]?.includes("MEASUREMENT_OR_APPARATUS_GAP"),"calibrated sampler/flow/PM-monitor/conditioning gap remains open");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-049")?.candidate_limitations.includes("not source-verified as a calibrated SPM collection medium"),"generic handmade filter paper is not promoted to validated SPM medium");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-078")?.candidate_limitations.includes("least count of 0.1 g"),"balance 0.1 g least count retained without overclaiming suitability");
-const current=register.split(/\r?\n/).find(x=>x.includes("RBSE-XII-BIO-ZM-06"))||"";
-check(current.includes(",25,")&&current.includes("ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"),"ZM-06 practical-register row 25 mapping retained");
-const next=register.split(/\r?\n/).find(x=>x.includes("RBSE-XII-BIO-BN-01"))||"";
-check(next.includes(",26,")&&next.includes("Percentage pollen-germination")&&next.includes("BOTANY_MINOR_ANY_ONE"),"next register task BN-01 is row 26");
+const registerRows=csv(register);
+const current=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-ZM-06")||{};
+check(current.source_register_subject_row_ordinal==="25"&&current.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK","ZM-06 practical-register row 25 mapping retained");
+const next=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01")||{};
+check(next.source_register_subject_row_ordinal==="26"&&next.canonical_task_title.includes("Percentage pollen-germination")&&next.canonical_choice_group==="BOTANY_MINOR_ANY_ONE","next register task BN-01 is row 26");
 check(next.includes("NCERT-BIO-WM-SPEC-005;NCERT-BIO-WM-SPEC-006;NCERT-BIO-WM-SPEC-007;NCERT-BIO-WM-SPEC-009;NCERT-BIO-WM-SPEC-031;NCERT-BIO-WM-SPEC-043;NCERT-BIO-WM-SPEC-057;NCERT-BIO-WM-SPEC-060;NCERT-BIO-WM-SPEC-073;NCERT-BIO-WM-SPEC-176"),"next BN-01 ten source IDs preserved");
 check(phase.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&phase.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs")&&roadmap.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&roadmap.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs"),"Phase State and Roadmap link ZM-06 artifacts");
 check(workflow.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&workflow.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs")&&workflow.includes("node scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs"),"source-data CI invokes ZM-06 validator");
