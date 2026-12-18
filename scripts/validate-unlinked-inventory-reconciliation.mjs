@@ -69,6 +69,10 @@ for (const row of rows) {
     if (row.item_id === "NCERT-PHY-KIT-016") {
       assert.equal(row.candidate_relationship_class, "ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT", "KIT-016 is an alternate NCERT kit method only");
     }
+    if (row.item_id === "NCERT-PHY-KIT-022") {
+      assert.equal(row.candidate_relationship_class, "PARTIAL_ANALOGUE", "KIT-022 is supporting measuring-scale evidence only");
+      assert.equal(row.existing_candidate_decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+    }
   } else {
     assert.equal(row.reconciliation_status, "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE");
     assert.equal(row.existing_candidate_task_ids, "");

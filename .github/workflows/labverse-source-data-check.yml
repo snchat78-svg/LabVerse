@@ -169,6 +169,9 @@ on:
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
+      - "data/catalogues/phase4_1_physics_kit_022_helical_spring_scale_evidence_2026_12_18.csv"
+      - "docs/PHASE_4_1_KIT_022_HELICAL_SPRING_SCALE_EVIDENCE_2026_12_18.md"
+      - "scripts/tests/phase4-1-physics-kit-022-helical-spring-scale-evidence.test.mjs"
       - "data/catalogues/phase4_1_physics_kit_016_boyle_method_boundary_2026_12_18.csv"
       - "scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_RECONCILIATION_2026_12_08.md"
@@ -358,6 +361,9 @@ on:
       - "docs/PHASE_4_1_STOCKROOM_ITEM_METADATA_COVERAGE_AUDIT_2026_12_08.md"
       - "data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
+      - "data/catalogues/phase4_1_physics_kit_022_helical_spring_scale_evidence_2026_12_18.csv"
+      - "docs/PHASE_4_1_KIT_022_HELICAL_SPRING_SCALE_EVIDENCE_2026_12_18.md"
+      - "scripts/tests/phase4-1-physics-kit-022-helical-spring-scale-evidence.test.mjs"
       - "data/catalogues/phase4_1_physics_kit_016_boyle_method_boundary_2026_12_18.csv"
       - "data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv"
       - "scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs"
@@ -555,6 +561,8 @@ jobs:
         run: node scripts/validate-stockroom-unlinked-item-reconciliation.mjs
       - name: Test Phase 4.1 KIT-016 Boyle method boundary
         run: node --test scripts/tests/phase4-1-physics-kit-016-boyle-method-boundary.test.mjs
+      - name: Test Phase 4.1 KIT-022 helical-spring scale evidence
+        run: node --test scripts/tests/phase4-1-physics-kit-022-helical-spring-scale-evidence.test.mjs
       - name: Validate Phase 4.1 Maganin wire candidate-only follow-up
         run: node scripts/validate-phase4-1-maganin-wire-followup.mjs
       - name: Test Phase 4.1 Maganin wire follow-up
