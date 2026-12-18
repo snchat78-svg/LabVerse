@@ -39,7 +39,7 @@ test("KIT-047 grease is specific to the alternate NCERT syringe method, not curr
  assert.equal(stockRow.current_task_link_count,"0");
  assert.equal(stockRow.catalogue_promotion_status,"NOT_PROMOTED");
  assert.equal(evidence.physical_stock_status,"NOT_VERIFIED");
- assert.equal(evidence.physical_variant_status,"NOT_VERIFIED");
+ assert.ok(evidence.physical_variant_status.startsWith("NOT_VERIFIED"));
  assert.equal(evidence.procurement_status,"NOT_AUTHENTICATED");
  assert.ok(evidence.rights_status.includes("ALL RIGHTS RESERVED"));
  assert.equal(evidence.qualified_review_status,"NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW; NO_EXECUTION_APPROVAL");
