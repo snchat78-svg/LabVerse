@@ -1,113 +1,87 @@
 # LabVerse — हिन्दी कार्य-स्थिति और अगला कदम
 
-## 2026-12-17 — GitHub Pages deployment failure की जाँच और सुधार
+**अंतिम सत्यापन:** 18 दिसंबर 2026  
+**रिपॉजिटरी:** [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)  
+**कार्य शाखा:** `main`  
+**लाइव PWA:** https://snchat78-svg.github.io/LabVerse/
 
-- **Failed deployment:** [Pages workflow run #1](https://github.com/snchat78-svg/LabVerse/actions/runs/50057204994), commit `5ebed298d0baf5a417025274146632d43c3a9d7e`। Chromium installation पर workflow fail हुआ।
-- **कारण 1:** `ubuntu-latest` runner Ubuntu 26.04 पर चला, लेकिन pinned Playwright 1.56.1 वहाँ Chromium dependencies install नहीं कर पाया। Error: `Playwright does not support chromium on ubuntu26.04-x64`।
-- **कारण 2:** Vite build repository-root `dist/` में बनता है (`app/vite.config.ts` में `outDir: ../dist`), जबकि workflow `app/dist` को upload कर रहा था। केवल runner ठीक करने से PWA publish नहीं होती।
-- **सुधार:** runner `ubuntu-24.04` पर pin; static dashboard को `../dist/dashboard` में copy; GitHub Pages artifact में root `dist` upload; नया Pages workflow contract test React CI में जोड़ा।
-- **नई regression test:** `app/tests/pages-workflow-contract.mjs`; npm command `npm run test:pages-workflow`; app CI trigger अब Pages workflow edits को भी पकड़ता है।
-- **सुधार commit के exact-head CI:** अभी PENDING। पुराने #583 और #322 pre-fix commit पर सफल थे; उन्हें नए fix का प्रमाण न मानें।
-- **PWA deployed नहीं मानी जाएगी:** Failed run Chromium step के बाद रुका; PWA acceptance, artifact upload और deployment steps SKIPPED रहे। Pages setting और live URL अभी verify नहीं।
-- **Android handset test:** NOT RUN। Native APK, वास्तविक 3D apparatus और full scientific runtime अभी उपलब्ध/verified नहीं माने जाएँ।
-- **Phase स्थिति अपरिवर्तित:** 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 navigation DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED।
-- **अगला एकमात्र काम:** नए commit का exact-main React CI पास verify करना, फिर Pages workflow को `main` से manual rerun करना। इसके बाद root PWA और `/dashboard/` route जाँचकर Android checklist चलानी है।
+## 1. अभी की वास्तविक स्थिति
 
-विस्तृत रिपोर्ट: [Phase 3 deployment failure analysis और fix](PHASE_3_PAGES_DEPLOYMENT_FAILURE_AND_FIX_2026_12_17.md)。
+- GitHub Pages पर React PWA deployment पूरा है: [Deploy workflow #2 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50060459581), deployed source commit `1b34a2c1faf9250d847d4f6c40c3c9466e292873`.
+- मुख्य React PWA site root पर है। पुराना static dashboard `/dashboard/` पर सुरक्षित है।
+- वर्तमान application/source-data परीक्षण head `bdee51126d12f142cfb2c97da91c655cc24e9f0d` है। React App CI [#586 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50222768324) और Scientific Source-Data CI [#325 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50222768070) दोनों इसी exact head पर पास हैं।
+- 18 दिसंबर की handoff/documentation commits में app source, tests या deployment workflow नहीं बदले गए। हर नई बातचीत में फिर भी live `main` HEAD और उसके बाद के CI को जाँचना है।
+- मालिक की रिपोर्ट और screenshots के अनुसार PWA install हुई है और basic offline use काम कर रहा है। Android launcher icon दिखाई देता है। विस्तृत प्रमाण और सीमाएँ [Android field observation](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md) में हैं।
 
----
+## 2. क्या पूरा है और क्या अभी प्रमाणित नहीं है?
 
----
+| काम | स्थिति |
+|---|---|
+| React PWA का GitHub Pages deployment | पूरा; workflow #2 SUCCESS |
+| मुख्य PWA और पुराना Dashboard दोनों artifact में | सत्यापित |
+| वर्तमान main code/data CI | दोनों SUCCESS, exact tested head `bdee511` |
+| Android पर PWA installation | USER-REPORTED PASS; launcher icon screenshot उपलब्ध |
+| Basic offline use | USER-REPORTED PASS; कौन-से scenarios किए, यह अभी स्पष्ट नहीं |
+| A1 dashboard/subject navigation | आंशिक प्रमाण |
+| A2–A4 Notebook, Workbench और Research Studio local saves | NOT RUN / NOT EVIDENCED |
+| A5–A12 offline restore, subject isolation, recovery और lifecycle | NOT RUN / NOT ITEMISED |
+| पाँच-पाँच वास्तविक handset performance timings | NOT RUN |
+| Native APK / cloud sync / वास्तविक 3D apparatus | उपलब्ध/सत्यापित नहीं |
 
----
+सिर्फ browser CI या “offline काम कर रहा है” की सामान्य रिपोर्ट से पूर्ण Android acceptance PASS नहीं होगा। फोन का model, Android build, browser/version और timings अनुमान से नहीं भरने हैं।
 
+## 3. Roadmap की निश्चित स्थिति — इसे न बदलें
 
-**अंतिम अद्यतन:** 17 दिसंबर 2026  
-**रिपॉजिटरी:** `snchat78-svg/LabVerse`  
-**अनिवार्य शाखा:** `main`  
-**उद्देश्य:** बातचीत अटकने या नई बातचीत शुरू होने पर इसी फ़ाइल से काम आगे बढ़ाना। पुराने पूरे हो चुके काम को दोबारा शुरू नहीं करना।
-
-## 1. अभी का वास्तविक निष्कर्ष
-
-LabVerse का React app आधार, तीनों विषयों का navigation/catalogue, कई Physics student-input worksheets, Observation Notebook, Research Studio के local drafts, Virtual Experiment Lab के catalogue-candidate drafts, PWA offline shell और automated testing विकसित/जाँचे जा चुके हैं।
-
-लेकिन यह अभी पूर्ण 3D Virtual Science Lab नहीं है। वास्तविक 3D apparatus manipulation, वैज्ञानिक नियमों पर आधारित पूर्ण live simulation और advanced research workflow अभी शेष हैं। Browser में सफल परीक्षण को असली Android या वैज्ञानिक मान्यता का प्रमाण न माना जाए।
-
-## APK और App की भाषा — स्थायी नियम
-
-- Learner-facing App/PWA interface और भविष्य में बनने वाले APK की भाषा **English ही रहेगी**। Navigation, buttons, labels, error messages, offline notice और install metadata English होंगे; device locale के आधार पर अपने-आप Hindi switch नहीं होगा।
-- Hindi केवल GitHub handoff, roadmap, work log और engineering documentation में इस्तेमाल होगी।
-- Requirement: [FR-20 / English application language decision](PHASE_3_ENGLISH_UI_LANGUAGE_CONTRACT_2026_12_16.md)। Native Android APK build pipeline इस repository में अभी उपलब्ध नहीं है; इसे बना हुआ न बताएं।
-
-## 2. नवीनतम सत्यापित स्थिति
-
-- **CI में जाँचा गया application/code baseline:** [`3c5228ac33cae6ba8978a27f080e381e6994fbdb`](https://github.com/snchat78-svg/LabVerse/commit/3c5228ac33cae6ba8978a27f080e381e6994fbdb)।
-- **नवीनतम React App CI:** [Actions #576 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196772), इसी commit पर।
-- **नवीनतम Scientific Source Data CI:** [Actions #315 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49811196707), इसी commit पर।
-- Browser smoke: **85 groups**; static dashboard ↔ React parity: **16 groups**।
-- Stockroom: **515 unique inventory IDs** और **515/515 cabinet memberships** जाँचे गए। इसका अर्थ वास्तविक उपकरणों का भौतिक stock सत्यापित होना नहीं है।
-- Notebook, Virtual Experiment Lab candidate draft और Research Studio draft के offline save/reload/restore के exact-head browser tests सफल हैं।
-- **असली Android फोन पर field test अभी नहीं हुआ है।** कोई device result, APK validation या native Android lifecycle pass दावा नहीं किया गया है।
-
-## 3. Roadmap Phase स्थिति
-
-| चरण | स्थिति | अर्थ |
+| चरण | स्थिति | सीमा |
 |---|---|---|
-| Phase 1.1 — स्रोत और उपकरण प्रमाण | IN PROGRESS | Biology मूल दस्तावेज सहित बाहरी प्रमाण शेष |
-| Phase 2 — Scientific source/data pipeline | BLOCKED | आवश्यक source/evidence/rights gates खुले हैं |
-| Phase 3 — App engineering, offline और performance | PARTIAL | browser work सफल; physical Android acceptance शेष |
-| Phase 4 — सीमित workspace navigation | DONE | केवल निर्धारित navigation scope पूरा |
-| Phase 4.1 — Stockroom और equipment review | IN PROGRESS | विशेषज्ञ निर्णय शेष |
-| Phase 5 — वास्तविक 3D workbench | NOT STARTED | अभी शुरू न करें |
-| Phase 6 — advanced scientific simulation/research | NOT STARTED | अभी शुरू न करें |
+| Phase 1.1 — स्रोत और उपकरण प्रमाण | IN PROGRESS | मूल स्रोत और बाहरी प्रमाण शेष |
+| Phase 2 — Scientific source/data pipeline | BLOCKED | source, rights और review dependencies खुली |
+| Phase 3 — App engineering, offline और performance | PARTIAL | handset acceptance शेष |
+| Phase 4 — सीमित workspace navigation | DONE | केवल स्वीकृत navigation scope पूरा |
+| Phase 4.1 — Stockroom/equipment review | IN PROGRESS | योग्य Physics/Biology निर्णय शेष |
+| Phase 5 — वास्तविक 3D workbench | NOT STARTED | prerequisites से पहले शुरू नहीं करना |
+| Phase 6 — advanced simulation/research | NOT STARTED | Phase 5 और वैज्ञानिक gates से पहले शुरू नहीं करना |
 
-## 4. इस समय का एकमात्र अगला कार्य
+Phase 1.1 में Biology kit के पूरे मूल दस्तावेज का प्रमाण अभी खुला है। Phase 4.1 में `ALIGNMENT`, `LIQUID_TRANSFER`, `DATA_RECORDING` और `SAMPLE_CONTAINER` पर योग्य reviewers के निर्णय शेष हैं। Phase 2 के source authentication, rights, hazard और qualified-review gates खुले हैं। पहले से दर्ज failed retrieval या सफल audit दोहराकर कृत्रिम progress नहीं बनानी है।
 
-**Phase 3 — वर्तमान React PWA को GitHub Pages पर उपलब्ध कराना, फिर वास्तविक Android field test करना।**
+## 4. अभी का एकमात्र अगला कार्य — Android handset field acceptance
 
-जाँच में पता चला कि पुराना Pages workflow केवल पुराने static `dashboard/` को publish करता था, जबकि Android checklist को React PWA चाहिए जिसमें Observation Notebook, Virtual Experiment Lab और Research Studio के offline drafts मौजूद हैं।
+Deployment या PWA install दोबारा न करें। पहले से install हुई live PWA पर यह checklist चलाएँ:
 
-इस सत्र में workflow ठीक किया गया है:
-- React PWA `app/` की pinned dependencies, TypeScript, canonical subject-data, production build और bundle-budget checks चलेंगे।
-- Chromium के साथ PWA browser acceptance test चलेगा।
-- React PWA site root पर publish होगी: `https://snchat78-svg.github.io/LabVerse/`
-- पुराना static dashboard सुरक्षित रहेगा: `https://snchat78-svg.github.io/LabVerse/dashboard/`
+[हिन्दी Android PWA जाँच-सूची](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
 
-**यह अभी live/deployed नहीं है।** अगला एकमात्र कदम:
-1. [Repository Settings → Pages](https://github.com/snchat78-svg/LabVerse/settings/pages) खोलकर **Source = GitHub Actions** चुनें।
-2. [GitHub Actions](https://github.com/snchat78-svg/LabVerse/actions) में **Deploy LabVerse PWA and static dashboard** चुनें और branch `main` से **Run workflow** करें।
-3. Workflow SUCCESS और HTTPS URL मिलने के बाद ही Android फोन पर field checklist चलाएँ: [हिन्दी Android PWA checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)।
+1. फोन model, Android version/build, Chrome-based browser/version, test date/time, उपलब्ध storage, live URL और deployed SHA दर्ज करें।
+2. Online A2: Physics → Scientific Analysis → Observation Notebook में केवल test reading `FIELD-OFFLINE-NOTE`, value `15.2`, unit `cm` जोड़ें और local-save status देखें।
+3. Online A3: Physics → Virtual Experiment Lab में Vernier caliper का candidate placeholder जोड़ें। इसे वास्तविक/verified apparatus न मानें।
+4. Online A4: Biology → Research Studio में test-only research question save करें। Safety review pending/not reviewed ही रहना चाहिए।
+5. इसके बाद checklist के A5–A12 क्रम से चलाएँ: Airplane mode, force-close/relaunch, तीनों drafts restore, Physics/Chemistry subject isolation, offline subject navigation, online/offline recovery, background/screen-lock और relaunch।
+6. हर item को केवल वास्तविक परिणाम के आधार पर PASS / FAIL / NOT RUN लिखें। Cold startup, warm startup, offline startup, Physics catalogue और Scientific Analysis के पाँच-पाँच stopwatch samples लें।
 
-जब तक असली handset के परिणाम नहीं मिलते, Phase 3 **PARTIAL** रहेगा। CI/Chromium को Android फोन का परीक्षण न मानें।
+**महत्वपूर्ण:** परीक्षण पूरा होने तक site data/cache साफ न करें, PWA uninstall न करें और Incognito न चलाएँ। Notebook, Workbench और Research Studio drafts device-local हैं; ऐसा करने से test data मिट सकता है। वास्तविक failure मिलने पर ही targeted code fix और regression test करें।
 
-## 5. खुले हुए बाद के कार्य — अभी शुरू नहीं करने हैं
+## 5. स्थायी product नियम
 
-- Phase 1.1: registered Biology kit का पूरा मूल दस्तावेज किसी नए अधिकृत route से प्राप्त कर bytes और SHA-256 सत्यापित करना; पुराने असफल route को बिना नई वजह फिर से न दोहराना।
-- Phase 4.1: ALIGNMENT, LIQUID_TRANSFER, DATA_RECORDING और SAMPLE_CONTAINER पर योग्य Physics/Biology reviewers के निर्णय लेना।
-- Phase 2: आवश्यक source authentication, rights और review dependencies पूरी होने पर ही आगे बढ़ना।
-- Phase 5: खाली 3D bench, original/licensed apparatus assets, placement, movement, rotation, touch controls और low-end fallback।
-- Phase 6: नियम-आधारित Physics, Chemistry, Biology simulation; observation events; analysis; uncertainty; provenance और reproducible research।
+- विद्यार्थी को दिखने वाली App/PWA UI और भविष्य के APK की भाषा **English only** रहेगी। Hindi केवल GitHub documentation/handoff में होगी।
+- अभी installable target PWA है; native APK build pipeline उपलब्ध नहीं है।
+- Device-local drafts को cloud sync या multi-device backup न बताएं।
+- आकर्षक animation या catalogue placeholder को वास्तविक 3D apparatus या वैज्ञानिक रूप से validated simulation न बताएं।
 
-Phase 5/6 को केवल आकर्षक UI या animation के आधार पर पूरा घोषित न करें। Scientific output deterministic, testable और reviewed होना चाहिए।
-
-## 6. हर नई बातचीत/सत्र के लिए अनिवार्य नियम
+## 6. हर नई बातचीत का नियम
 
 1. सबसे पहले यह फ़ाइल, `docs/ACTIVE_HANDOFF.md`, `docs/ROADMAP.md`, `docs/PHASE_STATE.md` और `docs/WORK_LOG.md` पढ़ें।
-2. GitHub की वर्तमान `main` HEAD, हाल के commits और exact-head CI देखें। इस फ़ाइल के पुराने SHA को वर्तमान HEAD मानकर न चलें।
-3. इस फ़ाइल में दर्ज **एकमात्र अगले कार्य** से शुरू करें। पूरा हो चुका कार्य दोबारा न करें।
-4. पुराने failed CI को छिपाएँ नहीं; failure का कारण ठीक करके नए exact-head CI से ही pass घोषित करें।
-5. जिस जाँच को वास्तव में नहीं चलाया, उसे NOT RUN लिखें। अनुमानित परिणाम/माप न बनाएं।
-6. हर verified work unit के बाद implementation/test/report, `PHASE_STATE.md`, `WORK_LOG.md`, `ACTIVE_HANDOFF.md` और जरूरत के अनुसार `ROADMAP.md`/README अद्यतन करें।
-7. हिन्दी में इस handoff को भी अपडेट करें: क्या पूरा हुआ, क्या बाकी है, कौन-सा प्रमाण/commit/CI है, और अगला केवल एक कार्य क्या है।
-8. जब कोई नया सत्र शुरू हो, chat history पर निर्भर रहने के बजाय GitHub के नवीनतम दस्तावेज़ और code evidence को authoritative मानें।
-9. हमेशा `main` branch पर काम करें; कोई phase skip न करें; किसी काम को केवल चर्चा या दस्तावेज़ लिखने से implementation complete न मानें।
+2. Live `main` HEAD, उसके बाद के commits और exact-head CI जाँचें। पुराने SHA को current HEAD न मानें।
+3. ऊपर दर्ज एकमात्र अगले अधूरे task से शुरू करें। Deployment, CI tests या completed implementation बिना नई वजह दोबारा न करें।
+4. जिस जाँच को चलाया नहीं, उसे NOT RUN लिखें। कोई माप, physical stock, source approval, safety approval या scientific result न गढ़ें।
+5. हर verified work unit पर संबंधित report, phase state, work log, active handoff और इस हिन्दी handoff को अद्यतन करें।
+6. हमेशा `main` पर काम करें। Roadmap के phase क्रम को न बदलें; Phase 2 या Phases 5–6 में prerequisites पूरे होने से पहले न जाएँ।
 
-## 7. इस सत्र का परिणाम
+## 7. मुख्य continuity files
 
-- पता लगाया कि पुराना GitHub Pages workflow React PWA के बजाय केवल static dashboard publish करता था।
-- Workflow को बदला: React PWA build, TypeScript/data/build/bundle checks, PWA browser acceptance और Pages artifact में React app root पर + पुराना dashboard `/dashboard/` पर।
-- Publishing guide, roadmap, phase state, work log, active handoff और Hindi Android checklist का precondition अद्यतन किया।
-- **अभी deployment नहीं हुआ:** GitHub Pages source setting और manual workflow run शेष हैं। कोई live URL या physical Android result नहीं बनाया गया।
-- अगला कदम: Pages source को GitHub Actions चुनकर deployment चलाना; सफल URL मिलने पर वास्तविक Android checklist पूरी करना।
+- [Active handoff](ACTIVE_HANDOFF.md)
+- [Roadmap](ROADMAP.md)
+- [Phase state](PHASE_STATE.md)
+- [Work log](WORK_LOG.md)
+- [Android field observation](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md)
+- [Android field checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md)
+- [Pages deployment failure/fix audit](PHASE_3_PAGES_DEPLOYMENT_FAILURE_AND_FIX_2026_12_17.md)
 
----
