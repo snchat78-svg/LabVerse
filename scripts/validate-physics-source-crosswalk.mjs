@@ -329,8 +329,16 @@ for (const row of itemAdjudication) {
   assert.equal(row.rbse_task_title, task.rbse_task_title);
   assert.equal(row.ncert_comparable_section, task.ncert_comparable_section);
   assert.equal(row.ncert_method_printed_page, task.ncert_method_page);
-  assert.equal(row.analogue_strength, task.method_strength);
-  assert.equal(row.rbse_method_scope_status, 'RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE');
+  if (row.candidate_item_id === 'NCERT-PHY-KIT-016') {
+    // The NCERT kit syringe/block method is alternate context, not method-equivalent
+    // to the current EXP-11 mercury U-tube traceability baseline.
+    assert.equal(row.analogue_strength, 'ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT');
+    assert.ok(row.rbse_method_scope_status.includes('CURRENT_TRACEABILITY_USES_NCERT_2025_26_EXP11_MERCURY_U_TUBE'));
+    assert.ok(row.rbse_method_scope_status.includes('KIT_MANUAL_EXP10_SYRINGE_BLOCK_IS_ALTERNATE_METHOD'));
+  } else {
+    assert.equal(row.analogue_strength, task.method_strength);
+    assert.equal(row.rbse_method_scope_status, 'RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE');
+  }
   if (row.candidate_item_id) {
     const item = itemById.get(row.candidate_item_id);
     assert.ok(item, 'Adjudication item ID absent from 105-row item crosswalk: ' + row.candidate_item_id);
