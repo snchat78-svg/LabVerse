@@ -40,8 +40,8 @@ check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-063")?.safety_or_revi
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-003")?.candidate_limitations.includes("not a turbidity measurement instrument"),"beaker is not misrepresented as turbidity meter");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-078")?.candidate_limitations.includes("measures mass"),"digital balance is limited to mass measurement");
 check(cw[0]?.includes("No turbidimeter/nephelometer or certified standards")&&gp[0]?.includes("MEASUREMENT_OR_APPARATUS_GAP"),"missing turbidity instrument and standards remain an open gap");
-const pr=register.split(/\r?\n/).find(x=>x.includes("RBSE-XII-BIO-ZM-05"))||"";
-check(pr.includes(",24,")&&pr.includes("ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"),"practical-register row 24 one-to-one mapping retained");
+const pr=csv(register).find(x=>x.canonical_task_id==="RBSE-XII-BIO-ZM-05")||{};
+check(pr.source_register_subject_row_ordinal==="24"&&pr.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK","practical-register row 24 one-to-one mapping retained");
 const next=cross.split(/\r?\n/).find(x=>x.startsWith('"RBSE-XII-BIO-ZM-06"'))||"";
 const nextGap=gap.split(/\r?\n/).find(x=>x.startsWith('"RBSE-XII-BIO-ZM-06"'))||"";
 check(next.includes("Suspended particulate matter (SPM) in city air at different sites")&&nextGap.includes("Suspended particulate matter (SPM) in city air at different sites"),"next canonical ZM-06 task exists");
