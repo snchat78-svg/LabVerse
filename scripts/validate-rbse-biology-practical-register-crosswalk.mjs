@@ -103,7 +103,7 @@ for (const row of practicalRows) {
   assert.equal(task.practicalRegisterCrosswalkPath, crosswalkPath);
   assert.ok(task.practicalRegisterMappingStatus);
 }
-assert.equal(gaps.reduce((sum,row)=>sum+split(row.candidate_source_item_ids).length,0), 382, "Unique task candidate refs must remain 382");
+assert.equal(gaps.reduce((sum,row)=>sum+split(row.candidate_source_item_ids).length,0), 383, "Unique task candidate refs must remain 383 after BM-06 SPEC-055 candidate addition");
 const sp06 = practicalRows.filter(row => row.canonical_task_id === "RBSE-XI-BIO-SP-06");
 assert.equal(sp06.length, 3);
 assert.ok(sp06.every(row => row.relationship_type === "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"));
