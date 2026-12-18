@@ -1,3 +1,15 @@
+## 2026-12-18 — Phase 4.1 KIT-047 grease/Boyle-method boundary completed
+
+- Reviewed the existing KIT-047 candidate for RBSE-XI-PHY-EXP-11. The 2018 NCERT kit-manual Experiment 10 syringe/added-weight method explicitly greases the piston; current LabVerse EXP-11 traceability follows the 2025–26 NCERT Experiment 11 mercury U-tube method. RBSE page 117 remains title-only in the reviewed record.
+- Corrected KIT-047 from DIRECT_ANALOGUE to `ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT`; retained candidate-only / NOT_PROMOTED.
+- Added one-row evidence ledger and detailed report; updated the candidate register and both unlinked-inventory snapshots; added boundary checks to Physics source crosswalk, unlinked inventory and stockroom validators; extended Boyle-method regression tests.
+- No item link, task sourceItemIds, canonical inventory mutation, stock/procurement claim, asset, simulation or learner UI change.
+- Source-data CI #335 exposed a test assertion that expected a terse variant status; the ledger correctly records the detailed reason. The assertion was aligned and source-data CI [#336 SUCCESS, 91/91 steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50301095960) passed on exact HEAD `7f737f5d58f8e615067b04b3e48d54edb8dfcab5`. Dashboard CI #329 passed on preceding code/data commit `29e8472`.
+- **Next candidate:** KIT-052 Pinch clip. Preliminary NCERT evidence: item schedule calls it a spring-operated metallic pinch clip/water stopper; NCERT Experiment 14 (2018 kit manual) and Experiment 16 (2025–26 manual) use “pinch cock” on the rubber water tube. Exact mechanical identity is still open; keep candidate-only pending further review.
+- Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-18 — Phase 4.1 KIT-038 spirit-level multi-task evidence unit
 
 - Continued after the completed KIT-022 review; KIT-016 and KIT-022 were not repeated.
