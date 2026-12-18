@@ -10,7 +10,7 @@ async function csv(path){
  for(const r of rows)assert.equal(r.length,header.length,path+": CSV width mismatch");
  return rows.filter(r=>r.some(x=>x.length)).map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]??""])));
 }
-const ids=["NCERT-BIO-WM-SPEC-006","NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009","NCERT-BIO-WM-SPEC-031","NCERT-BIO-WM-SPEC-043","NCERT-BIO-WM-SPEC-050","NCERT-BIO-WM-SPEC-057","NCERT-BIO-WM-SPEC-060","NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-176"];
+const ids=["NCERT-BIO-WM-SPEC-006","NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009","NCERT-BIO-WM-SPEC-031","NCERT-BIO-WM-SPEC-043","NCERT-BIO-WM-SPEC-050","NCERT-BIO-WM-SPEC-055","NCERT-BIO-WM-SPEC-057","NCERT-BIO-WM-SPEC-060","NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-176"];
 const taskId="RBSE-XII-BIO-BM-06",ledgerPath="data/catalogues/rbse_xii_biology_botany_major_bm06_candidate_adjudication_2026_12_03.csv";
 const [gaps,spec,index,queue,cross,ledger,stock,assets,reagents,discovery]=await Promise.all([
  csv("data/catalogues/biology_task_level_gap_register.csv"),csv("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),
@@ -26,9 +26,10 @@ assert.equal(src[0].rbse_source_pdf_page_range,"144–147");assert.equal(src[0].
 assert.equal(src[0].canonical_choice_group,"BOTANY_MAJOR_ANY_ONE");assert.equal(src[0].relationship_type,"ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK");
 const split=x=>(x||"").split(";").map(y=>y.trim()).filter(Boolean);
 assert.deepEqual(split(gap.candidate_source_item_ids),ids);assert.deepEqual(split(src[0].candidate_source_item_ids),ids);assert.deepEqual(task.sourceItemIds,ids);
-assert.equal(ledger.length,17);
+assert.equal(src[0].candidate_item_count,"11");assert.equal(gap.candidate_reference_count,"11");
+assert.equal(ledger.length,18);
 const c=ledger.filter(x=>x.record_type==="CANDIDATE_DECISION"),g=ledger.filter(x=>x.record_type==="REQUIREMENT_GAP"),rr=ledger.filter(x=>x.record_type==="REAGENT_REFERENCE");
-assert.equal(c.length,10);assert.equal(g.length,6);assert.equal(rr.length,1);assert.deepEqual(c.map(x=>x.catalogue_candidate_item_id),ids);
+assert.equal(c.length,11);assert.equal(g.length,6);assert.equal(rr.length,1);assert.deepEqual(c.map(x=>x.catalogue_candidate_item_id),ids);
 const sm=new Map(spec.map(x=>[x.source_row_id,x])),im=new Map(index.map(x=>[x.source_id,x])),qm=new Map(queue.map(x=>[x.source_id,x]));
 const stm=new Map(stock.map(x=>[x.record_id,x])),am=new Map(assets.filter(x=>x.collection==="inventory").map(x=>[x.record_id,x]));
 for(const id of ids){const r=c.find(x=>x.catalogue_candidate_item_id===id),a=sm.get(id),b=im.get(id),st=stm.get(id),asset=am.get(id);
@@ -42,7 +43,7 @@ for(const id of ids){const r=c.find(x=>x.catalogue_candidate_item_id===id),a=sm.
  assert.equal(asset.asset_approval_status,"NOT_APPROVED");assert.equal(asset.physical_stock_status,"NOT_ESTABLISHED");
  assert.equal(asset.rights_review_status,"PENDING_RESOURCE_SPECIFIC_RIGHTS_REVIEW");assert.equal(r.approval_status,"NOT_APPROVED");
  assert.equal(r.promotion_status,"NOT_PROMOTED");assert.equal(r.exact_catalogue_item_ids,"");assert.equal(r.physical_stock_status,"NOT_ESTABLISHED");}
-assert.equal(c.filter(x=>x.decision_class==="POSSIBLE_ROLE_OR_VARIANT").length,7);
+assert.equal(c.filter(x=>x.decision_class==="POSSIBLE_ROLE_OR_VARIANT").length,8);
 assert.equal(c.filter(x=>x.decision_class==="NO_VERIFIED_CATALOGUE_EQUIVALENT").length,3);
 assert.deepEqual(qm.size && queue.filter(x=>ids.includes(x.source_id)).map(x=>x.source_id).sort(),["NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009","NCERT-BIO-WM-SPEC-050"].sort());
 const ref=reagents.find(x=>x.source_id==="NCERT-BIO-MANUAL-REAG-001");
@@ -54,8 +55,20 @@ for(const k of ["ACETOCARMINE_SUPPLY_FORMULATION_AND_CONCENTRATION","FIXATION_AN
 assert.ok(g.every(x=>x.approval_status==="NOT_APPROVED"&&x.promotion_status==="NOT_PROMOTED"));
 assert.equal(task.candidateAdjudicationCrosswalkPath,ledgerPath);
 assert.equal(task.candidateAdjudicationStatus,"LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH");
-assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:0,possibleRoleOrVariantCandidates:7,noVerifiedCatalogueEquivalentCandidates:3,requirementGapRecords:6});
+assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:0,possibleRoleOrVariantCandidates:8,noVerifiedCatalogueEquivalentCandidates:3,requirementGapRecords:6});
+const needleCandidate=c.find(x=>x.catalogue_candidate_item_id==="NCERT-BIO-WM-SPEC-055");
+assert.ok(needleCandidate);
+assert.equal(needleCandidate.decision_class,"POSSIBLE_ROLE_OR_VARIANT");
+assert.ok(needleCandidate.decision_notes.includes("Exercise 47"));
+assert.ok(needleCandidate.decision_notes.includes("Dissecting Needles (4)"));
+assert.ok(needleCandidate.decision_notes.includes("RBSE task source page 144–147"));
+assert.equal(needleCandidate.promotion_status,"NOT_PROMOTED");
+assert.equal(needleCandidate.approval_status,"NOT_APPROVED");
+assert.equal(needleCandidate.exact_catalogue_item_ids,"");
+assert.equal(needleCandidate.physical_stock_status,"NOT_ESTABLISHED");
+assert.equal(needleCandidate.asset_status,"NOT_CREATED");
+assert.equal(needleCandidate.rights_status,"PENDING_RESOURCE_SPECIFIC_RIGHTS_REVIEW");
 assert.equal(task.reagentReferenceId,"NCERT-BIO-MANUAL-REAG-001");
 assert.equal(task.reagentReferenceStatus,"REFERENCE_ONLY; NOT_SUPPLIED_WITH_KIT; NO_LIVE_USE_APPROVAL");
 assert.equal(String(task.practicalRegisterRowRefs[0].biologyRowOrdinal),"19");
-console.log("BM-06 validator PASS: ten existing IDs; 0 direct, 7 possible, 3 no-equivalent; six gaps; separate reference-only reagent; no promotion, stock or asset.");
+console.log("BM-06 validator PASS: eleven candidate IDs; 0 direct, 8 possible, 3 no-equivalent; six gaps; separate reference-only reagent; no promotion, stock or asset.");

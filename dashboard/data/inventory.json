@@ -9464,6 +9464,7 @@
             "NCERT-BIO-WM-SPEC-031",
             "NCERT-BIO-WM-SPEC-043",
             "NCERT-BIO-WM-SPEC-050",
+            "NCERT-BIO-WM-SPEC-055",
             "NCERT-BIO-WM-SPEC-057",
             "NCERT-BIO-WM-SPEC-060",
             "NCERT-BIO-WM-SPEC-073",
@@ -9486,7 +9487,7 @@
           "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
           "candidateAdjudicationCounts": {
             "directSourceLabelCandidates": 0,
-            "possibleRoleOrVariantCandidates": 7,
+            "possibleRoleOrVariantCandidates": 8,
             "noVerifiedCatalogueEquivalentCandidates": 3,
             "requirementGapRecords": 6
           },
