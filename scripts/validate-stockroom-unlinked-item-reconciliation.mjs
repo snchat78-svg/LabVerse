@@ -102,6 +102,12 @@ assert.equal(kit047Candidate[0].analogue_strength, "ALTERNATE_NCERT_KIT_METHOD_O
 assert.equal(kit047Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
 assert.equal(kit047Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
 assert.ok(kit047Candidate[0].ncert_method_evidence.includes("greases the syringe piston"));
+const kit052Candidate = candidateMap.get("NCERT-PHY-KIT-052") ?? [];
+assert.equal(kit052Candidate.length, 1, "KIT-052 must have one resonance-tube candidate record");
+assert.equal(kit052Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-052 function matches but clip/cock construction is not verified");
+assert.equal(kit052Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
+assert.equal(kit052Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+assert.ok(kit052Candidate[0].ncert_method_evidence.includes("pinch cock"));
 const kit022Candidate = candidateMap.get("NCERT-PHY-KIT-022") ?? [];
 assert.equal(kit022Candidate.length, 1, "KIT-022 must have one reviewed candidate record");
 assert.equal(kit022Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-022 is a supporting scale candidate, not an exact apparatus link");

@@ -45,3 +45,42 @@ test("KIT-047 grease is specific to the alternate NCERT syringe method, not curr
  assert.equal(evidence.qualified_review_status,"NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW; NO_EXECUTION_APPROVAL");
  assert.equal(evidence.asset_status,"NOT_CREATED");
 });
+
+test("KIT-052 pinch clip is a partial functional candidate; exact clip/cock identity remains unverified",async()=>{
+ const [candidateText,traceText,unlinkedText,stockText,ledgerText]=await Promise.all([
+  read("data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv"),
+  read("data/catalogues/rbse_xi_physics_experiment_traceability.csv"),
+  read("data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv"),
+  read("data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv"),
+  read("data/catalogues/phase4_1_physics_kit_052_pinch_clip_resonance_tube_boundary_2026_12_18.csv")
+ ]);
+ const candidate=parseCsv(candidateText).find(r=>r.candidate_item_id==="NCERT-PHY-KIT-052");
+ const task=parseCsv(traceText).find(r=>r.rbse_task_id==="RBSE-XI-PHY-EXP-16");
+ const unlinked=parseCsv(unlinkedText).find(r=>r.item_id==="NCERT-PHY-KIT-052");
+ const stock=parseCsv(stockText).find(r=>r.item_id==="NCERT-PHY-KIT-052");
+ const evidence=parseCsv(ledgerText)[0];
+ assert.ok(candidate&&task&&unlinked&&stock&&evidence);
+ assert.equal(candidate.analogue_strength,"PARTIAL_ANALOGUE");
+ assert.equal(candidate.adjudication_class,"POSSIBLE_SUPPORTING_ITEM_TERMINOLOGY_NOT_IDENTICAL");
+ assert.equal(candidate.catalogue_link_promotion_status,"NOT_PROMOTED");
+ assert.equal(candidate.decision,"SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+ assert.ok(candidate.ncert_method_evidence.includes("2018 NCERT kit-manual Experiment 14"));
+ assert.ok(candidate.ncert_method_evidence.includes("2025-26 NCERT Class XI Physics Experiment 16"));
+ assert.ok(candidate.reviewer_notes.includes("interchangeability"));
+ assert.equal(candidate.rbse_method_scope_status,"RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE");
+ assert.ok(!task.candidate_ncert_source_item_ids.split(";").includes("NCERT-PHY-KIT-052"));
+ assert.equal(unlinked.candidate_relationship_class,"PARTIAL_ANALOGUE");
+ assert.equal(unlinked.promotion_status,"NOT_PROMOTED");
+ assert.equal(unlinked.task_link_added,"FALSE");
+ assert.equal(unlinked.catalogue_mutated,"FALSE");
+ assert.equal(stock.candidate_relationships,"PARTIAL_ANALOGUE");
+ assert.equal(stock.current_task_link_count,"0");
+ assert.equal(stock.catalogue_promotion_status,"NOT_PROMOTED");
+ assert.equal(evidence.relationship_decision,"PARTIAL_ANALOGUE");
+ assert.ok(evidence.source_method_evidence.includes("pinch cock"));
+ assert.equal(evidence.physical_variant_status,"NOT_VERIFIED");
+ assert.equal(evidence.physical_stock_status,"NOT_VERIFIED");
+ assert.equal(evidence.procurement_status,"NOT_AUTHENTICATED");
+ assert.equal(evidence.qualified_review_status,"NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW; NO_EXECUTION_APPROVAL");
+ assert.equal(evidence.asset_status,"NOT_CREATED");
+});

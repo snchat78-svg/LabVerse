@@ -340,6 +340,13 @@ for (const row of itemAdjudication) {
       assert.ok(row.rbse_method_scope_status.includes('KIT_MANUAL_EXP10_GREASE_IS_FOR_ALTERNATE_SYRINGE_METHOD'));
       assert.ok(row.ncert_method_evidence.includes('greases the syringe piston'));
     }
+  } else if (row.candidate_item_id === 'NCERT-PHY-KIT-052') {
+    // The water-stop role matches, but pinch clip and pinch cock identity is not proven.
+    assert.equal(row.analogue_strength, 'PARTIAL_ANALOGUE');
+    assert.equal(row.adjudication_class, 'POSSIBLE_SUPPORTING_ITEM_TERMINOLOGY_NOT_IDENTICAL');
+    assert.ok(row.ncert_method_evidence.includes('pinch cock'));
+    assert.ok(row.ncert_method_evidence.includes('2025-26 NCERT Class XI Physics Experiment 16'));
+    assert.equal(row.rbse_method_scope_status, 'RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE');
   } else {
     assert.equal(row.analogue_strength, task.method_strength);
     assert.equal(row.rbse_method_scope_status, 'RBSE_SYLLABUS_TITLE_ONLY_NO_DETAILED_APPARATUS_LIST_IN_SOURCE_PAGE');
