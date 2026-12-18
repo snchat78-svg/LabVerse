@@ -1,3 +1,14 @@
+## 2026-12-18 — Partial Android PWA field observation recorded from owner evidence
+
+- Owner supplied two screenshots: published LabVerse dashboard visible in the browser and a LabVerse launcher icon visible on the Android home screen. Owner reports “Install ho gya or offline work kr raha hai.”
+- Added [PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md) to distinguish screenshot-visible facts from owner-reported status and untested scenarios.
+- Installation = USER-REPORTED PASS (launcher icon visible). Basic offline operation = USER-REPORTED PASS with unspecified scope. Dashboard render = PARTIAL PASS. A2–A4 and itemised A5–A12 scenarios = NOT RUN / NOT EVIDENCED. Five-sample handset timings = NOT RUN.
+- Device model, Android build, browser/version and storage are not available from these screenshots; they are deliberately not inferred.
+- No app source or catalogue data changed. No repeatable defect was supplied, so no code patch was justified. Phase 3 remains PARTIAL; all science, rights, hazard, provenance and qualified-review gates remain unchanged.
+- **Next action:** complete A2–A4 online local-draft creation, then A5–A12 offline restore/subject-isolation/lifecycle checks and five-sample timings. Preserve device-local drafts and record actual observations.
+
+---
+
 ## 2026-12-18 — GitHub Pages deployment verified and artifact inspected
 
 - Inspected live default branch `main`: deployment source HEAD `1b34a2c1faf9250d847d4f6c40c3c9466e292873` (parent of this handoff-only commit).

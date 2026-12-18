@@ -1,3 +1,15 @@
+## 2026-12-18 — Android PWA install and basic offline report recorded; detailed field gate remains open
+
+- Owner supplied two Android screenshots and reported: installation completed and offline use is working.
+- Screenshot evidence: LabVerse dashboard is visible in the browser; a LabVerse launcher icon is visible on the Android home screen. Owner-reported install is recorded as PASS with visible icon corroboration. Basic offline operation is recorded as USER-REPORTED PASS only; specific route, local-save, force-close and restore scenarios are not itemised.
+- Detailed observation ledger: [Phase 3 Android PWA field observation](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md). No device model, Android build or browser version is inferred.
+- A1 is partial (dashboard render visible; all subject paths not evidenced). A2–A4 and distinct A5–A12 scenarios remain NOT RUN / NOT EVIDENCED. Five-sample handset timings remain NOT RUN.
+- Keep Phase 3 **PARTIAL**. The report is user/device evidence, not independently reproduced by CI. No app code was changed because no repeatable defect was supplied.
+- **Next exact task:** complete A2–A4 disposable local-draft saves online; then complete A5–A12 offline force-close/relaunch, restore, subject isolation and recovery checks using the existing checklist. Capture each outcome and device/browser metadata. Do not clear site data or uninstall the PWA.
+- Other fixed phase gates unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; bounded Phase 4 navigation **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+
+---
+
 ## 2026-12-18 — GitHub Pages PWA deployment verified; Android field acceptance is next
 
 - Repository: `snchat78-svg/LabVerse`; default branch: `main`; deployment source commit: [`1b34a2c1faf9250d847d4f6c40c3c9466e292873`](https://github.com/snchat78-svg/LabVerse/commit/1b34a2c1faf9250d847d4f6c40c3c9466e292873).

@@ -1,3 +1,13 @@
+## 2026-12-18 — Initial Android PWA install/offline evidence received; detailed acceptance continues
+
+- Owner reports the LabVerse PWA is installed and basic offline use works. Supplied screenshots show the live dashboard in the browser and a LabVerse icon on the Android home screen.
+- Recorded as a partial, user-reported field result in [the Android PWA observation ledger](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md). Do not infer device/browser versions, draft persistence, offline force-close recovery or full A1–A12 PASS.
+- A1 dashboard rendering is PARTIAL; installation is USER-REPORTED PASS with icon corroboration; basic offline use is USER-REPORTED PASS with unspecified scope. A2–A4, specific A5–A12 scenarios and all five-sample timings remain NOT RUN / NOT EVIDENCED.
+- Phase 3 stays **PARTIAL**. No targeted app fix is justified without a reproducible defect. Preserve device-local drafts.
+- **Next exact action:** complete the checklist's A2–A4 local saves, then A5–A12 offline force-close/relaunch, subject isolation, recovery and lifecycle checks; record exact device/browser/build and five timing samples. Do not clear site data or uninstall before testing.
+
+---
+
 ## 2026-12-18 — Phase 3 deployment completed; physical Android acceptance is the next gate
 
 - GitHub Pages Settings screenshot supplied by the repository owner confirms Source = GitHub Actions and the public site is marked live.

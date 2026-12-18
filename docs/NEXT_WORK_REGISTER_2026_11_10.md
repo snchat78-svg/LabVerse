@@ -1,3 +1,15 @@
+## 2026-12-18 — Android install/basic offline reported; remaining field acceptance is active
+
+- Evidence ledger: [PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md).
+- Owner reports PWA install and basic offline use working. Screenshot shows dashboard in browser and LabVerse launcher icon. These are partial handset observations; do not promote to complete Android acceptance.
+- **Active next task:** perform A2–A4 on the installed PWA while online: add only the checklist's disposable Observation Notebook record, add the candidate-only Vernier placeholder, and create a test-only Research Studio question. Confirm local-save status for each.
+- After those online saves, perform A5–A12 with network disabled: force-close/relaunch, restore each saved draft, verify Physics↔Chemistry isolation, navigate subjects offline, restore network and test lifecycle. Record each row PASS/FAIL/NOT RUN.
+- Capture phone model, Android version/build, browser/version, available storage, deployed SHA `1b34a2c1faf9250d847d4f6c40c3c9466e292873`, plus the five required samples for each timing row. Keep existing local drafts safe; no data clearing, uninstall or Incognito.
+- Phase 3 remains **PARTIAL**. Do not run the older Long Animation Frames benchmark before this explicit field gate is completed. No Android APK, cloud sync, real 3D, scientific runtime or handset performance claim is authorised.
+- All other roadmap gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-18 — Deployment verified; active next task is real Android acceptance
 
 - Live `main` deployment source: [`1b34a2c1faf9250d847d4f6c40c3c9466e292873`](https://github.com/snchat78-svg/LabVerse/commit/1b34a2c1faf9250d847d4f6c40c3c9466e292873).
