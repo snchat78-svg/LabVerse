@@ -9464,11 +9464,11 @@
             "NCERT-BIO-WM-SPEC-031",
             "NCERT-BIO-WM-SPEC-043",
             "NCERT-BIO-WM-SPEC-050",
-            "NCERT-BIO-WM-SPEC-055",
             "NCERT-BIO-WM-SPEC-057",
             "NCERT-BIO-WM-SPEC-060",
             "NCERT-BIO-WM-SPEC-073",
-            "NCERT-BIO-WM-SPEC-176"
+            "NCERT-BIO-WM-SPEC-176",
+            "NCERT-BIO-WM-SPEC-055"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",

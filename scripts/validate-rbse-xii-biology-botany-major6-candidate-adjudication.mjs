@@ -10,7 +10,7 @@ async function csv(path){
  for(const r of rows)assert.equal(r.length,header.length,path+": CSV width mismatch");
  return rows.filter(r=>r.some(x=>x.length)).map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]??""])));
 }
-const ids=["NCERT-BIO-WM-SPEC-006","NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009","NCERT-BIO-WM-SPEC-031","NCERT-BIO-WM-SPEC-043","NCERT-BIO-WM-SPEC-050","NCERT-BIO-WM-SPEC-055","NCERT-BIO-WM-SPEC-057","NCERT-BIO-WM-SPEC-060","NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-176"];
+const ids=["NCERT-BIO-WM-SPEC-006","NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009","NCERT-BIO-WM-SPEC-031","NCERT-BIO-WM-SPEC-043","NCERT-BIO-WM-SPEC-050","NCERT-BIO-WM-SPEC-057","NCERT-BIO-WM-SPEC-060","NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-176","NCERT-BIO-WM-SPEC-055"];
 const taskId="RBSE-XII-BIO-BM-06",ledgerPath="data/catalogues/rbse_xii_biology_botany_major_bm06_candidate_adjudication_2026_12_03.csv";
 const [gaps,spec,index,queue,cross,ledger,stock,assets,reagents,discovery]=await Promise.all([
  csv("data/catalogues/biology_task_level_gap_register.csv"),csv("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),
