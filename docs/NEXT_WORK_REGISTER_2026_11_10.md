@@ -6,6 +6,14 @@
 - After those online saves, perform A5–A12 with network disabled: force-close/relaunch, restore each saved draft, verify Physics↔Chemistry isolation, navigate subjects offline, restore network and test lifecycle. Record each row PASS/FAIL/NOT RUN.
 - Capture phone model, Android version/build, browser/version, available storage, deployed SHA `1b34a2c1faf9250d847d4f6c40c3c9466e292873`, plus the five required samples for each timing row. Keep existing local drafts safe; no data clearing, uninstall or Incognito.
 - Phase 3 remains **PARTIAL**. Do not run the older Long Animation Frames benchmark before this explicit field gate is completed. No Android APK, cloud sync, real 3D, scientific runtime or handset performance claim is authorised.
+
+## 2026-12-18 — Phase 4.1 engineering item completed: KIT-016
+
+- Completed the method-boundary correction and exact-head validation in [KIT-016 report](PHASE_4_1_KIT_016_BOYLE_METHOD_BOUNDARY_2026_12_18.md).
+- Implementation commit: [a48f427](https://github.com/snchat78-svg/LabVerse/commit/a48f427ca39267b531be195fb5dc2b0e6da41ec7); reconciliation wording fix: [2381e9d](https://github.com/snchat78-svg/LabVerse/commit/2381e9d5c122f44eb9c29476b070d16e6a82ac03).
+- Source-data CI [#328 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50294681825), exact head 2381e9d.
+- **Next distinct engineering item:** NCERT-PHY-KIT-022 — Plane mirror strips with scale. Inspect its proposed RBSE-XI-PHY-EXP-10 relationship, method-specific source role, and no-link/procurement/rights boundaries. Do not revisit KIT-016.
+- The Android handset acceptance above remains a separate user-run task; it is not replaced by this source-data CI.
 - All other roadmap gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 
 ---

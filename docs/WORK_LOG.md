@@ -1,3 +1,16 @@
+## 2026-12-18 — Phase 4.1 KIT-016 Boyle-method boundary corrected and CI verified
+
+- Reconciled NCERT-PHY-KIT-016 against two distinct NCERT methods: kit-manual Experiment 10 uses the syringe/wooden-block Boyle's-law setup; current RBSE-XI-PHY-EXP-11 traceability follows the 2025–26 Physics Manual Experiment 11 mercury U-tube method. The reviewed RBSE source page gives the task title only, not an apparatus list.
+- Replaced the overstrong DIRECT_ANALOGUE classification with ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT. The candidate remains NOT_PROMOTED; no task sourceItemIds, operational apparatus link, canonical inventory row, asset or simulation was added.
+- Added the focused evidence ledger/report, three regression tests, and assertions in the two existing inventory reconciliation validators. Updated the canonical Physics crosswalk validator to allow this explicitly documented exception while preserving the existing checks for every other item.
+- Updated both 46-item unlinked-inventory snapshots. The canonical stockroom disposition wording is preserved exactly for deterministic regeneration.
+- Exact-head scientific source-data CI [run #328 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50294681825) tested head 2381e9d5c122f44eb9c29476b070d16e6a82ac03; all 89 job steps succeeded, including Physics crosswalk, 46-row inventory reconciliation, stockroom reconciliation, all three KIT-016 regression tests and the full source/reagent/Phase 4.1 validators.
+- Phase 4.1 remains IN PROGRESS. The four qualified cabinet decisions, physical stock/procurement, rights, safety and qualified Physics review remain open. No source/manual reuse permission or apparatus approval is inferred.
+
+**Next engineering candidate:** NCERT-PHY-KIT-022 — Plane mirror strips with scale. Review its existing EXP-10 candidate relationship against the exact method before any promotion. Do not repeat KIT-016.
+
+---
+
 ## 2026-12-18 — Partial Android PWA field observation recorded from owner evidence
 
 - Owner supplied two screenshots: published LabVerse dashboard visible in the browser and a LabVerse launcher icon visible on the Android home screen. Owner reports “Install ho gya or offline work kr raha hai.”
