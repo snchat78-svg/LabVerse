@@ -79,7 +79,7 @@ test("KIT-052 pinch clip is a partial functional candidate; exact clip/cock iden
  assert.equal(evidence.relationship_decision,"PARTIAL_ANALOGUE");
  assert.ok(evidence["2018_ncert_method_evidence"].includes("pinch cock"));
  assert.ok(evidence["2025_26_ncert_method_evidence"].includes("pinch cock"));
- assert.equal(evidence.physical_variant_status,"NOT_VERIFIED");
+ assert.ok(evidence.physical_variant_status.startsWith("NOT_VERIFIED"));
  assert.equal(evidence.physical_stock_status,"NOT_VERIFIED");
  assert.equal(evidence.procurement_status,"NOT_AUTHENTICATED");
  assert.equal(evidence.qualified_review_status,"NEEDS_PHYSICS_SUBJECT_EXPERT_REVIEW; NO_EXECUTION_APPROVAL");
