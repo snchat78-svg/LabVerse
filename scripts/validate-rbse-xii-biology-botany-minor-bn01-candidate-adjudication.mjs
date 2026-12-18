@@ -19,9 +19,9 @@ const cross=read("data/catalogues/rbse_xii_biology_traceability.csv"),gap=read("
 check(ledger.length===10,"ten BN-01 candidate rows");
 check(ledger.map(x=>x.source_item_id).join(";")===ids.join(";"),"ten source IDs and canonical order preserved");
 const crossRows=csv(cross),gapRows=csv(gap),registerRows=csv(register);
-const cw=crossRows.filter(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01"),gp=gapRows.filter(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-01");
+const cw=crossRows.filter(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-01"),gp=gapRows.filter(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-01");
 check(cw.length===1&&gp.length===1,"existing BN-01 crosswalk and task-gap rows remain unique");
-check(cw[0]?.canonical_task_title==="Percentage pollen-germination"&&gp[0]?.task_title==="Percentage pollen-germination","BN-01 title matches both canonical registers");
+check(cw[0]?.task_title==="Percentage pollen-germination"&&gp[0]?.task_title==="Percentage pollen-germination","BN-01 title matches both canonical registers");
 check(gp[0]?.unresolved_gap_text.includes("Pollen sample, germination medium/sucrose, incubation conditions and verified reference micrographs are not listed.")&&gp[0]?.gap_tags.includes("REAGENT_OR_MEDIA_GAP"),"sample/media/incubation/reference-image gaps remain explicit");
 for(const id of ids){
  const l=ledger.find(x=>x.source_item_id===id),s=spec.find(x=>x.source_row_id===id),i=index.find(x=>x.source_id===id),a=manifest.find(x=>x.record_id===id);
@@ -40,10 +40,10 @@ check(ledger.filter(x=>x.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS
 for(const id of pending)check(queue.some(x=>x.source_id===id),id+" remains in detail audit queue");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-031")?.safety_or_review_note.includes("Sharp point"),"forceps sharp-point hazard retained");
 check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-176")?.index_record_class==="MICROSCOPE_ITEM_INDEX_HEADING_MISMATCH","SPEC-176 microscope/index-heading mismatch retained");
-const row=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01")||{};
+const row=registerRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-01")||{};
 check(row.source_register_subject_row_ordinal==="26"&&row.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"&&row.candidate_source_item_ids===ids.join(";"),"register row 26 and ten source IDs match");
-const next=crossRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-02")||{},ng=gapRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-02")||{},nr=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-02")||{};
-check(next.canonical_task_title==="Pollen-tube development on flower stigma"&&ng.task_title==="Pollen-tube development on flower stigma"&&nr.source_register_subject_row_ordinal==="27","next canonical BN-02 is row 27");
+const next=crossRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-02")||{},ng=gapRows.find(x=>x.rbse_task_id==="RBSE-XII-BIO-BN-02")||{},nr=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-02")||{};
+check(next.task_title==="Pollen-tube development on flower stigma"&&ng.task_title==="Pollen-tube development on flower stigma"&&nr.source_register_subject_row_ordinal==="27","next canonical BN-02 is row 27");
 check(phase.includes("data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv")&&phase.includes("scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs")&&roadmap.includes("data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv")&&roadmap.includes("scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs"),"Phase State and Roadmap link BN-01 artifacts");
 check(workflow.includes("data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv")&&workflow.includes("scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs")&&workflow.includes("node scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs"),"source-data CI invokes BN-01 validator");
 check(report.includes("data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv")&&report.includes("Two detail pages remain explicitly uninspected (007 and 009)"),"report links ledger and identifies two pending detail pages");
