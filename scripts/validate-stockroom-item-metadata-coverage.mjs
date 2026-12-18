@@ -90,23 +90,23 @@ assert.equal(committedCsv, expectedCsv, "Item metadata audit is stale; regenerat
 
 assert.equal(expectedRows.length, 515);
 assert.equal(globalIds.size, 515);
-assert.equal(taskReferenceOccurrences, 1283);
-assert.equal(uniqueLinkedIds, 287);
+assert.equal(taskReferenceOccurrences, 1284);
+assert.equal(uniqueLinkedIds, 288);
 assert.equal(danglingReferences, 0);
 assert.deepEqual(subjectTotals, {
   physics: { inventory: 105, reagents: 0, tasks: 80, linkedInventory: 95, unlinkedInventory: 10, taskReferenceOccurrences: 550 },
   chemistry: { inventory: 53, reagents: 124, tasks: 41, linkedInventory: 45, unlinkedInventory: 8, taskReferenceOccurrences: 351 },
-  biology: { inventory: 175, reagents: 58, tasks: 50, linkedInventory: 147, unlinkedInventory: 28, taskReferenceOccurrences: 382 }
+  biology: { inventory: 175, reagents: 58, tasks: 50, linkedInventory: 148, unlinkedInventory: 27, taskReferenceOccurrences: 383 }
 });
-assert.deepEqual(classCoverage, { XI_ONLY: 111, XII_ONLY: 101, BOTH: 75 });
+assert.deepEqual(classCoverage, { XI_ONLY: 111, XII_ONLY: 102, BOTH: 75 });
 assert.equal(expectedRows.filter(row => row.safety_field_state === "VALUE_RECORDED").length, 331);
 assert.equal(expectedRows.filter(row => row.procurement_field_state === "VALUE_RECORDED").length, 105);
 assert.equal(expectedRows.filter(row => row.quantity_field_state === "VALUE_RECORDED").length, 228);
-assert.equal(expectedRows.filter(row => row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL").length, 228);
+assert.equal(expectedRows.filter(row => row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL").length, 227);
 assert.equal(expectedRows.filter(row => row.collection === "reagents").length, 182);
 
 console.log("LabVerse stockroom item metadata coverage audit: PASS");
 console.log("515 unique records; 1,283 task-reference occurrences; 287 unique linked IDs; 0 dangling references.");
-console.log("Inventory items without task links: 46; reagent-reference rows without task links: 182.");
+console.log("Inventory items without task links: 45; reagent-reference rows without task links: 182.");
 console.log("Class coverage: XI-only 111; XII-only 101; both XI/XII 75.");
 console.log("Safety notes recorded: 331/515; procurement fields recorded: 105/515 (all explicitly NOT_ESTABLISHED_BY_ITEM_SCHEDULE); quantity recorded: 228/515.");

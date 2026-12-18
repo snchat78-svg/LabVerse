@@ -51,3 +51,10 @@ A deterministic Node validator, `scripts/validate-stockroom-item-metadata-covera
 1. Continue ZN-01 only when an existing authorized route provides the complete registered original; verify bytes and SHA-256 before inspecting SPEC-047 PDF p.54 and SPEC-125 PDF p.140.
 2. Reconcile the 46 unlinked inventory IDs against the existing task-register/candidate crosswalks, preserving unresolved rows rather than fabricating links.
 3. Obtain qualified Physics/Biology review for the four existing category conflicts. Only after the relevant Phase 4.1 gates close should the reusable 3D asset contract and representative scene proceed.
+
+
+## 2026-12-18 delta — BM-06 candidate source reference
+
+The BM-06 candidate-source list gained `NCERT-BIO-WM-SPEC-055 — Dissecting Needle` as an eleventh `POSSIBLE_ROLE_OR_VARIANT` reference. This updates the inventory-derived metadata audit row for SPEC-055 to show one task reference in `RBSE-XII-BIO-BM-06`. This is a candidate source association only: the BM-06 decision row keeps `exact_catalogue_item_ids` empty, physical stock `NOT_ESTABLISHED`, approval `NOT_APPROVED`, promotion `NOT_PROMOTED`, and sharp-tool use simulation-only pending qualified review. It is not a confirmed/approved physical apparatus assignment.
+
+Updated inventory-derived totals: **1,284** task-reference occurrences, **288** unique linked item IDs, **0** dangling references; Biology now has **383** task-reference occurrences, **148** linked inventory records and **27** unlinked inventory records. Across Physics, Chemistry and Biology, **45** inventory items have no task reference. Class coverage is XI-only 111, XII-only 102 and both XI/XII 75. The 515-record inventory itself is unchanged; this is an updated derived audit, not a stock count.
