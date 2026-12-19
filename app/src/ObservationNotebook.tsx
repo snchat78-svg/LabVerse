@@ -529,7 +529,7 @@ export default function ObservationNotebook({
         </div>
       )}
 
-      <section className="observation-analysis" aria-labelledby="observation-analysis-title">
+      <section className="observation-analysis" aria-labelledby="observation-analysis-title" style={{marginTop:12, padding:10, border:"1px solid #dce8ef", borderRadius:8}}>
         <div className="observation-analysis-heading">
           <div>
             <div className="eyebrow">NUMERIC READINGS ONLY · DESCRIPTIVE SUMMARY</div>
@@ -545,21 +545,21 @@ export default function ObservationNotebook({
         {descriptiveAnalysis.summaries.length === 0 ? (
           <p className="observation-analysis-empty">No numeric readings in this scope yet. Add numeric values with a consistent measurement label and unit. Qualitative observations remain saved but are excluded from numeric statistics.</p>
         ) : (
-          <div className="observation-analysis-groups">
+          <div className="observation-analysis-groups" style={{display:"grid", gap:8, marginTop:10}}>
             {descriptiveAnalysis.summaries.map(summary => (
-              <article className="observation-analysis-group" key={summary.label.toLocaleLowerCase() + "::" + summary.unit}>
-                <div className="observation-analysis-group-heading">
+              <article className="observation-analysis-group" key={summary.label.toLocaleLowerCase() + "::" + summary.unit} style={{minWidth:0, padding:10, border:"1px solid #e0e8ef", borderRadius:8, background:"#fff"}}>
+                <div className="observation-analysis-group-heading" style={{display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:8, flexWrap:"wrap"}}>
                   <strong>{summary.label}</strong>
-                  <span>{summary.count} numeric {summary.count === 1 ? "reading" : "readings"} · {summary.unit || "unit not specified"}</span>
+                  <span style={{fontSize:8, color:"#8191a3"}}>{summary.count} numeric {summary.count === 1 ? "reading" : "readings"} · {summary.unit || "unit not specified"}</span>
                 </div>
-                <dl className="observation-analysis-metrics">
-                  <div><dt>n</dt><dd>{summary.count}</dd></div>
-                  <div><dt>Mean</dt><dd>{formatAnalysisNumber(summary.mean) + (summary.unit ? " " + summary.unit : "")}</dd></div>
-                  <div><dt>Median</dt><dd>{formatAnalysisNumber(summary.median) + (summary.unit ? " " + summary.unit : "")}</dd></div>
-                  <div><dt>Minimum</dt><dd>{formatAnalysisNumber(summary.minimum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
-                  <div><dt>Maximum</dt><dd>{formatAnalysisNumber(summary.maximum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
-                  <div><dt>Range</dt><dd>{formatAnalysisNumber(summary.range) + (summary.unit ? " " + summary.unit : "")}</dd></div>
-                  <div><dt>Sample standard deviation</dt><dd>{summary.sampleStandardDeviation === null
+                <dl className="observation-analysis-metrics" style={{display:"grid", gridTemplateColumns:"repeat(2, minmax(0, 1fr))", gap:6, margin:"10px 0 0"}}>
+                  <div><dt>n</dt><dd style={{margin:0, fontWeight:700}}>{summary.count}</dd></div>
+                  <div><dt>Mean</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.mean) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Median</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.median) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Minimum</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.minimum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Maximum</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.maximum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Range</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.range) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Sample standard deviation</dt><dd style={{margin:0, fontWeight:700}}>{summary.sampleStandardDeviation === null
                     ? "Not available (n < 2)"
                     : formatAnalysisNumber(summary.sampleStandardDeviation) + (summary.unit ? " " + summary.unit : "")}</dd></div>
                 </dl>
