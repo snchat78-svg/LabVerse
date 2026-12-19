@@ -44,7 +44,7 @@ test("KIT-052 source ledger reconciles the clip/cock functional role without cla
   assert.equal(candidates.length, 1, "The existing task-candidate relationship must remain unique");
   const row = evidence[0];
   assert.equal(row.item_id, "NCERT-PHY-KIT-052");
-  assert.equal(row.item_schedule_printed_page, "xviii");
+  assert.equal(row.source_item_printed_page, "xviii");
   assert.match(row.item_identity_evidence, /spring-operated metal clip/i);
   assert.match(row.item_identity_evidence, /circular finger ring/i);
   assert.match(row.method_2018, /Experiment 14/);
