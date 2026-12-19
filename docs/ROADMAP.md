@@ -10,6 +10,16 @@
 - **Next evidence gate:** obtain a visually accessible official item-page image or supplier/physical sample specification; compare clip mechanism and jaw fit with the actual rubber-tube pinch cock; obtain qualified Physics and laboratory-safety review before any promotion.
 - Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Preserve the separate Android PWA A2–A12 owner-run acceptance checklist.
 
+## Existing Class XII Biology Botany Minor BN-01 to BN-05 evidence links
+
+- BN-01 ledger: `data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs`.
+- BN-02 ledger: `data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs`.
+- BN-03 ledger: `data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs`.
+- BN-04 ledger: `data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs`.
+- BN-05 ledger: `data/catalogues/rbse_xii_biology_botany_minor_bn05_candidate_adjudication_2026_12_03.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn05-candidate-adjudication.mjs`.
+
+---
+
 ## Existing Class XII Biology ZM-05 and ZM-06 evidence links
 
 - ZM-05 candidate ledger: `data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv`.
