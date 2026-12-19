@@ -299,12 +299,12 @@
 
 
 /* Task-scoped descriptive analysis of saved numeric observations. */
-.observation-analysis{margin-top:12px;padding:10px;border:1px solid #dce8ef;border-radius:8px;background:#fff}
+.observation-analysis{margin-top:12px;padding:10px;border:1px solid #dce8ef;border-radius:8px}
 .observation-analysis-groups{display:grid;gap:8px}
 .observation-analysis-group{padding:8px;border:1px solid #e3eaf0;border-radius:7px}
-.observation-analysis-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.observation-analysis-metrics dd{margin:3px 0;font-weight:700}
-.observation-analysis-note,.observation-analysis-scope,.observation-analysis-excluded{font-size:8px;line-height:1.5;color:#6c7f93}
+.observation-analysis-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.observation-analysis-metrics dd{margin:0;font-weight:700}
+.observation-analysis-note,.observation-analysis-scope,.observation-analysis-excluded{font-size:8px}
 
 /* Vernier caliper calculator — responsive, table-first measurement workflow. */
 .vernier-calculator{margin:16px 0;background:#fff}
