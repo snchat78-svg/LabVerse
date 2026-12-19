@@ -1,15 +1,13 @@
-## 2026-12-19 — KIT-052 evidence review reconciled; CI regression fixes under verification
+## 2026-12-19 — KIT-052 evidence review and exact-head CI VERIFIED
 
-- KIT-052's 19-Dec evidence ledger/report and two-test regression are already on main. The source comparison supports only a functional role match: 2018 kit schedule describes a spring-operated clip; 2018 Experiment 14 and 2025–26 Experiment 16 use a pinch cock; RBSE page 118 remains title-only. Exact construction/tube fit are not established. Candidate remains `PARTIAL_ANALOGUE`, task-link count 0, `NOT_PROMOTED`.
-- Source-data CI failure on `f0e75bab47df5c4bd1c6ea3e3f858547ae805019` exposed a stale 41-vs-40 reconciliation assertion. It was corrected in [0aa7042](https://github.com/snchat78-svg/LabVerse/commit/0aa704272e4eabe7a0ff3e7b29e15b7b66d03e72).
-- CI on `0aa7042` then exposed the KIT-052 test reading the wrong CSV header. The test was corrected in [0d8de3d](https://github.com/snchat78-svg/LabVerse/commit/0d8de3dbd382e2a380e03812e5441d6d5ed83b57). CI on that SHA exposed three assertions expecting singular “step” where source ledger accurately says “steps 6, 8 and 9”; the test regex was corrected in [90d2769](https://github.com/snchat78-svg/LabVerse/commit/90d2769c7ea20e741f51c619596a121e7a1ba3f0).
-- Exact-head scientific source-data CI [run #50441715169](https://github.com/snchat78-svg/LabVerse/actions/runs/50441715169) targets `90d2769c7ea20e741f51c619596a121e7a1ba3f0` and is **IN PROGRESS** at this handoff. Do not claim PASS until completion and step inspection.
-- Open gates: accessible official item-page image or authenticated supplier/physical-sample specification; observed clip mechanism/jaw profile and compatible rubber-tube sizes; qualified Physics and laboratory-safety review; rights and physical procurement remain unverified.
-- Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; bounded Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
-- **Next precise task:** obtain the missing official visual or authenticated sample specification for KIT-052, document construction and tube-fit comparison, then seek qualified review. Do not promote or create an EXP-16 operational link.
+- Completed the KIT-052 / pinch-cock method-boundary evidence ledger, report and regression suite. The 2018 item schedule describes a spring-operated clip; the 2018 and 2025–26 NCERT methods use a pinch cock on a rubber tube. Function is similar; exact mechanical identity/tube-fit are not established.
+- Decision remains `PARTIAL_ANALOGUE`, candidate-only / `NOT_PROMOTED`, current operational task-link count 0. No sourceItemIds, physical-stock approval, procurement claim, image asset, model or simulation was added.
+- Current no-task-reference inventory reconciled to 45 records after the independent BM-06 Dissecting Needle candidate-source reference; counts: Physics 10, Chemistry 8, Biology 27. The item remains in the canonical Biology inventory; only the derived unlinked snapshots/validators changed.
+- Exact-head source-data CI [run #371 — SUCCESS, 89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442048853) passed on [463bad5](https://github.com/snchat78-svg/LabVerse/commit/463bad5c862f3901362300e9581b383ed98cce3e), including the KIT-052 regression test and all current item/reconciliation guards.
+- **Next exact task:** acquire a visually accessible official KIT-052 page or authenticated supplier/physical sample specification; compare mechanism/jaw profile/tube compatibility, then request qualified Physics and safety review. Do not promote or add EXP-16 operational link before evidence.
+- Android PWA A2–A12 field acceptance remains a separate owner-run task. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 
 ---
-
 ## 2026-12-18 — Android install/basic offline reported; remaining field acceptance is active
 
 - Evidence ledger: [PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md](PHASE_3_ANDROID_PWA_FIELD_OBSERVATION_2026_12_18.md).
