@@ -31,10 +31,11 @@ function parseCsv(source) {
 }
 
 test("KIT-052 source ledger reconciles the clip/cock functional role without claiming identity", async () => {
-  const [evidenceText, candidatesText, imageReviewText] = await Promise.all([
+  const [evidenceText, candidatesText, imageReviewText, reportText] = await Promise.all([
     read("data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv"),
     read("data/curriculum/rbse_xi_physics_additional_item_relevance_adjudication_2026_11_26.csv"),
-    read("data/catalogues/ncert_physics_item_image_variant_review_2026_11_26.csv")
+    read("data/catalogues/ncert_physics_item_image_variant_review_2026_11_26.csv"),
+    read("docs/PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md")
   ]);
   const evidence = parseCsv(evidenceText);
   const candidates = parseCsv(candidatesText).filter(row => row.candidate_item_id === "NCERT-PHY-KIT-052");
@@ -70,6 +71,39 @@ test("KIT-052 source ledger reconciles the clip/cock functional role without cla
 
   assert.equal(imageReview?.visual_review_status, "NOT_VISUALLY_CHECKED_THIS_PASS");
   assert.equal(imageReview?.official_pdf_description_evidence_status, "OFFICIAL_PDF_TEXT_LAYER_EXTRACTION");
+  assert.match(reportText, /NCERT 2020 e-tender/i);
+});
+
+test("KIT-052 tender and supplier leads remain sample-only/comparator evidence", async () => {
+  const [evidenceText, reportText] = await Promise.all([
+    read("data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv"),
+    read("docs/PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md")
+  ]);
+  const [row] = parseCsv(evidenceText);
+  assert.ok(row);
+  assert.match(row.official_tender_2020_source, /Annexure-6.*p\.102.*52/i);
+  assert.match(row.official_tender_2020_visual_extraction, /spring mechanism and circular loop handle/i);
+  assert.equal(row.official_tender_2020_specification, "As per sample only; no standalone dimensions, jaw opening/profile, spring force, metal grade/finish, compatible tube outside diameter or wall thickness are specified.");
+  assert.equal(row.official_tender_2020_quantity, "01");
+  assert.match(row.official_tender_2020_sample_access, /14\/12\/2020–07\/01\/2021/);
+  assert.match(row.item_visual_status, /NOT_VISUALLY_CHECKED/);
+
+  assert.match(row.supplier_kit_listing, /Scientificshops.*item 52 Pinch Clip, quantity 1/i);
+  assert.match(row.supplier_kit_listing_specification_status, /No standalone.*dimensions/i);
+  assert.equal(row.supplier_comparator_product_code, "SLE/CH/67");
+  assert.match(row.supplier_comparator_function, /flexible rubber\/silicone laboratory tubing/i);
+  assert.match(row.supplier_comparator_material_status, /Not published/i);
+  assert.match(row.supplier_comparator_tubing_size_status, /Not published/i);
+  assert.equal(row.supplier_comparator_match_status, "FUNCTIONAL_COMPARATOR_ONLY_NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY");
+  assert.match(row.supplier_enquiry_status, /^NOT_SENT/);
+
+  assert.match(reportText, /functional comparator only/i);
+  assert.match(reportText, /Decision unchanged/i);
+  assert.equal(row.analogue_strength, "PARTIAL_ANALOGUE");
+  assert.equal(row.current_task_link_count, "0");
+  assert.equal(row.promotion_status, "NOT_PROMOTED");
+  assert.equal(row.physical_stock_status, "NOT_VERIFIED");
+  assert.equal(row.procurement_status, "NOT_AUTHENTICATED");
 });
 
 test("KIT-052 remains physically unverified and has no operational EXP-16 link", async () => {

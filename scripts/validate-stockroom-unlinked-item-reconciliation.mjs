@@ -120,6 +120,15 @@ assert.ok(kit052Evidence[0].construction_equivalence_status.includes("NOT_ESTABL
 assert.ok(kit052Evidence[0].item_visual_status.includes("NOT_VISUALLY_CHECKED"));
 assert.equal(kit052Evidence[0].physical_stock_status, "NOT_VERIFIED");
 assert.equal(kit052Evidence[0].procurement_status, "NOT_AUTHENTICATED");
+assert.match(kit052Evidence[0].official_tender_2020_source, /Annexure-6.*p\.102.*52/i);
+assert.match(kit052Evidence[0].official_tender_2020_specification, /^As per sample only/);
+assert.match(kit052Evidence[0].official_tender_2020_sample_access, /historical access window has expired/i);
+assert.match(kit052Evidence[0].item_visual_status, /NOT_VISUALLY_CHECKED/);
+assert.equal(kit052Evidence[0].supplier_comparator_product_code, "SLE/CH/67");
+assert.equal(kit052Evidence[0].supplier_comparator_match_status, "FUNCTIONAL_COMPARATOR_ONLY_NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY");
+assert.match(kit052Evidence[0].supplier_enquiry_status, /^NOT_SENT/);
+assert.equal(kit052Evidence[0].promotion_status, "NOT_PROMOTED");
+assert.equal(kit052Evidence[0].current_task_link_count, "0");
 
 const kit022Candidate = candidateMap.get("NCERT-PHY-KIT-022") ?? [];
 assert.equal(kit022Candidate.length, 1, "KIT-022 must have one reviewed candidate record");

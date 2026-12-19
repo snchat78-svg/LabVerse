@@ -18,6 +18,15 @@ The NCERT kit item schedule and the resonance-tube methods support the same broa
 
 4. **RBSE boundary.** The reviewed RBSE 2027 Class XI source entry on page 118 provides the speed-of-sound practical title, not a detailed apparatus list. The NCERT comparison methods therefore cannot be promoted into an RBSE-prescribed component list. Existing LabVerse task traceability for EXP-16 does not add KIT-052 to operational `sourceItemIds`; the item remains an unlinked inventory record with one expert-review candidate in the separate adjudication register.
 
+## Additional official tender and supplier evidence recovered on 2026-12-19
+
+5. **NCERT 2020 e-tender, Annexure-6, printed p. 102, item 52.** The Senior Secondary Physics Lab Kit tender describes a “metal pinch clip with spring mechanism and circular loop handle”; the specification is only **“As per sample”**, quantity 1. It gives no separate dimensions, jaw opening/profile, spring force, metal grade/finish or compatible tube measurements. The extracted page description is useful source evidence, but the PDF screenshot request for this page returned inaccessible; direct image inspection is still **NOT DONE**. The tender also says samples were available for viewing at NCERT DEK only during 14 December 2020–7 January 2021; that historical window has passed and current access is not confirmed. [Official NCERT tender](https://ncert.nic.in/pdf/announcement/tender/tenderofkits2020.pdf#page=102).
+
+6. **Commercial kit listing lead — Scientificshops / D N INDIA ENTERPRISES.** Its “Class 12 Physics Lab Kit in Wooden Box” item list includes “52. Pinch Clip 1”. The listing provides no separate clip specifications, and it does not establish NCERT empanelment or prove that the supplied part is the 2020 tender sample. [Supplier kit listing](https://scientificshops.com/product/class-12-physics-lab-kit-in-wooden-box-senior-secondary-physics-lab-kit/).
+
+7. **Functional comparator lead — ScienceLab / Jain Scientific Equipments Pvt Ltd.** A search-result extract identifies pinch-clip product code **SLE/CH/67** and describes it as squeezing flexible rubber/silicone tubing closed. The same extract says material/finish and tubing suitability are confirmed on enquiry and asks for tube outside diameter and wall thickness. The full page did not open in this review. This is a **functional comparator only**, not evidence that SLE/CH/67 is NCERT KIT-052 or fits the resonance-tube hose. [Supplier category listing](https://scilabexport.com/category/chemistry-lab-equipment).
+
+**Decision unchanged:** These sources now provide a formal sample-only tender description and two supplier enquiry leads, but none supplies an authenticated KIT-052 sample drawing/specification or tube-fit dimensions. Keep `PARTIAL_ANALOGUE`, zero task links, `NOT_PROMOTED`, physical stock `NOT_VERIFIED`, and procurement `NOT_AUTHENTICATED`.
 ## Repository and regression changes
 
 - Added a one-row evidence ledger at `data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv`.
