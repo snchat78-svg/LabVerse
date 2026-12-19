@@ -475,6 +475,66 @@ async function main() {
 
     await notebookPage.close();
 
+    // Descriptive analysis: group only matching practical + label + unit, without changing raw values.
+    const analysisStatsPage = await browser.newPage({viewport:{width:1280,height:900}});
+    analysisStatsPage.on("pageerror", error => errors.push(error.message));
+    analysisStatsPage.on("console", message => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await analysisStatsPage.goto("http://127.0.0.1:4174/", {waitUntil:"networkidle"});
+    await analysisStatsPage.locator(".subject-card.violet").click();
+    await analysisStatsPage.locator(".class-select select").selectOption("XI");
+    await analysisStatsPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    const statsTaskPicker = analysisStatsPage.getByRole("combobox", {name:"Choose a Physics practical or activity"});
+    await statsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
+
+    const addNotebookReading = async ({label, value, unit = "", trial = ""}) => {
+      await analysisStatsPage.locator("#observation-label").fill(label);
+      await analysisStatsPage.locator("#observation-value").fill(value);
+      await analysisStatsPage.locator("#observation-unit").fill(unit);
+      await analysisStatsPage.locator("#observation-trial").fill(trial);
+      await analysisStatsPage.getByRole("button", {name:"Add raw observation"}).click();
+    };
+    await addNotebookReading({label:"Repeated length", value:"12.4", unit:"cm", trial:"1"});
+    await addNotebookReading({label:"Repeated length", value:"12.5", unit:"cm", trial:"2"});
+    await addNotebookReading({label:"Repeated length", value:"12.6", unit:"cm", trial:"3"});
+    await addNotebookReading({label:"Repeated length", value:"0.125", unit:"m", trial:"4"});
+    await addNotebookReading({label:"Appearance", value:"cloudy"});
+    const centimetreSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"Repeated length"}).filter({hasText:"cm"});
+    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 2,
+      "the same label in cm and m must be analysed separately");
+    assert.match(await centimetreSummary.innerText(), /3 numeric readings/);
+    assert.match(await centimetreSummary.innerText(), /Mean[\\s\\S]*12.5 cm/);
+    assert.match(await centimetreSummary.innerText(), /Median[\\s\\S]*12.5 cm/);
+    assert.match(await centimetreSummary.innerText(), /Range[\\s\\S]*0.2 cm/);
+    assert.match(await centimetreSummary.innerText(), /Sample standard deviation[\\s\\S]*0.1 cm/);
+    const metreSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"m"});
+    assert.match(await metreSummary.innerText(), /1 numeric reading/);
+    assert.match(await metreSummary.innerText(), /Not available \\(n < 2\\)/);
+    assert.match(await analysisStatsPage.locator(".observation-analysis-excluded").innerText(), /non-numeric entries excluded.*1/i);
+    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
+    assert.equal(await analysisStatsPage.locator(".observation-record").filter({hasText:"12.4 cm"}).count(), 1,
+      "descriptive analysis must not alter original recorded values");
+    await statsTaskPicker.selectOption("");
+    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 0,
+      "clearing the practical selection must not mix task-linked readings into standalone analysis");
+    assert.match(await analysisStatsPage.locator(".observation-analysis-empty").innerText(), /Only standalone observations/i);
+    await statsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
+    await analysisStatsPage.setViewportSize({width:390,height:844});
+    assert.equal(await analysisStatsPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
+      "descriptive analysis must remain responsive on a phone viewport");
+    await analysisStatsPage.reload({waitUntil:"networkidle"});
+    await analysisStatsPage.locator(".subject-card.violet").click();
+    await analysisStatsPage.locator(".class-select select").selectOption("XI");
+    await analysisStatsPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
+    const restoredStatsTaskPicker = analysisStatsPage.getByRole("combobox", {name:"Choose a Physics practical or activity"});
+    await restoredStatsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
+    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 2,
+      "descriptive summaries must rebuild from locally restored raw records");
+    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
+    results.push("Observation Notebook descriptive analysis: task/label/unit isolation, mean, median, range, sample SD, qualitative exclusion, raw-value preservation, local restore and mobile layout");
+    await analysisStatsPage.close();
+
     // Vernier calculator: least count, signed zero error, corrected readings and mean.
     const vernierPage = await browser.newPage({viewport:{width:1280,height:900}});
     vernierPage.on("pageerror", error => errors.push(error.message));

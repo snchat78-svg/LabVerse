@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import type { InstrumentTransfer } from "./instrumentTransfer";
 
 type SubjectKey = "physics" | "chemistry" | "biology";
@@ -133,6 +133,12 @@ function csvCell(value: string): string {
   return `"${safeValue.replaceAll('"', '""')}"`;
 }
 
+function formatAnalysisNumber(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  const normalized = Object.is(value, -0) ? 0 : value;
+  return String(Number(normalized.toPrecision(6)));
+}
+
 export default function ObservationNotebook({
   subject,
   tasks,
@@ -255,6 +261,59 @@ export default function ObservationNotebook({
   }, [pendingTransfer, tasks, records, subject, onTransferConsumed]);
 
   const selectedTask = tasks.find(task => task.id === selectedTaskId) ?? null;
+
+  const analysisTaskId = selectedTask?.id ?? null;
+  const descriptiveAnalysis = useMemo(() => {
+    const scopedRecords = records.filter(record => record.taskId === analysisTaskId);
+    const groups = new Map<string, {label: string; unit: string; values: number[]}>();
+    let nonNumericCount = 0;
+
+    for (const record of scopedRecords) {
+      const rawValue = record.value.trim();
+      const isNumericLiteral = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(rawValue);
+      const numericValue = isNumericLiteral ? Number(rawValue) : Number.NaN;
+      if (!Number.isFinite(numericValue)) {
+        nonNumericCount += 1;
+        continue;
+      }
+
+      const label = record.label.trim();
+      const unit = record.unit.trim();
+      const key = JSON.stringify([label.toLocaleLowerCase(), unit]);
+      const group = groups.get(key) ?? {label, unit, values: []};
+      group.values.push(numericValue);
+      groups.set(key, group);
+    }
+
+    const summaries = [...groups.values()].map(group => {
+      const sorted = [...group.values].sort((left, right) => left - right);
+      const count = sorted.length;
+      const sum = sorted.reduce((total, value) => total + value, 0);
+      const mean = sum / count;
+      const middle = Math.floor(count / 2);
+      const median = count % 2 === 0
+        ? (sorted[middle - 1] + sorted[middle]) / 2
+        : sorted[middle];
+      const minimum = sorted[0];
+      const maximum = sorted[count - 1];
+      const sampleStandardDeviation = count < 2
+        ? null
+        : Math.sqrt(sorted.reduce((total, value) => total + ((value - mean) ** 2), 0) / (count - 1));
+      return {
+        label: group.label,
+        unit: group.unit,
+        count,
+        mean,
+        median,
+        minimum,
+        maximum,
+        range: maximum - minimum,
+        sampleStandardDeviation
+      };
+    }).sort((left, right) => left.label.localeCompare(right.label) || left.unit.localeCompare(right.unit));
+
+    return {summaries, nonNumericCount, scopedRecordCount: scopedRecords.length};
+  }, [records, analysisTaskId]);
 
   const addObservation = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -470,8 +529,56 @@ export default function ObservationNotebook({
         </div>
       )}
 
+      <section className="observation-analysis" aria-labelledby="observation-analysis-title">
+        <div className="observation-analysis-heading">
+          <div>
+            <div className="eyebrow">NUMERIC READINGS ONLY · DESCRIPTIVE SUMMARY</div>
+            <h4 id="observation-analysis-title">Data analysis</h4>
+          </div>
+          <span>{selectedTask ? selectedTask.id : "Standalone observations"}</span>
+        </div>
+        <p className="observation-analysis-scope">
+          {selectedTask
+            ? "Analysing entries linked to " + selectedTask.title + ". Other practicals are kept separate."
+            : "No practical is selected. Only standalone observations are included; choose a practical above to analyse its entries."}
+        </p>
+        {descriptiveAnalysis.summaries.length === 0 ? (
+          <p className="observation-analysis-empty">No numeric readings in this scope yet. Add numeric values with a consistent measurement label and unit. Qualitative observations remain saved but are excluded from numeric statistics.</p>
+        ) : (
+          <div className="observation-analysis-groups">
+            {descriptiveAnalysis.summaries.map(summary => (
+              <article className="observation-analysis-group" key={summary.label.toLocaleLowerCase() + "::" + summary.unit}>
+                <div className="observation-analysis-group-heading">
+                  <strong>{summary.label}</strong>
+                  <span>{summary.count} numeric {summary.count === 1 ? "reading" : "readings"} · {summary.unit || "unit not specified"}</span>
+                </div>
+                <dl className="observation-analysis-metrics">
+                  <div><dt>n</dt><dd>{summary.count}</dd></div>
+                  <div><dt>Mean</dt><dd>{formatAnalysisNumber(summary.mean) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Median</dt><dd>{formatAnalysisNumber(summary.median) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Minimum</dt><dd>{formatAnalysisNumber(summary.minimum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Maximum</dt><dd>{formatAnalysisNumber(summary.maximum) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Range</dt><dd>{formatAnalysisNumber(summary.range) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                  <div><dt>Sample standard deviation</dt><dd>{summary.sampleStandardDeviation === null
+                    ? "Not available (n < 2)"
+                    : formatAnalysisNumber(summary.sampleStandardDeviation) + (summary.unit ? " " + summary.unit : "")}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        )}
+        {descriptiveAnalysis.nonNumericCount > 0 && (
+          <p className="observation-analysis-excluded">
+            Qualitative or non-numeric entries excluded from these statistics: {descriptiveAnalysis.nonNumericCount}.
+          </p>
+        )}
+        <p className="observation-analysis-note">
+          Descriptive statistics only. Readings are grouped by practical, exact measurement label and unit. Raw entries are not changed; no outliers are removed and no prediction, instrument-accuracy claim, uncertainty estimate or practical approval is generated.
+        </p>
+      </section>
+
       <p className="observation-boundary">
-        The notebook does not calculate, predict, validate or certify entries. Transferred instrument results keep entered scale readings and settings for review; a saved record is not proof that an instrument is calibrated or a practical is approved.
+        The notebook preserves the original observations. The summary above describes only the saved numeric values; it does not validate the method, calibrate an instrument, predict a result or certify a practical.
       </p>
     </section>
   );
