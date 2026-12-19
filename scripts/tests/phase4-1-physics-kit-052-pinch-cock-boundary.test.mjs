@@ -93,7 +93,7 @@ test("KIT-052 tender and supplier leads remain sample-only/comparator evidence",
   assert.equal(row.supplier_comparator_product_code, "SLE/CH/67");
   assert.match(row.supplier_comparator_function, /flexible rubber\/silicone tubing/i);
   assert.match(row.supplier_comparator_material_status, /Not published/i);
-  assert.match(row.supplier_comparator_tubing_size_status, /Not published/i);
+  assert.match(row.supplier_comparator_tubing_size_status, /No size range published/i);
   assert.equal(row.supplier_comparator_match_status, "FUNCTIONAL_COMPARATOR_ONLY_NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY");
   assert.match(row.supplier_enquiry_status, /^NOT_SENT/);
 
