@@ -3,8 +3,8 @@
 ## Current repository state
 
 - Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse); continue on `main` only.
-- Latest source-data verified main commit: [860a3bf](https://github.com/snchat78-svg/LabVerse/commit/860a3bf679da674d47fca3bf833a53eacf888a75).
-- Exact-head source-data CI [#379 — SUCCESS, 89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442339266) at `860a3bf679da674d47fca3bf833a53eacf888a75`; includes current 45-row unlinked reconciliation, Biology/Physics source checks and KIT-016/022/038/052 regressions. No physical approval is implied.
+- Latest source-data verified main commit: [a7bbfbf](https://github.com/snchat78-svg/LabVerse/commit/a7bbfbf4e117084d7a959d09407aeb4a717e0f26).
+- Exact-head source-data CI [#382 — SUCCESS, all 89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442479147) at `a7bbfbf4e117084d7a959d09407aeb4a717e0f26`; includes current 45-row unlinked reconciliation, Biology/Physics source checks and KIT-016/022/038/052 regressions. No physical approval is implied.
 - React app checks [#606](https://github.com/snchat78-svg/LabVerse/actions/runs/50442339290) on the docs-only commit were still running at the last check; no React CI PASS is claimed for this session.
 - Dashboard checks [#329 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50300954450) at code/data commit `29e8472`; the subsequent `7f737f5` change only adjusts a KIT-047 regression assertion to accept its detailed NOT_VERIFIED explanation.
 - Latest KIT-038 source-data validation [#334 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50300010690) at `ba86a98`.
