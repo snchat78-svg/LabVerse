@@ -15,8 +15,8 @@ LabVerse का React app आधार, तीनों विषयों क�
 
 - **Phase 4.1 KIT-052:** [विस्तृत audit report](PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md) और [evidence ledger](../data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv) जोड़े गए।
 
-- **नवीनतम exact-head source-data verified commit:** [463bad5c862f3901362300e9581b383ed98cce3e](https://github.com/snchat78-svg/LabVerse/commit/463bad5c862f3901362300e9581b383ed98cce3e)
-- **नवीनतम source-data CI:** [Actions #371 — SUCCESS, 89/89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442048853), exact HEAD `463bad5c862f3901362300e9581b383ed98cce3e`।
+- **नवीनतम main HEAD:** [5632ad3](https://github.com/snchat78-svg/LabVerse/commit/5632ad35921eacc15bb00916d487227bd668ae25) (Hindi handoff history restoration only); **latest tested source-data commit:** [c696b6b] (https://github.com/snchat78-svg/LabVerse/commit/c696b6be1402448e537645fcc1d14842cae0090d)
+- **नवीनतम source-data CI:** [Actions #375 — SUCCESS, 89/89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442183091), exact tested HEAD `c696b6be1402448e537645fcc1d14842cae0090d`।
 - **React App CI:** run #598 docs-only update के बाद चल रहा है; इसका PASS अभी दावा नहीं किया गया।
 - **Unlinked stockroom reconciliation:** अब current no-task-reference set 45 items है — Physics 10, Chemistry 8, Biology 27। BM-06 candidate-source reference के कारण Dissecting Needle इस derived no-link set से बाहर हुआ; canonical inventory item बना हुआ है।
 - Browser smoke: **85 groups**; static dashboard ↔ React parity: **16 groups**।
