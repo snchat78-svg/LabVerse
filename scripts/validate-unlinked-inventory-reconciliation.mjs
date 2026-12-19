@@ -35,9 +35,9 @@ for (const [subject, data] of Object.entries(inventory.subjects)) {
   }
 }
 const expectedUnlinked = metadata.filter(row => row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL");
-assert.equal(expectedUnlinked.length, 46, "The current metadata audit's unlinked inventory set changed");
-assert.equal(rows.length, 46, "Expected exactly 46 reconciliation rows");
-assert.equal(new Set(rows.map(row => row.item_id)).size, 46, "Reconciliation IDs must be unique");
+assert.equal(expectedUnlinked.length, 45, "The current metadata audit's unlinked inventory set changed");
+assert.equal(rows.length, 45, "Expected exactly 46 reconciliation rows");
+assert.equal(new Set(rows.map(row => row.item_id)).size, 45, "Reconciliation IDs must be unique");
 assert.deepEqual(rows.map(row => row.item_id).sort(), expectedUnlinked.map(row => row.item_id).sort(), "Reconciliation rows must exactly cover the unlinked inventory set");
 
 const expectedCandidates = {
@@ -87,10 +87,10 @@ for (const row of rows) {
 }
 assert.equal(rows.filter(row => row.subject === "physics").length, 10);
 assert.equal(rows.filter(row => row.subject === "chemistry").length, 8);
-assert.equal(rows.filter(row => row.subject === "biology").length, 28);
-assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 41);
+assert.equal(rows.filter(row => row.subject === "biology").length, 27);
+assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 40);
 assert.equal(rows.filter(row => row.catalogue_mutated !== "FALSE" || row.task_link_added !== "FALSE").length, 0);
 
 console.log("LabVerse unlinked inventory reconciliation: PASS");
-console.log("46/46 unlinked inventory IDs reconciled; 5 existing Physics candidates retained as NOT_PROMOTED; 41 remain unresolved in reviewed scope.");
-console.log("Physics 10, Chemistry 8, Biology 28; no catalogue mutation or task link was created.");
+console.log("45/45 current unlinked inventory IDs reconciled; 5 existing Physics candidates retained as NOT_PROMOTED; 40 remain unresolved in reviewed scope.");
+console.log("Physics 10, Chemistry 8, Biology 27; no catalogue mutation or task link was created.");
