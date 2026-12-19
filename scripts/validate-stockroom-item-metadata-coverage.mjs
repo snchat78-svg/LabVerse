@@ -106,7 +106,7 @@ assert.equal(expectedRows.filter(row => row.task_link_state === "NO_TASK_LINK_IN
 assert.equal(expectedRows.filter(row => row.collection === "reagents").length, 182);
 
 console.log("LabVerse stockroom item metadata coverage audit: PASS");
-console.log("515 unique records; 1,283 task-reference occurrences; 287 unique linked IDs; 0 dangling references.");
+console.log("515 unique records; 1,284 task-reference occurrences; 288 unique linked IDs; 0 dangling references.");
 console.log("Inventory items without task links: 45; reagent-reference rows without task links: 182.");
-console.log("Class coverage: XI-only 111; XII-only 101; both XI/XII 75.");
+console.log("Class coverage: XI-only 111; XII-only 102; both XI/XII 75.");
 console.log("Safety notes recorded: 331/515; procurement fields recorded: 105/515 (all explicitly NOT_ESTABLISHED_BY_ITEM_SCHEDULE); quantity recorded: 228/515.");
