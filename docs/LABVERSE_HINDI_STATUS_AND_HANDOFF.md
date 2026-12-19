@@ -1,32 +1,25 @@
 # LabVerse — हिन्दी कार्य-स्थिति और अगला कदम
 
-**अंतिम repository review:** 18 दिसंबर 2026  
+**अंतिम repository review:** 19 दिसंबर 2026  
 **रिपॉजिटरी:** [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)  
 **कार्य शाखा:** `main`  
 **लाइव PWA:** https://snchat78-svg.github.io/LabVerse/
 
 ## 1. नवीनतम सत्यापित काम
 
-- **KIT-016:** 2018 NCERT kit-manual का syringe/wooden-block Boyle method, वर्तमान mercury U-tube method से अलग है। Candidate-only / NOT_PROMOTED रखा।
-- **KIT-022:** Helical spring के लिए mirror-scale supporting evidence; PARTIAL_ANALOGUE और NOT_PROMOTED।
-- **KIT-038:** Spirit level के पाँच existing candidates — EXP-07, EXP-08, ACT-A02, ACT-A04, ACT-A06 — का NCERT method audit; सभी candidate-only / NOT_PROMOTED। Task sourceItemIds या live link नहीं जोड़ा।
-- **KIT-047:** Grease 10g का method-boundary review पूरा। 2018 NCERT Experiment 10 में syringe piston को grease किया जाता है; current 2025–26 Experiment 11 mercury U-tube method पर आधारित है। इसलिए classification `ALTERNATE_NCERT_KIT_METHOD_ONLY_NOT_RBSE_METHOD_EQUIVALENT` की गई। Candidate-only / NOT_PROMOTED रखा; कोई task link नहीं जोड़ा।
-- KIT-047 के लिए evidence CSV, report, Physics crosswalk assertion, stockroom/unlinked validators, दोनों reconciliation snapshots और Boyle-method regression test update किए।
-- Code/data commit [29e8472](https://github.com/snchat78-svg/LabVerse/commit/29e84728251cb6eb8e3f9646975419fbd97cd545); test correction commit [7f737f5](https://github.com/snchat78-svg/LabVerse/commit/7f737f5d58f8e615067b04b3e48d54edb8dfcab5)।
-- Exact-head source-data CI [#336 SUCCESS — 91/91 steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50301095960)। Dashboard CI [#329 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50300954450) (code/data commit `29e8472`)।
+- **KIT-052 Pinch clip:** 2018 NCERT kit schedule में spring-operated metal clip का text-layer description है; 2018 Experiment 14 और 2025–26 Experiment 16 में rubber tube के pinch cock से water level नियंत्रित होता है। Function match है, लेकिन दोनों की physical बनावट, jaw profile और tube-fit बराबर होने का प्रमाण नहीं है।
+- निर्णय `PARTIAL_ANALOGUE`, candidate-only / `NOT_PROMOTED` रखा; `RBSE-XI-PHY-EXP-16` में operational apparatus link नहीं जोड़ा। RBSE page 118 title-only है; stock, procurement, rights, Physics expert और safety approval खुले हैं।
+- Evidence ledger: [KIT-052 CSV](../data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv); report: [KIT-052 audit](PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md).
+- पुराने unlinked inventory snapshots को latest metadata के साथ sync किया: 46 historical rows से अब current 45 unlinked items (Physics 10, Chemistry 8, Biology 27). BM-06 candidate reference वाला Dissecting Needle stock catalogue से delete नहीं हुआ; यह सिर्फ current “no task reference” set से बाहर हुआ।
+- **GitHub source-data CI #371 PASS — 89/89 validation/test steps**, exact tested HEAD [463bad5](https://github.com/snchat78-svg/LabVerse/commit/463bad5c862f3901362300e9581b383ed98cce3e). इसमें KIT-052 नया regression test, Physics crosswalk, reconciliation और Phase 4.1 guards शामिल हैं।
 
-## 2. अगला engineering task
+## 2. अगला सटीक काम
 
-अगला candidate **NCERT-PHY-KIT-052 — Pinch clip** है, जो resonance-tube speed-of-sound task EXP-16 से संबंधित है।
-
-प्रारंभिक source review में:
-- 2018 NCERT item schedule इसे spring-operated metallic pinch clip बताता है और इसका उपयोग resonance tube में पानी रोकने के लिए बताता है।
-- 2018 NCERT Experiment 14 और 2025–26 NCERT Experiment 16 दोनों method में “pinch cock” शब्द rubber tube से पानी का flow रोकने/जल-स्तर स्थिर करने के लिए आता है।
-- Function मिलती-जुलती है, लेकिन “pinch clip” और “pinch cock” का exact physical mechanism/variant अभी verified नहीं है। इसलिए फिलहाल candidate-only / NOT_PROMOTED रखें। समान कार्य देखकर सीधे physical equivalence न मानें।
+Official item-page की accessible image या authenticated supplier/physical sample specification प्राप्त करें। Clip का spring mechanism, jaw shape और compatible rubber-tube size pinch cock से compare करें; फिर qualified Physics subject review और अलग laboratory-safety review दर्ज करें। तब तक KIT-052 candidate-only रहे। PDF screenshot route इस review में उपलब्ध नहीं था, इसलिए कोई visual verification claim नहीं है।
 
 ## 3. फोन पर अलग pending काम
 
-PWA install और basic offline use user-reported हैं, पर detailed Android validation बाकी है। [Hindi Android checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) के A2–A4 local save/restore और A5–A12 offline restore/isolation/lifecycle tests करके phone/browser metadata तथा पाँच timing samples दर्ज करें। Test से पहले site data clear, uninstall या Incognito न करें; drafts इसी device/browser में सेव हैं।
+PWA install और basic offline use user-reported हैं; detailed Android A2–A12 acceptance अभी बाकी है। Existing [Hindi Android checklist](ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) चलाएँ। Test से पहले site data clear/uninstall/Incognito न करें; local drafts इसी device/browser में हैं।
 
 ## 4. स्थायी roadmap gates — कोई बदलाव नहीं
 
@@ -40,4 +33,3 @@ PWA install और basic offline use user-reported हैं, पर detailed An
 | Phase 5 — वास्तविक 3D workbench | NOT STARTED |
 | Phase 6 — advanced simulation/research | NOT STARTED |
 
-Learner-facing UI English-only रहेगी। Native APK या cloud sync का दावा नहीं है। अगली बातचीत में latest `main`, ACTIVE_HANDOFF, PHASE_STATE, ROADMAP, WORK_LOG और exact-head CI देखें; KIT-052 से आगे बढ़ें।
