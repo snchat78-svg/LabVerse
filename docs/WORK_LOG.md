@@ -1,3 +1,16 @@
+## 2026-12-19 — Phase 4.1 KIT-052 pinch-clip method-boundary review and CI verified
+
+- Reviewed existing `NCERT-PHY-KIT-052` for `RBSE-XI-PHY-EXP-16`. The 2018 kit schedule's text-layer appearance description calls it a spring-operated metal clip; the 2018 kit-manual Experiment 14 and 2025–26 Physics Experiment 16 use a pinch cock on the rubber tube for water-level control. This supports a functional role match only; exact construction, jaw geometry and tube compatibility remain unverified.
+- Kept the existing candidate at `PARTIAL_ANALOGUE`, `SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY`, `NOT_PROMOTED`, current operational task-link count 0. RBSE p.118 remains title-only. Physical stock, procurement, rights, qualified Physics and safety gates remain open.
+- Added `data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv`, `docs/PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md` and `scripts/tests/phase4-1-physics-kit-052-pinch-cock-boundary.test.mjs`. Added candidate-only and visual-review assertions to the Physics crosswalk/stockroom validators and the new Node test to the source-data workflow.
+- Reconciled the historic no-task-link snapshots and validators with the latest stockroom metadata. The old 46-row snapshot became 45 current unlinked items (Physics 10, Chemistry 8, Biology 27) after the independent BM-06 candidate source reference for `NCERT-BIO-WM-SPEC-055`. No inventory record was deleted and no task sourceItemIds link was added.
+- Exact-head source-data CI [run #371 — SUCCESS, all 89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442048853) passed on `463bad5c862f3901362300e9581b383ed98cce3e`. It includes Physics/biology crosswalks, current unlinked reconciliation, and KIT-016/022/038/052 plus existing Phase 4.1 guards.
+- Source page images were not visually verified because the PDF screenshot route was unavailable. No asset, 3D model, simulation, scientific result or learner UI was added.
+- **Next exact action:** obtain an accessible official item-page image or authenticated supplier/physical sample spec; compare spring mechanism/jaw geometry/tube size against the pinch-cock fitting, then seek qualified Physics and safety review. Keep candidate-only until gates close.
+- Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-19 — KIT-052 evidence review reconciled; CI regression fixes under verification
 
 - KIT-052's 19-Dec evidence ledger/report and two-test regression are already on main. The source comparison supports only a functional role match: 2018 kit schedule describes a spring-operated clip; 2018 Experiment 14 and 2025–26 Experiment 16 use a pinch cock; RBSE page 118 remains title-only. Exact construction/tube fit are not established. Candidate remains `PARTIAL_ANALOGUE`, task-link count 0, `NOT_PROMOTED`.
