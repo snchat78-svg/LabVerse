@@ -351,7 +351,7 @@ async function main() {
     assert.equal(notebookEnvelope.records[0].unit, "cm");
     assert.equal(notebookEnvelope.records[0].trial, 2);
     assert.equal(Number.isFinite(Date.parse(notebookEnvelope.records[0].recordedAt)), true);
-    assert.match(await notebookPage.locator(".observation-boundary").innerText(), /does not calculate, predict, validate or certify/i);
+    assert.match(await notebookPage.locator(".observation-boundary").innerText(), /does not validate the method.*certify a practical/i);
     results.push("Observation notebook adds timestamped, subject/practical-linked raw readings without generating results");
 
     await notebookPage.reload({waitUntil:"networkidle"});
