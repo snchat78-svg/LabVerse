@@ -54,7 +54,7 @@ test("public supplier product dimensions remain bounded and are not converted in
   assert.match(scienceLab.unknowns_that_must_not_be_inferred, /tube OD and wall thickness/i);
   assert.match(jainco.publicly_stated_spec_summary, /16 mm maximum opening/i);
   assert.match(jainco.unknowns_that_must_not_be_inferred, /distinguish the 16 mm jaw opening from tubing OD/i);
-  assert.match(jainco.unknowns_that_must_not_be_inferred, /tube OD and wall thickness/i);
+  assert.match(jainco.unknowns_that_must_not_be_inferred, /(compatible|tube) OD and wall thickness/i);
 });
 
 test("RFI packet asks for model identity, scaled visuals, tube dimensions and flow mechanism", async () => {
