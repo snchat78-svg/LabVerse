@@ -1,10 +1,10 @@
-# LabVerse — Active Handoff (2026-12-18)
+# LabVerse — Active Handoff (2026-12-19)
 
 ## Current repository state
 
 - Repository: [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse); continue on `main` only.
-- Latest code/data HEAD at this handoff: [7f737f5](https://github.com/snchat78-svg/LabVerse/commit/7f737f5d58f8e615067b04b3e48d54edb8dfcab5).
-- Exact-head source-data CI [#336 — SUCCESS, 91/91 steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50301095960). Includes Physics source crosswalk, unlinked inventory reconciliation, stockroom reconciliation and KIT-016/022/038 regression tests.
+- Latest source-data verified HEAD: [463bad5](https://github.com/snchat78-svg/LabVerse/commit/463bad5c862f3901362300e9581b383ed98cce3e).
+- Exact-head source-data CI [#371 — SUCCESS, 89 validation/test steps](https://github.com/snchat78-svg/LabVerse/actions/runs/50442048853) at `463bad5`; includes the current 45-row unlinked reconciliation, all previous Physics item tests and new KIT-052 regression. No physical approval is implied.
 - Dashboard checks [#329 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50300954450) at code/data commit `29e8472`; the subsequent `7f737f5` change only adjusts a KIT-047 regression assertion to accept its detailed NOT_VERIFIED explanation.
 - Latest KIT-038 source-data validation [#334 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/50300010690) at `ba86a98`.
 - Live React PWA: https://snchat78-svg.github.io/LabVerse/
@@ -30,14 +30,18 @@ See [KIT-047 report](PHASE_4_1_KIT_047_BOYLE_GREASE_METHOD_BOUNDARY_2026_12_18.m
 
 The KIT-047 audit added a one-row evidence ledger, report, Physics source-crosswalk assertions, both unlinked-inventory/stockroom validator guards, aligned reconciliation snapshots and an extension to the Boyle-method regression tests. Initial run #335 exposed one overly strict test expectation for a detailed NOT_VERIFIED reason; that test was corrected without changing the evidence boundary. Exact-head source-data CI #336 then passed all 91 steps.
 
-## Next engineering task — Phase 4.1
+### KIT-052 — Pinch clip / pinch cock method boundary
 
-Proceed to `NCERT-PHY-KIT-052 — Pinch clip`, the next distinct candidate for RBSE-XI-PHY-EXP-16 (speed of sound using a resonance tube).
+See [KIT-052 audit report](PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md) and [evidence ledger](../data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv). The 2018 kit schedule describes a spring-operated metal clip; the 2018 Experiment 14 and 2025–26 Experiment 16 procedures describe a pinch cock on the rubber tube. The water-control function matches, but exact clip/cock construction, jaw geometry, dimensions and rubber-tube compatibility are not established. The candidate remains `PARTIAL_ANALOGUE`, candidate-only and `NOT_PROMOTED`; RBSE page 118 is title-only, the current EXP-16 task link count is zero, and no physical stock or procurement claim is made.
 
-Preliminary source read:
-- The 2018 NCERT kit item schedule describes a metallic spring-operated pinch clip with a circular finger ring and two gripping ends; its stated purpose is to stop water in a resonance-tube assembly.
-- The 2018 kit-manual Experiment 14 and the 2025–26 NCERT Class XI Physics Experiment 16 both use the term “pinch cock” for controlling/stopping water through the rubber tube and fixing the water level.
-- Functional role is consistent, but exact mechanical identity/variant between the named “pinch clip” and “pinch cock” is not yet established. Keep the existing candidate-only / NOT_PROMOTED state; inspect the source item depiction and method context further before any classification change. Never infer direct physical equivalence from the shared water-stopping function alone.
+The audit added a one-row ledger, report, two-scenario Node regression test, Physics crosswalk checks, stockroom checks and source-data workflow step. The historic unlinked-item snapshots were synchronized from 46 to the current 45 after the independent BM-06 candidate source-reference update for `NCERT-BIO-WM-SPEC-055`; no inventory row was deleted and no operational task link was added. Earlier failing runs exposed and corrected count drift, one CSV-header expectation and grouped-step wording in the test. Exact-head source-data CI #371 passed all 89 validation/test steps at `463bad5`.
+
+
+## Next evidence gate — Phase 4.1 KIT-052
+
+The KIT-052 method-boundary audit and exact-head regression are complete. The current decision remains `PARTIAL_ANALOGUE` / `NOT_PROMOTED`; do not create an EXP-16 operational apparatus link from functional similarity alone.
+
+**Next exact action:** obtain an accessible official item-page image or an authenticated supplier/physical-sample specification. Compare the spring clip's mechanism, jaw profile and compatible rubber-tube sizes with the pinch-cock fitting used in the resonance-tube method. Then record a qualified Physics subject decision and independent laboratory-safety review. Physical school stock, procurement authenticity, rights and execution approval remain unverified. The official NCERT PDF screenshot route was unavailable during this review, so no visual verification is claimed.
 
 ## Separate owner-run task — Phase 3 Android acceptance
 
@@ -59,4 +63,4 @@ Keep original-source, method, rights, hazard and qualified-review gates open unt
 
 ## Session continuity
 
-At every new session, inspect live main HEAD, this file, `docs/ROADMAP.md`, `docs/PHASE_STATE.md`, `docs/WORK_LOG.md`, and exact-head CI. Continue with KIT-052 after confirming current main SHA. Do not repeat KIT-016/022/038/047 or completed deployments without new evidence. Update handoff, phase state, roadmap, work log and Hindi status after each verified work unit.
+At every new session, inspect live main HEAD, this file, `docs/ROADMAP.md`, `docs/PHASE_STATE.md`, `docs/WORK_LOG.md`, and exact-head CI. Continue with the open KIT-052 visual/physical-variant evidence gate after confirming current main SHA. Do not reopen completed KIT-016/022/038/047/KIT-052 audit work without new evidence. Do not repeat KIT-016/022/038/047 or completed deployments without new evidence. Update handoff, phase state, roadmap, work log and Hindi status after each verified work unit.
