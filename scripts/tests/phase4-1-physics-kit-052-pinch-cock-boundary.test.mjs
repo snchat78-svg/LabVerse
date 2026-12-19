@@ -97,7 +97,33 @@ test("KIT-052 tender and supplier leads remain sample-only/comparator evidence",
   assert.equal(row.supplier_comparator_match_status, "FUNCTIONAL_COMPARATOR_ONLY_NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY");
   assert.match(row.supplier_enquiry_status, /^NOT_SENT/);
 
-  assert.match(reportText, /functional comparator only/i);
+  assert.match(row.official_2023_visual_reference_source, /How to get kits.*p\.70.*52/i);
+  assert.match(row.official_2023_visual_extraction, /spring-like circular handle.*two projecting gripping arms/i);
+  assert.match(row.official_2023_specification, /As per sample.*quantity 01/i);
+  assert.match(row.official_2023_supplier_roster_status, /through 14-11-2023.*Historical roster only/i);
+  assert.match(row.item_visual_status, /OFFICIAL NCERT SOURCE VISUAL REFERENCE FOUND/);
+  assert.match(row.item_visual_status, /NOT_VISUALLY_CHECKED_DIRECTLY/);
+
+  assert.match(row.supplier_comparator_function, /quick open\/shut/i);
+  assert.match(row.supplier_comparator_function, /steady adjustable drip/i);
+  assert.match(row.supplier_comparator_tubing_size_status, /outside diameter and wall thickness/i);
+  assert.match(row.supplier_comparator_match_status, /QUICK_OPEN_SHUT_BEHAVIOUR/);
+
+  assert.equal(row.supplier_jaincolab_mohr_product_code, "JL-GLE-10916");
+  assert.equal(row.supplier_jaincolab_mohr_material, "Steel with silver finish; supplier describes finish as chemical resistant.");
+  assert.equal(row.supplier_jaincolab_mohr_max_opening_mm, "16");
+  assert.match(row.supplier_jaincolab_mohr_dimension_boundary, /not a stated compatible tube outside diameter/i);
+  assert.match(row.supplier_jaincolab_mohr_match_status, /NO_NCERT_SAMPLE_OR_TUBE_FIT_AUTHENTICATION/);
+
+  assert.equal(row.supplier_jaincolab_clips_product_code, "JC-SL-5661");
+  assert.match(row.supplier_jaincolab_clips_specification, /Hoffman.*25 mm.*Mohr.*15 mm.*spring clips/i);
+  assert.match(row.supplier_jaincolab_clips_function_boundary, /progressive adjustment.*close tubing fully/i);
+  assert.match(row.supplier_jaincolab_clips_match_status, /NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY/);
+
+  assert.match(reportText, /Technical read-through/i);
+  assert.match(reportText, /maximum jaw opening/i);
+  assert.match(reportText, /Visual-gate update/i);
+  assert.match(reportText, /Decision unchanged/i);
   assert.match(reportText, /Decision unchanged/i);
   assert.equal(row.analogue_strength, "PARTIAL_ANALOGUE");
   assert.equal(row.current_task_link_count, "0");
