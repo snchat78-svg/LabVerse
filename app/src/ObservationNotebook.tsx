@@ -270,7 +270,7 @@ export default function ObservationNotebook({
 
     for (const record of scopedRecords) {
       const rawValue = record.value.trim();
-      const isNumericLiteral = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(rawValue);
+      const isNumericLiteral = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(rawValue);
       const numericValue = isNumericLiteral ? Number(rawValue) : Number.NaN;
       if (!Number.isFinite(numericValue)) {
         nonNumericCount += 1;

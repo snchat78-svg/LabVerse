@@ -504,13 +504,13 @@ async function main() {
     assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 2,
       "the same label in cm and m must be analysed separately");
     assert.match(await centimetreSummary.innerText(), /3 numeric readings/);
-    assert.match(await centimetreSummary.innerText(), /Mean[\\s\\S]*12.5 cm/);
-    assert.match(await centimetreSummary.innerText(), /Median[\\s\\S]*12.5 cm/);
-    assert.match(await centimetreSummary.innerText(), /Range[\\s\\S]*0.2 cm/);
-    assert.match(await centimetreSummary.innerText(), /Sample standard deviation[\\s\\S]*0.1 cm/);
-    const metreSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"m"});
+    assert.match(await centimetreSummary.innerText(), /Mean[\s\S]*12.5 cm/);
+    assert.match(await centimetreSummary.innerText(), /Median[\s\S]*12.5 cm/);
+    assert.match(await centimetreSummary.innerText(), /Range[\s\S]*0.2 cm/);
+    assert.match(await centimetreSummary.innerText(), /Sample standard deviation[\s\S]*0.1 cm/);
+    const metreSummary = analysisStatsPage.locator(".observation-analysis-group").nth(1);
     assert.match(await metreSummary.innerText(), /1 numeric reading/);
-    assert.match(await metreSummary.innerText(), /Not available \\(n < 2\\)/);
+    assert.match(await metreSummary.innerText(), /Not available \(n < 2\)/);
     assert.match(await analysisStatsPage.locator(".observation-analysis-excluded").innerText(), /non-numeric entries excluded.*1/i);
     assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
     assert.equal(await analysisStatsPage.locator(".observation-record").filter({hasText:"12.4 cm"}).count(), 1,
@@ -518,7 +518,7 @@ async function main() {
     await statsTaskPicker.selectOption("");
     assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 0,
       "clearing the practical selection must not mix task-linked readings into standalone analysis");
-    assert.match(await analysisStatsPage.locator(".observation-analysis-empty").innerText(), /Only standalone observations/i);
+    assert.match(await analysisStatsPage.locator(".observation-analysis-scope").innerText(), /Only standalone observations/i);
     await statsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
     await analysisStatsPage.setViewportSize({width:390,height:844});
     assert.equal(await analysisStatsPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
