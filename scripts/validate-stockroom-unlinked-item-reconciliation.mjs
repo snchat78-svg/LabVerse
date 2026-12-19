@@ -221,7 +221,7 @@ assert.equal(bySubject.biology.length, 27);
 assert.equal(expected.filter(row => row.reconciliation_status === "SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED").length, 5);
 assert.equal(expected.filter(row => row.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS").length, 40);
 
-// For the 41 no-match rows, check all relevant task/candidate ledgers by exact stable-ID occurrence.
+// For the 40 no-match rows, check all relevant task/candidate ledgers by exact stable-ID occurrence.
 const [sharedTexts, physicsNegativeTexts, chemistryTexts, biologyTexts] = await Promise.all([
   Promise.all(sharedLedgers.map(readText)),
   Promise.all(physicsNegativeLedgers.map(readText)),
@@ -238,7 +238,7 @@ for (const row of expected.filter(x => x.reconciliation_status === "NO_EXISTING_
   for (const text of texts) assert.ok(!text.includes(row.item_id), row.item_id + " unexpectedly appears in a reviewed task/candidate ledger");
   absentFrom.set(row.item_id, true);
 }
-assert.equal(absentFrom.size, 41);
+assert.equal(absentFrom.size, 40);
 
 // Keep the source-evidence distinction visible: Physics serial/page rows can establish item provenance but do not create task links.
 const physicsSerialPath = "data/catalogues/ncert_physics_item_serial_page_crosswalk_2026_11_25.csv";
