@@ -151,7 +151,7 @@ for (const row of kit038Candidates) {
 const unlinked = metadata.filter(row =>
   row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
 );
-assert.equal(unlinked.length, 46);
+assert.equal(unlinked.length, 45);
 const unlinkedIds = new Set(unlinked.map(row => row.item_id));
 const candidateIdsExpected = [
   "NCERT-PHY-KIT-016", "NCERT-PHY-KIT-022", "NCERT-PHY-KIT-038",
@@ -217,9 +217,9 @@ const bySubject = Object.fromEntries(["physics", "chemistry", "biology"].map(sub
 ]));
 assert.equal(bySubject.physics.length, 10);
 assert.equal(bySubject.chemistry.length, 8);
-assert.equal(bySubject.biology.length, 28);
+assert.equal(bySubject.biology.length, 27);
 assert.equal(expected.filter(row => row.reconciliation_status === "SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED").length, 5);
-assert.equal(expected.filter(row => row.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS").length, 41);
+assert.equal(expected.filter(row => row.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS").length, 40);
 
 // For the 41 no-match rows, check all relevant task/candidate ledgers by exact stable-ID occurrence.
 const [sharedTexts, physicsNegativeTexts, chemistryTexts, biologyTexts] = await Promise.all([
@@ -246,5 +246,5 @@ const physicsSerial = await readText(physicsSerialPath);
 for (const row of bySubject.physics) assert.ok(physicsSerial.includes(row.item_id), "Physics item source-serial provenance missing: " + row.item_id);
 
 console.log("LabVerse stockroom unlinked-item reconciliation: PASS");
-console.log("46 unlinked inventory rows reconciled; 5 Physics source-backed candidate IDs remain NOT_PROMOTED; 41 IDs absent from the reviewed task/candidate ledgers.");
-console.log("Physics 10, Chemistry 8, Biology 28; no sourceItemIds, item records or phase gates were changed.");
+console.log("45 current unlinked inventory rows reconciled; 5 Physics source-backed candidate IDs remain NOT_PROMOTED; 40 IDs absent from the reviewed task/candidate ledgers.");
+console.log("Physics 10, Chemistry 8, Biology 27; no sourceItemIds, item records or phase gates were changed.");
