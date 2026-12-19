@@ -523,6 +523,15 @@ async function main() {
     await analysisStatsPage.setViewportSize({width:390,height:844});
     assert.equal(await analysisStatsPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
       "descriptive analysis must remain responsive on a phone viewport");
+    await analysisStatsPage.waitForFunction(() => {
+      const envelope = JSON.parse(window.localStorage.getItem("labverse.observation-notebook.v1.physics") || "null");
+      return envelope?.records?.length === 5;
+    }, null, {timeout:5000});
+    const persistedAnalysisRecords = await analysisStatsPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null")
+    );
+    assert.equal(persistedAnalysisRecords.records.length, 5,
+      "all five raw observations must be persisted before reload");
     await analysisStatsPage.reload({waitUntil:"networkidle"});
     await analysisStatsPage.locator(".subject-card.violet").click();
     await analysisStatsPage.locator(".class-select select").selectOption("XI");
