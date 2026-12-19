@@ -10,6 +10,15 @@
 - **Next evidence gate:** obtain a visually accessible official item-page image or supplier/physical sample specification; compare clip mechanism and jaw fit with the actual rubber-tube pinch cock; obtain qualified Physics and laboratory-safety review before any promotion.
 - Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Preserve the separate Android PWA A2–A12 owner-run acceptance checklist.
 
+## Existing Class XII Biology ZM-05 and ZM-06 evidence links
+
+- ZM-05 candidate ledger: `data/catalogues/rbse_xii_biology_zoology_major_zm05_candidate_adjudication_2026_12_03.csv`.
+- ZM-05 deterministic validator: `scripts/validate-rbse-xii-biology-zoology-major5-candidate-adjudication.mjs`.
+- ZM-06 candidate ledger: `data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv`.
+- ZM-06 deterministic validator: `scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs`.
+
+---
+
 ## Existing Class XII Biology ZM-04 evidence links
 
 - Candidate ledger: `data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv`.
