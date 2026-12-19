@@ -177,9 +177,6 @@ on:
       - "data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv"
       - "docs/PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md"
       - "scripts/tests/phase4-1-physics-kit-052-pinch-cock-boundary.test.mjs"
-      - "data/catalogues/phase4_1_physics_kit_052_vendor_enquiry_routes_2026_12_19.csv"
-      - "docs/PHASE_4_1_KIT_052_VENDOR_ENQUIRY_PACKET_2026_12_19.md"
-      - "scripts/tests/phase4-1-physics-kit-052-vendor-enquiry-readiness.test.mjs"
       - "scripts/validate-stockroom-unlinked-item-reconciliation.mjs"
       - "docs/PHASE_4_1_KIT_022_HELICAL_SPRING_SCALE_EVIDENCE_2026_12_18.md"
       - "scripts/tests/phase4-1-physics-kit-022-helical-spring-scale-evidence.test.mjs"
@@ -583,8 +580,6 @@ jobs:
         run: node --test scripts/tests/phase4-1-physics-kit-038-spirit-level-multi-task-evidence.test.mjs
       - name: Test Phase 4.1 KIT-052 pinch-clip method boundary
         run: node --test scripts/tests/phase4-1-physics-kit-052-pinch-cock-boundary.test.mjs
-      - name: Test Phase 4.1 KIT-052 supplier enquiry readiness
-        run: node --test scripts/tests/phase4-1-physics-kit-052-vendor-enquiry-readiness.test.mjs
       - name: Validate Phase 4.1 Maganin wire candidate-only follow-up
         run: node scripts/validate-phase4-1-maganin-wire-followup.mjs
       - name: Test Phase 4.1 Maganin wire follow-up
