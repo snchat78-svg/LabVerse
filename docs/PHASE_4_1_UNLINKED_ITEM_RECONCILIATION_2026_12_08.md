@@ -70,3 +70,13 @@ A deterministic validator rebuilds this 46-row reconciliation from the canonical
 2. Obtain qualified Physics/Biology decisions for the four existing cabinet conflicts.
 3. Continue item-to-task reconciliation only from source-backed method and item evidence; keep candidate-only/unknown states separate.
 4. Once Phase 4.1's domain decisions are closed, proceed in order to the reusable 3D asset contract, representative real 3D workbench, supported interaction contracts, and deterministic subject science models.
+
+
+---
+
+## 2026-12-19 delta — current unlinked set reconciled after BM-06 source reference
+
+The 46-row table above records the original 2026-12-08 snapshot. The later BM-06 source-reference update added `NCERT-BIO-WM-SPEC-055 — Dissecting Needle` as a candidate-source reference for `RBSE-XII-BIO-BM-06`. The canonical item remains in inventory; it is no longer in the current no-task-reference set. This is a source candidate reference, not a verified physical-stock statement or approved apparatus mapping.
+
+The current metadata-derived reconciliation is now **45** unlinked inventory items: Physics **10**, Chemistry **8**, Biology **27**. Five existing Physics candidate IDs remain candidate-only / NOT_PROMOTED; **40** other current unlinked IDs have no exact candidate reference in the reviewed task ledgers. Both derived CSV snapshots and their validators have been synchronized to this 45-row current set. No canonical inventory item was deleted and no new operational task link was created by this correction.
+
