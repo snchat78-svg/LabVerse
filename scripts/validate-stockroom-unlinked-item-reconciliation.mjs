@@ -108,6 +108,19 @@ assert.equal(kit052Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-052 
 assert.equal(kit052Candidate[0].catalogue_link_promotion_status, "NOT_PROMOTED");
 assert.equal(kit052Candidate[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
 assert.ok(kit052Candidate[0].ncert_method_evidence.includes("pinch cock"));
+const kit052EvidencePath = "data/catalogues/phase4_1_physics_kit_052_pinch_cock_boundary_2026_12_19.csv";
+const kit052Evidence = parseCsv(await readText(kit052EvidencePath), kit052EvidencePath);
+assert.equal(kit052Evidence.length, 1, "KIT-052 must have one method-boundary evidence row");
+assert.equal(kit052Evidence[0].item_id, "NCERT-PHY-KIT-052");
+assert.equal(kit052Evidence[0].rbse_task_id, "RBSE-XI-PHY-EXP-16");
+assert.equal(kit052Evidence[0].analogue_strength, "PARTIAL_ANALOGUE");
+assert.equal(kit052Evidence[0].current_task_link_count, "0");
+assert.equal(kit052Evidence[0].promotion_status, "NOT_PROMOTED");
+assert.ok(kit052Evidence[0].construction_equivalence_status.includes("NOT_ESTABLISHED_BY_TEXT"));
+assert.ok(kit052Evidence[0].item_visual_status.includes("NOT_VISUALLY_CHECKED"));
+assert.equal(kit052Evidence[0].physical_stock_status, "NOT_VERIFIED");
+assert.equal(kit052Evidence[0].procurement_status, "NOT_AUTHENTICATED");
+
 const kit022Candidate = candidateMap.get("NCERT-PHY-KIT-022") ?? [];
 assert.equal(kit022Candidate.length, 1, "KIT-022 must have one reviewed candidate record");
 assert.equal(kit022Candidate[0].analogue_strength, "PARTIAL_ANALOGUE", "KIT-022 is a supporting scale candidate, not an exact apparatus link");
