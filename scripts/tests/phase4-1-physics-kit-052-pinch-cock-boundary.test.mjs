@@ -91,7 +91,7 @@ test("KIT-052 tender and supplier leads remain sample-only/comparator evidence",
   assert.match(row.supplier_kit_listing, /Scientificshops.*item 52 Pinch Clip, quantity 1/i);
   assert.match(row.supplier_kit_listing_specification_status, /No standalone.*dimensions/i);
   assert.equal(row.supplier_comparator_product_code, "SLE/CH/67");
-  assert.match(row.supplier_comparator_function, /flexible rubber\/silicone laboratory tubing/i);
+  assert.match(row.supplier_comparator_function, /flexible rubber\/silicone tubing/i);
   assert.match(row.supplier_comparator_material_status, /Not published/i);
   assert.match(row.supplier_comparator_tubing_size_status, /Not published/i);
   assert.equal(row.supplier_comparator_match_status, "FUNCTIONAL_COMPARATOR_ONLY_NOT_EVIDENCE_OF_NCERT_KIT_052_SAMPLE_IDENTITY");
