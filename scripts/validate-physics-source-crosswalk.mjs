@@ -491,6 +491,19 @@ assert.ok(exp12RubberBand, 'EXP-12 rubber-band candidate must remain in the task
 assert.equal(exp12RubberBand.candidate_item_id, 'NCERT-PHY-KIT-048', 'Use the existing Physics rubber-band item rather than leaving a false no-ID gap');
 assert.equal(exp12RubberBand.adjudication_class, 'POSSIBLE_SUPPORTING_ITEM_CONSUMABLE_ROLE');
 assert.equal(exp12RubberBand.catalogue_link_promotion_status, 'NOT_PROMOTED');
+
+const pinchClipCandidates = itemAdjudication.filter(row => row.candidate_item_id === "NCERT-PHY-KIT-052");
+assert.equal(pinchClipCandidates.length, 1, "KIT-052 must retain one EXP-16 candidate-only relationship");
+assert.equal(pinchClipCandidates[0].curriculum_record_id, "RBSE-XI-PHY-EXP-16");
+assert.equal(pinchClipCandidates[0].analogue_strength, "PARTIAL_ANALOGUE");
+assert.equal(pinchClipCandidates[0].adjudication_class, "POSSIBLE_SUPPORTING_ITEM_TERMINOLOGY_NOT_IDENTICAL");
+assert.equal(pinchClipCandidates[0].decision, "SOURCE_SUPPORTED_CANDIDATE_FOR_EXPERT_REVIEW_ONLY");
+assert.equal(pinchClipCandidates[0].catalogue_link_promotion_status, "NOT_PROMOTED");
+assert.match(pinchClipCandidates[0].reviewer_notes, /exact mechanical design.*not established/i);
+const pinchClipImageReview = imageReviewById.get("NCERT-PHY-KIT-052");
+assert.equal(pinchClipImageReview?.visual_review_status, "NOT_VISUALLY_CHECKED_THIS_PASS",
+  "Text-layer appearance evidence must not be promoted to a visual review");
+assert.equal(pinchClipImageReview?.official_pdf_description_evidence_status, "OFFICIAL_PDF_TEXT_LAYER_EXTRACTION");
 console.log("LabVerse Physics source-data crosswalk integrity: PASS");
 console.log("Physics item schedule text rows:", physicsItems.length);
 console.log("Candidate-linked Physics item IDs:", candidateItems.length);
