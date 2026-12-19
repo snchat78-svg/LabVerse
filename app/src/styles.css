@@ -298,30 +298,13 @@
 }
 
 
-/* Subject/task-scoped descriptive analysis of saved numeric observations. */
-.observation-analysis{margin-top:14px;padding:14px;border:1px solid #dce8ef;border-radius:10px;background:#f5f9fc}
-.observation-analysis-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.observation-analysis-heading h4{margin:3px 0 0;color:#243a53;font-size:13px}
-.observation-analysis-heading>span{font-size:8px;font-weight:800;color:#62788f;overflow-wrap:anywhere;text-align:right}
-.observation-analysis-scope,.observation-analysis-empty,.observation-analysis-excluded,.observation-analysis-note{font-size:9px;line-height:1.55;color:#6c7f93;margin:8px 0}
-.observation-analysis-empty{padding:12px;border:1px dashed #cfdae4;border-radius:8px;background:#fff}
-.observation-analysis-groups{display:grid;gap:9px;margin-top:10px}
-.observation-analysis-group{min-width:0;padding:12px;border:1px solid #e0e8ef;border-radius:8px;background:#fff}
-.observation-analysis-group-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.observation-analysis-group-heading strong{font-size:10px;color:#304963}
-.observation-analysis-group-heading span{font-size:8px;color:#8191a3}
-.observation-analysis-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0 0}
-.observation-analysis-metrics>div{min-width:0;padding:8px;background:#f7fafc;border:1px solid #edf1f5;border-radius:6px}
-.observation-analysis-metrics dt{font-size:8px;color:#8493a4}
-.observation-analysis-metrics dd{margin:4px 0 0;font-size:10px;font-weight:800;color:#37536f;overflow-wrap:anywhere}
-.observation-analysis-excluded{color:#8c6630}
-.observation-analysis-note{margin-bottom:0}
-@media(max-width:760px){
-  .observation-analysis{padding:11px}
-  .observation-analysis-heading{align-items:flex-start;flex-direction:column}
-  .observation-analysis-heading>span{text-align:left}
-  .observation-analysis-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+/* Task-scoped descriptive analysis of saved numeric observations. */
+.observation-analysis{margin-top:12px;padding:10px;border:1px solid #dce8ef;border-radius:8px;background:#fff}
+.observation-analysis-groups{display:grid;gap:8px}
+.observation-analysis-group{padding:8px;border:1px solid #e3eaf0;border-radius:7px}
+.observation-analysis-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.observation-analysis-metrics dd{margin:3px 0;font-weight:700}
+.observation-analysis-note,.observation-analysis-scope,.observation-analysis-excluded{font-size:8px;line-height:1.5;color:#6c7f93}
 
 /* Vernier caliper calculator — responsive, table-first measurement workflow. */
 .vernier-calculator{margin:16px 0;background:#fff}
