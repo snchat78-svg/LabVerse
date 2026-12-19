@@ -48,9 +48,9 @@ test("KIT-052 source ledger reconciles the clip/cock functional role without cla
   assert.match(row.item_identity_evidence, /spring-operated metal clip/i);
   assert.match(row.item_identity_evidence, /circular finger ring/i);
   assert.match(row.method_2018, /Experiment 14/);
-  assert.match(row.method_2018_operating_evidence, /step 6/i);
-  assert.match(row.method_2018_operating_evidence, /step 8/i);
-  assert.match(row.method_2018_operating_evidence, /step 9/i);
+  assert.match(row.method_2018_operating_evidence, /steps? 6/i);
+  assert.match(row.method_2018_operating_evidence, /steps? 8/i);
+  assert.match(row.method_2018_operating_evidence, /steps? 9/i);
   assert.match(row.method_2025_26, /Experiment 16/);
   assert.equal(row.method_2025_26_printed_page, "printed p.115");
   assert.match(row.method_2025_26_role, /provided with the rubber tube/i);
