@@ -59,6 +59,9 @@ jobs:
       - name: Verify generated subject data against canonical inventory
         run: npm run test:subject-data
 
+      - name: Test Research Studio paired-dataset quality rules
+        run: npm run test:research-data-quality
+
       - name: Install Chromium for app smoke tests
         run: npx playwright install --with-deps chromium
 

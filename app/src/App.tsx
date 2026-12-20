@@ -3,6 +3,7 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
+import { reviewResearchDataset } from "./researchDataQuality.js";
 
 // Normal app visits only perform this inexpensive opt-in query-string guard.
 const moduleInitProfileEnabled = typeof window !== "undefined" &&
@@ -742,6 +743,10 @@ export default function App() {
     const task = findTaskSummary(entry.subject, entry.taskId);
     return task && task.class === entry.class ? [{...entry, task}] : [];
   }));
+  const researchDatasetQuality = useMemo(
+    () => reviewResearchDataset(researchDraft.dataset),
+    [researchDraft.dataset]
+  );
 
   const goHome = () => {
     setMobileOpenSheet(null);
@@ -1908,6 +1913,41 @@ export default function App() {
                         Add measurement pair ({researchDraft.dataset.pairs.length}/{RESEARCH_DATASET_MAX_PAIRS})
                       </button>
                     </div>
+                  </section>
+                  <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
+                    <div className="research-protocol-heading">
+                      <div className="eyebrow">AUTOMATED DATA-QUALITY SCREEN — REVIEW REQUIRED</div>
+                      <h3 id="research-dataset-quality-heading">Data quality review</h3>
+                    </div>
+                    <p>Checks entry completeness, exact numeric duplicate pairs, repeated X settings and distribution-based outlier candidates. This screen does not decide whether a scientific measurement is physically plausible.</p>
+                    <div className="protocol-readiness" id="research-dataset-quality" role="status" aria-live="polite">
+                      <div className="protocol-readiness-head">
+                        <strong>
+                          {researchDatasetQuality.status === "NO_DATA" && "No complete numeric observations yet"}
+                          {researchDatasetQuality.status === "ENTRY_ISSUES" && "Data entry needs attention"}
+                          {researchDatasetQuality.status === "REVIEW_FLAGS" && "Review the flagged observations"}
+                          {researchDatasetQuality.status === "NO_AUTOMATIC_FLAGS" && "No automatic flags in the current screen"}
+                        </strong>
+                        <span>{researchDatasetQuality.completePairCount} complete / {researchDatasetQuality.rowCount} rows</span>
+                      </div>
+                      <p>
+                        {researchDatasetQuality.completePairCount} complete numeric pairs · {researchDatasetQuality.emptyRows.length} blank rows · {researchDatasetQuality.incompleteRows.length} half-filled rows · {researchDatasetQuality.invalidRows.length} invalid numeric rows · {researchDatasetQuality.duplicatePairs.length} duplicate pairs · {researchDatasetQuality.outliers.length} potential outliers
+                      </p>
+                      {researchDatasetQuality.warnings.length > 0 ? (
+                        <ul>
+                          {researchDatasetQuality.warnings.map((warning, index) => (
+                            <li key={index}><span>{warning}</span></li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>No incomplete, invalid, duplicate or IQR outlier flags were found by these checks.</p>
+                      )}
+                      {researchDatasetQuality.notes.map((note, index) => <p key={index}>{note}</p>)}
+                      {researchDatasetQuality.repeatedXGroups.length > 0 && (
+                        <p>Repeated X values are retained as possible replicates; they are not treated as duplicates unless both X and Y repeat numerically.</p>
+                      )}
+                    </div>
+                    <p className="protocol-safety-boundary">A potential outlier is not automatically an error and is never removed. Repeated trials may be valid. No unit conversion, domain-specific expected range, source authentication, scientific conclusion or experiment approval is generated here.</p>
                   </section>
                   <div className="research-draft-actions">
                     <button type="submit" className="setup-button">Preview research draft</button>

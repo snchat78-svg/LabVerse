@@ -2300,7 +2300,28 @@ async function main() {
     await page.locator("#research-dataset-pair-0-y").fill("3.50");
     await page.getByRole("button", {name:/Add measurement pair/}).click();
     await page.locator("#research-dataset-pair-1-x").fill("240.0");
-    await page.locator("#research-dataset-pair-1-y").fill("5.25");
+    await page.locator("#research-dataset-pair-1-y").fill("4.00");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-2-x").fill("360.0");
+    await page.locator("#research-dataset-pair-2-y").fill("4.20");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-3-x").fill("480.0");
+    await page.locator("#research-dataset-pair-3-y").fill("4.80");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-4-x").fill("600.0");
+    await page.locator("#research-dataset-pair-4-y").fill("30.0");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-5-x").fill("240.00");
+    await page.locator("#research-dataset-pair-5-y").fill("4.000");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-6-x").fill("240");
+    await page.locator("#research-dataset-pair-6-y").fill("4.1");
+    const qualityReviewText = await page.locator("#research-dataset-quality").innerText();
+    assert.match(qualityReviewText, /7 complete \/ 7 rows/);
+    assert.match(qualityReviewText, /same numeric X–Y pair/);
+    assert.match(qualityReviewText, /Potential statistical outlier on Y at row 5/);
+    assert.match(qualityReviewText, /valid repeated trial/);
+    assert.match(qualityReviewText, /not a physical or domain-approved allowable range/);
     const populatedChecklist = await page.locator(".protocol-readiness").innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);
@@ -2325,8 +2346,11 @@ async function main() {
     assert.equal(storedDraft.draft.dataset.yUnit, "mL/min");
     assert.equal(storedDraft.draft.dataset.origin, "LEARNER_ENTERED");
     assert.equal(storedDraft.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
-    assert.deepEqual(storedDraft.draft.dataset.pairs, [{x:"120.0", y:"3.50"}, {x:"240.0", y:"5.25"}]);
-    results.push("Research Studio schema-v2 autosave includes protocol-planning metadata");
+    assert.deepEqual(storedDraft.draft.dataset.pairs, [
+      {x:"120.0",y:"3.50"},{x:"240.0",y:"4.00"},{x:"360.0",y:"4.20"},
+      {x:"480.0",y:"4.80"},{x:"600.0",y:"30.0"},{x:"240.00",y:"4.000"},{x:"240",y:"4.1"}
+    ]);
+    results.push("Research Studio schema-v3 autosave preserves raw X–Y pairs and shows duplicate, replicate and IQR review prompts");
 
     await page.reload({waitUntil:"networkidle"});
     await page.locator(".subject-card.teal").click();
@@ -2375,7 +2399,10 @@ async function main() {
     assert.equal(exportedEnvelope.draft.dataset.yVariableName, "Oxygen production rate");
     assert.equal(exportedEnvelope.draft.dataset.yUnit, "mL/min");
     assert.equal(exportedEnvelope.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
-    assert.deepEqual(exportedEnvelope.draft.dataset.pairs, [{x:"120.0", y:"3.50"}, {x:"240.0", y:"5.25"}]);
+    assert.deepEqual(exportedEnvelope.draft.dataset.pairs, [
+      {x:"120.0",y:"3.50"},{x:"240.0",y:"4.00"},{x:"360.0",y:"4.20"},
+      {x:"480.0",y:"4.80"},{x:"600.0",y:"30.0"},{x:"240.00",y:"4.000"},{x:"240",y:"4.1"}
+    ]);
     results.push("Research Studio JSON import/export round-trip restores protocol fields and raw paired data provenance");
 
     await importInput.setInputFiles({

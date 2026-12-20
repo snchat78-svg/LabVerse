@@ -137,7 +137,7 @@ async function main() {
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
 
-    // Research Studio's shared schema-v2 planning draft must remain usable
+    // Research Studio's shared schema-v3 planning draft must remain usable
     // and recoverable while offline. This is note-taking only, not approval.
     await page.locator(".workspace-tabs button", {hasText:"Research Studio"}).click();
     await page.locator(".research-workspace").waitFor();
@@ -149,7 +149,7 @@ async function main() {
     const savedResearchDraft = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null")
     );
-    assert.equal(savedResearchDraft?.schemaVersion, 2);
+    assert.equal(savedResearchDraft?.schemaVersion, 3);
     assert.equal(savedResearchDraft?.draft?.question, offlineResearchQuestion);
     assert.ok(Number.isFinite(Date.parse(savedResearchDraft.savedAt)));
 
