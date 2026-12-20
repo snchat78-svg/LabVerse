@@ -299,6 +299,19 @@ export default function ObservationNotebook({
       const sampleStandardDeviation = count < 2
         ? null
         : Math.sqrt(sorted.reduce((total, value) => total + ((value - mean) ** 2), 0) / (count - 1));
+      const sequence = scopedRecords
+        .filter(record =>
+          record.label.trim().toLocaleLowerCase() === group.label.toLocaleLowerCase() &&
+          record.unit.trim() === group.unit &&
+          /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(record.value.trim()) &&
+          Number.isFinite(Number(record.value.trim()))
+        )
+        .sort((left, right) => left.recordedAt.localeCompare(right.recordedAt))
+        .map((record, index) => ({
+          order: index + 1,
+          value: Number(record.value.trim()),
+          recordedAt: record.recordedAt
+        }));
       return {
         label: group.label,
         unit: group.unit,
@@ -308,7 +321,8 @@ export default function ObservationNotebook({
         minimum,
         maximum,
         range: maximum - minimum,
-        sampleStandardDeviation
+        sampleStandardDeviation,
+        sequence
       };
     }).sort((left, right) => left.label.localeCompare(right.label) || left.unit.localeCompare(right.unit));
 
@@ -552,6 +566,40 @@ export default function ObservationNotebook({
                   <strong>{summary.label}</strong>
                   <span style={{fontSize:8, color:"#8191a3"}}>{summary.count} numeric {summary.count === 1 ? "reading" : "readings"} · {summary.unit || "unit not specified"}</span>
                 </div>
+                {summary.sequence.length >= 2 && (
+                  <div className="observation-analysis-sequence" style={{marginTop:12}}>
+                    <div style={{fontSize:11, fontWeight:700, marginBottom:4}}>Reading sequence</div>
+                    <svg role="img
+                      aria-label={`${summary.label} recorded reading sequence, oldest to newest, in ${summary.unit || "unspecified units"}`}
+                      viewBox="0 0 320 132" width="100%"
+                      style={{display:"block", maxWidth:480, overflow:"visible"}}>
+                      <title>{summary.label}: recorded values in chronological order</title>
+                      <line x1="12" y1="108" x2="308" y2="108" stroke="#9aaaba" strokeWidth="1" />
+                      <polyline
+                        points={summary.sequence.map((point, index) => {
+                          const x = 12 + (index * 296) / (summary.sequence.length - 1);
+                          const spread = summary.maximum - summary.minimum;
+                          const y = spread === 0 ? 58 : 102 - ((point.value - summary.minimum) / spread) * 88;
+                          return `${x},${y}`;
+                        }).join(" ")}
+                        fill="none" stroke="#2878a8" strokeWidth="2"
+                        strokeLinejoin="round" strokeLinecap="round" />
+                      {summary.sequence.map((point, index) => {
+                        const x = 12 + (index * 296) / (summary.sequence.length - 1);
+                        const spread = summary.maximum - summary.minimum;
+                        const y = spread === 0 ? 58 : 102 - ((point.value - summary.minimum) / spread) * 88;
+                        return <circle key={`${point.recordedAt}-${point.order}`} cx={x} cy={y} r="4" fill="#2878a8">
+                          <title>{`Reading ${point.order}: ${formatAnalysisNumber(point.value)}${summary.unit ? " " + summary.unit : ""}`}</title>
+                        </circle>;
+                      })}
+                      <text x="12" y="126" fontSize="9" fill="#65758a">Oldest</text>
+                      <text x="308" y="126" textAnchor="end" fontSize="9" fill="#65758a">Newest</text>
+                    </svg>
+                    <p style={{fontSize:10, color:"#65758a", margin:"3px 0 0"}}>
+                      Recorded order only; points are not fitted and do not establish a scientific trend.
+                    </p>
+                  </div>
+                )}
                 <dl className="observation-analysis-metrics" style={{display:"grid", gridTemplateColumns:"repeat(2, minmax(0, 1fr))", gap:6, margin:"10px 0 0"}}>
                   <div><dt>n</dt><dd style={{margin:0, fontWeight:700}}>{summary.count}</dd></div>
                   <div><dt>Mean</dt><dd style={{margin:0, fontWeight:700}}>{formatAnalysisNumber(summary.mean) + (summary.unit ? " " + summary.unit : "")}</dd></div>
