@@ -516,7 +516,6 @@ async function main() {
     assert.equal(await centimetreChart.count(), 1,
       "two or more readings in the same exact-unit group must render a reading-sequence chart");
     assert.match(await centimetreChart.getAttribute("aria-label"), /oldest to newest.*cm/i);
-    assert.equal(await centimetreChart.locator("svg circle").count(), 0);
     assert.equal(await centimetreChart.locator("circle").count(), 3,
       "the sequence chart must retain one plotted point per numeric reading");
     assert.deepEqual(await centimetreChart.locator("text[data-axis='y-tick-label']").allTextContents(), ["12.6", "12.5", "12.4"],
@@ -563,13 +562,20 @@ async function main() {
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null")
     );
     assert.equal(persistedAnalysisRecords.records.length, 9,
-      "all five raw observations must be persisted before reload");
+      "all nine raw observations must be persisted before reload");
     await analysisStatsPage.reload({waitUntil:"networkidle"});
     await analysisStatsPage.locator(".subject-card.violet").click();
     await analysisStatsPage.locator(".class-select select").selectOption("XI");
     await analysisStatsPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     const restoredStatsTaskPicker = analysisStatsPage.getByRole("combobox", {name:"Choose a Physics practical or activity"});
+    await restoredStatsTaskPicker.waitFor({state:"visible"});
     await restoredStatsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
+    assert.equal(await restoredStatsTaskPicker.inputValue(), "RBSE-XI-PHY-EXP-01",
+      "the restored analysis must be scoped to the previously recorded practical");
+    await analysisStatsPage.waitForFunction(() =>
+      document.querySelectorAll(".observation-analysis-group").length === 4,
+      null, {timeout:5000}
+    );
     assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 4,
       "descriptive summaries must rebuild from locally restored raw records");
     assert.equal(await analysisStatsPage.locator(".observation-record").count(), 9);
