@@ -569,7 +569,7 @@ export default function ObservationNotebook({
                 {summary.sequence.length >= 2 && (
                   <div className="observation-analysis-sequence" style={{marginTop:12}}>
                     <div style={{fontSize:11, fontWeight:700, marginBottom:4}}>Reading sequence</div>
-                    <svg role="img
+                    <svg role="img"
                       aria-label={`${summary.label} recorded reading sequence, oldest to newest, in ${summary.unit || "unspecified units"}`}
                       viewBox="0 0 320 132" width="100%"
                       style={{display:"block", maxWidth:480, overflow:"visible"}}>
