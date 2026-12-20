@@ -218,7 +218,12 @@ async function main() {
     assert.match(await react.locator(".workspace-launch").innerText(),/Choose a subject direction/);
     await react.locator(".workspace-launch-actions button").filter({hasText:"Biology"}).click();
     assert.equal(await react.locator(".workspace-tabs button.active").innerText(),"Research Studio");
-    assert.equal(await react.locator(".research-protocol-section").count(),1);
+    assert.equal(await react.locator('.research-protocol-section[aria-labelledby="protocol-planning-heading"]').count(),1);
+    await react.locator("#research-dataset-quality-heading").waitFor();
+    assert.equal(await react.locator("#research-dataset-quality-heading").count(),1,
+      "React Research Studio exposes the separate lazy data-quality review panel");
+    assert.equal(await legacy.locator("#research-dataset-quality-heading").count(),0,
+      "Static dashboard remains the documented Research Studio roadmap placeholder");
     assert.equal(await legacy.locator("#module-title").innerText(),"Research Studio");
     assert.equal(await legacy.locator(".module-card").count(),3);
     assert.match(await legacy.locator("#module-view").innerText(),/ROADMAP IMPLEMENTATION PENDING/);
