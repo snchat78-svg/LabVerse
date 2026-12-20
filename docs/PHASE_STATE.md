@@ -1,3 +1,15 @@
+## 2026-12-20 — Scientific Analysis reading-sequence view (bounded implementation)
+
+- Added a chronological reading-sequence chart to the existing Observation Notebook analysis groups. A chart is rendered only when a matching group has at least two finite numeric observations; points are ordered by recorded timestamp and remain scoped to the currently selected practical (or standalone records), case-insensitive exact label and exact unit. Different units remain separate.
+- The SVG exposes an accessible image label and per-point value titles. A single reading has no chart. The explanatory copy explicitly says this is recorded order only: points are not fitted and do not establish a scientific trend. The existing raw records and descriptive statistics are unchanged; no result, uncertainty, calibration, method or approval is inferred.
+- Changed files: `app/src/ObservationNotebook.tsx` and `app/tests/smoke.mjs`. Browser smoke assertions cover chart presence, three plotted points, accessible label, explicit non-fitted boundary, and absence of a chart for the one-reading metre group.
+- Implementation commit: https://github.com/snchat78-svg/LabVerse/commit/23950ad29cefde71f11af0966433e48b4c84cbac. SVG accessibility correction: https://github.com/snchat78-svg/LabVerse/commit/8039bb4a9dc3114b733776d284120d794e4dc24e. Regression assertions: https://github.com/snchat78-svg/LabVerse/commit/010e53289956b074848c4b62d2fbf35f29092ce3.
+- Verification status at this update: live `main` HEAD is `010e53289956b074848c4b62d2fbf35f29092ce3`. GitHub Actions lookup for a push run at this exact SHA returned no run, so the new browser smoke, TypeScript, parity and stockroom checks are **NOT YET VERIFIED**. The previous React CI run #627 passed at parent `6963b37e02db6ab305fe73782f223e3a27de3264`; it is not exact-head evidence for this implementation. No artifact is claimed.
+- Phase gates unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Android PWA A2–A12 physical-device acceptance remains owner-run. Source/method provenance, rights, qualified domain review and hazard gates remain open; no 3D/runtime claim.
+- **Next precise task:** obtain and inspect the React app CI run for exact HEAD `010e53289956b074848c4b62d2fbf35f29092ce3`; if the smoke step fails, inspect its logs and fix only the demonstrated regression, then verify parity and stockroom coverage on the same HEAD.
+
+---
+
 ## 2026-12-19 — Product direction corrected; Scientific Analysis gains task-scoped descriptive statistics
 
 - **Product direction clarified by the project owner:** LabVerse is a virtual testing, experiment and scientific-analysis app. Supplier outreach/procurement is not a product dependency or a roadmap workstream. The supplier enquiry packet, route CSV and their regression test that were mistakenly added in this session have been deleted from `main`; their source-data workflow entries were removed. No supplier or NCERT message was sent. Earlier KIT-052 catalogue source/comparator notes remain passive evidence only and must not block app engineering.
