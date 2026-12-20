@@ -2265,7 +2265,8 @@ async function main() {
 
     // Research Studio makes a structured, session-local draft only.
     await page.locator('.workspace-tabs button', {hasText:"Research Studio"}).click();
-    const initialChecklist = await page.locator(".protocol-readiness").innerText();
+    await page.locator("#research-dataset-quality").waitFor();
+    const initialChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(initialChecklist, /Protocol objective/);
     assert.match(initialChecklist, /Not entered/);
     assert.match(initialChecklist, /Not reviewed — review required/);
@@ -2322,7 +2323,7 @@ async function main() {
     assert.match(qualityReviewText, /Potential statistical outlier on Y at row 5/);
     assert.match(qualityReviewText, /valid repeated trial/);
     assert.match(qualityReviewText, /not a physical or domain-approved allowable range/);
-    const populatedChecklist = await page.locator(".protocol-readiness").innerText();
+    const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);
     assert.match(populatedChecklist, /Text present/);
@@ -2505,10 +2506,10 @@ async function main() {
 
     await page.locator("#protocol-repeats").fill("101");
     await page.getByText(/Planned repeats must be a whole number/i).waitFor();
-    assert.match(await page.locator(".protocol-readiness").innerText(), /Invalid — enter a whole number from 1 to 100/);
+    assert.match(await page.locator(".protocol-readiness").first().innerText(), /Invalid — enter a whole number from 1 to 100/);
     await page.locator("#protocol-repeats").fill("");
     await page.getByText(/Draft saved locally on this device/i).waitFor();
-    assert.match(await page.locator(".protocol-readiness").innerText(), /Not specified \(optional\)/);
+    assert.match(await page.locator(".protocol-readiness").first().innerText(), /Not specified \(optional\)/);
     results.push("Research Studio repeat plan accepts blank or bounded whole-number values only");
 
     await page.getByRole("button", {name:"Clear local draft"}).click();
