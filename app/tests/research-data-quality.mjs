@@ -51,6 +51,6 @@ assert.match(smallSample.notes.join(" "),/Units are kept separate/);
 const zeroIqr = reviewResearchDataset({pairs:[
   {x:"1",y:"2"}, {x:"1",y:"2"}, {x:"1",y:"2"}, {x:"1",y:"20"}
 ]});
-assert.ok(zeroIqr.notes.some(note=>/zero IQR/.test(note)));
+assert.ok(zeroIqr.notes.some(note=>/interquartile range is zero/.test(note)));
 
 console.log("Research dataset quality unit tests: incomplete/invalid values, numeric duplicate detection, repeated-X replicate handling, IQR outlier prompts, small-sample and zero-IQR limits, non-mutating raw-data preservation PASS.");
