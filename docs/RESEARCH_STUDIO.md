@@ -69,6 +69,10 @@ These data types must remain clearly distinguished. A simulation cannot be repre
 
 Research Studio stores learner-entered or imported X–Y observations as explicit value pairs. Each axis has its own variable name and exact unit string. Preserve raw numeric text exactly; do not infer an axis from a timestamp or trial label, silently convert units, remove values or fit a model during data capture. Record origin as a user declaration and keep source/method provenance explicitly unverified until independently checked. A populated pair requires both finite numeric values and both variable names and units. Schema v1/v2 drafts migrate with an empty dataset; invalid imports must not overwrite the last valid draft.
 
+## Data quality review
+
+The paired-data screen identifies blank and incomplete entries, invalid numeric values, exact numeric duplicate pairs, repeated X settings and possible statistical outliers using a generic 1.5×IQR fence when at least four complete pairs are available and the IQR is non-zero. Repeated X values with different Y readings are treated as possible replicates, not duplicates. Outlier flags are prompts for human inspection, not errors; raw values are never deleted or corrected. No unit conversion or physical/domain-specific allowable range is inferred. A qualified, source-backed expected range may be added only with matching variable definitions and units.
+
 ## Evidence-linked analysis
 
 Every important conclusion can link to:
