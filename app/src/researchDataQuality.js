@@ -124,10 +124,10 @@ export function reviewResearchDataset(dataset) {
   notes.push(xScreen.note, yScreen.note);
   notes.push("No source-backed physical/domain allowable range is configured. Units are kept separate as entered; no conversion, removal, correction or scientific approval is performed.");
 
-  const status = complete.length === 0
-    ? "NO_DATA"
-    : (incompleteRows.length || invalidRows.length)
-      ? "ENTRY_ISSUES"
+  const status = (incompleteRows.length || invalidRows.length)
+    ? "ENTRY_ISSUES"
+    : complete.length === 0
+      ? "NO_DATA"
       : (duplicatePairs.length || outliers.length)
         ? "REVIEW_FLAGS"
         : "NO_AUTOMATIC_FLAGS";
