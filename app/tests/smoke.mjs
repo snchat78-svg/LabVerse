@@ -508,9 +508,17 @@ async function main() {
     assert.match(await centimetreSummary.innerText(), /Median[\s\S]*12.5 cm/);
     assert.match(await centimetreSummary.innerText(), /Range[\s\S]*0.2 cm/);
     assert.match(await centimetreSummary.innerText(), /Sample standard deviation[\s\S]*0.1 cm/);
+    assert.equal(await centimetreSummary.locator("svg[role='img']").count(), 1,
+      "two or more readings in the same exact-unit group must render a reading-sequence chart");
+    assert.match(await centimetreSummary.locator("svg[role='img']").getAttribute("aria-label"), /oldest to newest.*cm/i);
+    assert.equal(await centimetreSummary.locator("svg circle").count(), 3,
+      "the sequence chart must retain one plotted point per numeric reading");
+    assert.match(await centimetreSummary.innerText(), /Recorded order only; points are not fitted/i);
     const metreSummary = analysisStatsPage.locator(".observation-analysis-group").nth(1);
     assert.match(await metreSummary.innerText(), /1 numeric reading/);
     assert.match(await metreSummary.innerText(), /Not available \(n < 2\)/);
+    assert.equal(await metreSummary.locator("svg[role='img']").count(), 0,
+      "a single reading must not imply a trend line");
     assert.match(await analysisStatsPage.locator(".observation-analysis-excluded").innerText(), /non-numeric entries excluded.*1/i);
     assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
     assert.equal(await analysisStatsPage.locator(".observation-record").filter({hasText:"12.4 cm"}).count(), 1,
