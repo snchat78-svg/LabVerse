@@ -159,55 +159,63 @@ function findTaskSummary(subject: SubjectKey, taskId: string) {
 }
 
 type SafetyReviewStatus = "NOT_REVIEWED" | "REVIEW_REQUESTED" | "REFERENCE_RECORDED_NOT_VERIFIED";
+type ResearchDatasetOrigin = "LEARNER_ENTERED" | "IMPORTED";
+type ResearchDatasetProvenanceStatus = "NOT_PROVIDED" | "REFERENCE_RECORDED_NOT_VERIFIED";
+type ResearchDataPair = { x: string; y: string };
+type ResearchDataset = {
+  xVariableName: string;
+  xUnit: string;
+  yVariableName: string;
+  yUnit: string;
+  origin: ResearchDatasetOrigin;
+  sourceMethodReference: string;
+  provenanceStatus: ResearchDatasetProvenanceStatus;
+  pairs: ResearchDataPair[];
+};
+type ResearchDatasetTextField = "xVariableName" | "xUnit" | "yVariableName" | "yUnit" | "sourceMethodReference";
 type ResearchDraft = {
-  question: string;
-  hypothesis: string;
-  alternative: string;
-  independentVariable: string;
-  dependentVariable: string;
-  controls: string;
-  protocolObjective: string;
-  methodProvenance: string;
-  materialsEquipmentReferences: string;
-  samplePlan: string;
-  plannedRepeats: string;
-  measurementPlan: string;
-  environmentConditions: string;
-  analysisPlan: string;
-  stoppingRule: string;
-  safetyReviewStatus: SafetyReviewStatus;
-  safetyReviewReference: string;
+  question: string; hypothesis: string; alternative: string; independentVariable: string;
+  dependentVariable: string; controls: string; protocolObjective: string; methodProvenance: string;
+  materialsEquipmentReferences: string; samplePlan: string; plannedRepeats: string;
+  measurementPlan: string; environmentConditions: string; analysisPlan: string; stoppingRule: string;
+  safetyReviewStatus: SafetyReviewStatus; safetyReviewReference: string; dataset: ResearchDataset;
 };
 type ResearchDraftLoad = {
   draft: ResearchDraft;
   status: "empty" | "saved" | "migrated" | "invalid" | "unavailable";
 };
-type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid";
-type ResearchDraftEnvelope = {
-  schemaVersion: 2;
-  savedAt: string;
-  draft: ResearchDraft;
-};
+type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
+type ResearchDraftEnvelope = { schemaVersion: 3; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
-const RESEARCH_DRAFT_SCHEMA_VERSION = 2;
+const RESEARCH_DRAFT_SCHEMA_VERSION = 3;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
+const RESEARCH_DATASET_MAX_PAIRS = 500;
+const RESEARCH_DATASET_MAX_VALUE_LENGTH = 64;
 const LEGACY_RESEARCH_DRAFT_FIELDS = [
   "question", "hypothesis", "alternative", "independentVariable", "dependentVariable", "controls"
 ] as const;
-const RESEARCH_DRAFT_FIELDS: (keyof ResearchDraft)[] = [
+const RESEARCH_DRAFT_FIELDS: (keyof Omit<ResearchDraft, "dataset">)[] = [
   "question", "hypothesis", "alternative", "independentVariable", "dependentVariable", "controls",
   "protocolObjective", "methodProvenance", "materialsEquipmentReferences", "samplePlan",
   "plannedRepeats", "measurementPlan", "environmentConditions", "analysisPlan", "stoppingRule",
   "safetyReviewStatus", "safetyReviewReference"
 ];
-const EMPTY_RESEARCH_DRAFT: ResearchDraft = {
-  question: "", hypothesis: "", alternative: "",
-  independentVariable: "", dependentVariable: "", controls: "",
-  protocolObjective: "", methodProvenance: "", materialsEquipmentReferences: "", samplePlan: "",
-  plannedRepeats: "", measurementPlan: "", environmentConditions: "", analysisPlan: "",
-  stoppingRule: "", safetyReviewStatus: "NOT_REVIEWED", safetyReviewReference: ""
+const EMPTY_RESEARCH_DATASET: ResearchDataset = {
+  xVariableName: "", xUnit: "", yVariableName: "", yUnit: "",
+  origin: "LEARNER_ENTERED", sourceMethodReference: "",
+  provenanceStatus: "NOT_PROVIDED", pairs: []
 };
+const EMPTY_RESEARCH_DRAFT: ResearchDraft = {
+  question: "", hypothesis: "", alternative: "", independentVariable: "",
+  dependentVariable: "", controls: "", protocolObjective: "", methodProvenance: "",
+  materialsEquipmentReferences: "", samplePlan: "", plannedRepeats: "",
+  measurementPlan: "", environmentConditions: "", analysisPlan: "", stoppingRule: "",
+  safetyReviewStatus: "NOT_REVIEWED", safetyReviewReference: "", dataset: EMPTY_RESEARCH_DATASET
+};
+function createEmptyResearchDraft(): ResearchDraft {
+  return {...EMPTY_RESEARCH_DRAFT, dataset: {...EMPTY_RESEARCH_DATASET, pairs: []}};
+}
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -217,53 +225,107 @@ function isValidPlannedRepeats(value: string): boolean {
   const count = Number(value);
   return Number.isSafeInteger(count) && count >= 1 && count <= 100;
 }
-
-function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
-  if (!isRecord(value) ||
-      (value.schemaVersion !== 1 && value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
-      typeof value.savedAt !== "string" ||
-      !Number.isFinite(Date.parse(value.savedAt)) ||
-      !isRecord(value.draft)) return null;
-
-  const draftRecord = value.draft;
-  const fields = value.schemaVersion === 1
-    ? LEGACY_RESEARCH_DRAFT_FIELDS
-    : RESEARCH_DRAFT_FIELDS;
-  const valid = fields.every((field) =>
-    typeof draftRecord[field] === "string" &&
-    (draftRecord[field] as string).length <= RESEARCH_DRAFT_MAX_FIELD_LENGTH
-  );
-  if (!valid) return null;
-
-  if (value.schemaVersion === 1) {
-    return {
-      ...EMPTY_RESEARCH_DRAFT,
-      ...Object.fromEntries(fields.map((field) => [field, draftRecord[field]]))
-    } as ResearchDraft;
-  }
-
-  const status = draftRecord.safetyReviewStatus;
-  if (status !== "NOT_REVIEWED" &&
-      status !== "REVIEW_REQUESTED" &&
-      status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
-  if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
-
-  return Object.fromEntries(
-    RESEARCH_DRAFT_FIELDS.map((field) => [field, draftRecord[field]])
-  ) as ResearchDraft;
+function isFiniteNumericObservation(value: string): boolean {
+  const trimmed = value.trim();
+  return /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/.test(trimmed) &&
+    Number.isFinite(Number(trimmed));
 }
+function parseResearchDataset(value: unknown): ResearchDataset | null {
+  if (!isRecord(value)) return null;
+  const boundedText = (key: string, limit: number) =>
+    typeof value[key] === "string" && (value[key] as string).length <= limit;
+  if (!boundedText("xVariableName", 200) || !boundedText("xUnit", 64) ||
+      !boundedText("yVariableName", 200) || !boundedText("yUnit", 64) ||
+      !boundedText("sourceMethodReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH) ||
+      (value.origin !== "LEARNER_ENTERED" && value.origin !== "IMPORTED") ||
+      (value.provenanceStatus !== "NOT_PROVIDED" &&
+       value.provenanceStatus !== "REFERENCE_RECORDED_NOT_VERIFIED") ||
+      !Array.isArray(value.pairs) || value.pairs.length > RESEARCH_DATASET_MAX_PAIRS) return null;
 
+  const sourceMethodReference = value.sourceMethodReference as string;
+  const expectedStatus = sourceMethodReference.trim()
+    ? "REFERENCE_RECORDED_NOT_VERIFIED" : "NOT_PROVIDED";
+  if (value.provenanceStatus !== expectedStatus) return null;
+
+  const pairs: ResearchDataPair[] = [];
+  let hasNumericPair = false;
+  for (const candidate of value.pairs) {
+    if (!isRecord(candidate) || typeof candidate.x !== "string" || typeof candidate.y !== "string" ||
+        candidate.x.length > RESEARCH_DATASET_MAX_VALUE_LENGTH ||
+        candidate.y.length > RESEARCH_DATASET_MAX_VALUE_LENGTH) return null;
+    const x = candidate.x;
+    const y = candidate.y;
+    const xBlank = x.trim().length === 0;
+    const yBlank = y.trim().length === 0;
+    if (xBlank !== yBlank) return null;
+    if (!xBlank) {
+      if (!isFiniteNumericObservation(x) || !isFiniteNumericObservation(y)) return null;
+      hasNumericPair = true;
+    }
+    pairs.push({x, y});
+  }
+  if (hasNumericPair &&
+      (!(value.xVariableName as string).trim() || !(value.xUnit as string).trim() ||
+       !(value.yVariableName as string).trim() || !(value.yUnit as string).trim())) return null;
+  return {
+    xVariableName: value.xVariableName as string, xUnit: value.xUnit as string,
+    yVariableName: value.yVariableName as string, yUnit: value.yUnit as string,
+    origin: value.origin as ResearchDatasetOrigin, sourceMethodReference,
+    provenanceStatus: expectedStatus, pairs
+  };
+}
+function hasResearchDraftContent(draft: ResearchDraft): boolean {
+  const protocolText = RESEARCH_DRAFT_FIELDS.some(field =>
+    field !== "safetyReviewStatus" && draft[field].trim().length > 0
+  );
+  const dataset = draft.dataset;
+  const datasetMetadata = [
+    dataset.xVariableName, dataset.xUnit, dataset.yVariableName,
+    dataset.yUnit, dataset.sourceMethodReference
+  ].some(value => value.trim().length > 0);
+  const datasetPairs = dataset.pairs.some(pair =>
+    pair.x.trim().length > 0 || pair.y.trim().length > 0
+  );
+  return protocolText || datasetMetadata || datasetPairs || dataset.origin !== "LEARNER_ENTERED";
+}
+function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
+  if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2 &&
+      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
+      typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
+      !isRecord(value.draft)) return null;
+  const draftRecord = value.draft;
+  const fields = value.schemaVersion === 1 ? LEGACY_RESEARCH_DRAFT_FIELDS : RESEARCH_DRAFT_FIELDS;
+  if (!fields.every(field => typeof draftRecord[field] === "string" &&
+      (draftRecord[field] as string).length <= RESEARCH_DRAFT_MAX_FIELD_LENGTH)) return null;
+
+  let draft = {
+    ...createEmptyResearchDraft(),
+    ...Object.fromEntries(fields.map(field => [field, draftRecord[field]]))
+  } as ResearchDraft;
+  if (value.schemaVersion !== 1) {
+    const status = draftRecord.safetyReviewStatus;
+    if (status !== "NOT_REVIEWED" && status !== "REVIEW_REQUESTED" &&
+        status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
+    if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
+  }
+  if (value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
+    const dataset = parseResearchDataset(draftRecord.dataset);
+    if (!dataset) return null;
+    draft.dataset = dataset;
+  }
+  return draft;
+}
 function loadResearchDraft(): ResearchDraftLoad {
   try {
     const raw = window.localStorage.getItem(RESEARCH_DRAFT_STORAGE_KEY);
-    if (!raw) return {draft: {...EMPTY_RESEARCH_DRAFT}, status: "empty"};
+    if (!raw) return {draft: createEmptyResearchDraft(), status: "empty"};
     const parsed: unknown = JSON.parse(raw);
     const draft = parseResearchDraftEnvelope(parsed);
     return draft
-      ? {draft, status: parsed && isRecord(parsed) && parsed.schemaVersion === 1 ? "migrated" : "saved"}
-      : {draft: {...EMPTY_RESEARCH_DRAFT}, status: "invalid"};
+      ? {draft, status: parsed && isRecord(parsed) && parsed.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION ? "migrated" : "saved"}
+      : {draft: createEmptyResearchDraft(), status: "invalid"};
   } catch {
-    return {draft: {...EMPTY_RESEARCH_DRAFT}, status: "unavailable"};
+    return {draft: createEmptyResearchDraft(), status: "unavailable"};
   }
 }
 
@@ -552,9 +614,11 @@ export default function App() {
       setResearchDraftStatus("protocol-invalid");
       return;
     }
-    const hasContent = Object.entries(researchDraft).some(([key, value]) =>
-      key !== "safetyReviewStatus" && value.trim().length > 0
-    );
+    if (!parseResearchDataset(researchDraft.dataset)) {
+      setResearchDraftStatus("dataset-invalid");
+      return;
+    }
+    const hasContent = hasResearchDraftContent(researchDraft);
     try {
       if (!hasContent) {
         window.localStorage.removeItem(RESEARCH_DRAFT_STORAGE_KEY);
@@ -764,13 +828,59 @@ export default function App() {
     }
   };
 
-  const updateResearchDraft = (field: keyof ResearchDraft, value: string) => {
+  const updateResearchDraft = (field: keyof Omit<ResearchDraft, "dataset">, value: string) => {
     setResearchDraft((current) => ({...current, [field]: value}));
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
+  const updateResearchDatasetText = (field: ResearchDatasetTextField, value: string) => {
+    setResearchDraft(current => ({
+      ...current,
+      dataset: {
+        ...current.dataset, [field]: value,
+        provenanceStatus: field === "sourceMethodReference"
+          ? (value.trim() ? "REFERENCE_RECORDED_NOT_VERIFIED" : "NOT_PROVIDED")
+          : current.dataset.provenanceStatus
+      }
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateResearchDatasetOrigin = (origin: ResearchDatasetOrigin) => {
+    setResearchDraft(current => ({...current, dataset: {...current.dataset, origin}}));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateResearchDataPair = (index: number, field: "x" | "y", value: string) => {
+    setResearchDraft(current => ({
+      ...current,
+      dataset: {...current.dataset, pairs: current.dataset.pairs.map((pair, i) =>
+        i === index ? {...pair, [field]: value} : pair
+      )}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const addResearchDataPair = () => {
+    if (researchDraft.dataset.pairs.length >= RESEARCH_DATASET_MAX_PAIRS) {
+      setResearchDraftStatus("dataset-invalid");
+      return;
+    }
+    setResearchDraft(current => ({
+      ...current, dataset: {...current.dataset, pairs: [...current.dataset.pairs, {x: "", y: ""}]}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const removeResearchDataPair = (index: number) => {
+    setResearchDraft(current => ({
+      ...current, dataset: {...current.dataset, pairs: current.dataset.pairs.filter((_, i) => i !== index)}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
   const clearResearchDraft = () => {
-    setResearchDraft({...EMPTY_RESEARCH_DRAFT});
+    setResearchDraft(createEmptyResearchDraft());
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
@@ -780,9 +890,11 @@ export default function App() {
       setResearchDraftStatus("protocol-invalid");
       return;
     }
-    if (!Object.entries(researchDraft).some(([key, value]) =>
-      key !== "safetyReviewStatus" && value.trim().length > 0
-    )) return;
+    if (!parseResearchDataset(researchDraft.dataset)) {
+      setResearchDraftStatus("dataset-invalid");
+      return;
+    }
+    if (!hasResearchDraftContent(researchDraft)) return;
     const envelope: ResearchDraftEnvelope = {
       schemaVersion: RESEARCH_DRAFT_SCHEMA_VERSION,
       savedAt: new Date().toISOString(),
@@ -821,7 +933,7 @@ export default function App() {
       setResearchDraft(importedDraft);
       setResearchDraftDirty(true);
       setResearchDraftReady(false);
-      if (isRecord(parsed) && parsed.schemaVersion === 1) setResearchDraftStatus("migrated");
+      if (isRecord(parsed) && parsed.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) setResearchDraftStatus("migrated");
     } catch {
       setResearchDraftStatus("import-error");
     }
@@ -1624,7 +1736,18 @@ export default function App() {
                 <div className="eyebrow">RESEARCH STUDIO</div>
                 <h2>Structure a research question</h2>
                 <p>Draft a question, hypothesis, alternative and variables before planning a validated investigation.</p>
-                <form onSubmit={(event) => { event.preventDefault(); setResearchDraftReady(true); }}>
+                <form onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!isValidPlannedRepeats(researchDraft.plannedRepeats)) {
+                    setResearchDraftStatus("protocol-invalid");
+                    return;
+                  }
+                  if (!parseResearchDataset(researchDraft.dataset)) {
+                    setResearchDraftStatus("dataset-invalid");
+                    return;
+                  }
+                  setResearchDraftReady(true);
+                }}>
                   <label>Research question
                     <textarea required maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH} value={researchDraft.question} onChange={(event) => updateResearchDraft("question", event.target.value)} />
                   </label>
@@ -1715,11 +1838,82 @@ export default function App() {
                       <p>“Text present” only means that a note was entered. LabVerse does not verify source quality, equipment compatibility, units, sample design, analysis suitability or risk assessment here.</p>
                     </div>
                   </section>
+                  <section className="research-protocol-section" aria-labelledby="research-dataset-heading">
+                    <div className="research-protocol-heading">
+                      <div className="eyebrow">RESEARCH DATASET — RAW OBSERVATIONS</div>
+                      <h3 id="research-dataset-heading">Paired X–Y measurements</h3>
+                    </div>
+                    <p>Enter or import raw values as recorded. Keep the exact unit with each variable. LabVerse preserves typed value strings; it does not convert units, infer missing values, fit a curve or claim a scientific result.</p>
+                    <div className="research-protocol-grid">
+                      <label>X variable name
+                        <input id="research-dataset-x-name" maxLength={200} value={researchDraft.dataset.xVariableName}
+                          onChange={event => updateResearchDatasetText("xVariableName", event.target.value)} />
+                      </label>
+                      <label>X exact unit
+                        <input id="research-dataset-x-unit" maxLength={64} value={researchDraft.dataset.xUnit}
+                          onChange={event => updateResearchDatasetText("xUnit", event.target.value)} />
+                      </label>
+                      <label>Y variable name
+                        <input id="research-dataset-y-name" maxLength={200} value={researchDraft.dataset.yVariableName}
+                          onChange={event => updateResearchDatasetText("yVariableName", event.target.value)} />
+                      </label>
+                      <label>Y exact unit
+                        <input id="research-dataset-y-unit" maxLength={64} value={researchDraft.dataset.yUnit}
+                          onChange={event => updateResearchDatasetText("yUnit", event.target.value)} />
+                      </label>
+                      <label>Data origin
+                        <select id="research-dataset-origin" value={researchDraft.dataset.origin}
+                          onChange={event => updateResearchDatasetOrigin(event.target.value as ResearchDatasetOrigin)}>
+                          <option value="LEARNER_ENTERED">Learner-entered readings</option>
+                          <option value="IMPORTED">Imported dataset</option>
+                        </select>
+                      </label>
+                      <label>Source / method reference (optional)
+                        <input id="research-dataset-source-reference" maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
+                          value={researchDraft.dataset.sourceMethodReference}
+                          onChange={event => updateResearchDatasetText("sourceMethodReference", event.target.value)} />
+                      </label>
+                    </div>
+                    <p className="protocol-safety-boundary" role="status" aria-live="polite">
+                      {researchDraft.dataset.provenanceStatus === "NOT_PROVIDED"
+                        ? "No source/method reference recorded — provenance is unverified."
+                        : "Reference recorded — not verified. A text entry is not source authentication or permission."}
+                      {" "}Data origin is a user declaration and is not independently verified.
+                    </p>
+                    <div className="research-dataset-pairs">
+                      {researchDraft.dataset.pairs.length === 0 && (
+                        <p>No measurement pairs entered. Add a row when raw X and Y observations are available.</p>
+                      )}
+                      {researchDraft.dataset.pairs.map((pair, index) => (
+                        <div className="research-variable-grid" key={index}>
+                          <label htmlFor={`research-dataset-pair-${index}-x`}>
+                            Observation {index + 1} — X ({researchDraft.dataset.xVariableName || "X"})
+                            <input id={`research-dataset-pair-${index}-x`} type="text" inputMode="decimal"
+                              maxLength={RESEARCH_DATASET_MAX_VALUE_LENGTH} value={pair.x}
+                              onChange={event => updateResearchDataPair(index, "x", event.target.value)} />
+                          </label>
+                          <label htmlFor={`research-dataset-pair-${index}-y`}>
+                            Observation {index + 1} — Y ({researchDraft.dataset.yVariableName || "Y"})
+                            <input id={`research-dataset-pair-${index}-y`} type="text" inputMode="decimal"
+                              maxLength={RESEARCH_DATASET_MAX_VALUE_LENGTH} value={pair.y}
+                              onChange={event => updateResearchDataPair(index, "y", event.target.value)} />
+                          </label>
+                          <button type="button" className="clear-draft-button"
+                            aria-label={`Remove observation pair ${index + 1}`}
+                            onClick={() => removeResearchDataPair(index)}>Remove pair</button>
+                        </div>
+                      ))}
+                      <button type="button" className="setup-button" onClick={addResearchDataPair}
+                        disabled={researchDraft.dataset.pairs.length >= RESEARCH_DATASET_MAX_PAIRS}>
+                        Add measurement pair ({researchDraft.dataset.pairs.length}/{RESEARCH_DATASET_MAX_PAIRS})
+                      </button>
+                    </div>
+                  </section>
                   <div className="research-draft-actions">
                     <button type="submit" className="setup-button">Preview research draft</button>
                     <button type="button" className="clear-draft-button" onClick={clearResearchDraft}>Clear local draft</button>
                     <button type="button" className="export-draft-button" onClick={exportResearchDraft}
-                      disabled={!Object.values(researchDraft).some((value) => value.trim().length > 0)}>
+                      disabled={!hasResearchDraftContent(researchDraft)}>
                       Export JSON
                     </button>
                     <label className="import-draft-button">
@@ -1733,11 +1927,12 @@ export default function App() {
                   {researchDraftStatus === "saved" && "Draft saved locally on this device. It is not uploaded or synced."}
                   {researchDraftStatus === "migrated" && "Older Research Studio draft restored. New protocol fields are blank; the updated version will be saved locally when you edit or export."}
                   {researchDraftStatus === "protocol-invalid" && "Planned repeats must be a whole number from 1 to 100, or left blank. The last valid local draft is unchanged."}
+                  {researchDraftStatus === "dataset-invalid" && "Dataset not saved: use complete X–Y pairs of finite numeric values, keep variable names and exact units for populated pairs, and stay within 500 pairs. The last valid local draft is unchanged."}
                   {researchDraftStatus === "empty" && "No local draft saved yet."}
                   {researchDraftStatus === "invalid" && "An unsupported or invalid local draft was found. It was not loaded; clear it or enter a new draft to replace it."}
                   {researchDraftStatus === "unavailable" && "Browser storage is unavailable. This draft may be lost when the page closes."}
                   {researchDraftStatus === "exported" && "Draft JSON exported. You can keep the file as a backup or move it to another device."}
-                  {researchDraftStatus === "import-error" && "Import rejected. Choose a valid LabVerse Research Studio JSON export (schema version 1; each field up to 5,000 characters). Your current draft was not changed."}
+                  {researchDraftStatus === "import-error" && "Import rejected. Choose a valid LabVerse Research Studio JSON export (schema version 1, 2 or 3; each protocol field up to 5,000 characters). Your current draft was not changed."}
                 </p>
                 {researchDraftReady && (
                   <div className="analysis-state">

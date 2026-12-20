@@ -1,3 +1,16 @@
+## 2026-12-20 — Research Studio paired raw-dataset schema v3
+
+- Extended the existing device-local Research Studio draft contract from schema v2 to v3. The same local-storage key (labverse.research-studio.draft.v1) remains in use; no second store, account sync or paid API was introduced.
+- Added an explicit paired X–Y dataset with variable names, exact unit strings, learner-entered/imported origin, source/method reference text and a provenance state that can only be NOT_PROVIDED or REFERENCE_RECORDED_NOT_VERIFIED. A typed reference is never labelled verified.
+- Raw observations are retained as strings (for example, trailing decimal zeros remain intact). A populated pair must contain two finite numeric values; a half-pair, non-finite/non-numeric value, missing variable/unit metadata, unknown origin/provenance state or more than 500 pairs is rejected. Empty editing rows remain allowed. No values are fabricated, inferred from timestamps/trials, converted, fitted or plotted.
+- Schema v1 (six legacy fields) and v2 (17 protocol fields) migrate into v3 while preserving existing fields and receiving an empty dataset. Invalid import must not overwrite the last valid local draft.
+- Added browser regression checks for raw-value preservation, provenance/origin storage, JSON export/import round-trip, v1/v2 migration and incomplete-pair rejection. Browser fixtures are synthetic test data, not experimental observations.
+- Exact-head CI verification is pending for this change. Do not claim CI acceptance until the app-check workflow finishes on the exact new HEAD.
+- Phase gates remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; bounded Phase 4 navigation DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. The Phase 4.1 KIT-052 evidence gate and Phase 3 Android owner-run acceptance remain separate.
+- Next software task: add data-quality review of explicitly entered paired records (missing/duplicate/range checks and transparent warnings) before selecting any analysis or plotting method. Do not add curve fitting or claim a model result in this slice.
+
+---
+
 ## 2026-12-20 — Scientific Analysis unit-scaled sequence graph accepted; Research Studio dataset next
 
 - **Starting-state / pointer audit:** inspected live `main` HEAD `b2e1b5dd6e343e046a5da25e6d56ecb68ec8435d`, this phase file, the roadmap, next-work register, work log and canonical product brief. The then-current next pointer was to finish exact-head acceptance for the earlier reading-sequence chart, then advance learner data analysis. Confirmed React app run [#638](https://github.com/snchat78-svg/LabVerse/actions/runs/50577007025) and source-data run [#411](https://github.com/snchat78-svg/LabVerse/actions/runs/50577007042) both matched the starting HEAD and succeeded; the earlier chart regression run [#630](https://github.com/snchat78-svg/LabVerse/actions/runs/50576933776) also matched its exact source/test HEAD and succeeded, including smoke, 16-group static/React parity and item-level stockroom coverage.

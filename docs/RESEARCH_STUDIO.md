@@ -65,6 +65,10 @@ Research projects can use:
 
 These data types must remain clearly distinguished. A simulation cannot be represented as a physical measurement.
 
+## Raw paired dataset contract
+
+Research Studio stores learner-entered or imported X–Y observations as explicit value pairs. Each axis has its own variable name and exact unit string. Preserve raw numeric text exactly; do not infer an axis from a timestamp or trial label, silently convert units, remove values or fit a model during data capture. Record origin as a user declaration and keep source/method provenance explicitly unverified until independently checked. A populated pair requires both finite numeric values and both variable names and units. Schema v1/v2 drafts migrate with an empty dataset; invalid imports must not overwrite the last valid draft.
+
 ## Evidence-linked analysis
 
 Every important conclusion can link to:

@@ -2289,6 +2289,18 @@ async function main() {
     await page.locator("#protocol-stopping-rule").fill("Define before execution after risk review.");
     await page.locator("#protocol-safety-status").selectOption("REVIEW_REQUESTED");
     await page.locator("#protocol-safety-reference").fill("Review requested; this is not an approval.");
+    await page.locator("#research-dataset-x-name").fill("Light intensity");
+    await page.locator("#research-dataset-x-unit").fill("lux");
+    await page.locator("#research-dataset-y-name").fill("Oxygen production rate");
+    await page.locator("#research-dataset-y-unit").fill("mL/min");
+    await page.locator("#research-dataset-origin").selectOption("LEARNER_ENTERED");
+    await page.locator("#research-dataset-source-reference").fill("Synthetic browser fixture only; not physical experimental evidence. Reference not verified.");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-0-x").fill("120.0");
+    await page.locator("#research-dataset-pair-0-y").fill("3.50");
+    await page.getByRole("button", {name:/Add measurement pair/}).click();
+    await page.locator("#research-dataset-pair-1-x").fill("240.0");
+    await page.locator("#research-dataset-pair-1-y").fill("5.25");
     const populatedChecklist = await page.locator(".protocol-readiness").innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);
@@ -2301,12 +2313,19 @@ async function main() {
     assert.match(await page.locator(".research-workspace").innerText(), /Research draft preview ready/);
     await page.getByText(/Draft saved locally on this device/i).waitFor();
     const storedDraft = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(storedDraft.schemaVersion, 2);
+    assert.equal(storedDraft.schemaVersion, 3);
     assert.equal(Number.isFinite(Date.parse(storedDraft.savedAt)), true);
     assert.equal(storedDraft.draft.question, "Does light intensity change the rate of photosynthesis?");
     assert.equal(storedDraft.draft.protocolObjective, "Record the research objective before any procedure is considered.");
     assert.equal(storedDraft.draft.plannedRepeats, "3");
     assert.equal(storedDraft.draft.safetyReviewStatus, "REVIEW_REQUESTED");
+    assert.equal(storedDraft.draft.dataset.xVariableName, "Light intensity");
+    assert.equal(storedDraft.draft.dataset.xUnit, "lux");
+    assert.equal(storedDraft.draft.dataset.yVariableName, "Oxygen production rate");
+    assert.equal(storedDraft.draft.dataset.yUnit, "mL/min");
+    assert.equal(storedDraft.draft.dataset.origin, "LEARNER_ENTERED");
+    assert.equal(storedDraft.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
+    assert.deepEqual(storedDraft.draft.dataset.pairs, [{x:"120.0", y:"3.50"}, {x:"240.0", y:"5.25"}]);
     results.push("Research Studio schema-v2 autosave includes protocol-planning metadata");
 
     await page.reload({waitUntil:"networkidle"});
@@ -2321,7 +2340,7 @@ async function main() {
     const exportedPath = await exportedFile.path();
     assert.ok(exportedPath, "JSON export must produce a downloadable file");
     const exportedEnvelope = JSON.parse(await readFile(exportedPath, "utf8"));
-    assert.equal(exportedEnvelope.schemaVersion, 2);
+    assert.equal(exportedEnvelope.schemaVersion, 3);
     assert.equal(Number.isFinite(Date.parse(exportedEnvelope.savedAt)), true);
     assert.deepEqual(exportedEnvelope.draft, storedDraft.draft);
     results.push("Research Studio JSON export contains versioned complete draft");
@@ -2351,7 +2370,13 @@ async function main() {
     assert.equal(await page.locator("#protocol-stopping-rule").inputValue(), exportedEnvelope.draft.stoppingRule);
     assert.equal(await page.locator("#protocol-safety-status").inputValue(), exportedEnvelope.draft.safetyReviewStatus);
     assert.equal(await page.locator("#protocol-safety-reference").inputValue(), exportedEnvelope.draft.safetyReviewReference);
-    results.push("Research Studio JSON import/export round-trip restores all 17 research fields");
+    assert.equal(exportedEnvelope.draft.dataset.xVariableName, "Light intensity");
+    assert.equal(exportedEnvelope.draft.dataset.xUnit, "lux");
+    assert.equal(exportedEnvelope.draft.dataset.yVariableName, "Oxygen production rate");
+    assert.equal(exportedEnvelope.draft.dataset.yUnit, "mL/min");
+    assert.equal(exportedEnvelope.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
+    assert.deepEqual(exportedEnvelope.draft.dataset.pairs, [{x:"120.0", y:"3.50"}, {x:"240.0", y:"5.25"}]);
+    results.push("Research Studio JSON import/export round-trip restores protocol fields and raw paired data provenance");
 
     await importInput.setInputFiles({
       name:"unsupported-schema.json", mimeType:"application/json",
@@ -2368,12 +2393,23 @@ async function main() {
     await importInput.setInputFiles({
       name:"over-limit.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({
-        schemaVersion:2, savedAt:new Date().toISOString(),
+        schemaVersion:3, savedAt:new Date().toISOString(),
         draft:{...exportedEnvelope.draft, question:"x".repeat(5001)}
       }))
     });
     await page.getByText(/Import rejected/i).waitFor();
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), exportedEnvelope.draft.question);
+
+    await importInput.setInputFiles({
+      name:"partial-pair.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({
+        schemaVersion:3, savedAt:new Date().toISOString(),
+        draft:{...exportedEnvelope.draft, dataset:{...exportedEnvelope.draft.dataset, pairs:[{x:"12.0", y:""}]}}
+      }))
+    });
+    await page.getByText(/Import rejected/i).waitFor();
+    assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), exportedEnvelope.draft.question);
+    results.push("Research Studio rejects incomplete X–Y pairs without overwriting the last valid draft");
 
     await importInput.setInputFiles({
       name:"malformed.json", mimeType:"application/json", buffer:Buffer.from("{not-json")
@@ -2387,7 +2423,7 @@ async function main() {
     });
     await page.getByText(/Import rejected/i).waitFor();
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), exportedEnvelope.draft.question);
-    results.push("Research Studio rejects future schema, oversized field/file and malformed JSON without overwriting draft");
+    results.push("Research Studio rejects future schema, oversized field/file, invalid X–Y pairs and malformed JSON without overwriting draft");
 
     await importInput.setInputFiles({
       name:"legacy-v1.json", mimeType:"application/json",
@@ -2405,14 +2441,40 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 2 && stored?.draft?.question === "Legacy research question";
+      return stored?.schemaVersion === 3 && stored?.draft?.question === "Legacy research question";
     });
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), "Legacy research question");
     assert.equal(await page.locator("#protocol-objective").inputValue(), "");
     const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(migrated.schemaVersion, 2);
+    assert.equal(migrated.schemaVersion, 3);
     assert.equal(migrated.draft.safetyReviewStatus, "NOT_REVIEWED");
-    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v2 without data loss");
+    assert.deepEqual(migrated.draft.dataset, {
+      xVariableName:"", xUnit:"", yVariableName:"", yUnit:"",
+      origin:"LEARNER_ENTERED", sourceMethodReference:"",
+      provenanceStatus:"NOT_PROVIDED", pairs:[]
+    });
+    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v3 without data loss");
+
+    const legacyV2Draft = {...exportedEnvelope.draft};
+    delete legacyV2Draft.dataset;
+    await importInput.setInputFiles({
+      name:"legacy-v2.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({
+        schemaVersion:2, savedAt:new Date().toISOString(), draft:legacyV2Draft
+      }))
+    });
+    await page.waitForFunction(() => {
+      const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
+      return stored?.schemaVersion === 3 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+    });
+    const migratedV2 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV2.draft.question, exportedEnvelope.draft.question);
+    assert.deepEqual(migratedV2.draft.dataset, {
+      xVariableName:"", xUnit:"", yVariableName:"", yUnit:"",
+      origin:"LEARNER_ENTERED", sourceMethodReference:"",
+      provenanceStatus:"NOT_PROVIDED", pairs:[]
+    });
+    results.push("Research Studio v2 import migrates protocol fields into schema v3 with an empty paired dataset");
 
     await page.locator("#protocol-repeats").fill("101");
     await page.getByText(/Planned repeats must be a whole number/i).waitFor();
