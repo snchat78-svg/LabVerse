@@ -500,27 +500,51 @@ async function main() {
     await addNotebookReading({label:"Repeated length", value:"12.6", unit:"cm", trial:"3"});
     await addNotebookReading({label:"Repeated length", value:"0.125", unit:"m", trial:"4"});
     await addNotebookReading({label:"Appearance", value:"cloudy"});
+    await addNotebookReading({label:"Constant voltage", value:"5", unit:"V", trial:"1"});
+    await addNotebookReading({label:"Constant voltage", value:"5", unit:"V", trial:"2"});
+    await addNotebookReading({label:"Signed offset", value:"-2", unit:"°C", trial:"1"});
+    await addNotebookReading({label:"Signed offset", value:"4", unit:"°C", trial:"2"});
     const centimetreSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"Repeated length"}).filter({hasText:"cm"});
-    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 2,
-      "the same label in cm and m must be analysed separately");
+    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 4,
+      "the same label in cm and m must remain separate, and independent observation labels must have their own groups");
     assert.match(await centimetreSummary.innerText(), /3 numeric readings/);
     assert.match(await centimetreSummary.innerText(), /Mean[\s\S]*12.5 cm/);
     assert.match(await centimetreSummary.innerText(), /Median[\s\S]*12.5 cm/);
     assert.match(await centimetreSummary.innerText(), /Range[\s\S]*0.2 cm/);
     assert.match(await centimetreSummary.innerText(), /Sample standard deviation[\s\S]*0.1 cm/);
-    assert.equal(await centimetreSummary.locator("svg[role='img']").count(), 1,
+    const centimetreChart = centimetreSummary.locator("svg[role='img']");
+    assert.equal(await centimetreChart.count(), 1,
       "two or more readings in the same exact-unit group must render a reading-sequence chart");
-    assert.match(await centimetreSummary.locator("svg[role='img']").getAttribute("aria-label"), /oldest to newest.*cm/i);
-    assert.equal(await centimetreSummary.locator("svg circle").count(), 3,
+    assert.match(await centimetreChart.getAttribute("aria-label"), /oldest to newest.*cm/i);
+    assert.equal(await centimetreChart.locator("svg circle").count(), 0);
+    assert.equal(await centimetreChart.locator("circle").count(), 3,
       "the sequence chart must retain one plotted point per numeric reading");
+    assert.deepEqual(await centimetreChart.locator("text[data-axis='y-tick-label']").allTextContents(), ["12.6", "12.5", "12.4"],
+      "the vertical scale must show maximum, midpoint and minimum in the recorded unit");
+    assert.equal(await centimetreChart.locator("line[data-axis='y-grid']").count(), 3);
+    assert.equal(await centimetreChart.locator("text").filter({hasText:"Reading (cm)"}).count(), 1);
+    assert.equal(await centimetreChart.locator("text").filter({hasText:"Recorded order"}).count(), 1);
     assert.match(await centimetreSummary.innerText(), /Recorded order only; points are not fitted/i);
-    const metreSummary = analysisStatsPage.locator(".observation-analysis-group").nth(1);
+
+    const constantSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"Constant voltage"});
+    const constantChart = constantSummary.locator("svg[role='img']");
+    assert.equal(await constantChart.locator("circle").count(), 2);
+    assert.equal(await constantChart.locator("line[data-axis='y-grid']").count(), 1,
+      "identical readings must use one centred tick instead of dividing by a zero range");
+    assert.deepEqual(await constantChart.locator("text[data-axis='y-tick-label']").allTextContents(), ["5"]);
+
+    const signedSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"Signed offset"});
+    const signedChart = signedSummary.locator("svg[role='img']");
+    assert.deepEqual(await signedChart.locator("text[data-axis='y-tick-label']").allTextContents(), ["4", "1", "-2"],
+      "negative and positive readings must share a correctly labelled numeric scale");
+
+    const metreSummary = analysisStatsPage.locator(".observation-analysis-group").filter({hasText:"1 numeric reading · m"});
     assert.match(await metreSummary.innerText(), /1 numeric reading/);
     assert.match(await metreSummary.innerText(), /Not available \(n < 2\)/);
     assert.equal(await metreSummary.locator("svg[role='img']").count(), 0,
       "a single reading must not imply a trend line");
     assert.match(await analysisStatsPage.locator(".observation-analysis-excluded").innerText(), /non-numeric entries excluded.*1/i);
-    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
+    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 9);
     assert.equal(await analysisStatsPage.locator(".observation-record").filter({hasText:"12.4 cm"}).count(), 1,
       "descriptive analysis must not alter original recorded values");
     await statsTaskPicker.selectOption("");
@@ -533,12 +557,12 @@ async function main() {
       "descriptive analysis must remain responsive on a phone viewport");
     await analysisStatsPage.waitForFunction(() => {
       const envelope = JSON.parse(window.localStorage.getItem("labverse.observation-notebook.v1.physics") || "null");
-      return envelope?.records?.length === 5;
+      return envelope?.records?.length === 9;
     }, null, {timeout:5000});
     const persistedAnalysisRecords = await analysisStatsPage.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null")
     );
-    assert.equal(persistedAnalysisRecords.records.length, 5,
+    assert.equal(persistedAnalysisRecords.records.length, 9,
       "all five raw observations must be persisted before reload");
     await analysisStatsPage.reload({waitUntil:"networkidle"});
     await analysisStatsPage.locator(".subject-card.violet").click();
@@ -546,10 +570,10 @@ async function main() {
     await analysisStatsPage.locator('.workspace-tabs button', {hasText:"Scientific Analysis"}).click();
     const restoredStatsTaskPicker = analysisStatsPage.getByRole("combobox", {name:"Choose a Physics practical or activity"});
     await restoredStatsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
-    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 2,
+    assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 4,
       "descriptive summaries must rebuild from locally restored raw records");
-    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 5);
-    results.push("Observation Notebook descriptive analysis: task/label/unit isolation, mean, median, range, sample SD, qualitative exclusion, raw-value preservation, local restore and mobile layout");
+    assert.equal(await analysisStatsPage.locator(".observation-record").count(), 9);
+    results.push("Observation Notebook descriptive analysis: task/label/unit isolation, unit-labelled graph axes, constant and signed-value scales, mean, median, range, sample SD, qualitative exclusion, raw-value preservation, local restore and mobile layout");
     await analysisStatsPage.close();
 
     // Vernier calculator: least count, signed zero error, corrected readings and mean.

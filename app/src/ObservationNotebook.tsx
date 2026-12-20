@@ -139,6 +139,28 @@ function formatAnalysisNumber(value: number): string {
   return String(Number(normalized.toPrecision(6)));
 }
 
+const SEQUENCE_CHART = { left: 56, right: 348, top: 18, bottom: 108 };
+
+function getSequenceChartY(value: number, minimum: number, maximum: number): number {
+  if (minimum === maximum) return (SEQUENCE_CHART.top + SEQUENCE_CHART.bottom) / 2;
+  const spread = maximum - minimum;
+  const fraction = Number.isFinite(spread)
+    ? (value - minimum) / spread
+    : ((value / 2) - (minimum / 2)) / ((maximum / 2) - (minimum / 2));
+  return SEQUENCE_CHART.bottom - fraction * (SEQUENCE_CHART.bottom - SEQUENCE_CHART.top);
+}
+
+function getSequenceChartTicks(minimum: number, maximum: number): Array<{key: string; value: number; y: number}> {
+  if (minimum === maximum) {
+    return [{key: "constant", value: minimum, y: (SEQUENCE_CHART.top + SEQUENCE_CHART.bottom) / 2}];
+  }
+  return [
+    {key: "maximum", value: maximum, y: SEQUENCE_CHART.top},
+    {key: "midpoint", value: minimum / 2 + maximum / 2, y: (SEQUENCE_CHART.top + SEQUENCE_CHART.bottom) / 2},
+    {key: "minimum", value: minimum, y: SEQUENCE_CHART.bottom}
+  ];
+}
+
 export default function ObservationNotebook({
   subject,
   tasks,
@@ -570,30 +592,44 @@ export default function ObservationNotebook({
                   <div className="observation-analysis-sequence" style={{marginTop:12}}>
                     <div style={{fontSize:11, fontWeight:700, marginBottom:4}}>Reading sequence</div>
                     <svg role="img"
-                      aria-label={`${summary.label} recorded reading sequence, oldest to newest, in ${summary.unit || "unspecified units"}`}
-                      viewBox="0 0 320 132" width="100%"
+                      aria-label={`${summary.label} recorded reading sequence, oldest to newest; vertical axis unit ${summary.unit || "unspecified units"}; horizontal axis is recorded order. Points are not fitted.`}
+                      viewBox="0 0 360 156" width="100%"
                       style={{display:"block", maxWidth:480, overflow:"visible"}}>
-                      <title>{summary.label}: recorded values in chronological order</title>
-                      <line x1="12" y1="108" x2="308" y2="108" stroke="#9aaaba" strokeWidth="1" />
+                      <title>{summary.label}: numeric readings in recorded order, with a unit-labelled vertical scale</title>
+                      <text x={SEQUENCE_CHART.left} y="10" fontSize="9" fill="#65758a" fontWeight="600">
+                        {`Reading (${summary.unit || "unit not specified"})`}
+                      </text>
+                      {getSequenceChartTicks(summary.minimum, summary.maximum).map(tick => (
+                        <g key={tick.key}>
+                          <line data-axis="y-grid" x1={SEQUENCE_CHART.left} y1={tick.y}
+                            x2={SEQUENCE_CHART.right} y2={tick.y} stroke="#e3eaf0" strokeWidth="1" />
+                          <text data-axis="y-tick-label" x="49" y={tick.y + 3} textAnchor="end"
+                            fontSize="9" fill="#65758a">{formatAnalysisNumber(tick.value)}</text>
+                        </g>
+                      ))}
+                      <line x1={SEQUENCE_CHART.left} y1={SEQUENCE_CHART.top}
+                        x2={SEQUENCE_CHART.left} y2={SEQUENCE_CHART.bottom} stroke="#9aaaba" strokeWidth="1" />
                       <polyline
                         points={summary.sequence.map((point, index) => {
-                          const x = 12 + (index * 296) / (summary.sequence.length - 1);
-                          const spread = summary.maximum - summary.minimum;
-                          const y = spread === 0 ? 58 : 102 - ((point.value - summary.minimum) / spread) * 88;
+                          const x = SEQUENCE_CHART.left +
+                            (index * (SEQUENCE_CHART.right - SEQUENCE_CHART.left)) / (summary.sequence.length - 1);
+                          const y = getSequenceChartY(point.value, summary.minimum, summary.maximum);
                           return `${x},${y}`;
                         }).join(" ")}
                         fill="none" stroke="#2878a8" strokeWidth="2"
                         strokeLinejoin="round" strokeLinecap="round" />
                       {summary.sequence.map((point, index) => {
-                        const x = 12 + (index * 296) / (summary.sequence.length - 1);
-                        const spread = summary.maximum - summary.minimum;
-                        const y = spread === 0 ? 58 : 102 - ((point.value - summary.minimum) / spread) * 88;
+                        const x = SEQUENCE_CHART.left +
+                          (index * (SEQUENCE_CHART.right - SEQUENCE_CHART.left)) / (summary.sequence.length - 1);
+                        const y = getSequenceChartY(point.value, summary.minimum, summary.maximum);
                         return <circle key={`${point.recordedAt}-${point.order}`} cx={x} cy={y} r="4" fill="#2878a8">
                           <title>{`Reading ${point.order}: ${formatAnalysisNumber(point.value)}${summary.unit ? " " + summary.unit : ""}`}</title>
                         </circle>;
                       })}
-                      <text x="12" y="126" fontSize="9" fill="#65758a">Oldest</text>
-                      <text x="308" y="126" textAnchor="end" fontSize="9" fill="#65758a">Newest</text>
+                      <text x={SEQUENCE_CHART.left} y="126" fontSize="9" fill="#65758a">Oldest</text>
+                      <text x={SEQUENCE_CHART.right} y="126" textAnchor="end" fontSize="9" fill="#65758a">Newest</text>
+                      <text x={(SEQUENCE_CHART.left + SEQUENCE_CHART.right) / 2} y="147"
+                        textAnchor="middle" fontSize="9" fill="#65758a">Recorded order</text>
                     </svg>
                     <p style={{fontSize:10, color:"#65758a", margin:"3px 0 0"}}>
                       Recorded order only; points are not fitted and do not establish a scientific trend.
