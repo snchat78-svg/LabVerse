@@ -163,7 +163,7 @@ async function main() {
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), offlineResearchQuestion);
     assert.equal(await page.locator(".research-storage-status").innerText(),
       "Draft saved locally on this device. It is not uploaded or synced.");
-    assert.match(await page.locator(".protocol-safety-boundary").innerText(), /qualified external review is still required/i);
+    assert.match(await page.locator(".research-protocol-section .protocol-safety-boundary").first().innerText(), /qualified external review is still required/i);
 
     // A fresh query makes this a cache miss for the navigation request.
     // The worker must recover the cached index.html instead of a network page.
