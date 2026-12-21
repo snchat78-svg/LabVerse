@@ -2325,8 +2325,9 @@ async function main() {
     assert.match(qualityReviewText, /Potential statistical outlier on Y at row 5/);
     assert.match(qualityReviewText, /valid repeated trial/);
     assert.match(qualityReviewText, /not a physical or domain-approved allowable range/);
-    assert.match(qualityReviewText, /Source-backed expected-range review/);
-    assert.match(qualityReviewText, /No matching source-backed range record is registered/);
+    const expectedRangeReviewText = await page.locator("#research-expected-range-heading").locator("..").innerText();
+    assert.match(expectedRangeReviewText, /Expected ranges/);
+    assert.match(expectedRangeReviewText, /No matching source-backed range record is registered/);
     const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);
