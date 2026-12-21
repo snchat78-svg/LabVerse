@@ -10,6 +10,8 @@ on:
       - "dashboard/data/inventory.json"
       - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
+      - "data/curriculum/expected_range_source_audit_2026_12_21.json"
+      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
       - ".github/workflows/deploy-labverse-dashboard.yml"
       - "data/catalogues/rbse_xi_physics_traceability.csv"
       - "docs/PHASE_STATE.md"
@@ -21,6 +23,8 @@ on:
       - "scripts/validate-rbse-xi-physics-exp17-formula-provenance.mjs"
       - "scripts/tests/rbse-xi-physics-exp17-formula-provenance.test.mjs"
       - "docs/PHASE_3_EXP17_FORMULA_PROVENANCE_AUDIT_2026_12_11.md"
+      - "data/curriculum/expected_range_source_audit_2026_12_21.json"
+      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
   pull_request:
     paths:
       - "app/**"
@@ -61,6 +65,9 @@ jobs:
 
       - name: Test Research Studio paired-dataset quality rules
         run: npm run test:research-data-quality
+
+      - name: Test source-backed expected-range audit gates
+        run: npm run test:expected-range-source-audit
 
       - name: Install Chromium for app smoke tests
         run: npx playwright install --with-deps chromium
