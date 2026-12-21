@@ -9,18 +9,12 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
   return (
     <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
       <div className="research-protocol-heading">
-        <div className="eyebrow">AUTOMATED DATA-QUALITY SCREEN — REVIEW REQUIRED</div>
         <h3 id="research-dataset-quality-heading">Data quality review</h3>
       </div>
-      <p>Checks row completeness, duplicates, repeats and IQR prompts. Expected ranges require exact variable names, definitions and units.</p>
+      <p>Checks entry, duplicate and IQR issues. Ranges require exact variable names, definitions and units.</p>
       <div className="protocol-readiness" id="research-dataset-quality" role="status" aria-live="polite">
         <div className="protocol-readiness-head">
-          <strong>
-            {quality.status === "NO_DATA" && "No complete numeric observations yet"}
-            {quality.status === "ENTRY_ISSUES" && "Data entry needs attention"}
-            {quality.status === "REVIEW_FLAGS" && "Review the flagged observations"}
-            {quality.status === "NO_AUTOMATIC_FLAGS" && "No automatic flags in the current screen"}
-          </strong>
+          <strong>{quality.status.replaceAll("_", " ")}</strong>
           <span>{quality.completePairCount} complete / {quality.rowCount} rows</span>
         </div>
         <p>
@@ -29,12 +23,9 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         {quality.warnings.length > 0 ? (
           <ul>{quality.warnings.map((warning, index) => <li key={index}><span>{warning}</span></li>)}</ul>
         ) : (
-          <p>No incomplete, invalid, duplicate or IQR outlier flags were found by these checks.</p>
+          <p>No automatic flags.</p>
         )}
         {quality.notes.map((note, index) => <p key={index}>{note}</p>)}
-        {quality.repeatedXGroups.length > 0 && (
-          <p>Repeated X values are retained as possible replicates; they are not treated as duplicates unless both X and Y repeat numerically.</p>
-        )}
       </div>
       <section aria-labelledby="research-expected-range-heading">
         <h4 id="research-expected-range-heading">Expected ranges</h4>
@@ -64,7 +55,7 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
           );
         })}
       </section>
-      <p className="protocol-safety-boundary">No unit conversion or auto-rejection. Applying a range requires verified source, rights, method, domain and hazard review. Outside readings need human review.</p>
+      <p className="protocol-safety-boundary">No conversion or auto-rejection. Source, rights, method, domain and hazard gates apply. Outside readings need human review.</p>
     </section>
   );
 }
