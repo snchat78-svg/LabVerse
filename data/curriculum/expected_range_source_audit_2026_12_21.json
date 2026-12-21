@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "auditId": "ER-AUDIT-2026-12-21-RBXI-PHY-EXP-06-T",
+  "auditedAt": "2026-12-21",
+  "taskId": "RBSE-XI-PHY-EXP-06",
+  "variable": {
+    "name": "Period of one oscillation (T)",
+    "operationalDefinition": "Mean elapsed time for repeated measurements of the same n complete oscillations, divided by n (T = mean(t) / n).",
+    "unit": "s"
+  },
+  "source": {
+    "sourceId": "NCERT-PHYSICS-KIT-MANUAL-13164",
+    "title": "Manual of Secondary Stage Physics Laboratory Kit for Grades XI and XII",
+    "publisher": "National Council of Educational Research and Training",
+    "canonicalUrl": "https://www.ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf",
+    "locator": "Experiment 6, procedure steps 3–10; Table E 6.1; printed pages 23–26 (PDF text-layer locations around lines 1450–1566).",
+    "contentStatus": "RELEVANT_TEXT_LAYER_READ_SCREENSHOT_UNAVAILABLE",
+    "publicationRights": "ALL_RIGHTS_RESERVED",
+    "reusePermission": "NOT_DOCUMENTED_FOR_THIS_DATASET_USE"
+  },
+  "methodEvidence": {
+    "status": "SOURCE_METHOD_DOCUMENTED_COMPARABLE_NOT_RBSE_APPROVAL",
+    "facts": [
+      "Measure string length from the suspension point to the top of the bob hook.",
+      "Effective length is L = l + r + e.",
+      "Record repeated elapsed times for the same n oscillations, calculate their mean, then calculate T = mean(t) / n.",
+      "The manual recommends choosing n so total elapsed time t for n oscillations is 50 s or more; it gives 20 or 25 as examples of n.",
+      "The manual identifies T = 2 s as the graph coordinate used to find the effective length of a seconds pendulum."
+    ],
+    "applicabilityConditions": [
+      "Angular displacement not more than 15 degrees.",
+      "Motion remains in one vertical plane, without spin, vertical bob motion or an elliptical path.",
+      "Use the same oscillation count n for repeated timings at a given length."
+    ]
+  },
+  "boundsAssessment": {
+    "status": "NO_SOURCE_DEFINED_NUMERIC_T_INTERVAL",
+    "lowerBound": null,
+    "upperBound": null,
+    "timingGuidance": {
+      "measuredQuantity": "Total elapsed time t for n oscillations",
+      "statement": "50 s or more",
+      "classification": "METHOD_TIMING_QUALITY_GUIDANCE_NOT_PERIOD_T_BOUND"
+    },
+    "graphReference": {
+      "value": 2,
+      "unit": "s",
+      "classification": "SECONDS_PENDULUM_GRAPH_TARGET_NOT_GENERAL_ACCEPTABLE_RANGE"
+    },
+    "rationale": "The 50 s recommendation applies to the total elapsed time t for a selected oscillation count n, not to the period T of one oscillation. The T = 2 s graph reference identifies a seconds pendulum and is not stated as an allowable interval for all measurements. No lower/upper T interval is documented."
+  },
+  "reviewGates": {
+    "sourceContent": "TEXT_LAYER_REVIEWED_VISUAL_SCREENSHOT_NOT_AVAILABLE",
+    "reuseRights": "NOT_DOCUMENTED; source states ALL RIGHTS RESERVED",
+    "methodProvenance": "SOURCE_METHOD_DOCUMENTED; NOT_RBSE_APPROVED",
+    "qualifiedDomainReview": "PENDING",
+    "hazardReview": "PENDING"
+  },
+  "decision": {
+    "status": "NO_PRODUCTION_RANGE",
+    "productionRegistryEntryCreated": false,
+    "reason": "No source-defined numeric T interval and required reuse/domain/hazard gates are not complete.",
+    "productionRegistryMustRemainEmptyForThisAudit": true
+  },
+  "nextAction": "Audit a different, non-duplicative measured variable from RBSE-XI-PHY-EXP-07 (coefficient of limiting friction). Keep formula/method evidence separate from any allowable numeric interval; add no production range unless every source, rights, method, domain and hazard gate is evidenced."
+}
