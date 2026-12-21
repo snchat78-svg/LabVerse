@@ -1,3 +1,18 @@
+## 2026-12-21 — Research Studio expected-range audit: EXP-06 pendulum period T completed; production range correctly withheld
+
+- Audit report: [docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md). Structured evidence: `data/curriculum/expected_range_source_audit_2026_12_21.json`.
+- Audited the real Research Studio variable `Period of one oscillation (T)` for `RBSE-XI-PHY-EXP-06` against the official NCERT *Manual of Secondary Stage Physics Laboratory Kit*, Experiment 6, printed pages 23–26.
+- Source defines `T = mean(t) / n`. Its `50 s or more` advice applies to the **total elapsed time t for n oscillations**, not an allowable bound for one-oscillation period T. The `T = 2 s` graph reference is specifically for identifying the effective length of a seconds pendulum, not a general acceptable interval.
+- No source-defined numeric lower/upper T bounds were found. The manual states ALL RIGHTS RESERVED; no permission for this database reuse is documented. Qualified domain and hazard reviews remain pending. Relevant text layer was reviewed; PDF screenshot access failed, so direct visual inspection is not claimed.
+- Decision: `NO_PRODUCTION_RANGE`. `app/src/expectedRangeRegistry.js` remains unchanged and empty. No range warning, automatic rejection, instrument calibration, learner data, experiment model or UI behavior was changed.
+- Added `app/tests/expected-range-source-audit.mjs`, npm script `test:expected-range-source-audit`, and a React App CI step. The test locks the exact T identity, the t-versus-T timing boundary, missing bounds, rights/review gates, and empty-registry decision. Workflow path filters include the audit JSON/report on push and pull request.
+- Exact-head React App CI for the final synced documentation/code head is **PENDING** at this handoff; do not call this change CI-accepted until the run for the exact `head_sha` succeeds.
+- Phase states remain: Phase 1.1 **IN PROGRESS** (registered Biology-with-microscope original source unavailable); Phase 2 **BLOCKED**; Phase 3 **PARTIAL** (automated app checks plus owner-run Android A2–A12 acceptance); bounded Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- **Next exact engineering action:** inspect the React App CI run matching the latest main SHA and confirm the new source-audit test, all existing typecheck/build/browser-smoke/parity/stockroom steps. Once accepted, audit the different measured variable `coefficient of limiting friction (μₗ)` for `RBSE-XI-PHY-EXP-07`; do not repeat the EXP-06 pendulum audit.
+- Separate source blocker: do not retry the already failed Biology-with-microscope PDF aliases/download client, request a repeat upload, or substitute the supply report, related Biology manual, MSCL, syllabus or Physics scans. Resume only with a materially new authorized route that supplies the exact registered original.
+
+---
+
 ## 2026-12-21 — ZN-01 source-route ledger refresh accepted; exact-head CI #423/#343 pass
 
 - Current source-ledger/documentation commit: [e24d2a551dcbf6599dfff7ca4157a1442abc5f79](https://github.com/snchat78-svg/LabVerse/commit/e24d2a551dcbf6599dfff7ca4157a1442abc5f79). It appends two new route observations to the existing ZN-01 ledger, extends its strict validator, adds two regression tests, and records the audit in the ZN-01 report. No app runtime, experiment model, stockroom item, candidate ID or source approval was changed.
