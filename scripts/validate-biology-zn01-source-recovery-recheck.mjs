@@ -28,6 +28,8 @@ const ROUTES = [
   ["ZN01-2026-12-07-10", "NCERT_OFFICIAL_DOWNLOAD_CLIENT_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
   ["ZN01-2026-12-08-11", "NCERT_OFFICIAL_RELATED_BIOLOGY_KIT_MANUAL_CONTENT_REVIEW", "BIO-MANUAL-13163"],
   ["ZN01-2026-12-14-12", "NCERT_OFFICIAL_WWW_DOWNLOAD_QUERY_ALIAS_RETRY", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-21-13", "NCERT_OFFICIAL_KIT_SUPPLY_RECORDS_CROSSCHECK", "BIO-KIT-WITH-MICROSCOPE"],
+  ["ZN01-2026-12-21-14", "LIBRARY_REFRESHED_PDF_INVENTORY_AND_NEW_UPLOADS_REVIEW", "BIO-KIT-WITH-MICROSCOPE"],
 ];
 const INDEX_URL = "https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en";
 const PDF_URLS = [
@@ -78,6 +80,8 @@ export function validateRows(rows) {
   const downloadClient = byRoute.get(ROUTES[9][1]);
   const officialManual = byRoute.get(ROUTES[10][1]);
   const wwwQuery = byRoute.get(ROUTES[11][1]);
+  const supplyRecords = byRoute.get(ROUTES[12][1]);
+  const refreshedLibrary = byRoute.get(ROUTES[13][1]);
 
   if (index) {
     check(index.reference === INDEX_URL, "official NCERT index URL changed");
@@ -251,6 +255,38 @@ export function validateRows(rows) {
       wwwQuery.next_action.includes("Do not use a mirror"),
       "new route must preserve no-repeat and exact-source boundaries");
   }
+  if (supplyRecords) {
+    check(supplyRecords.reference === "https://www.ncert.nic.in/division/dek/pdf/Summary_of_Kits.pdf; https://www.ncert.nic.in/division/dek/pdf/Details_of_Kits.pdf",
+      "official supply-record references changed");
+    check(supplyRecords.outcome === "SUPPLY_RECORDS_REVIEWED_NOT_REGISTERED_SPECIFICATION",
+      "supply records must remain distinct from the registered Biology kit specification");
+    check(blank(supplyRecords.expected_byte_count) && blank(supplyRecords.observed_byte_count) &&
+      supplyRecords.observed_file_count === "0",
+      "parsed supply-record text must not be claimed as complete local PDF acquisition");
+    check(supplyRecords.evidence_boundary.includes("dated as on 09/12/2023") &&
+      supplyRecords.evidence_boundary.includes("not the registered item specification") &&
+      supplyRecords.evidence_boundary.includes("no complete local PDF bytes"),
+      "supply-record evidence boundary missing");
+    check(supplyRecords.next_action.includes("Do not substitute") &&
+      supplyRecords.next_action.includes("complete exact original"),
+      "supply records must not replace the registered source");
+  }
+  if (refreshedLibrary) {
+    check(refreshedLibrary.observed_file_count === "11",
+      "refreshed Library PDF inventory must retain eleven entries");
+    check(blank(refreshedLibrary.expected_byte_count) && blank(refreshedLibrary.observed_byte_count),
+      "refreshed Library inventory must not claim acquisition/authentication of source bytes");
+    check(refreshedLibrary.outcome === "REGISTERED_CANDIDATE_NOT_PRESENT_IN_REFRESHED_ACCESSIBLE_LIBRARY_PDF_LIST",
+      "refreshed Library outcome changed");
+    check(refreshedLibrary.evidence_boundary.includes("20261207_174905.pdf") &&
+      refreshedLibrary.evidence_boundary.includes("416020 bytes") &&
+      refreshedLibrary.evidence_boundary.includes("Class XI Physics question paper") &&
+      refreshedLibrary.evidence_boundary.includes("two historical SSBK upload fingerprints"),
+      "new Library files must remain identified as unrelated; historical receipts preserved");
+    check(refreshedLibrary.next_action.includes("Do not treat the three Physics-paper scans") &&
+      refreshedLibrary.next_action.includes("do not request another upload"),
+      "refreshed Library no-substitution/no-repeat-upload boundary missing");
+  }
   return errors;
 }
 
@@ -271,6 +307,8 @@ async function main() {
   console.log("PASS: failed download-client attempt is recorded without claiming source absence or acquired bytes");
   console.log("PASS: official 2018 Biology kit manual is recorded as supplementary only; specification, rights and binary-authentication gates remain open");
   console.log("PASS: new official www/query URL returned no bytes; no source-absence claim or pointless retry");
+  console.log("PASS: NCERT supply/distribution PDFs remain distinct from the registered Biology specification");
+  console.log("PASS: refreshed 11-entry Library inventory contains no authenticated Biology-with-microscope original");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch((error) => {

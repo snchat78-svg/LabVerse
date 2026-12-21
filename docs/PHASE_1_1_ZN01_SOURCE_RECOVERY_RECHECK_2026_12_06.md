@@ -173,3 +173,20 @@ The route uses the official `www.ncert.nic.in` host alias and the `download=1` q
 - Dashboard Actions [#49249613243](https://github.com/snchat78-svg/LabVerse/actions/runs/49249613243) completed **SUCCESS** at the same exact head.
 - React app Actions [#49249613253](https://github.com/snchat78-svg/LabVerse/actions/runs/49249613253) completed **SUCCESS** at the same exact head: TypeScript, generated-data check, production build, bundle budget, previews, browser smoke, dashboard parity and full 515/515 item-level stockroom coverage all passed.
 - This CI success validates the route ledger and app; it does not authenticate the missing Biology PDF or close any ZN-01 page/rights/method/safety gate.
+
+
+## 2026-12-21 — Fresh NCERT supply-record route and refreshed Library inventory
+
+A new official NCERT navigation route was opened from the DEK “Details of Educational Kits Supplied to different States/UTs” page:
+
+- [Summary of Kits.pdf](https://www.ncert.nic.in/division/dek/pdf/Summary_of_Kits.pdf) is a one-page state-wise supply summary dated as on 09/12/2023. Its categories include secondary science kits with and without microscope, but it is not the separately registered Secondary Stage Biology Kit with Microscope (Grades 11–12) specification.
+- [Details_of_Kits.pdf](https://www.ncert.nic.in/division/dek/pdf/Details_of_Kits.pdf) is a 385-page supply/distribution report. Its extracted PDF text search did not return “Biology” or “microscope”. It is not an item-level source for ZN-01. The PDF screenshot endpoint returned an access error, so no page image is claimed as visually inspected.
+- Both are official-hosted supply/distribution documents, not the registered kit specification. Parsed text is not complete binary acquisition: no current byte count, ETag, SHA-256 or full local PDF was obtained. No current school stock is established.
+
+The accessible Library PDF inventory was refreshed and now contains 11 entries. The three additional files 20261207_174905.pdf, 20261207_174905(1).pdf and 20261207_174905(2).pdf are each 416,020 bytes. PDF pages 1 and 3 were visually checked in each; the sampled pages show a Class XI Physics question paper, not the Biology microscope-kit specification. The other named LabVerse PDFs remain the RBSE syllabus (11_2027_copy.pdf) and Chemistry microscale specification (MSCL_copy.pdf). The two historical SSBK upload hashes are unchanged and neither is treated as currently available/authenticated.
+
+- Appended routes ZN01-2026-12-21-13 and ZN01-2026-12-21-14 to the existing append-only CSV ledger.
+- Extended the existing source-recovery validator and regression tests to preserve the distinction between supply records, unrelated Library PDFs and the exact registered specification.
+- No item IDs or candidate relationships were changed. SPEC-047 PDF page 54 / printed 59 and SPEC-125 PDF page 140 / printed 145 remain uninspected. No candidate is promoted, no rights/method/safety approval is inferred, and no worksheet/model/asset is implemented.
+
+**Disposition unchanged:** ZN-01 remains blocked at complete exact-original acquisition. Keep both historical hashes and all five existing candidate IDs separate. Do not retry the same official PDF aliases, do not use supply records or the related Biology manual as a substitute, and do not request a repeat upload. Resume only when a materially new authorized route returns the complete exact original bytes; record byte count/SHA-256 before inspecting the two queued pages.

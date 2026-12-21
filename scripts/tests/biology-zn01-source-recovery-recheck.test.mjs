@@ -9,10 +9,10 @@ async function readLedger() {
 }
 const cloneRows = (rows) => rows.map((row) => ({ ...row }));
 
-test("2026-12-14 recheck ledger has the exact 11-column schema and twelve ordered records", async () => {
+test("2026-12-21 recheck ledger has the exact 11-column schema and fourteen ordered records", async () => {
   const rows = await readLedger();
   assert.equal(Object.keys(rows[0]).join("|"), EXPECTED_HEADERS.join("|"));
-  assert.equal(rows.length, 12);
+  assert.equal(rows.length, 14);
   assert.deepEqual(validateRows(rows), []);
 });
 
@@ -165,4 +165,42 @@ test("new official www-host download-query route records inaccessible response w
   const retry = cloneRows(await readLedger());
   retry[11].next_action = "Do not repeat this URL form without a new route.";
   assert.ok(validateRows(retry).some((error) => /no-repeat and exact-source boundaries/i.test(error)));
+});
+
+test("2026-12-21 NCERT kit-supply PDFs are distribution evidence, not the Biology specification", async () => {
+  const rows = cloneRows(await readLedger());
+  const supply = rows[12];
+  assert.equal(supply.route_check_id, "ZN01-2026-12-21-13");
+  assert.equal(supply.source_id, "BIO-KIT-WITH-MICROSCOPE");
+  assert.equal(supply.route, "NCERT_OFFICIAL_KIT_SUPPLY_RECORDS_CROSSCHECK");
+  assert.equal(supply.outcome, "SUPPLY_RECORDS_REVIEWED_NOT_REGISTERED_SPECIFICATION");
+  assert.equal(supply.observed_file_count, "0");
+  assert.equal(supply.observed_byte_count, "");
+  assert.deepEqual(validateRows(rows), []);
+  const acquired = cloneRows(await readLedger());
+  acquired[12].observed_byte_count = "1000000";
+  assert.ok(validateRows(acquired).some(error => /parsed supply-record text must not be claimed/i.test(error)));
+  const substituted = cloneRows(await readLedger());
+  substituted[12].outcome = "REGISTERED_SPECIFICATION_ACQUIRED";
+  assert.ok(validateRows(substituted).some(error => /supply records must remain distinct/i.test(error)));
+});
+
+test("2026-12-21 refreshed Library inventory preserves unrelated Physics scans and historical SSBK fingerprints", async () => {
+  const rows = cloneRows(await readLedger());
+  const library = rows[13];
+  assert.equal(library.route_check_id, "ZN01-2026-12-21-14");
+  assert.equal(library.source_id, "BIO-KIT-WITH-MICROSCOPE");
+  assert.equal(library.route, "LIBRARY_REFRESHED_PDF_INVENTORY_AND_NEW_UPLOADS_REVIEW");
+  assert.equal(library.observed_file_count, "11");
+  assert.equal(library.outcome, "REGISTERED_CANDIDATE_NOT_PRESENT_IN_REFRESHED_ACCESSIBLE_LIBRARY_PDF_LIST");
+  assert.deepEqual(validateRows(rows), []);
+  const staleCount = cloneRows(await readLedger());
+  staleCount[13].observed_file_count = "8";
+  assert.ok(validateRows(staleCount).some(error => /eleven entries/i.test(error)));
+  const promoted = cloneRows(await readLedger());
+  promoted[13].outcome = "REGISTERED_SPECIFICATION_ACQUIRED";
+  assert.ok(validateRows(promoted).some(error => /refreshed Library outcome changed/i.test(error)));
+  const repeatUpload = cloneRows(await readLedger());
+  repeatUpload[13].next_action = "Ask the user to upload the same SSBK PDF again.";
+  assert.ok(validateRows(repeatUpload).some(error => /no-substitution\/no-repeat-upload boundary/i.test(error)));
 });
