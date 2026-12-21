@@ -99,3 +99,9 @@ Research summaries preserve disagreement and negative results. Do not discard nu
 ## AI and autonomy boundary
 
 Optional AI may help search/summarise permitted literature, organise notes or propose candidate hypotheses. It may not fabricate papers, data, equations or results; override domain computations; claim novelty from a limited search; approve hazardous procedures; or label a discovery without independent validation. Researcher/teacher review remains essential.
+
+## Source-backed expected-range registry
+
+The Research Studio expected-range registry is versioned and starts empty. A source candidate can be an exact match only when the dataset axis variable name, its operational definition and the unit string all match exactly; a similar name, an alternate definition or a different unit remains a possible match and is never converted or applied. Multiple exact source records are retained independently; no source is silently selected over another.
+
+A range is eligible for comparison only with an individual traceable source record whose content is VERIFIED_FOR_USE, whose rights are PERMITTED_FOR_THIS_USE, whose method provenance is VERIFIED, and whose qualified domain review and hazard review are recorded as APPROVED and PASSED/REVIEWED_NOT_APPLICABLE. A typed URL, a general source-registry listing or a browser fixture does not clear these gates. Out-of-range readings are review prompts only; raw data are immutable and are never auto-rejected. Until real range-level evidence passes every gate, the production registry remains empty and generic IQR prompts remain distinct from physical/domain limits.

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {reviewResearchDataset} from "../src/researchDataQuality.js";
+import {reviewResearchDataset, matchExpectedRanges} from "../src/researchDataQuality.js";
+import {SOURCE_BACKED_EXPECTED_RANGES} from "../src/expectedRangeRegistry.js";
 
 const empty = reviewResearchDataset({pairs:[]});
 assert.equal(empty.status,"NO_DATA");
@@ -54,3 +55,93 @@ const zeroIqr = reviewResearchDataset({pairs:[
 assert.ok(zeroIqr.notes.some(note=>/interquartile range is zero/.test(note)));
 
 console.log("Research dataset quality unit tests: incomplete/invalid values, numeric duplicate detection, repeated-X replicate handling, IQR outlier prompts, small-sample and zero-IQR limits, non-mutating raw-data preservation PASS.");
+
+
+assert.deepEqual(SOURCE_BACKED_EXPECTED_RANGES, [],
+  "production range registry stays empty until real source-level gates pass");
+
+// TEST-ONLY fixtures exercise code paths. They are not external sources,
+// methods, approvals, observations or production expected-range entries.
+function qualifiedTestFixture(recordId, lower, upper) {
+  return {
+    recordId,
+    variableName:"Elapsed time",
+    operationalDefinition:"Elapsed time from the defined start event to the defined stop event.",
+    unit:"s",
+    lower, upper, lowerInclusive:true, upperInclusive:true,
+    source:{
+      sourceId:"TEST-ONLY-SOURCE",
+      title:"Synthetic expected-range fixture; not a scientific source",
+      canonicalUrl:"https://example.invalid/expected-range-fixture",
+      locator:"Synthetic fixture section",
+      citation:"TEST ONLY — no external evidence",
+      contentStatus:"VERIFIED_FOR_USE",
+      rightsStatus:"PERMITTED_FOR_THIS_USE"
+    },
+    method:{reference:"TEST ONLY — synthetic method fixture",provenanceStatus:"VERIFIED"},
+    review:{
+      domainReviewStatus:"APPROVED",
+      hazardReviewStatus:"REVIEWED_NOT_APPLICABLE",
+      reviewerReference:"TEST ONLY — synthetic reviewer",
+      reviewedAt:"2026-12-20T00:00:00.000Z"
+    }
+  };
+}
+const rangeDataset = {
+  xVariableName:"Elapsed time",
+  xVariableDefinition:"Elapsed time from the defined start event to the defined stop event.",
+  xUnit:"s",
+  yVariableName:"Signal",
+  yVariableDefinition:"Measured signal at the detector output.",
+  yUnit:"mV",
+  pairs:[{x:"1",y:"2"},{x:"3",y:"4"}]
+};
+const qualifiedA = qualifiedTestFixture("TEST-ONLY-RANGE-A", 2, 8);
+const qualifiedB = qualifiedTestFixture("TEST-ONLY-RANGE-B", 4, 6);
+const exactReview = reviewResearchDataset(rangeDataset, [qualifiedA, qualifiedB]);
+assert.equal(exactReview.expectedRanges.x.status,"EXACT_MATCH");
+assert.deepEqual(exactReview.expectedRanges.x.exactMatches.map(match=>match.recordId),
+  ["TEST-ONLY-RANGE-A","TEST-ONLY-RANGE-B"],"preserve every exact one-to-many source match");
+assert.deepEqual(exactReview.expectedRanges.x.exactMatches[0].outOfRangeRows,[1]);
+assert.deepEqual(exactReview.expectedRanges.x.exactMatches[1].outOfRangeRows,[1,2]);
+assert.equal(exactReview.expectedRanges.y.status,"NO_MATCH");
+assert.equal(exactReview.status,"REVIEW_FLAGS");
+assert.match(exactReview.warnings.join(" "),/not automatic rejection/);
+assert.deepEqual(rangeDataset.pairs,[{x:"1",y:"2"},{x:"3",y:"4"}],
+  "range review must never mutate raw observations");
+
+const unitCandidate = matchExpectedRanges({
+  variableName:"Elapsed time",
+  operationalDefinition:qualifiedA.operationalDefinition,
+  unit:"ms"
+}, [{row:1,value:1000}], [qualifiedA]);
+assert.equal(unitCandidate.status,"POSSIBLE_MATCH");
+assert.equal(unitCandidate.possibleMatches.length,1);
+assert.match(unitCandidate.possibleMatches[0].mismatchReasons.join(" "),/unit string is not an exact match/);
+assert.equal(unitCandidate.possibleMatches[0].outOfRangeRows,undefined,
+  "possible unit matches are not converted or compared");
+
+const definitionCandidate = matchExpectedRanges({
+  variableName:"Elapsed time",
+  operationalDefinition:"A different operational definition.",
+  unit:"s"
+}, [{row:1,value:1000}], [qualifiedA]);
+assert.equal(definitionCandidate.status,"POSSIBLE_MATCH");
+assert.match(definitionCandidate.possibleMatches[0].mismatchReasons.join(" "),/operational definition is not an exact match/);
+
+const blocked = qualifiedTestFixture("TEST-ONLY-UNQUALIFIED", 2, 8);
+blocked.source.contentStatus = "CONTENT_INSPECTED";
+blocked.source.rightsStatus = "UNKNOWN";
+blocked.method.provenanceStatus = "REFERENCE_RECORDED_NOT_VERIFIED";
+blocked.review.domainReviewStatus = "PENDING";
+blocked.review.hazardReviewStatus = "NOT_REVIEWED";
+const blockedReview = reviewResearchDataset(rangeDataset, [blocked]);
+assert.equal(blockedReview.expectedRanges.x.status,"EXACT_MATCH_UNQUALIFIED");
+const blockers = blockedReview.expectedRanges.x.exactMatches[0].blockers.join(" ");
+assert.match(blockers,/source content is not verified/);
+assert.match(blockers,/reuse rights are not documented/);
+assert.match(blockers,/method provenance is not verified/);
+assert.match(blockers,/domain review is not approved/);
+assert.match(blockers,/hazard review is not passed/);
+assert.deepEqual(blockedReview.expectedRanges.x.exactMatches[0].outOfRangeRows,[],
+  "an exact metadata match cannot be evaluated unless every evidence gate passes");

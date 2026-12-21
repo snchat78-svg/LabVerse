@@ -1,3 +1,5 @@
+import {SOURCE_BACKED_EXPECTED_RANGES} from "./expectedRangeRegistry.js";
+
 const NUMERIC_TEXT = /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/;
 
 function readFiniteNumber(value) {
@@ -38,12 +40,121 @@ function screenAxis(entries, axis) {
   };
 }
 
+function qualificationBlockers(record) {
+  const blockers = [];
+  const nonBlank = value => typeof value === "string" && value.trim().length > 0;
+  if (!nonBlank(record?.recordId)) blockers.push("range record ID missing");
+  if (!nonBlank(record?.variableName) || !nonBlank(record?.operationalDefinition) ||
+      !nonBlank(record?.unit)) blockers.push("variable identity, operational definition or unit missing");
+  if (!Number.isFinite(record?.lower) || !Number.isFinite(record?.upper) ||
+      record.lower > record.upper) blockers.push("finite ordered lower/upper bounds missing");
+  if (typeof record?.lowerInclusive !== "boolean" || typeof record?.upperInclusive !== "boolean") {
+    blockers.push("bound inclusivity is not specified");
+  }
+  const source = record?.source;
+  if (!nonBlank(source?.sourceId) || !nonBlank(source?.title) ||
+      !nonBlank(source?.locator) || !nonBlank(source?.citation) ||
+      !/^https?:\/\//i.test(source?.canonicalUrl || "")) {
+    blockers.push("traceable source citation and locator incomplete");
+  }
+  if (source?.contentStatus !== "VERIFIED_FOR_USE") blockers.push("source content is not verified for this use");
+  if (source?.rightsStatus !== "PERMITTED_FOR_THIS_USE") blockers.push("reuse rights are not documented for this use");
+  if (!nonBlank(record?.method?.reference) || record?.method?.provenanceStatus !== "VERIFIED") {
+    blockers.push("method provenance is not verified");
+  }
+  if (record?.review?.domainReviewStatus !== "APPROVED") blockers.push("qualified domain review is not approved");
+  if (record?.review?.hazardReviewStatus !== "PASSED" &&
+      record?.review?.hazardReviewStatus !== "REVIEWED_NOT_APPLICABLE") {
+    blockers.push("hazard review is not passed or reviewed as not applicable");
+  }
+  if (!nonBlank(record?.review?.reviewerReference) ||
+      !Number.isFinite(Date.parse(record?.review?.reviewedAt || ""))) {
+    blockers.push("reviewer reference or review date is missing");
+  }
+  return blockers;
+}
+
+function isOutsideExpectedRange(value, record) {
+  return (value < record.lower || (value === record.lower && !record.lowerInclusive)) ||
+    (value > record.upper || (value === record.upper && !record.upperInclusive));
+}
+
+/**
+ * Exact matching requires the variable name, operational definition and unit
+ * strings to match exactly. Possible matches are retained as candidates only.
+ * No unit conversion or nearest-record selection is performed.
+ */
+export function matchExpectedRanges(variable, observations = [], registry = SOURCE_BACKED_EXPECTED_RANGES) {
+  const name = typeof variable?.variableName === "string" ? variable.variableName : "";
+  const definition = typeof variable?.operationalDefinition === "string" ? variable.operationalDefinition : "";
+  const unit = typeof variable?.unit === "string" ? variable.unit : "";
+  const hasCompleteIdentity = Boolean(name.trim() && definition.trim() && unit.trim());
+  const exactMatches = [];
+  const possibleMatches = [];
+  const records = Array.isArray(registry) ? registry : [];
+
+  for (const record of records) {
+    const recordName = typeof record?.variableName === "string" ? record.variableName : "";
+    const recordDefinition = typeof record?.operationalDefinition === "string" ? record.operationalDefinition : "";
+    const recordUnit = typeof record?.unit === "string" ? record.unit : "";
+    const exact = hasCompleteIdentity && recordName === name &&
+      recordDefinition === definition && recordUnit === unit;
+    const sameName = Boolean(name.trim() && recordName.trim() &&
+      name.trim().toLocaleLowerCase() === recordName.trim().toLocaleLowerCase());
+    const sameDefinition = Boolean(definition.trim() && recordDefinition.trim() &&
+      definition.trim() === recordDefinition.trim());
+    if (!exact && !sameName && !sameDefinition) continue;
+
+    const blockers = qualificationBlockers(record);
+    const summary = {
+      recordId: typeof record?.recordId === "string" ? record.recordId : "",
+      variableName: recordName,
+      operationalDefinition: recordDefinition,
+      unit: recordUnit,
+      sourceTitle: typeof record?.source?.title === "string" ? record.source.title : "",
+      sourceCitation: typeof record?.source?.citation === "string" ? record.source.citation : "",
+      sourceLocator: typeof record?.source?.locator === "string" ? record.source.locator : "",
+      eligible: blockers.length === 0,
+      blockers
+    };
+    if (exact) {
+      const outOfRangeRows = summary.eligible
+        ? observations.filter(entry => isOutsideExpectedRange(entry.value, record)).map(entry => entry.row)
+        : [];
+      exactMatches.push({
+        ...summary,
+        lower: Number.isFinite(record.lower) ? record.lower : null,
+        upper: Number.isFinite(record.upper) ? record.upper : null,
+        lowerInclusive: record.lowerInclusive === true,
+        upperInclusive: record.upperInclusive === true,
+        outOfRangeRows
+      });
+    } else {
+      const mismatchReasons = [];
+      if (recordName !== name) mismatchReasons.push("variable name is not an exact string match");
+      if (recordDefinition !== definition) mismatchReasons.push("operational definition is not an exact match");
+      if (recordUnit !== unit) mismatchReasons.push("unit string is not an exact match; conversion is not attempted");
+      possibleMatches.push({...summary, mismatchReasons});
+    }
+  }
+
+  let status = "NO_MATCH";
+  if (exactMatches.length) {
+    status = exactMatches.some(match => match.eligible) ? "EXACT_MATCH" : "EXACT_MATCH_UNQUALIFIED";
+  } else if (possibleMatches.length) {
+    status = "POSSIBLE_MATCH";
+  } else if (!hasCompleteIdentity) {
+    status = "INSUFFICIENT_METADATA";
+  }
+  return {status, exactMatches, possibleMatches};
+}
+
 /**
  * Review paired numeric observations without mutating the source.
  * Repeated X values are kept as possible replicates; only exact numeric X–Y duplicates
  * are flagged as duplicate pairs. IQR findings are prompts for human review, not errors.
  */
-export function reviewResearchDataset(dataset) {
+export function reviewResearchDataset(dataset, expectedRangeRegistry = SOURCE_BACKED_EXPECTED_RANGES) {
   const rows = Array.isArray(dataset?.pairs) ? dataset.pairs : [];
   const complete = [];
   const emptyRows = [];
@@ -110,7 +221,40 @@ export function reviewResearchDataset(dataset) {
 
   const xScreen = screenAxis(complete, "x");
   const yScreen = screenAxis(complete, "y");
+  const expectedRanges = {
+    x: matchExpectedRanges({
+      variableName: dataset?.xVariableName,
+      operationalDefinition: dataset?.xVariableDefinition,
+      unit: dataset?.xUnit
+    }, complete.map(entry => ({row: entry.row, value: entry.x})), expectedRangeRegistry),
+    y: matchExpectedRanges({
+      variableName: dataset?.yVariableName,
+      operationalDefinition: dataset?.yVariableDefinition,
+      unit: dataset?.yUnit
+    }, complete.map(entry => ({row: entry.row, value: entry.y})), expectedRangeRegistry)
+  };
   const outliers = [...xScreen.outliers, ...yScreen.outliers];
+  for (const axis of ["x", "y"]) {
+    const review = expectedRanges[axis];
+    for (const match of review.exactMatches) {
+      if (!match.eligible) {
+        warnings.push("Exact expected-range metadata match for " + axis.toUpperCase() +
+          " was not applied: " + match.blockers.join("; ") + ".");
+      } else if (match.outOfRangeRows.length) {
+        warnings.push("Source-backed expected-range review for " + axis.toUpperCase() +
+          " (" + match.sourceTitle + ") flags row(s) " + match.outOfRangeRows.join(", ") +
+          " for human review. Raw readings are retained; this is not automatic rejection.");
+      }
+    }
+    if (review.possibleMatches.length) {
+      notes.push(review.possibleMatches.length + " possible expected-range reference(s) for " +
+        axis.toUpperCase() + " were retained but not applied because the variable definition or exact unit did not match.");
+    }
+    if (review.status === "INSUFFICIENT_METADATA") {
+      notes.push("Expected-range matching for " + axis.toUpperCase() +
+        " needs an exact variable name, operational definition and unit.");
+    }
+  }
   for (const entry of outliers) {
     warnings.push("Potential statistical outlier on " + entry.axis.toUpperCase() + " at row " + entry.row + ": " + entry.value + " is outside the generic 1.5×IQR fence (" + entry.lowerFence + " to " + entry.upperFence + "). Inspect context; this does not prove an error.");
   }
@@ -124,11 +268,13 @@ export function reviewResearchDataset(dataset) {
   notes.push(xScreen.note, yScreen.note);
   notes.push("No source-backed physical/domain allowable range is configured. Units are kept separate as entered; no conversion, removal, correction or scientific approval is performed.");
 
+  const hasSourceRangeReview = ["x", "y"].some(axis =>
+    expectedRanges[axis].exactMatches.some(match => match.eligible && match.outOfRangeRows.length));
   const status = (incompleteRows.length || invalidRows.length)
     ? "ENTRY_ISSUES"
     : complete.length === 0
       ? "NO_DATA"
-      : (duplicatePairs.length || outliers.length)
+      : (duplicatePairs.length || outliers.length || hasSourceRangeReview)
         ? "REVIEW_FLAGS"
         : "NO_AUTOMATIC_FLAGS";
 
@@ -142,6 +288,7 @@ export function reviewResearchDataset(dataset) {
     duplicatePairs,
     repeatedXGroups,
     outliers,
+    expectedRanges,
     warnings,
     notes
   };

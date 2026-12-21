@@ -165,15 +165,18 @@ type ResearchDatasetProvenanceStatus = "NOT_PROVIDED" | "REFERENCE_RECORDED_NOT_
 type ResearchDataPair = { x: string; y: string };
 type ResearchDataset = {
   xVariableName: string;
+  xVariableDefinition: string;
   xUnit: string;
   yVariableName: string;
+  yVariableDefinition: string;
   yUnit: string;
   origin: ResearchDatasetOrigin;
   sourceMethodReference: string;
   provenanceStatus: ResearchDatasetProvenanceStatus;
   pairs: ResearchDataPair[];
 };
-type ResearchDatasetTextField = "xVariableName" | "xUnit" | "yVariableName" | "yUnit" | "sourceMethodReference";
+type ResearchDatasetTextField = "xVariableName" | "xVariableDefinition" | "xUnit" |
+  "yVariableName" | "yVariableDefinition" | "yUnit" | "sourceMethodReference";
 type ResearchDraft = {
   question: string; hypothesis: string; alternative: string; independentVariable: string;
   dependentVariable: string; controls: string; protocolObjective: string; methodProvenance: string;
@@ -186,9 +189,10 @@ type ResearchDraftLoad = {
   status: "empty" | "saved" | "migrated" | "invalid" | "unavailable";
 };
 type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
-type ResearchDraftEnvelope = { schemaVersion: 3; savedAt: string; draft: ResearchDraft };
+type ResearchDraftEnvelope = { schemaVersion: 4; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
-const RESEARCH_DRAFT_SCHEMA_VERSION = 3;
+const RESEARCH_DRAFT_SCHEMA_VERSION = 4;
+const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
 const RESEARCH_DATASET_MAX_PAIRS = 500;
@@ -203,7 +207,8 @@ const RESEARCH_DRAFT_FIELDS: (keyof Omit<ResearchDraft, "dataset">)[] = [
   "safetyReviewStatus", "safetyReviewReference"
 ];
 const EMPTY_RESEARCH_DATASET: ResearchDataset = {
-  xVariableName: "", xUnit: "", yVariableName: "", yUnit: "",
+  xVariableName: "", xVariableDefinition: "", xUnit: "",
+  yVariableName: "", yVariableDefinition: "", yUnit: "",
   origin: "LEARNER_ENTERED", sourceMethodReference: "",
   provenanceStatus: "NOT_PROVIDED", pairs: []
 };
@@ -231,12 +236,16 @@ function isFiniteNumericObservation(value: string): boolean {
   return /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/.test(trimmed) &&
     Number.isFinite(Number(trimmed));
 }
-function parseResearchDataset(value: unknown): ResearchDataset | null {
+function parseResearchDataset(value: unknown, legacySchemaV3 = false): ResearchDataset | null {
   if (!isRecord(value)) return null;
   const boundedText = (key: string, limit: number) =>
     typeof value[key] === "string" && (value[key] as string).length <= limit;
-  if (!boundedText("xVariableName", 200) || !boundedText("xUnit", 64) ||
-      !boundedText("yVariableName", 200) || !boundedText("yUnit", 64) ||
+  const legacyDefinitionsMissing = legacySchemaV3 &&
+    value.xVariableDefinition === undefined && value.yVariableDefinition === undefined;
+  if (!boundedText("xVariableName", 200) ||
+      (!legacyDefinitionsMissing && (!boundedText("xVariableDefinition", RESEARCH_DATASET_MAX_DEFINITION_LENGTH) ||
+       !boundedText("yVariableDefinition", RESEARCH_DATASET_MAX_DEFINITION_LENGTH))) ||
+      !boundedText("xUnit", 64) || !boundedText("yVariableName", 200) || !boundedText("yUnit", 64) ||
       !boundedText("sourceMethodReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH) ||
       (value.origin !== "LEARNER_ENTERED" && value.origin !== "IMPORTED") ||
       (value.provenanceStatus !== "NOT_PROVIDED" &&
@@ -269,8 +278,12 @@ function parseResearchDataset(value: unknown): ResearchDataset | null {
       (!(value.xVariableName as string).trim() || !(value.xUnit as string).trim() ||
        !(value.yVariableName as string).trim() || !(value.yUnit as string).trim())) return null;
   return {
-    xVariableName: value.xVariableName as string, xUnit: value.xUnit as string,
-    yVariableName: value.yVariableName as string, yUnit: value.yUnit as string,
+    xVariableName: value.xVariableName as string,
+    xVariableDefinition: legacyDefinitionsMissing ? "" : value.xVariableDefinition as string,
+    xUnit: value.xUnit as string,
+    yVariableName: value.yVariableName as string,
+    yVariableDefinition: legacyDefinitionsMissing ? "" : value.yVariableDefinition as string,
+    yUnit: value.yUnit as string,
     origin: value.origin as ResearchDatasetOrigin, sourceMethodReference,
     provenanceStatus: expectedStatus, pairs
   };
@@ -281,8 +294,8 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
   );
   const dataset = draft.dataset;
   const datasetMetadata = [
-    dataset.xVariableName, dataset.xUnit, dataset.yVariableName,
-    dataset.yUnit, dataset.sourceMethodReference
+    dataset.xVariableName, dataset.xVariableDefinition, dataset.xUnit,
+    dataset.yVariableName, dataset.yVariableDefinition, dataset.yUnit, dataset.sourceMethodReference
   ].some(value => value.trim().length > 0);
   const datasetPairs = dataset.pairs.some(pair =>
     pair.x.trim().length > 0 || pair.y.trim().length > 0
@@ -291,7 +304,7 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
 }
 function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
   if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2 &&
-      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
+      value.schemaVersion !== 3 && value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
       typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
       !isRecord(value.draft)) return null;
   const draftRecord = value.draft;
@@ -309,8 +322,8 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
         status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
     if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
   }
-  if (value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
-    const dataset = parseResearchDataset(draftRecord.dataset);
+  if (value.schemaVersion === 3 || value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
+    const dataset = parseResearchDataset(draftRecord.dataset, value.schemaVersion === 3);
     if (!dataset) return null;
     draft.dataset = dataset;
   }
@@ -1844,11 +1857,16 @@ export default function App() {
                       <div className="eyebrow">RESEARCH DATASET — RAW OBSERVATIONS</div>
                       <h3 id="research-dataset-heading">Paired X–Y measurements</h3>
                     </div>
-                    <p>Enter or import raw values as recorded. Keep the exact unit with each variable. LabVerse preserves typed value strings; it does not convert units, infer missing values, fit a curve or claim a scientific result.</p>
+                    <p>Enter or import raw values as recorded. Describe exactly what each variable measures and keep its exact unit. Source-backed range matching requires exact variable-name, operational-definition and unit strings; missing definitions are not inferred.</p>
                     <div className="research-protocol-grid">
                       <label>X variable name
                         <input id="research-dataset-x-name" maxLength={200} value={researchDraft.dataset.xVariableName}
                           onChange={event => updateResearchDatasetText("xVariableName", event.target.value)} />
+                      </label>
+                      <label>X operational definition
+                        <input id="research-dataset-x-definition" maxLength={RESEARCH_DATASET_MAX_DEFINITION_LENGTH}
+                          value={researchDraft.dataset.xVariableDefinition}
+                          onChange={event => updateResearchDatasetText("xVariableDefinition", event.target.value)} />
                       </label>
                       <label>X exact unit
                         <input id="research-dataset-x-unit" maxLength={64} value={researchDraft.dataset.xUnit}
@@ -1857,6 +1875,11 @@ export default function App() {
                       <label>Y variable name
                         <input id="research-dataset-y-name" maxLength={200} value={researchDraft.dataset.yVariableName}
                           onChange={event => updateResearchDatasetText("yVariableName", event.target.value)} />
+                      </label>
+                      <label>Y operational definition
+                        <input id="research-dataset-y-definition" maxLength={RESEARCH_DATASET_MAX_DEFINITION_LENGTH}
+                          value={researchDraft.dataset.yVariableDefinition}
+                          onChange={event => updateResearchDatasetText("yVariableDefinition", event.target.value)} />
                       </label>
                       <label>Y exact unit
                         <input id="research-dataset-y-unit" maxLength={64} value={researchDraft.dataset.yUnit}

@@ -2291,8 +2291,10 @@ async function main() {
     await page.locator("#protocol-safety-status").selectOption("REVIEW_REQUESTED");
     await page.locator("#protocol-safety-reference").fill("Review requested; this is not an approval.");
     await page.locator("#research-dataset-x-name").fill("Light intensity");
+    await page.locator("#research-dataset-x-definition").fill("Synthetic fixture definition: illuminance incident on the declared sample plane.");
     await page.locator("#research-dataset-x-unit").fill("lux");
     await page.locator("#research-dataset-y-name").fill("Oxygen production rate");
+    await page.locator("#research-dataset-y-definition").fill("Synthetic fixture definition: oxygen volume recorded per elapsed minute.");
     await page.locator("#research-dataset-y-unit").fill("mL/min");
     await page.locator("#research-dataset-origin").selectOption("LEARNER_ENTERED");
     await page.locator("#research-dataset-source-reference").fill("Synthetic browser fixture only; not physical experimental evidence. Reference not verified.");
@@ -2323,6 +2325,8 @@ async function main() {
     assert.match(qualityReviewText, /Potential statistical outlier on Y at row 5/);
     assert.match(qualityReviewText, /valid repeated trial/);
     assert.match(qualityReviewText, /not a physical or domain-approved allowable range/);
+    assert.match(qualityReviewText, /Source-backed expected-range review/);
+    assert.match(qualityReviewText, /No matching source-backed range record is registered/);
     const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);
@@ -2335,15 +2339,17 @@ async function main() {
     assert.match(await page.locator(".research-workspace").innerText(), /Research draft preview ready/);
     await page.getByText(/Draft saved locally on this device/i).waitFor();
     const storedDraft = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(storedDraft.schemaVersion, 3);
+    assert.equal(storedDraft.schemaVersion, 4);
     assert.equal(Number.isFinite(Date.parse(storedDraft.savedAt)), true);
     assert.equal(storedDraft.draft.question, "Does light intensity change the rate of photosynthesis?");
     assert.equal(storedDraft.draft.protocolObjective, "Record the research objective before any procedure is considered.");
     assert.equal(storedDraft.draft.plannedRepeats, "3");
     assert.equal(storedDraft.draft.safetyReviewStatus, "REVIEW_REQUESTED");
     assert.equal(storedDraft.draft.dataset.xVariableName, "Light intensity");
+    assert.equal(storedDraft.draft.dataset.xVariableDefinition, "Synthetic fixture definition: illuminance incident on the declared sample plane.");
     assert.equal(storedDraft.draft.dataset.xUnit, "lux");
     assert.equal(storedDraft.draft.dataset.yVariableName, "Oxygen production rate");
+    assert.equal(storedDraft.draft.dataset.yVariableDefinition, "Synthetic fixture definition: oxygen volume recorded per elapsed minute.");
     assert.equal(storedDraft.draft.dataset.yUnit, "mL/min");
     assert.equal(storedDraft.draft.dataset.origin, "LEARNER_ENTERED");
     assert.equal(storedDraft.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
@@ -2351,7 +2357,7 @@ async function main() {
       {x:"120.0",y:"3.50"},{x:"240.0",y:"4.00"},{x:"360.0",y:"4.20"},
       {x:"480.0",y:"4.80"},{x:"600.0",y:"30.0"},{x:"240.00",y:"4.000"},{x:"240",y:"4.1"}
     ]);
-    results.push("Research Studio schema-v3 autosave preserves raw X–Y pairs and shows duplicate, replicate and IQR review prompts");
+    results.push("Research Studio schema-v4 autosave preserves raw X–Y pairs, operational definitions and expected-range review boundaries");
 
     await page.reload({waitUntil:"networkidle"});
     await page.locator(".subject-card.teal").click();
@@ -2365,7 +2371,7 @@ async function main() {
     const exportedPath = await exportedFile.path();
     assert.ok(exportedPath, "JSON export must produce a downloadable file");
     const exportedEnvelope = JSON.parse(await readFile(exportedPath, "utf8"));
-    assert.equal(exportedEnvelope.schemaVersion, 3);
+    assert.equal(exportedEnvelope.schemaVersion, 4);
     assert.equal(Number.isFinite(Date.parse(exportedEnvelope.savedAt)), true);
     assert.deepEqual(exportedEnvelope.draft, storedDraft.draft);
     results.push("Research Studio JSON export contains versioned complete draft");
@@ -2396,10 +2402,14 @@ async function main() {
     assert.equal(await page.locator("#protocol-safety-status").inputValue(), exportedEnvelope.draft.safetyReviewStatus);
     assert.equal(await page.locator("#protocol-safety-reference").inputValue(), exportedEnvelope.draft.safetyReviewReference);
     assert.equal(exportedEnvelope.draft.dataset.xVariableName, "Light intensity");
+    assert.equal(exportedEnvelope.draft.dataset.xVariableDefinition, "Synthetic fixture definition: illuminance incident on the declared sample plane.");
     assert.equal(exportedEnvelope.draft.dataset.xUnit, "lux");
     assert.equal(exportedEnvelope.draft.dataset.yVariableName, "Oxygen production rate");
+    assert.equal(exportedEnvelope.draft.dataset.yVariableDefinition, "Synthetic fixture definition: oxygen volume recorded per elapsed minute.");
     assert.equal(exportedEnvelope.draft.dataset.yUnit, "mL/min");
     assert.equal(exportedEnvelope.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
+    assert.equal(await page.locator("#research-dataset-x-definition").inputValue(), exportedEnvelope.draft.dataset.xVariableDefinition);
+    assert.equal(await page.locator("#research-dataset-y-definition").inputValue(), exportedEnvelope.draft.dataset.yVariableDefinition);
     assert.deepEqual(exportedEnvelope.draft.dataset.pairs, [
       {x:"120.0",y:"3.50"},{x:"240.0",y:"4.00"},{x:"360.0",y:"4.20"},
       {x:"480.0",y:"4.80"},{x:"600.0",y:"30.0"},{x:"240.00",y:"4.000"},{x:"240",y:"4.1"}
@@ -2421,7 +2431,7 @@ async function main() {
     await importInput.setInputFiles({
       name:"over-limit.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({
-        schemaVersion:3, savedAt:new Date().toISOString(),
+        schemaVersion:4, savedAt:new Date().toISOString(),
         draft:{...exportedEnvelope.draft, question:"x".repeat(5001)}
       }))
     });
@@ -2431,7 +2441,7 @@ async function main() {
     await importInput.setInputFiles({
       name:"partial-pair.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({
-        schemaVersion:3, savedAt:new Date().toISOString(),
+        schemaVersion:4, savedAt:new Date().toISOString(),
         draft:{...exportedEnvelope.draft, dataset:{...exportedEnvelope.draft.dataset, pairs:[{x:"12.0", y:""}]}}
       }))
     });
@@ -2469,19 +2479,20 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 3 && stored?.draft?.question === "Legacy research question";
+      return stored?.schemaVersion === 4 && stored?.draft?.question === "Legacy research question";
     });
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), "Legacy research question");
     assert.equal(await page.locator("#protocol-objective").inputValue(), "");
     const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(migrated.schemaVersion, 3);
+    assert.equal(migrated.schemaVersion, 4);
     assert.equal(migrated.draft.safetyReviewStatus, "NOT_REVIEWED");
     assert.deepEqual(migrated.draft.dataset, {
-      xVariableName:"", xUnit:"", yVariableName:"", yUnit:"",
+      xVariableName:"", xVariableDefinition:"", xUnit:"",
+      yVariableName:"", yVariableDefinition:"", yUnit:"",
       origin:"LEARNER_ENTERED", sourceMethodReference:"",
       provenanceStatus:"NOT_PROVIDED", pairs:[]
     });
-    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v3 without data loss");
+    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v4 without data loss");
 
     const legacyV2Draft = {...exportedEnvelope.draft};
     delete legacyV2Draft.dataset;
@@ -2493,16 +2504,38 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 3 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 4 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
     });
     const migratedV2 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV2.schemaVersion, 4);
     assert.equal(migratedV2.draft.question, exportedEnvelope.draft.question);
     assert.deepEqual(migratedV2.draft.dataset, {
-      xVariableName:"", xUnit:"", yVariableName:"", yUnit:"",
+      xVariableName:"", xVariableDefinition:"", xUnit:"",
+      yVariableName:"", yVariableDefinition:"", yUnit:"",
       origin:"LEARNER_ENTERED", sourceMethodReference:"",
       provenanceStatus:"NOT_PROVIDED", pairs:[]
     });
-    results.push("Research Studio v2 import migrates protocol fields into schema v3 with an empty paired dataset");
+    results.push("Research Studio v2 import migrates protocol fields into schema v4 with an empty paired dataset");
+    const legacyV3Draft = {...storedDraft.draft};
+    delete legacyV3Draft.dataset.xVariableDefinition;
+    delete legacyV3Draft.dataset.yVariableDefinition;
+    await importInput.setInputFiles({
+      name:"legacy-v3.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({
+        schemaVersion:3, savedAt:new Date().toISOString(), draft:legacyV3Draft
+      }))
+    });
+    await page.waitForFunction(() => {
+      const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
+      return stored?.schemaVersion === 4 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+    });
+    const migratedV3 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV3.draft.dataset.xVariableDefinition, "");
+    assert.equal(migratedV3.draft.dataset.yVariableDefinition, "");
+    assert.equal(migratedV3.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
+    assert.deepEqual(migratedV3.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
+    results.push("Research Studio v3 import migrates to schema v4 with blank definitions while preserving raw paired data and provenance");
+
 
     await page.locator("#protocol-repeats").fill("101");
     await page.getByText(/Planned repeats must be a whole number/i).waitFor();

@@ -1,8 +1,38 @@
+import type {ExpectedRangeRecord} from "./expectedRangeRegistry.js";
+
 export type ResearchDatasetQualityInput = {
+  xVariableName?: string;
+  xVariableDefinition?: string;
+  xUnit?: string;
+  yVariableName?: string;
+  yVariableDefinition?: string;
+  yUnit?: string;
   pairs: Array<{x: string; y: string}>;
 };
 export type ResearchDatasetQualityStatus =
   | "NO_DATA" | "ENTRY_ISSUES" | "REVIEW_FLAGS" | "NO_AUTOMATIC_FLAGS";
+export type ExpectedRangeMatch = {
+  recordId: string;
+  variableName: string;
+  operationalDefinition: string;
+  unit: string;
+  sourceTitle: string;
+  sourceCitation: string;
+  sourceLocator: string;
+  eligible: boolean;
+  blockers: string[];
+  lower?: number | null;
+  upper?: number | null;
+  lowerInclusive?: boolean;
+  upperInclusive?: boolean;
+  outOfRangeRows?: number[];
+  mismatchReasons?: string[];
+};
+export type ExpectedRangeAxisReview = {
+  status: "INSUFFICIENT_METADATA" | "NO_MATCH" | "POSSIBLE_MATCH" | "EXACT_MATCH_UNQUALIFIED" | "EXACT_MATCH";
+  exactMatches: ExpectedRangeMatch[];
+  possibleMatches: ExpectedRangeMatch[];
+};
 export type ResearchDatasetQuality = {
   status: ResearchDatasetQualityStatus;
   rowCount: number;
@@ -13,7 +43,16 @@ export type ResearchDatasetQuality = {
   duplicatePairs: Array<{firstRow: number; duplicateRow: number; x: number; y: number}>;
   repeatedXGroups: Array<{x: number; rows: number[]; yValues: number[]}>;
   outliers: Array<{axis: "x" | "y"; row: number; value: number; lowerFence: number; upperFence: number}>;
+  expectedRanges: {x: ExpectedRangeAxisReview; y: ExpectedRangeAxisReview};
   warnings: string[];
   notes: string[];
 };
-export function reviewResearchDataset(dataset: ResearchDatasetQualityInput): ResearchDatasetQuality;
+export function matchExpectedRanges(
+  variable: {variableName?: string; operationalDefinition?: string; unit?: string},
+  observations?: Array<{row: number; value: number}>,
+  registry?: readonly ExpectedRangeRecord[]
+): ExpectedRangeAxisReview;
+export function reviewResearchDataset(
+  dataset: ResearchDatasetQualityInput,
+  expectedRangeRegistry?: readonly ExpectedRangeRecord[]
+): ResearchDatasetQuality;
