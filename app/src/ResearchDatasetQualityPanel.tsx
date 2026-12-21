@@ -12,7 +12,7 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         <div className="eyebrow">AUTOMATED DATA-QUALITY SCREEN — REVIEW REQUIRED</div>
         <h3 id="research-dataset-quality-heading">Data quality review</h3>
       </div>
-      <p>Checks entry completeness, exact numeric duplicate pairs, repeated X settings and distribution-based outlier candidates. Source-backed expected ranges are considered only when the variable name, operational definition and exact unit all match.</p>
+      <p>Checks row completeness, duplicates, repeats and IQR prompts. Expected ranges require exact variable names, definitions and units.</p>
       <div className="protocol-readiness" id="research-dataset-quality" role="status" aria-live="polite">
         <div className="protocol-readiness-head">
           <strong>
@@ -37,7 +37,7 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         )}
       </div>
       <section aria-labelledby="research-expected-range-heading">
-        <h4 id="research-expected-range-heading">Expected-range review</h4>
+        <h4 id="research-expected-range-heading">Expected ranges</h4>
         {(["x", "y"] as const).map(axis => {
           const review = quality.expectedRanges[axis];
           const hasMatches = review.exactMatches.length + review.possibleMatches.length > 0;
@@ -47,24 +47,24 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
               {review.exactMatches.map((match, index) => (
                 <p key={match.recordId || index}>
                   {match.sourceTitle}: {match.eligible
-                    ? match.lower + "–" + match.upper + " " + match.unit + "; review rows " + (match.outOfRangeRows?.join(", ") || "none")
-                    : "not applied: " + match.blockers.join("; ")}
-                  . {match.sourceCitation}; {match.sourceLocator}.
+                    ? match.lower + "–" + match.upper + " " + match.unit + "; rows " + (match.outOfRangeRows?.join(", ") || "none")
+                    : "blocked: " + match.blockers.join("; ")}
+                  {" "}({match.sourceCitation}; {match.sourceLocator})
                 </p>
               ))}
               {review.possibleMatches.map((match, index) => (
                 <p key={match.recordId || index}>
-                  Possible only — {match.sourceTitle}: {match.mismatchReasons?.join("; ")}.
+                  Possible only — {match.sourceTitle}: {match.mismatchReasons?.join("; ")}
                 </p>
               ))}
               {!hasMatches && <p>{review.status === "INSUFFICIENT_METADATA"
-                ? "Enter exact variable name, operational definition and unit."
+                ? "Enter exact name, definition and unit."
                 : "No matching source-backed range record is registered."}</p>}
             </div>
           );
         })}
       </section>
-      <p className="protocol-safety-boundary">Exact name, definition and unit must match. Possible matches are not applied; units are not converted. Keep all source links. Source, rights, method, domain and hazard gates must pass. Outside readings prompt human review; raw data are unchanged and never auto-rejected.</p>
+      <p className="protocol-safety-boundary">No unit conversion or auto-rejection. Applying a range requires verified source, rights, method, domain and hazard review. Outside readings need human review.</p>
     </section>
   );
 }

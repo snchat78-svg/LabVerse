@@ -143,5 +143,7 @@ assert.match(blockers,/reuse rights are not documented/);
 assert.match(blockers,/method provenance is not verified/);
 assert.match(blockers,/domain review is not approved/);
 assert.match(blockers,/hazard review is not passed/);
+assert.equal(blockedReview.status,"REVIEW_FLAGS",
+  "an exact identity match with incomplete provenance/review gates must remain visible for review");
 assert.deepEqual(blockedReview.expectedRanges.x.exactMatches[0].outOfRangeRows,[],
   "an exact metadata match cannot be evaluated unless every evidence gate passes");
