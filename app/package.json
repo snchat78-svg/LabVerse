@@ -20,7 +20,8 @@
     "test:mobile-baseline": "node tests/mobile-startup-baseline.mjs",
     "test:mobile-interaction-baseline": "node tests/mobile-interaction-baseline.mjs",
     "test:react-render-attribution": "node tests/react-render-attribution.mjs",
-    "test:research-data-quality": "node tests/research-data-quality.mjs"
+    "test:research-data-quality": "node tests/research-data-quality.mjs",
+    "test:expected-range-source-audit": "node tests/expected-range-source-audit.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
