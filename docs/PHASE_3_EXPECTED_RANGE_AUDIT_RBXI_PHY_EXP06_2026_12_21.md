@@ -9,7 +9,7 @@
 
 NCERT, *Manual of Secondary Stage Physics Laboratory Kit for Grades XI and XII*, source ID `NCERT-PHYSICS-KIT-MANUAL-13164`, official PDF: [NCERT manual](https://www.ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf).
 
-The official source identifies Experiment 6 on printed pages 23–26. Its method defines the string length `l`, bob radius `r`, hook length `e`, and effective length `L = l + r + e`. Table E 6.1 records the mean elapsed time `t` for `n` oscillations and the period `T = t/n`. The procedure repeats timing for the same `n`, changes pendulum length, and plots `L) against `T` and `T²`. It specifies a small angular displacement (not more than 15°) and planar motion without spin or vertical/elliptical movement. These are method conditions, not a numeric period acceptance interval.
+The official source identifies Experiment 6 on printed pages 23–26. Its method defines the string length `l`, bob radius `r`, hook length `e`, and effective length `L = l + r + e`. Table E 6.1 records the mean elapsed time `t` for `n` oscillations and the period `T = t/n`. The procedure repeats timing for the same `n`, changes pendulum length, and plots `L` against `T` and `T²`. It specifies a small angular displacement (not more than 15°) and planar motion without spin or vertical/elliptical movement. These are method conditions, not a numeric period acceptance interval.
 
 ## 2. Range-level assessment
 
@@ -23,7 +23,7 @@ The manual also uses `T = 2 s` as a graph reference to find the effective length
 
 | Gate | Audit result |
 |---|---|
-| Variable identity | Defined: mean elapsed time for repeated measurements of the same `n) complete oscillations divided by `n`; unit `s` |
+| Variable identity | Defined: mean elapsed time for repeated measurements of the same `n` complete oscillations divided by `n`; unit `s` |
 | Numeric bounds | No source-defined lower/upper interval for `T` |
 | Source content | Relevant PDF text layer read; screenshot endpoint for the relevant PDF pages was unavailable, so direct visual inspection is not claimed |
 | Reuse rights | NCERT publication states **ALL RIGHTS RESERVED**; permission for reuse in this dataset is not documented |
