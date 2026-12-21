@@ -190,3 +190,10 @@ The accessible Library PDF inventory was refreshed and now contains 11 entries. 
 - No item IDs or candidate relationships were changed. SPEC-047 PDF page 54 / printed 59 and SPEC-125 PDF page 140 / printed 145 remain uninspected. No candidate is promoted, no rights/method/safety approval is inferred, and no worksheet/model/asset is implemented.
 
 **Disposition unchanged:** ZN-01 remains blocked at complete exact-original acquisition. Keep both historical hashes and all five existing candidate IDs separate. Do not retry the same official PDF aliases, do not use supply records or the related Biology manual as a substitute, and do not request a repeat upload. Resume only when a materially new authorized route returns the complete exact original bytes; record byte count/SHA-256 before inspecting the two queued pages.
+
+## Exact-head validation after the 2026-12-21 route refresh
+
+- Source-data CI [#423](https://github.com/snchat78-svg/LabVerse/actions/runs/50765359069): `head_sha=e24d2a551dcbf6599dfff7ca4157a1442abc5f79`, SUCCESS, 92/92 steps. The refreshed 14-record route ledger, ZN-01 validator and dedicated regression suite passed.
+- Dashboard CI [#343](https://github.com/snchat78-svg/LabVerse/actions/runs/50765359127): same exact `head_sha`, SUCCESS, 9/9 steps. No failures or artifacts.
+- Initial CI #422 on parent `4b9b901` caught one exact-filename wording mismatch in the refreshed Library evidence row. The row now names `20261207_174905.pdf`, `(1).pdf` and `(2).pdf` explicitly; the validator contract was not weakened. Exact-head #423 passed after this correction.
+- These checks validate evidence-ledger structure and dashboard integrity only. They do not recover/authenticate the registered NCERT specification, inspect SPEC-047 p.54 or SPEC-125 p.140, establish physical stock, grant rights, or approve a method/hazard.
