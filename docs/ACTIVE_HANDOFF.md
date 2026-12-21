@@ -2,31 +2,33 @@
 
 Repository: https://github.com/snchat78-svg/LabVerse
 Branch: main
-Code checkpoint: [efc10958b332747b87cb4320ff49284015948063](https://github.com/snchat78-svg/LabVerse/commit/efc10958b332747b87cb4320ff49284015948063)
-Latest phase/docs checkpoint before this update: cd2786c811bcc100c503975f2e5d6354b806e91f.
+Current code commit: [13c52db7e1ac3d744dad65b8585872222d294785](https://github.com/snchat78-svg/LabVerse/commit/13c52db7e1ac3d744dad65b8585872222d294785)
 
-## CI status
-- React App CI #660 on exact code SHA efc1095 has passed TypeScript, canonical subject data, DQR/expected-range tests, Chromium, production build, unchanged lazy budget, profiling/source maps, PWA v4 offline shell, Pages, synthetic mobile baselines, React Profiler attribution and service-worker lifecycle. Browser smoke is running; parity and complete stockroom coverage are pending. No failure or artifact at last check.
-- React App CI #661 on exact docs SHA cd2786c has passed PWA/offline, Pages and mobile cold-start/offline-resume; catalogue/analysis interaction measurements are running. No failure/artifact at last check.
-- Source-data CI #419 on exact docs SHA cd2786c succeeded.
+## Latest work
+Only `app/tests/smoke.mjs` changed in 13c52db. Browser-smoke logs from #660 and #661 showed the test queried the Expected ranges sibling section inside the narrower `#research-dataset-quality` status container. That ID intentionally wraps only DQR status/notes. The test now queries `#research-expected-range-heading` and reads its parent section for title/no-match assertions; DQR checks remain on their original container.
 
-## Current Research Studio implementation
-Expected-range matching is integrated in the existing DQR path. Exact name + operational definition + unit are required. Possible matches stay separate and unapplied; unit conversion and silent choice are prohibited; all exact one-to-many links stay visible. Source content, reuse rights, method provenance, qualified domain review and hazard review must pass before a range is applied. The production registry remains empty. Out-of-range values are human-review prompts; raw readings are unchanged.
-Draft schema v4 stores X/Y operational definitions. v3 migrates with blank definitions while preserving readings/provenance. The PWA offline test now expects v4 and checks those definitions stay blank.
+## Exact-head CI
+- React App CI #663 targets exact code SHA 13c52db. At last inspection TypeScript, canonical subject-data validation and Research Studio DQR/expected-range unit tests PASS; Chromium installation IN_PROGRESS; no failed steps/artifacts. The changed browser assertion is not yet verified until this run reaches smoke tests.
+- React App CI #660 (code SHA efc1095) and #661 (docs SHA cd2786c) both failed only the stale expected-range smoke selector assertion; logs inspected, artifacts empty. #660 had already passed build, bundle budget, PWA v4 offline, Pages, mobile baseline, React Profiler and service-worker checks.
+- React App CI #662 (prior docs SHA 24a9df3) was in progress at mobile interaction measurement; it predates 13c52db. Source-data CI #420 on the same prior docs SHA succeeded.
 
-## Phase gates
+## Feature and evidence boundaries
+Research Studio expected-range matching: exact variable name + operational definition + unit; possible matches stay unapplied; all exact one-to-many links remain; no unit conversion, source auto-selection, raw-data edit or auto-rejection. Apply only after source content/use rights/method/domain/hazard gates all pass. Production registry is intentionally empty; Phase 2 remains BLOCKED.
+Draft schema v4 adds X/Y operational definitions; v3 migration preserves raw pairs and provenance and leaves definitions blank. No real 3D/runtime claim.
+
+## Phase states
 | Phase | State |
 |---|---|
-| 1.1 source/equipment evidence | IN PROGRESS |
-| 2 scientific source/data pipeline | BLOCKED |
-| 3 app/offline/performance | PARTIAL |
-| 4 bounded workspace navigation | DONE |
-| 4.1 stockroom/equipment review | IN PROGRESS |
-| 5 real 3D workbench | NOT STARTED |
-| 6 advanced simulation/research | NOT STARTED |
+| Phase 1.1 — source/equipment evidence | IN PROGRESS |
+| Phase 2 — scientific source/data pipeline | BLOCKED |
+| Phase 3 — app engineering/offline/performance | PARTIAL |
+| Phase 4 — bounded workspace navigation | DONE |
+| Phase 4.1 — stockroom/equipment review | IN PROGRESS |
+| Phase 5 — real 3D workbench | NOT STARTED |
+| Phase 6 — advanced simulation/research | NOT STARTED |
 
 ## Next exact task
-1. Inspect completion of #660 browser smoke, then parity and item-level stockroom coverage; inspect failed logs and artifacts. Check #661 exact docs-head results too.
-2. Correct only concrete failing assertions or implementation defects. Do not relax budget limits or phase gates.
-3. After app acceptance, audit one measurable variable from an already source-grounded practical. Populate the production range registry only with exact definition/unit/applicability, source locator/citation, permitted rights, verified method provenance and qualified domain/hazard review.
-At each new session, inspect live main and re-read PHASE_STATE, ROADMAP, NEXT_WORK_REGISTER_2026_11_10, WORK_LOG and canonical PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH before doing work.
+1. Inspect #663 on exact SHA 13c52db; verify the corrected separate expected-range section assertion passes in browser smoke.
+2. Finish all remaining browser smoke, dashboard parity and full item-level stockroom checks; inspect failed logs/artifacts. Check #662 separately but do not count it for the current code commit.
+3. After app acceptance, audit one measurable variable from an existing source-grounded practical at range-record level. Do not populate the production registry until exact applicability, source citation/locator, rights, method provenance and domain/hazard review are documented.
+At every next session start inspect live main and re-read PHASE_STATE, ROADMAP, NEXT_WORK_REGISTER_2026_11_10, WORK_LOG and the canonical PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.
