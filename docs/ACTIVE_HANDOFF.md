@@ -1,31 +1,18 @@
-# LabVerse — Active Handoff (2026-12-20)
+# LabVerse — Active Handoff (2026-12-21)
 
-## Latest repository state
+## Repository state
 - Repository: https://github.com/snchat78-svg/LabVerse
-- Branch: main
-- Current HEAD: 7a4f1854ce11ce986f75d96bb3874c703c731ab9
-- Latest React app check: [#650](https://github.com/snchat78-svg/LabVerse/actions/runs/50584937174), exact HEAD 7a4f185. At last inspection: TypeScript, canonical subject-data validation, Research Studio data-quality unit tests, Chromium install, production build and bundle budget passed; profiler step was still running. Do not mark final app acceptance until service-worker, browser smoke, static parity and complete stockroom coverage all finish successfully.
-- Previous exact run [#649](https://github.com/snchat78-svg/LabVerse/actions/runs/50584478568) on 44d5990 passed PWA/offline app shell, Pages contract, synthetic mobile baselines, service-worker lifecycle and all 88 React browser smoke groups. It failed only at the static-to-React parity assertion in app/tests/parity.mjs because the old test counted both Research Studio planning and DQR sections as one. Commit 7a4f185 scopes the planning assertion and explicitly checks that the DQR panel exists only in React, not in the static roadmap placeholder.
-- Latest exact source-data CI [#414](https://github.com/snchat78-svg/LabVerse/actions/runs/50584248239) passed source/equipment integrity checks at documentation commit e79180e; later changes are app tests and bundle-budget classification, not scientific source data.
-- Live PWA: https://snchat78-svg.github.io/LabVerse/ (deployment is a separate manual workflow).
+- Default branch: main
+- Current code HEAD when this handoff was written: [87b6d4fc66a4799ce9bb21d88c7e15914b56b6da](https://github.com/snchat78-svg/LabVerse/commit/87b6d4fc66a4799ce9bb21d88c7e15914b56b6da)
+- Latest React app check at code HEAD: [#652](https://github.com/snchat78-svg/LabVerse/actions/runs/50728526503), exact head_sha verified. TypeScript, canonical subject-data verification and Research Studio DQR/expected-range unit tests pass; Chromium install is in progress; later build, bundle, browser, parity and stockroom steps are pending. No failed steps or artifacts were present at last inspection.
+- Previous baseline at parent HEAD 8182f01261b9beef4f5eb04eb717a5a6d1553f92: React App CI #651 and source-data CI #415 both passed. This is baseline only, not verification of the new code.
 
-## Research Studio / Data Quality Review Engine
-- Schema v3 stores raw paired X–Y readings, variable names, exact units, learner-declared/imported origin and optional source/method reference. Raw text such as 3.50 is retained; source/method references remain unverified.
-- DQR separates blank, incomplete and invalid/non-finite rows; detects numeric X–Y duplicates across text formats; flags repeated X with different Y as possible replicates; and uses a generic 1.5×IQR outlier prompt only with at least four complete pairs and non-zero IQR.
-- Outlier flags are prompts for human review, not errors. Raw readings are never removed or corrected. No unit conversion, source-backed physical range, curve fit, result, method validation or experiment approval is inferred.
-- DQR panel is lazy-loaded only in Research Studio to preserve the normal Learning Lab bundle budget. The test retains the original 120 KiB learning-path cap and applies a separate strict 4 KiB panel cap plus a separate Research Studio path cap.
-- Unit tests pass and browser smoke previously passed 88 groups on the previous parity-test commit. Latest parity assertion has been fixed and exact-head re-run #650 is in progress.
+## Latest implementation
+Commit 87b6d4f adds exact expected-range identity matching to the existing Research Studio DQR flow and upgrades the local draft to schema v4 with X/Y operational definitions. v1/v2 remain migratable; v3 migrates with blank definitions while preserving raw values and recorded-but-unverified provenance.
 
-## Recent code/test commits
-- fb865608 — initial DQR helper, panel, tests and CI step.
-- a3e18d2 — ENTRY_ISSUES status precedence.
-- 7e801a0 — zero-IQR test wording.
-- 0c4fe1f — lazy-loaded Research Studio panel and smoke selector correction.
-- 08d8b42 — separate lazy Research Studio bundle path in budget checks, without raising the existing task-path ceiling.
-- 44d5990 — scope the PWA safety text assertion to the protocol section.
-- 7a4f185 — scope parity assertion to the protocol planning section and explicitly verify the separate DQR panel.
+The production expected-range registry is intentionally empty. Exact matches require identical variable name, operational definition and unit; possible matches remain separate and are not applied. One-to-many exact source references are all retained. Applying any range also requires source content verified for this use, documented rights, verified method provenance, approved domain review and passed/reviewed-not-applicable hazard review. Out-of-range observations are prompts only; raw observations are never auto-rejected or altered. Test fixtures use example.invalid and are explicitly synthetic, not scientific evidence.
 
-## Fixed roadmap gates — do not change without evidence
+## Fixed phase gates — do not change without evidence
 | Phase | State |
 |---|---|
 | Phase 1.1 — source/equipment evidence | IN PROGRESS |
@@ -36,11 +23,13 @@
 | Phase 5 — real 3D workbench | NOT STARTED |
 | Phase 6 — advanced simulation/research | NOT STARTED |
 
-## Separate owner-run tasks
-- Phase 3 Android PWA acceptance remains owner-run; use docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md, preserve local drafts and record actual phone/browser outcomes. Chromium CI is not physical Android acceptance.
-- Phase 4.1 KIT-052 physical construction/tube-fit, qualified Physics decision and independent laboratory-safety review remain open.
+## Open gates
+- No production expected-range record has passed source/method provenance, rights, applicability, domain and hazard gates. Do not populate a plausible-looking range from a general source listing.
+- Android PWA acceptance remains a physical owner-run test; Chromium CI is not a handset test.
+- KIT-052 physical construction/tube fit, qualified Physics decision and independent lab-safety review remain open.
 
 ## Next exact software action
-1. Inspect exact-head React app CI #650. If the new parity assertion passes, confirm stockroom coverage and final job success.
-2. Then add a source-backed expected-range registry only for qualified expected ranges with exact variable-definition and unit matches. No inferred physical limits, silent unit conversions, auto-rejection or curve fitting.
-3. At the beginning of the next session, inspect live main HEAD, docs/PHASE_STATE.md, docs/ROADMAP.md and docs/WORK_LOG.md.
+1. Inspect completion of React App CI #652 on exact code HEAD 87b6d4f; if any step fails, inspect failed step/log and fix only that issue.
+2. Then select one real measurement variable from an already source-grounded practical and audit its primary source/method at range-record level. Populate the production registry only when every gate is proven; otherwise record the missing evidence and keep it empty.
+3. At the beginning of every session, re-read live main, docs/PHASE_STATE.md, docs/ROADMAP.md, docs/NEXT_WORK_REGISTER_2026_11_10.md, docs/WORK_LOG.md and the canonical docs/PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md.
+
