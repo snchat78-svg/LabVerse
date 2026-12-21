@@ -37,53 +37,39 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         )}
       </div>
       <section aria-labelledby="research-expected-range-heading">
-        <h4 id="research-expected-range-heading">Source-backed expected-range review</h4>
+        <h4 id="research-expected-range-heading">Expected-range source review</h4>
         {(["x", "y"] as const).map(axis => {
           const review = quality.expectedRanges[axis];
-          const label = axis.toUpperCase();
           return (
             <div key={axis}>
-              <p><strong>{label} — {review.status.replaceAll("_", " ").toLowerCase()}</strong></p>
-              {review.exactMatches.length > 0 && (
+              <strong>{axis.toUpperCase()} — {review.status.replaceAll("_", " ")}</strong>
+              {(review.exactMatches.length > 0 || review.possibleMatches.length > 0) && (
                 <ul>
                   {review.exactMatches.map((match, index) => (
                     <li key={match.recordId || index}>
-                      <span>
-                        Exact definition/unit match: {match.sourceTitle || "Source title missing"}.
-                        {match.eligible
-                          ? " Qualified range: " + match.lower + " to " + match.upper + " " + match.unit +
-                            ". Outside rows for this source: " + (match.outOfRangeRows?.join(", ") || "none") + "."
-                          : " Not applied: " + match.blockers.join("; ") + "."}
-                        {" "}Citation: {match.sourceCitation || "missing"}; locator: {match.sourceLocator || "missing"}.
-                      </span>
+                      {match.sourceTitle || match.recordId}: {match.eligible
+                        ? "qualified " + match.lower + "–" + match.upper + " " + match.unit +
+                          "; review rows " + (match.outOfRangeRows?.join(", ") || "none")
+                        : "not applied (" + match.blockers.join("; ") + ")"}
+                      . {match.sourceCitation}; {match.sourceLocator}.
                     </li>
                   ))}
-                </ul>
-              )}
-              {review.possibleMatches.length > 0 && (
-                <ul>
                   {review.possibleMatches.map((match, index) => (
                     <li key={match.recordId || index}>
-                      <span>
-                        Possible match only: {match.sourceTitle || "Source title missing"}.
-                        {" "}Not applied: {(match.mismatchReasons || []).join("; ")}.
-                      </span>
+                      Possible only — {match.sourceTitle || match.recordId}: {match.mismatchReasons?.join("; ")}.
                     </li>
                   ))}
                 </ul>
               )}
-              {review.exactMatches.length === 0 && review.possibleMatches.length === 0 && (
-                <p>
-                  {review.status === "INSUFFICIENT_METADATA"
-                    ? "Enter the exact variable name, operational definition and unit to check for a match."
-                    : "No matching source-backed range record is registered for this exact variable definition and unit."}
-                </p>
-              )}
+              {review.exactMatches.length === 0 && review.possibleMatches.length === 0 &&
+                <p>{review.status === "INSUFFICIENT_METADATA"
+                  ? "Enter the variable name, operational definition and exact unit."
+                  : "No matching source-backed range is registered."}</p>}
             </div>
           );
         })}
       </section>
-      <p className="protocol-safety-boundary">Possible matches are never applied and units are never converted. Exact matches remain one-to-many; conflicting sources are not silently selected. A qualified out-of-range reading is only a human-review prompt, never automatic rejection or deletion. No source record is treated as real until source content, reuse rights, method provenance, domain review and hazard review all pass.</p>
+      <p className="protocol-safety-boundary">Only exact name, definition and unit matches can be compared. Possible matches are not applied; units are never converted. All exact source links remain separate. Applying a range requires verified source, reuse rights, method, domain and hazard review. Outside readings prompt human review; raw data are unchanged and never auto-rejected.</p>
     </section>
   );
 }
