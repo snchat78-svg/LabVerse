@@ -10,8 +10,6 @@ on:
       - "dashboard/data/inventory.json"
       - "dashboard/data/stockroom-review-status.json"
       - ".github/workflows/labverse-app-check.yml"
-      - "data/curriculum/expected_range_source_audit_2026_12_21.json"
-      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
       - ".github/workflows/deploy-labverse-dashboard.yml"
       - "data/catalogues/rbse_xi_physics_traceability.csv"
       - "docs/PHASE_STATE.md"
@@ -28,6 +26,8 @@ on:
   pull_request:
     paths:
       - "app/**"
+      - "data/curriculum/expected_range_source_audit_2026_12_21.json"
+      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
       - "dashboard/index.html"
       - "dashboard/assets/**"
       - "dashboard/data/inventory.json"
