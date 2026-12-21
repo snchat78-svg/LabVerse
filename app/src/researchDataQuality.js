@@ -269,7 +269,7 @@ export function reviewResearchDataset(dataset, expectedRangeRegistry = SOURCE_BA
   notes.push("No source-backed physical/domain allowable range is configured. Units are kept separate as entered; no conversion, removal, correction or scientific approval is performed.");
 
   const hasSourceRangeReview = ["x", "y"].some(axis =>
-    expectedRanges[axis].exactMatches.some(match => match.eligible && match.outOfRangeRows.length));
+    expectedRanges[axis].exactMatches.some(match => !match.eligible || match.outOfRangeRows.length));
   const status = (incompleteRows.length || invalidRows.length)
     ? "ENTRY_ISSUES"
     : complete.length === 0

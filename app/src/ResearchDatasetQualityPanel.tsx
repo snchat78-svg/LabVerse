@@ -37,39 +37,34 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         )}
       </div>
       <section aria-labelledby="research-expected-range-heading">
-        <h4 id="research-expected-range-heading">Expected-range source review</h4>
+        <h4 id="research-expected-range-heading">Expected-range review</h4>
         {(["x", "y"] as const).map(axis => {
           const review = quality.expectedRanges[axis];
+          const hasMatches = review.exactMatches.length + review.possibleMatches.length > 0;
           return (
             <div key={axis}>
-              <strong>{axis.toUpperCase()} — {review.status.replaceAll("_", " ")}</strong>
-              {(review.exactMatches.length > 0 || review.possibleMatches.length > 0) && (
-                <ul>
-                  {review.exactMatches.map((match, index) => (
-                    <li key={match.recordId || index}>
-                      {match.sourceTitle || match.recordId}: {match.eligible
-                        ? "qualified " + match.lower + "–" + match.upper + " " + match.unit +
-                          "; review rows " + (match.outOfRangeRows?.join(", ") || "none")
-                        : "not applied (" + match.blockers.join("; ") + ")"}
-                      . {match.sourceCitation}; {match.sourceLocator}.
-                    </li>
-                  ))}
-                  {review.possibleMatches.map((match, index) => (
-                    <li key={match.recordId || index}>
-                      Possible only — {match.sourceTitle || match.recordId}: {match.mismatchReasons?.join("; ")}.
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {review.exactMatches.length === 0 && review.possibleMatches.length === 0 &&
-                <p>{review.status === "INSUFFICIENT_METADATA"
-                  ? "Enter the variable name, operational definition and exact unit."
-                  : "No matching source-backed range is registered."}</p>}
+              <strong>{axis.toUpperCase()} — {review.status}</strong>
+              {review.exactMatches.map((match, index) => (
+                <p key={match.recordId || index}>
+                  {match.sourceTitle}: {match.eligible
+                    ? match.lower + "–" + match.upper + " " + match.unit + "; review rows " + (match.outOfRangeRows?.join(", ") || "none")
+                    : "not applied: " + match.blockers.join("; ")}
+                  . {match.sourceCitation}; {match.sourceLocator}.
+                </p>
+              ))}
+              {review.possibleMatches.map((match, index) => (
+                <p key={match.recordId || index}>
+                  Possible only — {match.sourceTitle}: {match.mismatchReasons?.join("; ")}.
+                </p>
+              ))}
+              {!hasMatches && <p>{review.status === "INSUFFICIENT_METADATA"
+                ? "Enter exact variable name, operational definition and unit."
+                : "No matching source-backed range record is registered."}</p>}
             </div>
           );
         })}
       </section>
-      <p className="protocol-safety-boundary">Only exact name, definition and unit matches can be compared. Possible matches are not applied; units are never converted. All exact source links remain separate. Applying a range requires verified source, reuse rights, method, domain and hazard review. Outside readings prompt human review; raw data are unchanged and never auto-rejected.</p>
+      <p className="protocol-safety-boundary">Exact name, definition and unit must match. Possible matches are not applied; units are not converted. Keep all source links. Source, rights, method, domain and hazard gates must pass. Outside readings prompt human review; raw data are unchanged and never auto-rejected.</p>
     </section>
   );
 }
