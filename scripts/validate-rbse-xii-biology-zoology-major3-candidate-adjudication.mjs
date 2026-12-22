@@ -132,7 +132,8 @@ assert.deepEqual(
   queue.filter(item => ids.includes(item.source_id)).map(item => item.source_id).sort(),
   [
     "NCERT-BIO-WM-SPEC-003", "NCERT-BIO-WM-SPEC-007", "NCERT-BIO-WM-SPEC-008",
-    "NCERT-BIO-WM-SPEC-009", "NCERT-BIO-WM-SPEC-066", "NCERT-BIO-WM-SPEC-067",
+    "NCERT-BIO-WM-SPEC-009", "NCERT-BIO-WM-SPEC-014", "NCERT-BIO-WM-SPEC-020",
+    "NCERT-BIO-WM-SPEC-049", "NCERT-BIO-WM-SPEC-066", "NCERT-BIO-WM-SPEC-067",
     "NCERT-BIO-WM-SPEC-078"
   ].sort()
 );
