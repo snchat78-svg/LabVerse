@@ -97,4 +97,4 @@ assert.equal(rows.filter(row => row.catalogue_mutated !== "FALSE" || row.task_li
 
 console.log("LabVerse unlinked inventory reconciliation: PASS");
 console.log("44/44 current unlinked inventory IDs reconciled; SPEC-051 moved to the ZM-04 support-only task; 5 existing Physics candidates retained as NOT_PROMOTED; 39 remain unresolved in reviewed scope.");
-console.log("Physics 10, Chemistry 8, Biology 27; no catalogue mutation or task link was created.");
+console.log("Physics 10, Chemistry 8, Biology 26; no catalogue item was created or mutated by this reconciliation.");
