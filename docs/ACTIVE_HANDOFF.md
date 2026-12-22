@@ -11,9 +11,18 @@ Latest verified main: 0b8833eb9e900eddaefd03393fe083a77c378f2e. Read the live ma
 - Source-data integrity [#447](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174278): **SUCCESS on exact main SHA**. ZM-04 documentary candidate validator passed 141 checks; aggregate practical-register crosswalk passed (392 task-specific candidate references); stockroom metadata passed (515 records, 1,293 task-reference occurrences, 289 unique linked IDs, zero dangling references); unlinked reconciliation passed 44/44 (SPEC-051 now linked to ZM-04; 39 other rows remain unresolved in reviewed scope).
 - Dashboard integrity [#355](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174190): **SUCCESS on exact main SHA**.
 - Dashboard browser smoke [#138](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810863): **SUCCESS** on `fe0869e`; subsequent commits changed only validation scripts and the separate unlinked reconciliation CSV. The canonical dashboard inventory/data payload is unchanged after `fe0869e`.
-- React App CI [#683](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810802): **IN PROGRESS** on `fe0869e` at Playwright browser smoke tests (25/30 steps at last check; no failures recorded). TypeScript, production build, bundle budget, offline-shell verification, synthetic mobile cold-start/offline-resume, catalogue interaction, profiler diagnostics and service-worker lifecycle checks had passed. Recheck before marking complete.
+- React App checks [#683](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810802): **SUCCESS (31/31)** on `fe0869e`. TypeScript, production build, 120 KiB bundle budget, synthetic mobile cold-start/offline-resume, catalogue interactions, React Profiler, service-worker lifecycle, Playwright browser smoke, static dashboard parity and full stockroom coverage passed.
 - The bundle budget had been 128 gzip bytes over on `f31ed958`; redundant ZM-04 explanatory fields were removed from the canonical dashboard task object (method evidence remains in the report/CSV). The four real support-only item links remain. Rebuild on `fe0869e` passed the unchanged 120 KiB budget; the budget itself was not raised.
 - Current unlinked inventory reconciliation CSV now excludes SPEC-051 because it has a ZM-04 support-only task link. Both independent reconciliation validators and the metadata coverage audit now agree on 44 unlinked inventory items and 26 unlinked Biology items.
+
+## 2026-12-22 — ZM-04 CI closeout
+
+- Source-data integrity [#447](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174278): **SUCCESS** on implementation main `0b8833eb9e900eddaefd03393fe083a77c378f2e`.
+- Dashboard integrity [#355](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174190): **SUCCESS** on the same exact implementation main.
+- Dashboard browser smoke [#138](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810863): **SUCCESS** on `fe0869e`; subsequent changes were validator/reconciliation/documentation-only; dashboard inventory payload stayed the same.
+- React App checks [#683](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810802): **SUCCESS (31/31)** on `fe0869e`. TypeScript, production build, 120 KiB worst-case path bundle budget, synthetic mobile cold-start/offline-resume, catalogue interactions, React Profiler diagnostics, service-worker lifecycle, Playwright app browser smoke, static dashboard parity and full item-level stockroom coverage passed.
+- ZM-04 still has 14 support-only candidates, six open evidence gates and no RBSE method approval, physical stock, learner fixative handling, culture, live-observation claim, micrograph rights, asset or scientific/safety sign-off. No phase advances.
+- Always inspect the live main ref before resuming.
 
 ## Latest completed work — ZM-04 comparator and biosafety boundary
 

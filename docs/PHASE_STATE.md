@@ -1,3 +1,12 @@
+## 2026-12-22 — ZM-04 CI closeout
+
+- Source-data integrity [#447](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174278): **SUCCESS** on implementation main `0b8833eb9e900eddaefd03393fe083a77c378f2e`.
+- Dashboard integrity [#355](https://github.com/snchat78-svg/LabVerse/actions/runs/50986174190): **SUCCESS** on the same exact implementation main.
+- Dashboard browser smoke [#138](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810863): **SUCCESS** on `fe0869e`; subsequent changes were validator/reconciliation/documentation-only; dashboard inventory payload stayed the same.
+- React App checks [#683](https://github.com/snchat78-svg/LabVerse/actions/runs/50985810802): **SUCCESS (31/31)** on `fe0869e`. TypeScript, production build, 120 KiB worst-case path bundle budget, synthetic mobile cold-start/offline-resume, catalogue interactions, React Profiler diagnostics, service-worker lifecycle, Playwright app browser smoke, static dashboard parity and full item-level stockroom coverage passed.
+- ZM-04 still has 14 support-only candidates, six open evidence gates and no RBSE method approval, physical stock, learner fixative handling, culture, live-observation claim, micrograph rights, asset or scientific/safety sign-off. No phase advances.
+- Always inspect the live main ref before resuming.
+
 ## 2026-12-22 — ZM-04 exact-head verification and regression reconciliation
 
 - Latest main evidence/reconciliation commit: `0b8833eb9e900eddaefd03393fe083a77c378f2e`.
