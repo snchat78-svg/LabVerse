@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "auditId": "ER-AUDIT-2026-12-22-RBXI-PHY-EXP-07-MU-L",
+  "auditedAt": "2026-12-22",
+  "taskId": "RBSE-XI-PHY-EXP-07",
+  "variable": {
+    "name": "Coefficient of limiting friction (μₗ)",
+    "operationalDefinition": "For a specified pair of contacting surfaces, the ratio of the magnitude of limiting friction (F_L) to normal reaction (R) for each trial (μₗ = F_L / R). The practical reports the mean of the trial coefficients and a separate graph estimate from the slope of F_L (Y-axis) against R (X-axis).",
+    "unit": "1"
+  },
+  "source": {
+    "sourceId": "NCERT-XI-PHYSICS-LAB-MANUAL-2025-26",
+    "title": "Laboratory Manual: Physics, Class XI",
+    "publisher": "National Council of Educational Research and Training",
+    "academicSession": "2025-26",
+    "isbn": "978-93-5007-062-8",
+    "canonicalUrl": "https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm103.pdf",
+    "frontMatterUrl": "https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm101.pdf",
+    "locator": "Experiment 7: principle and definitions; procedure steps 1–10; Table E 7.1; graph; result; precautions; sources of error; discussion; and self-assessment, printed pages 68–73.",
+    "contentStatus": "RELEVANT_TEXT_LAYER_READ_SCREENSHOT_UNAVAILABLE",
+    "publicationRights": "COPYRIGHT_NCERT_2010; ALL_RIGHTS_RESERVED",
+    "reusePermission": "NOT_DOCUMENTED_FOR_THIS_DATASET_USE",
+    "sourceIdentityBoundary": {
+      "separateFromSourceId": "PHYSICS-MANUAL-13164",
+      "explanation": "The repository's PHYSICS-MANUAL-13164 identity refers to the separate Manual of Secondary Stage Physics Laboratory Kit for Grades XI and XII; this audit uses the Class XI Laboratory Manual, ISBN 978-93-5007-062-8. Do not merge the source identities."
+    }
+  },
+  "methodEvidence": {
+    "status": "SOURCE_METHOD_DOCUMENTED_COMPARABLE_NOT_RBSE_APPROVAL",
+    "facts": [
+      "The manual defines limiting friction as the maximum static-friction force at the verge of sliding.",
+      "For the tested surface pair, F_L = μₗR and μₗ = F_L/R.",
+      "The observation table records normal force R, limiting friction F_L, an individual coefficient for each trial, and a mean coefficient.",
+      "The manual asks for a graph with R on the X-axis and F_L on the Y-axis; the straight-line slope estimates μₗ.",
+      "The procedure changes added block mass p and adjusts pan mass q until the block just begins to slide; at least five observations may be required for plotting.",
+      "The manual says the coefficient depends on the nature of the surfaces in contact; it is not a universal value independent of the surface pair."
+    ],
+    "applicabilityConditions": [
+      "The contact surfaces are clean and dry; the principle describes dry, clean and unlubricated solid surfaces.",
+      "The supporting plane is horizontal and the thread between block and pulley is horizontal.",
+      "Pulley friction is reduced as far as possible because the analysis neglects it.",
+      "The added block mass is centred and the table is tapped gently to identify onset of sliding.",
+      "String elasticity and surface contamination or moisture are identified as sources of error."
+    ],
+    "minimumObservationCount": {
+      "value": 5,
+      "purpose": "The manual states a minimum of five observations may be required for plotting the F_L-versus-R graph.",
+      "classification": "METHOD_DATASET_SIZE_GUIDANCE_NOT_COEFFICIENT_BOUND"
+    },
+    "graph": {
+      "xAxis": "Normal reaction R (N)",
+      "yAxis": "Limiting friction F_L (N)",
+      "slopeMeaning": "Experimental estimate of μₗ for the tested surface pair",
+      "classification": "EXPERIMENTAL_ESTIMATE_METHOD_NOT_NUMERIC_ACCEPTANCE_BAND"
+    },
+    "uncertaintyGuidance": {
+      "expression": "ΔF_L/F_L + ΔR/R",
+      "sourcePresentation": "The manual prints the relative-error expression with the right-hand result left as an ellipsis.",
+      "classification": "UNCERTAINTY_EXPRESSION_NOT_ACCEPTABLE_COEFFICIENT_INTERVAL"
+    }
+  },
+  "boundsAssessment": {
+    "status": "NO_SOURCE_DEFINED_NUMERIC_COEFFICIENT_INTERVAL",
+    "lowerBound": null,
+    "upperBound": null,
+    "tableGuidance": {
+      "statement": "The table reports observed per-trial μₗ values and their mean.",
+      "classification": "MEASURED_RESULT_NOT_ALLOWABLE_NUMERIC_INTERVAL"
+    },
+    "minimumObservationCount": {
+      "value": 5,
+      "classification": "METHOD_DATASET_SIZE_GUIDANCE_NOT_COEFFICIENT_BOUND"
+    },
+    "graphReference": {
+      "statement": "The graph slope estimates μₗ for the actual surface pair.",
+      "classification": "EXPERIMENTAL_ESTIMATE_METHOD_NOT_NUMERIC_ACCEPTANCE_BAND"
+    },
+    "uncertaintyGuidance": {
+      "expression": "ΔF_L/F_L + ΔR/R",
+      "numericTolerance": null,
+      "classification": "UNCERTAINTY_EXPRESSION_NOT_ACCEPTABLE_COEFFICIENT_INTERVAL"
+    },
+    "rationale": "The source defines μₗ through a measured force ratio and a graph slope, and states that it depends on the surfaces in contact. It supplies no source-defined lower/upper numerical acceptance interval for μₗ. The five-observation note concerns graph data sufficiency, while the relative-error expression is uncertainty guidance without a numerical tolerance; neither can be converted into a coefficient bound."
+  },
+  "reviewGates": {
+    "sourceContent": "RELEVANT_TEXT_LAYER_REVIEWED; PDF_SCREENSHOTS_UNAVAILABLE",
+    "reuseRights": "ALL_RIGHTS_RESERVED; PERMISSION_FOR_THIS_DATASET_USE_NOT_DOCUMENTED",
+    "methodProvenance": "SOURCE_METHOD_DOCUMENTED; NOT_RBSE_APPROVED",
+    "qualifiedDomainReview": "PENDING",
+    "hazardReview": "PENDING"
+  },
+  "decision": {
+    "status": "NO_PRODUCTION_RANGE",
+    "productionRegistryEntryCreated": false,
+    "reason": "No numeric μₗ interval is defined by the source, and reuse-rights, qualified domain and hazard gates are incomplete.",
+    "productionRegistryMustRemainEmptyForThisAudit": true
+  },
+  "nextAction": "Begin the Phase 3 source/method evidence gate for RBSE-XI-PHY-EXP-09 (Young's modulus using Searle's apparatus). Confirm the RBSE procedure, an authoritative comparable method, apparatus/comparator specifications, procurement evidence and qualified Physics/safety review before implementing or unblocking a scientific model."
+}

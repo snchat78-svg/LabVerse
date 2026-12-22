@@ -23,11 +23,15 @@ on:
       - "docs/PHASE_3_EXP17_FORMULA_PROVENANCE_AUDIT_2026_12_11.md"
       - "data/curriculum/expected_range_source_audit_2026_12_21.json"
       - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
+      - "data/curriculum/expected_range_source_audit_2026_12_22.json"
+      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md"
   pull_request:
     paths:
       - "app/**"
       - "data/curriculum/expected_range_source_audit_2026_12_21.json"
       - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md"
+      - "data/curriculum/expected_range_source_audit_2026_12_22.json"
+      - "docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md"
       - "dashboard/index.html"
       - "dashboard/assets/**"
       - "dashboard/data/inventory.json"
@@ -68,6 +72,9 @@ jobs:
 
       - name: Test source-backed expected-range audit gates
         run: npm run test:expected-range-source-audit
+
+      - name: Test EXP-07 limiting-friction expected-range source audit
+        run: npm run test:expected-range-exp07-source-audit
 
       - name: Install Chromium for app smoke tests
         run: npx playwright install --with-deps chromium

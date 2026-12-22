@@ -1,3 +1,17 @@
+## 2026-12-22 — EXP-07 limiting-friction coefficient source audit completed; no numeric range admitted
+
+- Report: [docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md). Structured evidence: `data/curriculum/expected_range_source_audit_2026_12_22.json`.
+- Audited `Coefficient of limiting friction (μₗ)` for `RBSE-XI-PHY-EXP-07` against the distinct NCERT *Laboratory Manual: Physics, Class XI* (2025–26; ISBN 978-93-5007-062-8), Experiment 7, printed pp.68–73. The source defines μₗ = F_L/R and the F_L-versus-R graph slope as an experimental estimate for the tested surface pair.
+- No source-defined numeric lower/upper coefficient interval exists. Five observations is graph-data guidance, not a coefficient limit; the relative-error expression is not a numerical tolerance. The source notes surface-pair dependence.
+- NCERT front matter states copyright/ALL RIGHTS RESERVED; permission for this dataset use is not documented. Relevant text layer reviewed; PDF screenshot requests failed. RBSE method approval and qualified domain/hazard reviews remain pending.
+- Decision: `NO_PRODUCTION_RANGE`; production expected-range registry remains empty. No runtime code, automatic threshold, learner data, apparatus calibration or procurement status changed.
+- Added the EXP-07 structured audit, a dedicated Node regression test, npm script and React App CI step/path filters.
+- Prior baseline React App CI #674 and source-data CI #428 both succeeded on exact base SHA `ca48d02bd4f059636175d1521da3584ea3e87fe5`. These are predecessor checks only; the new commit's exact-head app/source CI must be inspected before acceptance is claimed.
+- Phase states remain Phase 1.1 **IN PROGRESS**, Phase 2 **BLOCKED**, Phase 3 **PARTIAL** (automated checks plus owner-run Android acceptance), Phase 4 **DONE**, Phase 4.1 **IN PROGRESS**, Phases 5–6 **NOT STARTED**.
+- **Next exact roadmap action:** begin the Phase 3 source/method evidence gate for `RBSE-XI-PHY-EXP-09` (Young's modulus using Searle's apparatus): inspect RBSE pages 114–119, then establish the authoritative method and exact apparatus/comparator evidence before any model implementation. Do not repeat EXP-07 or invent equipment, tolerances or results.
+
+---
+
 ## 2026-12-21 — Research Studio expected-range audit: EXP-06 pendulum period T completed; production range correctly withheld
 
 - Audit report: [docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP06_2026_12_21.md). Structured evidence: `data/curriculum/expected_range_source_audit_2026_12_21.json`.
