@@ -9326,7 +9326,7 @@
           "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
           "candidateAdjudicationCounts": {
             "directSourceLabelCandidates": 1,
-            "possibleRoleOrVariantCandidates": 8,
+            "possibleRoleOrVariantCandidates": 7,
             "noVerifiedCatalogueEquivalentCandidates": 2,
             "requirementGapRecords": 4
           }
@@ -9572,7 +9572,7 @@
           "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
           "candidateAdjudicationCounts": {
             "directSourceLabelCandidates": 0,
-            "possibleRoleOrVariantCandidates": 7,
+            "possibleRoleOrVariantCandidates": 8,
             "noVerifiedCatalogueEquivalentCandidates": 2,
             "requirementGapRecords": 6
           }
