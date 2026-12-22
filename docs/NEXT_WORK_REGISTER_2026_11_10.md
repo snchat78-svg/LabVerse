@@ -1,3 +1,13 @@
+## 2026-12-22 — roadmap reconciliation: correct next task and CI #675 exact-head SUCCESS
+
+- Reconciliation report: [ROADMAP_RECONCILIATION_2026_12_22.md](ROADMAP_RECONCILIATION_2026_12_22.md). Active resume pointer: [ACTIVE_HANDOFF.md](ACTIVE_HANDOFF.md).
+- Verified EXP-07 audit commit `1cdd46b44673fb981b58202eaf2065751eebe2d6`: React App CI [#675](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474234) SUCCESS (31/31 steps), source-data CI [#429](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474231) SUCCESS, dependency-lock CI [#14](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474211) SUCCESS. React checks include the EXP-07 regression, production build, offline/Pages, mobile synthetic diagnostics, browser smoke, dashboard parity and all item-level stockroom checks. Physical Android acceptance remains owner-run.
+- Repository audit found EXP-09 (Searle), EXP-10 (helical spring), EXP-11 (Boyle) and activities ACT-A01–A07 already implemented/tested. The earlier EXP-09 next-task pointer was stale and is superseded by this reconciliation; do not repeat these tasks.
+- Correct sequential next activity is `RBSE-XI-PHY-ACT-B01` (molten-wax cooling curve), but remains `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`: official RBSE source bytes/revision and detailed method, rights, equipment/calibration and qualified Physics/safety gates are open. Do not reuse EXP-14 or invent experimental inputs; resume only on a materially new authorised evidence route.
+- Parallel Phase 4.1: KIT-052 remains `PARTIAL_ANALOGUE`, `NOT_PROMOTED`, zero task links; requires authenticated standalone sample/spec, tube OD/wall-thickness fit and behaviour comparison, then qualified Physics/safety review. No supplier enquiry or physical sample is claimed.
+- Phase 1.1 ZN-01 remains blocked pending exact authorised Biology-with-microscope original. Fixed phase states unchanged: 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED.
+- **Next permissible work:** acquire genuinely new authorised ACT-B01 source/method/equipment/review evidence; if none exists, do not loop the failed route—continue only with a distinct evidence-ready Phase 4.1 item after reading its existing follow-up report. No phase is advanced by this documentation correction.
+---
 ## 2026-12-22 — EXP-07 limiting-friction coefficient source audit completed; no numeric range admitted
 
 - Report: [docs/PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md). Structured evidence: `data/curriculum/expected_range_source_audit_2026_12_22.json`.

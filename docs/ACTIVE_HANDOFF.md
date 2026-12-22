@@ -1,51 +1,74 @@
-# LabVerse — Active Handoff (2026-12-22)
+# LabVerse — Active Handoff
 
 Repository: https://github.com/snchat78-svg/LabVerse  
 Branch: `main`  
-Verified base at the start of this continuation: `ca48d02bd4f059636175d1521da3584ea3e87fe5`. Read the live `main` ref at the start of every new session; this handoff is updated in the latest continuation commit.
+Last verified implementation baseline: `1cdd46b44673fb981b58202eaf2065751eebe2d6` (EXP-07 audit; all three exact-head workflows passed). Read the live `main` head before every new session.
 
-## Latest completed work
+## Latest verified work
 
-- Completed the source-backed expected-range audit for `RBSE-XI-PHY-EXP-07`, variable `Coefficient of limiting friction (μₗ)`.
-- Audit report: [PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md).
-- Structured record: [expected_range_source_audit_2026_12_22.json](../data/curriculum/expected_range_source_audit_2026_12_22.json).
-- NCERT Class XI Physics Laboratory Manual (2025–26) defines `μₗ = F_L/R` and the graph slope as the estimate for the tested surface pair. It does **not** define a universal numeric lower/upper acceptance interval. The five-observation note is graph data guidance, not a coefficient bound; its relative-error expression does not provide a tolerance.
-- The production expected-range registry remains intentionally empty. No threshold, runtime behavior, learner value, calibration or equipment approval was added.
-- NCERT copyright/reuse permission, RBSE procedural approval, and qualified domain/hazard review remain open. The PDF text layer was reviewed; page screenshot retrieval failed, so visual page inspection is not claimed.
+- [EXP-07 limiting-friction source audit](PHASE_3_EXPECTED_RANGE_AUDIT_RBXI_PHY_EXP07_2026_12_22.md): the source supports `μₗ=F_L/R` and the graph-slope method, but defines no universal numeric acceptance interval. No production range was created; registry remains empty.
+- Structured evidence: `data/curriculum/expected_range_source_audit_2026_12_22.json`.
+- Exact-head CI on `1cdd46b44673fb981b58202eaf2065751eebe2d6`:
+  - [React App CI #675](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474234): SUCCESS, 31/31 steps.
+  - [Source-data CI #429](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474231): SUCCESS.
+  - [Dependency-lock CI #14](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474211): SUCCESS.
+- CI does not mean physical Android acceptance, scientific approval, calibration, procurement, safety approval or NCERT reuse permission. The device field checklist remains owner-run.
 
-## Predecessor CI evidence
+## Completed — do not repeat without new evidence
 
-- React App CI [#674](https://github.com/snchat78-svg/LabVerse/actions/runs/50770152902) and source-data CI [#428](https://github.com/snchat78-svg/LabVerse/actions/runs/50770152748) both succeeded on exact predecessor SHA `ca48d02bd4f059636175d1521da3584ea3e87fe5`.
-- Those runs verify the prior EXP-06/audit baseline, not this new EXP-07 audit commit. Inspect the React App and source-data workflow runs matching the latest live `main` `head_sha` before calling this continuation CI-accepted.
+- `RBSE-XI-PHY-EXP-09`: Searle / Young's-modulus student-input worksheet, calculator and browser-CI test already exist. See `PHASE_3_SEARLE_YOUNGS_MODULUS_CALCULATOR_2026_12_10.md`.
+- `RBSE-XI-PHY-EXP-10`: helical-spring force-constant/effective-mass worksheet and T²–m graph already exist. See `PHASE_3_HELICAL_SPRING_CALCULATOR_2026_12_10.md`. The total suspended mass/hanger convention still needs qualified Physics review.
+- `RBSE-XI-PHY-EXP-11`: Boyle's-law student-input worksheet and P–V / P–1/V graphs already exist. See `PHASE_3_BOYLE_LAW_CALCULATOR_2026_12_10.md`. Mercury apparatus safety/supervision, source rights and RBSE equivalence remain open.
+- Physics activities `ACT-A01`–`ACT-A07` already have implementation/audit reports and browser-CI evidence. ACT-A07 report: `PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md`.
+- Previous audit's suggestion that EXP-09 was next is superseded by this repository reconciliation. Do not recreate EXP-09/10/11 or A01–A07.
 
-## Phase states
+## Correct next sequential task
+
+**`RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.**
+
+Status: `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`.
+
+Read before acting:
+- `PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md`
+- `PHASE_3_ACT_B01_GATE_RECHECK_2026_12_13.md`
+
+The uploaded `11_2027_copy.pdf` gives the task title (page 118) but is not authenticated official RBSE bytes/revision and does not provide the full detailed method. Comparable NCERT Activity 8 is not RBSE approval. Still required: materially new authorised official source/revision or qualified written adjudication; method and exact wax/sample/heating/temperature-instrument requirements; reuse rights; actual apparatus/calibration evidence; qualified Physics/teacher review; documented lab hazard/supervision decision.
+
+Do not repeat the already-failed official URL/download route. Do not invent wax type, mass, temperature, timing, heat source, safe load or numerical tolerance. Do not reuse the separate EXP-14 Newton-cooling worksheet as the molten-wax activity. Do not skip to B02 or Phase 5.
+
+## Parallel Phase 4.1 task — KIT-052
+
+Read `PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md`.
+
+- `NCERT-PHY-KIT-052` remains `PARTIAL_ANALOGUE`, `NOT_PROMOTED`, zero operational task links.
+- The flow-control purpose is similar, but exact clip/cock mechanism, progressive adjustment, jaw construction and tube compatibility are not established.
+- Next evidence required: authenticated standalone OEM/supplier specification and physical sample photo/drawing; actual compatible tube OD **and** wall thickness (separate from maximum clamp jaw opening); operating behaviour; compare sample with the NCERT visual/method; qualified Physics and laboratory safety review.
+- Supplier leads are not authenticated stock or NCERT sample identity. No supplier enquiry has been sent. Do not promote or build a 3D asset from a photo.
+
+## Independent blocker — Biology ZN-01
+
+The registered Biology-with-microscope source remains blocked pending a materially new authorised route returning the exact original. Preserve its five existing candidate relationships; do not retry failed aliases or substitute distribution reports, related Biology manuals, MSCL, syllabus or Physics scans.
+
+## Fixed phase states
 
 | Phase | State |
 |---|---|
 | Phase 1.1 — source/equipment evidence | IN PROGRESS |
 | Phase 2 — scientific source/data pipeline | BLOCKED |
-| Phase 3 — app/offline/performance | PARTIAL; automated CI accepted on predecessor, physical Android acceptance remains owner-run |
+| Phase 3 — app/offline/performance | PARTIAL; exact-head CI passed on baseline, owner-run Android/PWA field acceptance still open |
 | Phase 4 — bounded workspace navigation | DONE |
 | Phase 4.1 — stockroom/equipment review | IN PROGRESS |
 | Phase 5 — real 3D workbench | NOT STARTED |
 | Phase 6 — advanced simulation/research | NOT STARTED |
 
-## Next exact task — do not repeat earlier work
+No physical school stock, calibration, scientific review, NCERT rights permission, certified safety or real 3D/live sensing is implied by the existing worksheets or passing CI.
 
-Begin the Phase 3 source/method evidence gate for **`RBSE-XI-PHY-EXP-09` — Young's modulus using Searle's apparatus**.
+## New-session resume protocol
 
-1. Inspect the actual RBSE Class XI Physics syllabus pages 114–119 for the stated measurement and procedure requirements.
-2. Find and verify an authoritative method for Searle's apparatus; keep an NCERT comparable method separate from RBSE approval.
-3. Establish the exact apparatus, wire/specimen, extension comparator type/range/least count, loading and safety requirements from reliable procurement/method evidence. Existing candidate IDs are not verified stock.
-4. Update the evidence ledger/report and strict regression check. Keep the scientific model blocked until the method, equipment, rights, qualified Physics and safety gates are evidenced. Do not create a calculator or invent wire dimensions, loads, comparator resolution or results.
+1. Inspect live `main` SHA.
+2. Read this file, then `PHASE_STATE.md`, `ROADMAP.md`, `NEXT_WORK_REGISTER_2026_11_10.md`, `WORK_LOG.md`, and `PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`.
+3. Start at ACT-B01 only if its external evidence gate materially changes. Otherwise do not retry blocked routes or invent a worksheet; select the next distinct evidence-ready Phase 4.1 item after checking its existing report.
+4. After every real work unit, update roadmap, phase state, work log, next-work register and this handoff with exact commit and exact-head CI status.
+5. Never mark a physical, source, rights, scientific, safety or device field gate complete from code generation or CI alone.
 
-## Independent open blockers
-
-- Biology-with-microscope source identity remains blocked until a materially new authorized route returns the exact registered original; preserve the existing five candidate relationships and do not retry failed URL aliases or substitute supply reports, the Biology manual, MSCL, syllabus or Physics scans.
-- Phase 3 physical Android acceptance remains an owner-run check. Do not describe automated CI as physical-device acceptance.
-- Phase 4.1 KIT-052 physical/domain/hazard review and other outstanding stockroom review gates remain open; do not promote candidate assets without evidence.
-- No real 3D workbench or instrument-sensing simulation is claimed for Phases 5–6.
-
-## Session resume rule
-
-At every new session, inspect the live `main` head and read, in this order: `docs/ACTIVE_HANDOFF.md`, `docs/PHASE_STATE.md`, `docs/ROADMAP.md`, `docs/NEXT_WORK_REGISTER_2026_11_10.md`, `docs/WORK_LOG.md`, and `docs/PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`. Resume the first unfinished exact task above; do not repeat a completed audit or change the roadmap order without recorded dependency evidence.
+For the full cross-phase decision, see [ROADMAP_RECONCILIATION_2026_12_22.md](ROADMAP_RECONCILIATION_2026_12_22.md).

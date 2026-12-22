@@ -1,0 +1,90 @@
+# LabVerse — roadmap reconciliation and next-work register
+
+**Reconciliation date:** 22 December 2026  
+**Repository:** [snchat78-svg/LabVerse](https://github.com/snchat78-svg/LabVerse)  
+**Branch:** `main`  
+**Baseline audited:** `1cdd46b44673fb981b58202eaf2065751eebe2d6`
+
+## 1. Latest verified delivery
+
+The EXP-07 limiting-friction expected-range audit is committed at `1cdd46b44673fb981b58202eaf2065751eebe2d6`. The audit is deliberately **not** a production numeric range: the source defines the trial ratio `μₗ = F_L/R` and graph-slope method, but does not define a universal lower/upper acceptable coefficient interval. The frozen production range registry therefore remains empty.
+
+Exact-head workflows on `1cdd46b44673fb981b58202eaf2065751eebe2d6`:
+
+| Workflow | Run | Result |
+|---|---:|---|
+| React App checks | [#675](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474234) | **SUCCESS** — 31/31 steps |
+| Scientific source-data integrity | [#429](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474231) | **SUCCESS** |
+| App dependency lock | [#14](https://github.com/snchat78-svg/LabVerse/actions/runs/50970474211) | **SUCCESS** |
+
+React App checks include TypeScript, generated subject-data consistency, Research Studio quality tests, both existing and new expected-range audit tests, production build/bundle budget, offline app shell, Pages contract, synthetic mobile cold/offline and catalogue interaction checks, React Profiler diagnostics, service-worker lifecycle/recovery, browser smoke, static-dashboard parity and complete item-level stockroom coverage. These are CI/browser and synthetic mobile checks, not physical Android-handset acceptance.
+
+## 2. Completed work found during reconciliation — do not repeat
+
+Repository inspection corrected the previous EXP-07 audit's stale next-task pointer. These implementation checkpoints already exist on `main`:
+
+- `RBSE-XI-PHY-EXP-09`: Searle's apparatus / Young's modulus student-input worksheet and calculator. It is implemented and browser-CI-tested. Actual apparatus/wire/comparator procurement, calibration and safe load, RBSE equivalence, reuse rights, qualified Physics and safety review remain open.
+- `RBSE-XI-PHY-EXP-10`: helical-spring force-constant/effective-mass worksheet and T²–m graph. It is implemented and browser-CI-tested. The hanger/total-mass convention and physical apparatus/safety/domain gates remain open.
+- `RBSE-XI-PHY-EXP-11`: Boyle's-law worksheet, P–V and P–1/V graphs. It is implemented and browser-CI-tested; this does not close the mercury-apparatus supervision/safety, procurement, source-rights, RBSE equivalence or expert-review gates.
+- Physics activities `ACT-A01` through `ACT-A07` each have implementation/source-audit reports and prior exact-head browser-CI evidence. Do not recreate these activities.
+
+The task-specific reports remain the detailed evidence records: `PHASE_3_SEARLE_YOUNGS_MODULUS_CALCULATOR_2026_12_10.md`, `PHASE_3_HELICAL_SPRING_CALCULATOR_2026_12_10.md`, `PHASE_3_BOYLE_LAW_CALCULATOR_2026_12_10.md`, and `PHASE_3_ACT_A07_IMPLEMENTATION_2026_12_12.md`.
+
+## 3. Correct next sequential Phase 3 activity — ACT-B01, still blocked
+
+The next not-yet-implemented sequential Physics activity after A01–A07 is:
+
+**`RBSE-XI-PHY-ACT-B01` — observe state change and plot a cooling curve for molten wax.**
+
+This is not ready for implementation. The B01 source audit and gate recheck are already recorded in:
+- `PHASE_3_ACT_B01_MOLTEN_WAX_COOLING_CURVE_SOURCE_AUDIT_2026_12_12.md`
+- `PHASE_3_ACT_B01_GATE_RECHECK_2026_12_13.md`
+
+Current gate state: `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED`.
+
+Open evidence gates:
+1. Authenticated official RBSE 2026–27 syllabus PDF bytes/revision identity and page-level method (the uploaded `11_2027_copy.pdf` gives the task title, not a complete RBSE procedure).
+2. A reliable, task-relevant cooling-curve method and exact wax/sample/heating/temperature measurement requirements; comparable NCERT Activity 8 is not RBSE approval.
+3. Source-content reuse rights, qualified Physics/teacher method review, apparatus and calibration evidence, and a documented laboratory hazard/supervision decision.
+4. No invented wax grade, mass, temperatures, timings, safe heating arrangement or acceptance thresholds.
+
+The previously tried official RBSE URL/route is already documented as inaccessible. Do **not** repeat the same failed route or substitute a third-party copy as official authentication. Resume only when a materially new authorised route supplies the source bytes/revision or an authorised qualified review supplies the missing decisions.
+
+Do not reuse the separate EXP-14 Newton-cooling calculator as a substitute for the molten-wax activity. Do not skip ahead to B02 or Phase 5.
+
+## 4. Parallel Phase 4.1 boundary — KIT-052 remains candidate-only
+
+The latest Phase 4.1 review is `PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md`.
+
+- `NCERT-PHY-KIT-052` remains `PARTIAL_ANALOGUE`, `NOT_PROMOTED`, and has zero operational task links.
+- NCERT item-schedule and resonance-tube methods support a similar water-flow-control function, but do not prove identical jaw construction, spring behaviour, progressive adjustment or tube fit.
+- Supplier leads are not authenticated NCERT samples. No physical sample or procurement has been verified; no supplier enquiry was sent.
+- Next evidence requirement: standalone OEM/supplier spec and sample photo/drawing, exact compatible tube outside diameter **and** wall thickness (separate from clamp maximum jaw opening), closure/adjustment behaviour, physical sample comparison, then qualified Physics and laboratory-safety review.
+- Do not promote a candidate item or create a 3D model from a catalogue photo.
+
+## 5. Independent Phase 1.1 source blocker
+
+The Biology-with-microscope original (`ZN-01`) remains blocked until a materially new authorised route provides the exact registered original. Preserve its five existing candidate relationships. Do not retry the already failed aliases or substitute distribution reports, other Biology manuals, MSCL, syllabus or Physics scans.
+
+## 6. Fixed phase states
+
+| Phase | State | Boundary |
+|---|---|---|
+| Phase 1.1 — source/equipment evidence | **IN PROGRESS** | ZN-01 original-source blocker and other source/authenticity/review gates remain |
+| Phase 2 — scientific source/data pipeline | **BLOCKED** | Rights, method provenance, qualified domain and hazard gates |
+| Phase 3 — app/offline/performance | **PARTIAL** | Automated CI passed on the EXP-07 audit head; owner-run Android/PWA field acceptance remains |
+| Phase 4 — bounded workspace navigation | **DONE** | Existing bounded navigation only |
+| Phase 4.1 — stockroom/equipment review | **IN PROGRESS** | KIT-052 and other expert/physical/procurement gates remain |
+| Phase 5 — real 3D workbench | **NOT STARTED** | Do not bypass Phase 4.1 exit criteria |
+| Phase 6 — advanced simulation/research | **NOT STARTED** | Requires reviewed deterministic scientific models |
+
+## 7. Resume protocol for every conversation
+
+1. Read the live `main` head first; do not assume this baseline remains newest.
+2. Read `docs/ACTIVE_HANDOFF.md`, `docs/PHASE_STATE.md`, `docs/ROADMAP.md`, `docs/NEXT_WORK_REGISTER_2026_11_10.md`, `docs/WORK_LOG.md` and `docs/PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md`.
+3. Treat EXP-09/10/11 and ACT-A01–A07 as completed implementation checkpoints; do not rebuild or re-audit them without materially new evidence.
+4. Take ACT-B01 only when its blocked external evidence changes. Until then, the next legitimate action is new authorised evidence acquisition/review, not writing a speculative calculator.
+5. In parallel, resume KIT-052 only with authenticated sample/spec/fit evidence; otherwise choose the next **distinct** evidence-ready Phase 4.1 queue item after inspecting its existing reports.
+6. Update this handoff and the roadmap/status files after each real work unit, with exact commit SHA and exact-head CI outcomes. Never mark a physical, scientific, safety or rights gate complete based on generated code or CI alone.
+
+No new Phase state is advanced by this reconciliation. It corrects the next-work pointer and preserves the existing governance gates.

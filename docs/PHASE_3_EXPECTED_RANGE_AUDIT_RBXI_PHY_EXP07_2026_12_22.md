@@ -53,3 +53,8 @@ The test confirms the production expected-range registry remains frozen and empt
 ## Next exact roadmap action
 
 Begin the Phase 3 source/method evidence gate for **RBSE-XI-PHY-EXP-09 — Young's modulus using Searle's apparatus**. Inspect the RBSE task pages 114–119 for the actual measurement requirements; then seek an authoritative method and evidence for the apparatus and extension comparator. Keep the scientific model blocked until method identity, equipment/procurement, source rights, domain review and safety review are supported. Do not repeat the completed EXP-07 coefficient audit or create a calculator from an unverified procedure.
+
+
+## 2026-12-22 follow-up — next-task pointer corrected after repository reconciliation
+
+The initial next-task note above suggested EXP-09. A subsequent full repository inspection found that EXP-09, EXP-10 and EXP-11 calculators already exist and have prior browser-CI evidence, as do Physics activities ACT-A01–A07. That suggestion is superseded. The correct next sequential Phase 3 activity is ACT-B01 (molten-wax cooling curve), which remains `EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED` under its existing source audit and gate recheck. Do not recreate EXP-09 or reuse EXP-14. The current Phase 4.1 parallel evidence gate is KIT-052 as recorded in `PHASE_4_1_KIT_052_PINCH_CLIP_PINCH_COCK_BOUNDARY_2026_12_19.md`. See `ROADMAP_RECONCILIATION_2026_12_22.md` and `ACTIVE_HANDOFF.md` for exact resumable state.
