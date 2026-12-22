@@ -2,7 +2,15 @@
 
 Repository: https://github.com/snchat78-svg/LabVerse  
 Branch: main  
-Starting head before this ZM-03 comparator update: 376b70e5833bb48a46eab8516104ee816e9b31f3. Always inspect the live main ref before starting.
+Latest ZM-03 evidence commit: f6e268e0414e686879f9549b473448094f85f5ec; corrected detail-queue validator commit: 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa. Live main was 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa at this handoff. Always inspect the live main ref before starting.
+
+## Exact verification status for this work unit
+
+- Latest main: 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa.
+- Scientific source-data CI [#442](https://github.com/snchat78-svg/LabVerse/actions/runs/50981500207): **SUCCESS** on the exact latest main SHA. ZM-03 candidate validator, Biology practical-register crosswalk aggregate and stockroom metadata coverage all passed.
+- Dashboard integrity [#351](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374078) and dashboard browser smoke [#136](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374008): **SUCCESS** on evidence commit f6e268e0414e686879f9549b473448094f85f5ec. The subsequent 0941455 commit changes only the candidate validator's expected detail-review queue; dashboard JSON is unchanged.
+- React App CI [#681](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374033): still **IN PROGRESS** on f6e268e0414e686879f9549b473448094f85f5ec at the synthetic mobile catalogue/analysis interaction measurement (22/30 steps checked; no failed step at last inspection). Recheck before declaring complete; this workflow includes the new candidate data in its canonical generated-data/stockroom checks.
+- Exact aggregate values printed in CI logs: 388 task-specific Biology candidate references; 515 stockroom records; 1,289 task-reference occurrences; 288 unique linked IDs; zero dangling references.
 
 ## Latest work — ZM-03 Biology pH method comparator
 
