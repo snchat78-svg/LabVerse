@@ -1,3 +1,14 @@
+## 2026-12-22 — ZM-04 NCERT water-observation comparators and fixed-specimen boundary
+
+- Report: [PHASE_4_1_BIOLOGY_ZM04_NCERT_METHOD_AND_BIOSAFETY_BOUNDARY_2026_12_22.md](PHASE_4_1_BIOLOGY_ZM04_NCERT_METHOD_AND_BIOSAFETY_BOUNDARY_2026_12_22.md). Structured evidence: [data/catalogues/rbse_xii_biology_zm04_water_observation_method_comparator_2026_12_22.csv](data/catalogues/rbse_xii_biology_zm04_water_observation_method_comparator_2026_12_22.csv).
+- Compared NCERT Class XII Biology Laboratory Manual Exercise 21 (about 1 L / one-litre cylinder) with the distinct 2018 Secondary Stage Biology Kit Manual Exercise 56 (about 200 mL / 250 mL beaker). Both name FAA fixation before sediment concentration and slide observation; this is fixed/preserved material, not live motility/viability. RBSE upload remains title-only; neither NCERT comparator is RBSE approval.
+- Added four existing support-only IDs: SPEC-003 beaker, SPEC-008 measuring cylinder, SPEC-051 blotting paper, SPEC-063 watch glass. Original ten IDs and one-to-many links preserved; 14 total support-only references. SPEC-008 max 100 mL does not meet the one-litre method variant.
+- FAA/Formalin is not in the existing reagent catalogue; glacial acetic acid is a separate reference, not a substitute. No FAA handling, unknown water sample collection, culture or learner sample handling is approved. NCERT annexure illustration rights and micrograph/ground-truth data rights are not documented.
+- Six task-level gates remain open. Six detail pages are now visually checked; eight remain in the source-detail audit queue. No physical stock, scientific validation, method approval, micrograph asset or live-observation simulator has been created.
+- Updated the candidate ledger, source/method evidence CSV, gap register, RBSE practical crosswalk, Class XII traceability, dashboard task read-model, stockroom metadata audit and strict validators. Expected aggregates: 515 catalogue records; 1,293 task-reference occurrences; 289 unique linked IDs; 392 task-specific Biology candidate references; zero dangling references.
+- **Next exact task:** RBSE-XII-BIO-ZM-05 — Turbidity of water samples. Read its existing evidence and gaps first; preserve six original IDs. No turbidimeter/nephelometer or certified standards are established in the catalogue.
+---
+
 ## 2026-12-22 — ZM-03 Biology pH comparator and candidate crosswalk updated
 
 - Method report: [PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md](PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md). Machine-readable evidence: data/catalogues/rbse_xii_biology_zm03_ph_method_comparator_2026_12_22.csv.

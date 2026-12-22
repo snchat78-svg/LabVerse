@@ -2,40 +2,30 @@
 
 Repository: https://github.com/snchat78-svg/LabVerse  
 Branch: main  
-Latest ZM-03 evidence commit: f6e268e0414e686879f9549b473448094f85f5ec; corrected detail-queue validator commit: 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa. Live main was 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa at this handoff. Always inspect the live main ref before starting.
+Starting main before this ZM-04 update: f67c589fa2cab6c3e141b05a5964f93d130b2942. Read the live main ref before starting any new work.
 
-## Exact verification status for this work unit
+## Latest completed work — ZM-04 comparator and biosafety boundary
 
-- Latest main: 0941455afba0273fcf1d71f29a9d7c8ab4e4a1fa.
-- Scientific source-data CI [#442](https://github.com/snchat78-svg/LabVerse/actions/runs/50981500207): **SUCCESS** on the exact latest main SHA. ZM-03 candidate validator, Biology practical-register crosswalk aggregate and stockroom metadata coverage all passed.
-- Dashboard integrity [#351](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374078) and dashboard browser smoke [#136](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374008): **SUCCESS** on evidence commit f6e268e0414e686879f9549b473448094f85f5ec. The subsequent 0941455 commit changes only the candidate validator's expected detail-review queue; dashboard JSON is unchanged.
-- React App CI [#681](https://github.com/snchat78-svg/LabVerse/actions/runs/50981374033): still **IN PROGRESS** on f6e268e0414e686879f9549b473448094f85f5ec at the synthetic mobile catalogue/analysis interaction measurement (22/30 steps checked; no failed step at last inspection). Recheck before declaring complete; this workflow includes the new candidate data in its canonical generated-data/stockroom checks.
-- Exact aggregate values printed in CI logs: 388 task-specific Biology candidate references; 515 stockroom records; 1,289 task-reference occurrences; 288 unique linked IDs; zero dangling references.
+- Report: [PHASE_4_1_BIOLOGY_ZM04_NCERT_METHOD_AND_BIOSAFETY_BOUNDARY_2026_12_22.md](PHASE_4_1_BIOLOGY_ZM04_NCERT_METHOD_AND_BIOSAFETY_BOUNDARY_2026_12_22.md).
+- Machine-readable evidence: data/catalogues/rbse_xii_biology_zm04_water_observation_method_comparator_2026_12_22.csv.
+- Compared two separate NCERT methods: Class XII Biology Manual Exercise 21 (about 1 L / one-litre cylinder) and the 2018 Secondary Stage Biology Kit Manual Exercise 56 (about 200 mL / 250 mL beaker). Both name FAA fixation before settling and slide observation. The observed material is fixed/preserved, not live/motile; a live-observation exercise needs a separate authorized method.
+- RBSE uploaded register remains title-only and official-byte identity NOT_VERIFIED. Neither NCERT method is RBSE approval.
+- Added four existing support-only items: SPEC-003 beaker; SPEC-008 measuring cylinder (max 100 mL; not a 1 L equivalent); SPEC-051 blotting paper; SPEC-063 watch glass. Original ten IDs preserved; total 14 support-only references. Six item details checked; eight queued.
+- No FAA/formalin item exists in current reagent list; glacial acetic acid is separate and not a substitute. No culturing, unknown-sample handling, learner FAA handling, live-motility claim, micrograph asset or physical stock is approved.
+- Totals expected: 515 records; 1,293 task references; 289 unique linked IDs; 392 Biology candidate references; zero dangling references. The work remains documentary; no model/3D runtime implemented.
 
-## Latest work — ZM-03 Biology pH method comparator
+## Next exact task — ZM-05
 
-- Report: [PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md](PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md).
-- Machine-readable method evidence: data/catalogues/rbse_xii_biology_zm03_ph_method_comparator_2026_12_22.csv.
-- Uploaded RBSE practical pages 145/147 show the task title only; official byte identity/revision remains NOT_VERIFIED.
-- Compared two separate NCERT procedures: Class XII Biology Laboratory Manual Exercise 19 (10 g soil + 50 mL distilled water, filtration, universal indicator plus broad/narrow paper paths) and 2018 Secondary Stage Biology Kit Manual Exercise 54 (same soil preparation but two paper-strip paths; no universal indicator solution in that exercise). Neither is RBSE approval. Official NCERT PDF screenshot retrieval was unavailable; text-layer review only.
-- Four existing items are now candidate-only links: SPEC-014 cavity block tile (possible role/variant); SPEC-020 funnel (direct label candidate); SPEC-043 glass dropper (direct label candidate, fragile); SPEC-049 filter paper (direct label candidate). No new catalogue IDs or stock records were created; their existing task relationships are preserved.
-- ZM-03 total: 13 candidates — 5 direct source-label candidates, 8 possible role/variant, 0 no-verified-equivalent; six requirement gaps remain open. No exact approved item, physical stock, calibrated pH meter, calibration buffers, pH result, asset, RBSE method approval, reuse permission or safety sign-off is claimed.
-- ZM-03 task remains DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN.
+**RBSE-XII-BIO-ZM-05 — Turbidity of water samples**, practical-register row ordinal 24.
 
-## Next exact task — ZM-04
+Read the existing ZM-05 candidate ledger, gap register and source report before making changes. Preserve its six IDs: SPEC-003, SPEC-008, SPEC-057, SPEC-063, SPEC-068 and SPEC-078. The catalogue does not establish a turbidimeter/nephelometer or certified standards. Do not treat a beaker or measuring cylinder as a turbidity instrument or invent a measurement method/standard.
 
-**RBSE-XII-BIO-ZM-04 — living microorganisms in water samples.**
-
-Read [PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md](PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM04_EVIDENCE_BOUNDARY_2026_12_03.md) first, then inspect its candidate ledger and task gaps. Preserve its explicit no-culture / no-handling-unknown-samples boundary. Do not infer organisms, pathogen status, culture methods, taxonomy or current stock from generic item labels.
-
-Do not repeat ZM-03's two method comparisons or re-add the same four candidates unless materially new evidence arrives.
-
-## Other open work
+## Other open blockers
 
 - Physics ACT-B01 molten-wax cooling curve remains EXTERNAL_EVIDENCE_REQUIRED; IMPLEMENTATION_BLOCKED pending official RBSE source identity/detail, method/equipment, rights, qualified Physics and safety evidence. Do not reuse EXP-14 or invent readings.
-- Physics KIT-052 remains PARTIAL_ANALOGUE, NOT_PROMOTED, zero operational task links; authenticated sample, tube fit, behaviour comparison, expert and safety review remain open.
-- Biology ZN-01 exact microscope-kit original source remains blocked pending a materially new authorised route. Preserve its five candidate relationships; do not retry failed aliases or use substitutes.
-- Existing Physics EXP-09/10/11 and ACT-A01–A07 are completed implementation checkpoints; do not repeat them.
+- Physics KIT-052 remains PARTIAL_ANALOGUE, NOT_PROMOTED and zero task links; physical sample, tube fit, behaviour comparison, expert and safety evidence remain open.
+- Biology ZN-01 exact microscope-kit original source remains blocked pending an authorised route. Preserve its existing relationships and do not retry failed aliases or substitute related manuals/reports.
+- Do not repeat ZM-03 or ZM-04 evidence comparisons unless materially new sources arrive.
 
 ## Fixed phase states
 
@@ -43,7 +33,7 @@ Do not repeat ZM-03's two method comparisons or re-add the same four candidates 
 |---|---|
 | Phase 1.1 — source/equipment evidence | IN PROGRESS |
 | Phase 2 — scientific source/data pipeline | BLOCKED |
-| Phase 3 — app/offline/performance | PARTIAL; automated CI is not physical Android acceptance |
+| Phase 3 — app/offline/performance | PARTIAL |
 | Phase 4 — bounded workspace navigation | DONE |
 | Phase 4.1 — stockroom/equipment review | IN PROGRESS |
 | Phase 5 — real 3D workbench | NOT STARTED |
@@ -51,10 +41,10 @@ Do not repeat ZM-03's two method comparisons or re-add the same four candidates 
 
 ## New-session resume protocol
 
-1. Inspect the live main SHA and exact-head GitHub Actions.
+1. Inspect live main SHA and exact-head Actions runs.
 2. Read this file, PHASE_STATE.md, ROADMAP.md, NEXT_WORK_REGISTER_2026_11_10.md, WORK_LOG.md and PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md.
-3. Resume at ZM-04; read its existing evidence report/ledger before changing anything.
-4. Keep candidates provisional until method fit, rights, authenticated identity, physical stock, qualified domain and safety gates are supported.
-5. After each real unit, update roadmap, phase state, work log, next-work register and this handoff with exact commit and CI status.
+3. Resume at ZM-05; inspect its existing candidate ledger, source and gap register before changes.
+4. Preserve candidate-only status until source/method fit, identity, rights, physical stock, expert and safety gates are supported.
+5. Update roadmap, phase state, work log, next-work register and this handoff after each real work unit.
 
-Passing code or CI is not physical stock, calibration, scientific approval, safety approval or source-reuse permission.
+Passing code/CI does not establish physical stock, scientific approval, calibration, safety clearance or reuse permission.

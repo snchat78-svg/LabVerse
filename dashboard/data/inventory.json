@@ -9640,7 +9640,11 @@
             "NCERT-BIO-WM-SPEC-057",
             "NCERT-BIO-WM-SPEC-060",
             "NCERT-BIO-WM-SPEC-073",
-            "NCERT-BIO-WM-SPEC-176"
+            "NCERT-BIO-WM-SPEC-176",
+            "NCERT-BIO-WM-SPEC-003",
+            "NCERT-BIO-WM-SPEC-008",
+            "NCERT-BIO-WM-SPEC-051",
+            "NCERT-BIO-WM-SPEC-063"
           ],
           "evidence": "OCR_TEXT | VISUAL_CHECK",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
@@ -9654,7 +9658,17 @@
               "relationshipType": "ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK"
             }
           ],
-          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW"
+          "practicalRegisterMappingStatus": "LINKED_TO_RBSE_PRACTICAL_REGISTER_ROW",
+          "methodComparatorEvidencePath": "data/catalogues/rbse_xii_biology_zm04_water_observation_method_comparator_2026_12_22.csv",
+          "methodComparatorStatus": "TWO_DISTINCT_NCERT_METHODS_REVIEWED; BOTH_FIX_BEFORE_OBSERVATION; RBSE_APPROVAL_NOT_ESTABLISHED",
+          "methodComparatorCounts": {
+            "comparableNCERTMethods": 2,
+            "rbseDetailedMethodsVerified": 0,
+            "additionalSupportOnlyItemCandidates": 4,
+            "originalSupportOnlyCandidatesPreserved": 10
+          },
+          "safetyBoundaryStatus": "NO_UNKNOWN_SAMPLE_HANDLING; NO_CULTURE; NO_LEARNER_FAA_HANDLING; FIXED_REFERENCE_ONLY_PENDING_EXPERT_RIGHTS_AND_SAFETY_REVIEW",
+          "candidateAdjudicationStatus": "14_SUPPORT_ONLY_CANDIDATES; NO_EXACT_TASK_EQUIVALENT; NOT_EXPERT_APPROVED; NOT_PHYSICAL_STOCK"
         },
         {
           "id": "RBSE-XII-BIO-ZM-05",
