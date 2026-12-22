@@ -31,7 +31,7 @@ const taskId = "RBSE-XII-BIO-ZM-02";
 const ledgerPath = "data/catalogues/rbse_xii_biology_zoology_major_zm02_candidate_adjudication_2026_12_03.csv";
 const ids = [
   "NCERT-BIO-WM-SPEC-003", "NCERT-BIO-WM-SPEC-008", "NCERT-BIO-WM-SPEC-020",
-  "NCERT-BIO-WM-SPEC-024", "NCERT-BIO-WM-SPEC-049", "NCERT-BIO-WM-SPEC-057",
+  "NCERT-BIO-WM-SPEC-024", "NCERT-BIO-WM-SPEC-045", "NCERT-BIO-WM-SPEC-049", "NCERT-BIO-WM-SPEC-057",
   "NCERT-BIO-WM-SPEC-063", "NCERT-BIO-WM-SPEC-068", "NCERT-BIO-WM-SPEC-078"
 ];
 
@@ -67,11 +67,11 @@ const split = value => (value || "").split(";").map(item => item.trim()).filter(
 assert.deepEqual(split(gap.candidate_source_item_ids), ids);
 assert.deepEqual(split(source.candidate_source_item_ids), ids);
 assert.deepEqual(task.sourceItemIds, ids);
-assert.equal(ledger.length, 15);
+assert.equal(ledger.length, 16);
 
 const candidates = ledger.filter(item => item.record_type === "CANDIDATE_DECISION");
 const requirementGaps = ledger.filter(item => item.record_type === "REQUIREMENT_GAP");
-assert.equal(candidates.length, 9);
+assert.equal(candidates.length, 10);
 assert.equal(requirementGaps.length, 6);
 assert.deepEqual(candidates.map(item => item.catalogue_candidate_item_id), ids);
 
@@ -85,6 +85,7 @@ const expectedClasses = {
   "NCERT-BIO-WM-SPEC-008": "POSSIBLE_ROLE_OR_VARIANT",
   "NCERT-BIO-WM-SPEC-020": "POSSIBLE_ROLE_OR_VARIANT",
   "NCERT-BIO-WM-SPEC-024": "POSSIBLE_ROLE_OR_VARIANT",
+  "NCERT-BIO-WM-SPEC-045": "POSSIBLE_ROLE_OR_VARIANT",
   "NCERT-BIO-WM-SPEC-049": "NO_VERIFIED_CATALOGUE_EQUIVALENT",
   "NCERT-BIO-WM-SPEC-057": "POSSIBLE_ROLE_OR_VARIANT",
   "NCERT-BIO-WM-SPEC-063": "NO_VERIFIED_CATALOGUE_EQUIVALENT",
@@ -124,7 +125,12 @@ for (const id of ids) {
   assert.equal(decision.exact_catalogue_item_ids, "");
   assert.equal(decision.physical_stock_status, "NOT_ESTABLISHED");
 }
-assert.equal(candidates.filter(item => item.decision_class === "POSSIBLE_ROLE_OR_VARIANT").length, 7);
+assert.equal(candidates.filter(item => item.decision_class === "POSSIBLE_ROLE_OR_VARIANT").length, 8);
+const mortarDecision = candidates.find(item => item.catalogue_candidate_item_id === "NCERT-BIO-WM-SPEC-045");
+assert.ok(mortarDecision.decision_notes.includes("Exercise 16 (printed p.60)"));
+assert.ok(mortarDecision.decision_notes.includes("possible sample-preparation role only"));
+assert.equal(mortarDecision.promotion_status, "NOT_PROMOTED");
+assert.equal(mortarDecision.exact_catalogue_item_ids, "");
 assert.equal(candidates.filter(item => item.decision_class === "NO_VERIFIED_CATALOGUE_EQUIVALENT").length, 2);
 assert.deepEqual(
   queue.filter(item => ids.includes(item.source_id)).map(item => item.source_id).sort(),
@@ -146,8 +152,8 @@ assert.equal(task.candidateAdjudicationCrosswalkPath, ledgerPath);
 assert.equal(task.candidateAdjudicationStatus, "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH");
 assert.deepEqual(task.candidateAdjudicationCounts, {
   directSourceLabelCandidates: 0,
-  possibleRoleOrVariantCandidates: 7,
+  possibleRoleOrVariantCandidates: 8,
   noVerifiedCatalogueEquivalentCandidates: 2,
   requirementGapRecords: 6
 });
-console.log("ZM-02 PASS: nine IDs; 0 direct, 7 possible, 2 no-verified-equivalent; six requirement gaps; no promotion, physical stock or assets.");
+console.log("ZM-02 PASS: ten candidate IDs; 0 direct, 8 possible, 2 no-verified-equivalent; six requirement gaps; no promotion, physical stock or assets.");
