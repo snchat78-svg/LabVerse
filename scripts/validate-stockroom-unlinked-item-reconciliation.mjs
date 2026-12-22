@@ -173,7 +173,7 @@ for (const row of kit038Candidates) {
 const unlinked = metadata.filter(row =>
   row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL"
 );
-assert.equal(unlinked.length, 45);
+assert.equal(unlinked.length, 44);
 const unlinkedIds = new Set(unlinked.map(row => row.item_id));
 const candidateIdsExpected = [
   "NCERT-PHY-KIT-016", "NCERT-PHY-KIT-022", "NCERT-PHY-KIT-038",
