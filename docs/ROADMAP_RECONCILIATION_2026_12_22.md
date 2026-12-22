@@ -1,3 +1,13 @@
+## 2026-12-22 — ZM-03 Biology pH comparator and candidate crosswalk updated
+
+- Method report: [PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md](PHASE_4_1_BIOLOGY_ZM03_PH_METHOD_COMPARATOR_2026_12_22.md). Machine-readable evidence: data/catalogues/rbse_xii_biology_zm03_ph_method_comparator_2026_12_22.csv.
+- Compared NCERT Class XII Biology Laboratory Manual Exercise 19 (printed pp.67–69: 10 g soil + 50 mL distilled water, filtration, universal indicator and broad/narrow paper paths) and the distinct 2018 Secondary Stage Biology Kit Manual Exercise 54 (printed p.95: same preparation, two paper-strip paths; no universal indicator solution in that exercise). These are comparable methods only, not RBSE approval. Uploaded RBSE pages 145/147 confirm the title only; official byte identity remains NOT_VERIFIED.
+- Added four existing catalogue items as candidate-only ZM-03 links: SPEC-014 possible role/variant; SPEC-020, SPEC-043 and SPEC-049 direct source-label candidates. Original nine IDs and their task relationships are preserved.
+- ZM-03 now has 13 candidate IDs (5 direct source-label candidates, 8 possible role/variant, 0 no-verified-equivalent); six gaps remain open. No exact match, physical stock, pH calibration, method approval, safety sign-off, asset or calculator is claimed.
+- Updated candidate/method ledgers, gap register, RBSE crosswalk, Class XII traceability, dashboard task metadata and stockroom metadata audit; extended strict validators. Expected totals: 515 records, 1,289 task-reference occurrences, 288 unique linked IDs, zero dangling references and 388 Biology candidate references.
+- **Next exact task:** RBSE-XII-BIO-ZM-04 — living microorganisms in water samples. Read its existing evidence-boundary report before changing candidates; preserve no-culture/unknown-sample restrictions.
+---
+
 # LabVerse — roadmap reconciliation and next-work register
 
 **Reconciliation date:** 22 December 2026  
