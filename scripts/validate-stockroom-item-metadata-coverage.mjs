@@ -108,5 +108,5 @@ assert.equal(expectedRows.filter(row => row.collection === "reagents").length, 1
 console.log("LabVerse stockroom item metadata coverage audit: PASS");
 console.log("515 unique records; 1,293 task-reference occurrences; 289 unique linked IDs; 0 dangling references.");
 console.log("Inventory items without task links: 44; reagent-reference rows without task links: 182.");
-console.log("Class coverage: XI-only 111; XII-only 102; both XI/XII 75.");
+console.log("Class coverage: XI-only 111; XII-only 103; both XI/XII 75.");
 console.log("Safety notes recorded: 331/515; procurement fields recorded: 105/515 (all explicitly NOT_ESTABLISHED_BY_ITEM_SCHEDULE); quantity recorded: 228/515.");

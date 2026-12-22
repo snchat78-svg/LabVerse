@@ -35,10 +35,14 @@ for (const [subject, data] of Object.entries(inventory.subjects)) {
   }
 }
 const expectedUnlinked = metadata.filter(row => row.collection === "inventory" && row.task_link_state === "NO_TASK_LINK_IN_CURRENT_TASK_READ_MODEL");
-assert.equal(expectedUnlinked.length, 45, "The current metadata audit's unlinked inventory set changed");
-assert.equal(rows.length, 45, "Expected exactly 46 reconciliation rows");
-assert.equal(new Set(rows.map(row => row.item_id)).size, 45, "Reconciliation IDs must be unique");
+assert.equal(expectedUnlinked.length, 44, "The current metadata audit's unlinked inventory set changed after ZM-04 linked SPEC-051");
+assert.equal(rows.length, 44, "Expected 44 current unlinked inventory reconciliation rows");
+assert.equal(new Set(rows.map(row => row.item_id)).size, 44, "Reconciliation IDs must be unique");
 assert.deepEqual(rows.map(row => row.item_id).sort(), expectedUnlinked.map(row => row.item_id).sort(), "Reconciliation rows must exactly cover the unlinked inventory set");
+assert.ok(!rows.some(row => row.item_id === "NCERT-BIO-WM-SPEC-051"), "SPEC-051 is now linked to ZM-04 and must no longer be counted as unlinked");
+const linkedBlottingPaper = metadata.find(row => row.item_id === "NCERT-BIO-WM-SPEC-051");
+assert.equal(linkedBlottingPaper?.linked_task_ids, "RBSE-XII-BIO-ZM-04", "SPEC-051 now has its ZM-04 support-only task link");
+assert.equal(linkedBlottingPaper?.task_link_state, "LINKED_IN_CURRENT_TASK_READ_MODEL");
 
 const expectedCandidates = {
   "NCERT-PHY-KIT-016": "RBSE-XI-PHY-EXP-11",
@@ -87,10 +91,10 @@ for (const row of rows) {
 }
 assert.equal(rows.filter(row => row.subject === "physics").length, 10);
 assert.equal(rows.filter(row => row.subject === "chemistry").length, 8);
-assert.equal(rows.filter(row => row.subject === "biology").length, 27);
-assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 40);
+assert.equal(rows.filter(row => row.subject === "biology").length, 26);
+assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 39);
 assert.equal(rows.filter(row => row.catalogue_mutated !== "FALSE" || row.task_link_added !== "FALSE").length, 0);
 
 console.log("LabVerse unlinked inventory reconciliation: PASS");
-console.log("45/45 current unlinked inventory IDs reconciled; 5 existing Physics candidates retained as NOT_PROMOTED; 40 remain unresolved in reviewed scope.");
+console.log("44/44 current unlinked inventory IDs reconciled; SPEC-051 moved to the ZM-04 support-only task; 5 existing Physics candidates retained as NOT_PROMOTED; 39 remain unresolved in reviewed scope.");
 console.log("Physics 10, Chemistry 8, Biology 27; no catalogue mutation or task link was created.");
