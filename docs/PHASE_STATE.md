@@ -1,3 +1,13 @@
+## 2026-12-23 — Source-recovery route-10 exact-head CI closeout
+
+- The final combined source ledger, validator and focused test head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 source-recovery checks** and **16/16 focused Node tests** passed; the complete Source-data workflow concluded SUCCESS.
+- Route 10 `SSBK-2026-12-23-10` remains an explicitly blocked probe: GitHub runner connection refused on the official GeM initial GET; no POST, bid response, ID, attachment URL or PDF bytes. The separate official-GeM probe run [#51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527) passed its **5/5 Python regression tests**, but its real retrieval was blocked. Its artifact is only a 611-byte JSON report.
+- Later main commits after the tested code/data head are documentation-only. The current exact source gate remains open: SPEC-007 p.16 and SPEC-009 p.18 are not visually checked.
+- React app check [#51311261442](https://github.com/snchat78-svg/LabVerse/actions/runs/51311261442) was **IN_PROGRESS** at last check; do not infer app CI success from source-data CI.
+- Phase states unchanged; no candidate/stock/reagent/asset/simulator/approval or scientific result was promoted. **Next:** continue only on a materially different authorized official GeM/NCERT route yielding complete PDF bytes, then fingerprint/version-check before page inspection. No mirror, guess or reupload.
+
+---
+
 ## 2026-12-23 — BN-01 source-recovery attempt from GitHub Actions; GeM egress remains blocked
 
 - Active task remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**; SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) are still uninspected.
