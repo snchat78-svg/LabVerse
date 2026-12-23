@@ -1,3 +1,14 @@
+## 2026-12-23 — नया GeM public-search रास्ता मिला; retrieval अभी नहीं हुआ
+
+- BN-01 (Percentage pollen-germination, row 26) ही active है। SPEC-007 PDF p.16 और SPEC-009 PDF p.18 अभी भी visual inspection से pending हैं।
+- एक नया तरीका मिला: GeM के `/all-bids` पेज से session/CSRF लेना, exact bid number को `/all-bids-data` पर POST करना, मिले हुए internal `b_id` की पुष्टि करके `/showbidDocument/{b_id}` खोलना। यह तरीका community-maintained CLI के code में documented है; इसे official GeM documentation या verified success नहीं मानना है।
+- इस session में web reader POST नहीं कर सकता, दोनों GET pages accessible नहीं हुए, और container की DNS request HTTP तक नहीं पहुँची। इसलिए कोई internal ID, bid response, attachment URL या PDF bytes नहीं मिले। नया ledger row `SSBK-2026-12-23-09` इसे unverified route lead के रूप में record करता है।
+- Validator और tests में यह सुरक्षा जोड़ी गई कि इस route description को downloaded PDF या official verification न माना जाए।
+- Phase status में कोई बदलाव नहीं: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED.
+- **अगला exact काम:** request-capable session से fresh CSRF लेकर दोनों complete bid numbers search करें; GeM response में exact bid number और internal ID verify करें; फिर official `/showbidDocument/{b_id}` से पूरा PDF लें। तभी exact bytes/SHA-256 दर्ज कर cover/index/version और SPEC-007/009 inspect करें। Tender mirror को source न मानें, पुरानी SHA values merge न करें और repeat upload न माँगें।
+
+---
+
 ## 2026-12-23 — current handoff: BN-01 source route and CI closeout
 
 - Active source work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, row 26. The registered Biology-with-microscope PDF has not been recovered; SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) remain uninspected.
