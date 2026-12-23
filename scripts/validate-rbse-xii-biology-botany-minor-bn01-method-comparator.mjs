@@ -23,10 +23,10 @@ const rbse=comp.find(x=>x.source_layer==="RBSE_2026_27_PRACTICAL_REGISTER");
 check(!!classXii&&!!kit&&!!rbse,"Class XII manual, kit-manual variant and RBSE title-only row are separate");
 check(classXii?.medium_or_material_requirements.includes("10 mg boric acid")&&kit?.medium_or_material_requirements.includes("10 g boric acid"),"10 mg versus 10 g boric-acid difference is retained without normalization");
 check(classXii?.procedure_and_timing.includes("10 minutes")&&kit?.procedure_and_timing.includes("20 minutes"),"10-minute and 20-minute observation variants remain distinct");
-check(classXii?.observation_and_calculation.includes("3–5")&&kit?.observation_and_calculation.includes("Three microscope fields"),"observation-field variants remain source-specific");
+check(classXii?.procedure_and_timing.includes("3–5")&&kit?.observation_and_calculation.includes("Three microscope fields"),"observation-field variants remain source-specific");
 check(rbse?.method_variant==="TITLE_ONLY_NO_METHOD"&&rbse?.rbse_method_approval_status.includes("TITLE_ONLY"),"RBSE entry is not overstated as a detailed or approved method");
 check(comp.every(x=>x.implementation_status.includes("NO_SIMULATOR")||x.implementation_status.includes("NO_LIVE_SAMPLE")),"no specimen, simulator or result is claimed");
-check(comp.every(x=>x.visual_review_status.toLowerCase().includes("pixel review not claimed")),"PDF pixel review is not falsely claimed");
+check([classXii,kit].every(x=>x.visual_review_status.toLowerCase().includes("pixel review not claimed"))&&rbse?.visual_review_status.includes("source binary identity remains open"),"NCERT PDF pixel review and RBSE page-image/source-identity states are not conflated");
 for(const [id,label] of [["NCERT-BIO-MANUAL-REAG-009","Boric Acid"],["NCERT-BIO-MANUAL-REAG-013","Calcium Nitrate"],["NCERT-BIO-MANUAL-REAG-052","Sucrose Crystals"]]){
  const row=reagents.find(x=>x[Object.keys(x)[0]]===id);
  check(!!row&&Object.values(row).some(v=>v===label),id+" is present in the Biology reference reagent register");
