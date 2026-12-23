@@ -3,7 +3,7 @@
 **Date:** 23 December 2026  
 **Item:** \`NCERT-BIO-WM-SPEC-033 — Test Tube Holder\`  
 **Historical state:** unlinked inventory row in the 8 December 2026 reconciliation snapshot  
-**Decision:** four partial, support-only NCERT comparator candidates; **NOT PROMOTED**.
+**Decision:** four partial, support-only NCERT comparator candidates; machine status **NOT_PROMOTED** (not approved for operational use).
 
 ## Why this is the next work unit
 
