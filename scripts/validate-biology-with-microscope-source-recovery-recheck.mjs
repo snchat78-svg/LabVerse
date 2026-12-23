@@ -25,7 +25,7 @@ export function validateRows(rows){
   ["SSBK-2026-12-23-09","COMMUNITY_DOCUMENTED_GEM_PUBLIC_SEARCH_ENDPOINT_DISCOVERY"]
  ];
  check(Array.isArray(rows)&&rows.length===9,"nine ordered route records exist");
- if(!Array.isArray(rows)||rows.length!==8)return errors;
+ if(!Array.isArray(rows)||rows.length!==9)return errors;
  check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at==="2026-12-23"),"route IDs/order/names/dates stable");
  check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
  check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
