@@ -1,3 +1,12 @@
+## 2026-12-23 — Latest main handoff: Phase 4.1 Biology Test Tube Holder follow-up verified
+
+- Final Source-data CI [#51314713282](https://github.com/snchat78-svg/LabVerse/actions/runs/51314713282): **SUCCESS on exact HEAD `e584aab509b3fd01472e46fb2b3fcccb7798d9e7`**, 97 steps. New Biology Test Tube Holder validator passed; focused tests **4/4 PASS, 0 failures**.
+- New evidence/report: `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md`; ledger: `data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv`.
+- SPEC-033 was appended as a partial, support-only candidate to four existing XI Biology tasks: ZM-01, ZM-02, ZN-01, ZN-02. Original candidate IDs/order preserved in the two synchronized XI traceability files and six-pack index. It remains **NOT_PROMOTED**.
+- No inventory or runtime sourceItemIds, stockroom operational links, exact item IDs, source register, physical stock, asset or app code was changed. The 8-Dec historical unlinked snapshot remains unchanged. Dashboard integrity [#51314462734](https://github.com/snchat78-svg/LabVerse/actions/runs/51314462734) passed on the candidate-data commit.
+- **Resume here:** Phase 4.1's SPEC-033 unit is complete. Phase 1.1 Biology-with-microscope source identity remains blocked; BN-01 SPEC-007 p.16 and SPEC-009 p.18 are still visually uninspected. The previous GeM runner probe refused its initial connection; do not repeat the same route.
+- **Next exact action:** continue only on a materially different authorized source route that yields the complete registered with-microscope PDF, fingerprint and reconcile it, then inspect SPEC-007/009. If no such route is available, pick the next distinct unlinked inventory item with official source evidence and repeat the bounded candidate-only Phase 4.1 workflow. Do not promote SPEC-033 to a runtime item link without exact identity, method fit, physical stock, rights, safety and qualified Biology review.
+
 ## 2026-12-23 — Route-10 validation closeout and current app-check state
 
 - The final route-ledger/validator/tests head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed complete Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 Biology-with-microscope source-recovery checks** and **16/16 focused Node tests**, 0 failures.
