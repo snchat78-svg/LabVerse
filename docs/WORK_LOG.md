@@ -1,3 +1,16 @@
+## 2026-12-23 — Phase 4.1 Biology Test Tube Holder follow-up: verified
+
+- New evidence unit: `NCERT-BIO-WM-SPEC-033 — Test Tube Holder`. Four partial NCERT comparator candidate references were added to the existing candidate-ID fields for RBSE-XI-BIO-ZM-01, ZM-02, ZN-01 and ZN-02. The support is substep-specific only (amylase heating/temperature, bile-salt branch, protein/fat heating substeps, and albumin-test heating).
+- Evidence report: `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md`; row ledger: `data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv`; validator: `scripts/validate-phase4-1-biology-test-tube-holder-followup.mjs`; regression suite: `scripts/tests/phase4-1-biology-test-tube-holder-followup.test.mjs`.
+- The only task-index candidate fields updated are in the XI Biology traceability file, its synchronized consolidated copy, and six-pack task index. Existing candidate IDs/order were preserved and SPEC-033 appended once per task.
+- Exact final source-data HEAD `e584aab509b3fd01472e46fb2b3fcccb7798d9e7`: [Source-data integrity run #51314713282 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51314713282), **97/97 workflow steps successful**. The new SPEC-033 validator passed; its focused Node tests passed **4/4, 0 failures**. Existing Biology, crosswalk, stockroom metadata, unlinked-inventory and all other source-data checks passed.
+- Dashboard integrity [#51314462734 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51314462734) on the data commit `348887c0a46f0ea9bc427fae1da610b7f1bb26f0`. This work did not modify app code, `dashboard/data/inventory.json`, sourceItemIds, physical stock records or simulator state. It is not a new React app build/acceptance claim.
+- Historical 8-Dec unlinked-inventory row, stockroom item audit and canonical Phase 1.1 crosswalk exact-item fields remain unchanged. SPEC-033 remains candidate-only, not promoted; no operational task links, asset, stock, procurement, teacher/safety, subject-expert or NCERT reuse approval was created.
+- **Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** obtain the registered Biology-with-microscope specification bytes through a materially different authorized route (do not repeat the same GeM runner path that returned connection refused); record exact byte count/SHA-256 as a distinct source variant, reconcile edition/cover/index, then visually inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18). Keep BN-01 open until those source gates and the 10 mg/10 g method discrepancy are resolved by an authenticated source and qualified Botany review. No repeat upload request, no tender mirror and no guessed ID.
+
+---
+
 ## 2026-12-23 — Route-10 validation closeout and current app-check state
 
 - The final route-ledger/validator/tests head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed complete Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 Biology-with-microscope source-recovery checks** and **16/16 focused Node tests**, 0 failures.
