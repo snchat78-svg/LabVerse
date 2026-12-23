@@ -1,3 +1,13 @@
+## 2026-12-23 — BN-01 method-comparator exact-HEAD CI closeout
+
+- Verified implementation/validator HEAD: `cd3826347ed1aea466bcbba4e0b2153cfc78de26`.
+- Source-data integrity run [#51271080648](https://github.com/snchat78-svg/LabVerse/actions/runs/51271080648): **SUCCESS on exact HEAD**. New BN-01 method-comparator validator: **30 checks passed**; existing BN-01 candidate adjudication validator: **96 checks passed**. ZM-06/other existing source, crosswalk and inventory validations also completed within this run.
+- Dashboard integrity run [#51270978228](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978228): **SUCCESS** on implementation SHA `71d1ffda1b21302ca3634358421149d1bafa8dc0`. The following commit `cd382634` changed only the BN-01 validator assertions; dashboard data and app source were not changed.
+- React app checks [#51270978364](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978364) were **IN_PROGRESS at last check** on `71d1ffda`, with no failed steps recorded. Do not claim a React CI PASS from this run until it completes.
+- All these checks establish repository/data integrity only. They do not approve an NCERT recipe, RBSE method, pollen sample, physical stock, live reagent handling, reuse rights, 3D asset or measured biological result.
+
+---
+
 # LabVerse — Active Handoff
 
 Repository: https://github.com/snchat78-svg/LabVerse  
@@ -10,6 +20,11 @@ Live SHA is dynamic; always inspect the live main ref before resuming.
 - Dashboard integrity [#51265939900](https://github.com/snchat78-svg/LabVerse/actions/runs/51265939900): SUCCESS on exact SHA `6a199e48a890d64f3885c33ac1ad599c03b9b1e8`.
 - Scientific source-data [#51265940023](https://github.com/snchat78-svg/LabVerse/actions/runs/51265940023): SUCCESS on the same exact SHA. It passed ZM-06 candidate adjudication, BN-01 ten-candidate adjudication, Biology practical-register crosswalk and stockroom metadata audit.
 - ZM-06 work already existed on main and is not to be repeated.
+
+### Exact-head CI closeout
+- Source-data integrity [#51271080648](https://github.com/snchat78-svg/LabVerse/actions/runs/51271080648): **SUCCESS** on exact SHA `cd3826347ed1aea466bcbba4e0b2153cfc78de26`; BN-01 method comparator passed 30 checks and existing BN-01 candidate validator passed 96 checks.
+- Dashboard integrity [#51270978228](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978228): SUCCESS on `71d1ffda`; subsequent `cd382634` commit changed only validator assertions, not app/dashboard payload.
+- React app checks [#51270978364](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978364): still IN_PROGRESS at last check on `71d1ffda`, no failed steps recorded. Recheck before claiming PASS.
 
 ### Current task
 - **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, Botany Minor, register row 26, remains IN PROGRESS.

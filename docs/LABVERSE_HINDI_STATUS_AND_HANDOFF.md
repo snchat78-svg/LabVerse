@@ -1,3 +1,13 @@
+## 2026-12-23 — BN-01 method-comparator exact-HEAD CI closeout
+
+- Verified implementation/validator HEAD: `cd3826347ed1aea466bcbba4e0b2153cfc78de26`.
+- Source-data integrity run [#51271080648](https://github.com/snchat78-svg/LabVerse/actions/runs/51271080648): **SUCCESS on exact HEAD**. New BN-01 method-comparator validator: **30 checks passed**; existing BN-01 candidate adjudication validator: **96 checks passed**. ZM-06/other existing source, crosswalk and inventory validations also completed within this run.
+- Dashboard integrity run [#51270978228](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978228): **SUCCESS** on implementation SHA `71d1ffda1b21302ca3634358421149d1bafa8dc0`. The following commit `cd382634` changed only the BN-01 validator assertions; dashboard data and app source were not changed.
+- React app checks [#51270978364](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978364) were **IN_PROGRESS at last check** on `71d1ffda`, with no failed steps recorded. Do not claim a React CI PASS from this run until it completes.
+- All these checks establish repository/data integrity only. They do not approve an NCERT recipe, RBSE method, pollen sample, physical stock, live reagent handling, reuse rights, 3D asset or measured biological result.
+
+---
+
 # LabVerse — हिन्दी handoff (23 दिसंबर 2026)
 
 **Repository:** https://github.com/snchat78-svg/LabVerse  
@@ -6,6 +16,11 @@
 ## पिछला काम
 - ZM-06 SPM comparator और candidate adjudication पहले ही main में मौजूद थे; उन्हें दोबारा नहीं करना है।
 - Base SHA पर Dashboard CI #51265939900 और Source-data CI #51265940023 दोनों SUCCESS थे; source-data run में ZM-06 तथा BN-01 candidate validators, Biology crosswalk और stockroom metadata audit पास थे।
+
+## CI closeout
+- Source-data CI [#51271080648](https://github.com/snchat78-svg/LabVerse/actions/runs/51271080648) exact SHA `cd3826347ed1aea466bcbba4e0b2153cfc78de26` पर SUCCESS हुआ: नया method validator 30/30 और पुराना BN-01 candidate validator 96/96 पास।
+- Dashboard CI [#51270978228](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978228) predecessor SHA `71d1ffda` पर SUCCESS हुआ। उसके बाद केवल validator assertion बदला; dashboard/app data नहीं बदले।
+- React app CI [#51270978364](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978364) पिछली जाँच में `71d1ffda` पर IN_PROGRESS था; PASS न मानें जब तक पूरा न हो।
 
 ## अभी का वास्तविक काम — BN-01
 **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, practical register row 26.

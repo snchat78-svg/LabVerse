@@ -1,3 +1,13 @@
+## 2026-12-23 — BN-01 method-comparator exact-HEAD CI closeout
+
+- Verified implementation/validator HEAD: `cd3826347ed1aea466bcbba4e0b2153cfc78de26`.
+- Source-data integrity run [#51271080648](https://github.com/snchat78-svg/LabVerse/actions/runs/51271080648): **SUCCESS on exact HEAD**. New BN-01 method-comparator validator: **30 checks passed**; existing BN-01 candidate adjudication validator: **96 checks passed**. ZM-06/other existing source, crosswalk and inventory validations also completed within this run.
+- Dashboard integrity run [#51270978228](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978228): **SUCCESS** on implementation SHA `71d1ffda1b21302ca3634358421149d1bafa8dc0`. The following commit `cd382634` changed only the BN-01 validator assertions; dashboard data and app source were not changed.
+- React app checks [#51270978364](https://github.com/snchat78-svg/LabVerse/actions/runs/51270978364) were **IN_PROGRESS at last check** on `71d1ffda`, with no failed steps recorded. Do not claim a React CI PASS from this run until it completes.
+- All these checks establish repository/data integrity only. They do not approve an NCERT recipe, RBSE method, pollen sample, physical stock, live reagent handling, reuse rights, 3D asset or measured biological result.
+
+---
+
 ## 2026-12-23 — BN-01 pollen-germination method comparator; BN-01 remains open
 
 - Current exact work unit: **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, Botany Minor, practical-register row 26.
@@ -6,7 +16,7 @@
 - NCERT Class XII manual Exercise 2 (printed p.13) says 10 mg boric acid per 100 mL and 10-minute observation; the separate 2018 kit manual Exercise 36 (printed p.65) text says 10 g boric acid per 100 mL and 20-minute observation. This is a 1000x composition discrepancy. Both are NCERT comparators only; the RBSE row is title-only. No recipe or simulator is approved from this conflict.
 - Reagent catalogue references exist for boric acid, calcium nitrate and sucrose, but those three rows state NOT_SUPPLIED_WITH_KIT, reference only and no live-use approval. Distilled water has no matching row identified in the reviewed 58-item Biology reagent list.
 - Five additional catalogue items are triaged separately (SPEC-003, 008, 055, 059, 076) but are NOT_LINKED_TO_BN01 and NOT_PROMOTED. The existing ten-ID mapping and dashboard task payload were not changed.
-- The task-gap register now records the method and reagent boundary. Source-data CI will have the dedicated comparator validator. Existing task links, stock, asset and dashboard metadata counts are not expanded by this documentary addition.
+- The task-gap register now records the method and reagent boundary. Source-data CI invokes the dedicated comparator validator; exact-HEAD run #51271080648 passed 30 BN-01 comparator checks on cd382634. Existing task links, stock, asset and dashboard metadata counts are not expanded by this documentary addition.
 - No pollen specimen, measured sample, field data, source-approved method, stock confirmation, asset, simulator, scientific result or learner safety clearance was created. Source PDF screenshot endpoints were unavailable; only extracted text-layer review is claimed.
 - Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 - **Next precise work:** authenticate the existing registered Biology-with-microscope specification through an authorized existing route and inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18); then resolve the 10 mg/10 g source conflict with an authenticated edition/corrigendum and qualified Botany review. Do not ask for a repeat upload or substitute an unrelated manual. After BN-01 closes, continue to **RBSE-XII-BIO-BN-02 — Pollen-tube development on flower stigma**, row 27.
