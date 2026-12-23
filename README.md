@@ -1,3 +1,9 @@
+## Current build handoff — 23 December 2026
+
+- Active practical gate: RBSE-XII-BIO-BN-01 (pollen germination); SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) are still awaiting source-authenticated visual review.
+- A possible GeM route is documented in [the route recheck report](docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md): session/CSRF on `/all-bids`, POST search on `/all-bids-data`, then `/showbidDocument/{b_id}`. It has **not** been verified or used to acquire bytes in this session.
+- Do not promote the tender-index file name to a source, merge historical PDF hashes, or start Phase 5/6 before Phase 1.1/4.1 source/method/safety gates clear.
+
 ## 2026-12-23 — current handoff: BN-01 source route and CI closeout
 
 - Active source work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, row 26. The registered Biology-with-microscope PDF has not been recovered; SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) remain uninspected.
