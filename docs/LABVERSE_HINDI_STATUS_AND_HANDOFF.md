@@ -1,3 +1,14 @@
+## 2026-12-23 — नया official GeM request attempt; connection अभी blocked
+
+- GitHub main पर official GeM public-search के लिए read-only Python probe, पाँच regression tests और सीमित Actions workflow जोड़ा गया।
+- [Actions run #51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527) SUCCESS हुआ और **5/5 tests पास** हुए। लेकिन असली retrieval में पहला GET `https://bidplus.gem.gov.in/all-bids` `URLError: [Errno 111] Connection refused` से रुक गया। CSRF token नहीं मिला, इसलिए `/all-bids-data` पर POST नहीं हुआ। कोई exact bid response, internal `b_id`, document page, attachment URL, PDF bytes या SHA-256 नहीं मिला।
+- Artifact ID `17653251069` में केवल 611-byte JSON failure report है; PDF नहीं। Green workflow का अर्थ tests पास और failure capture होना है, PDF recover होना नहीं।
+- Route CSV में `SSBK-2026-12-23-10` जोड़ा; validator/test इसे गलत तरीके से success/no-results/bytes घोषित होने से रोकते हैं।
+- BN-01 active है। SPEC-007 PDF p.16 और SPEC-009 PDF p.18 अभी pending हैं। दस पुराने candidate IDs, dashboard mapping और app data नहीं बदले। Phase states भी अपरिवर्तित हैं।
+- **अगला exact काम:** इसी GitHub runner/GeM route को दोहराना नहीं। केवल materially different authorized official GeM/NCERT route से पूरा PDF मिलने पर exact bid number और internal ID verify करें, अलग SHA-256 दर्ज करें, cover/index/version मिलाएँ, फिर SPEC-007/009 का page-image audit करें। Tender mirror, guessed ID, पुराने hashes merge करना या repeat upload request करना मना है।
+
+---
+
 ## 2026-12-23 — नया GeM route और exact-HEAD CI closeout
 
 - नौवाँ route `SSBK-2026-12-23-09` ledger में जोड़ा गया। GeM के `/all-bids` से CSRF लेकर `/all-bids-data` पर exact bid search और returned `b_id` से `/showbidDocument/{b_id}` खोलने का तरीका community code में दर्ज है; यह अभी verified नहीं है। इस session में POST/official response या PDF bytes प्राप्त नहीं हुए।
