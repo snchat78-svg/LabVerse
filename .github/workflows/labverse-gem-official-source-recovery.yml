@@ -1,0 +1,38 @@
+name: LabVerse official GeM source recovery probe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/labverse-gem-official-source-recovery.yml"
+      - "scripts/recover_official_gem_ssbk_attachment.py"
+      - "scripts/tests/test_recover_official_gem_ssbk_attachment.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recover-official-attachment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out LabVerse
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run request and provenance regression tests
+        run: python -m unittest scripts/tests/test_recover_official_gem_ssbk_attachment.py -v
+      - name: Query official GeM public bid search and inspect official document pages
+        run: python scripts/recover_official_gem_ssbk_attachment.py
+        continue-on-error: true
+      - name: Preserve probe output for review (never commit source bytes automatically)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: labverse-official-gem-source-recovery
+          path: artifacts/gem-source-recovery/
+          if-no-files-found: warn
+          retention-days: 7
