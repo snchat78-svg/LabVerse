@@ -172,6 +172,10 @@ on:
       - "data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv"
       - "scripts/validate-biology-zn01-source-recovery-recheck.mjs"
       - "scripts/tests/biology-zn01-source-recovery-recheck.test.mjs"
+      - "data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"
+      - "docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md"
+      - "scripts/validate-biology-with-microscope-source-recovery-recheck.mjs"
+      - "scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
       - "data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv"
@@ -387,6 +391,10 @@ on:
       - "data/catalogues/biology_zn01_source_recovery_recheck_2026_12_06.csv"
       - "scripts/validate-biology-zn01-source-recovery-recheck.mjs"
       - "scripts/tests/biology-zn01-source-recovery-recheck.test.mjs"
+      - "data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"
+      - "docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md"
+      - "scripts/validate-biology-with-microscope-source-recovery-recheck.mjs"
+      - "scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_RECHECK_2026_12_06.md"
       - "docs/PHASE_1_1_ZN01_SOURCE_RECOVERY_LEDGER_VALIDATION_2026_12_05.md"
       - "data/catalogues/stockroom_item_metadata_coverage_2026_12_08.csv"
@@ -592,6 +600,10 @@ jobs:
         run: node scripts/validate-biology-zn01-source-recovery-recheck.mjs
       - name: Test Biology ZN-01 source-recovery recheck validator
         run: node --test scripts/tests/biology-zn01-source-recovery-recheck.test.mjs
+      - name: Validate Biology-with-microscope source-recovery recheck
+        run: node scripts/validate-biology-with-microscope-source-recovery-recheck.mjs
+      - name: Test Biology-with-microscope source-recovery recheck validator
+        run: node --test scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs
       - name: Validate stockroom item metadata coverage audit
         run: node scripts/validate-stockroom-item-metadata-coverage.mjs
       - name: Validate unlinked inventory reconciliation

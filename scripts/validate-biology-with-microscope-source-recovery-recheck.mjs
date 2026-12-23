@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+/** 2026-12-23 source-recovery recheck: documentary provenance boundary only. */
+import fs from "node:fs";
+import path from "node:path";
+const read=p=>fs.readFileSync(path.join(process.cwd(),p),"utf8");
+function parseLine(s){const a=[];let v="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++;}else q=!q;}else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;}
+function csv(s){const lines=s.replace(/\r/g,"").trimEnd().split("\n"),h=parseLine(lines[0]);return lines.slice(1).filter(Boolean).map(l=>{const v=parseLine(l);return Object.fromEntries(h.map((k,i)=>[k,v[i]??""]));});}
+let pass=0,fail=0;const check=(ok,m)=>{if(ok){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
+const blank=v=>v===undefined||v===null||v==="";
+const rows=csv(read("data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"));
+const expected=[["SSBK-2026-12-23-01","LIBRARY_REFRESHED_RECURSIVE_PDF_INVENTORY"],["SSBK-2026-12-23-02","CURRENT_CONVERSATION_AND_MOUNTED_FILE_INVENTORY"],["SSBK-2026-12-23-03","NCERT_OFFICIAL_SPECIFICATION_INDEX_CURRENT_SEARCH"],["SSBK-2026-12-23-04","PUBLIC_PROCUREMENT_TENDER_INDEX_ATTACHMENT_LEAD"],["SSBK-2026-12-23-05","TENDER_INDEX_PAGE_RETRIEVAL_ATTEMPTS"],["SSBK-2026-12-23-06","BN01_PENDING_DETAIL_PAGE_QUEUE_CROSSCHECK"],["SSBK-2026-12-23-07","HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION"]];
+check(rows.length===7,"seven ordered route records exist");
+check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at==="2026-12-23"),"route IDs/order/names/dates stable");
+check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
+check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
+const [lib,mounted,index,tender,fetch,queue,hist]=rows;
+check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
+check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
+check(blank(lib.expected_byte_count)&&blank(lib.observed_byte_count),"Library listing does not claim PDF bytes");
+check(mounted.observed_file_count==="0"&&mounted.outcome==="NO_SOURCE_BINARY_MOUNTED_IN_CURRENT_SESSION"&&mounted.evidence_boundary.includes("does not erase"),"current-session absence scoped; historic receipts preserved");
+check(index.outcome==="OFFICIAL_INDEX_STILL_LISTS_BOTH_BIOLOGY_KIT_VARIANTS_SEPARATELY"&&blank(index.observed_byte_count)&&index.observed_file_count==="0","official index listing is not treated as binary acquisition");
+check(tender.outcome==="THIRD_PARTY_TENDER_INDEX_REVEALS_A_NEW_ATTACHMENT_LEAD_ONLY"&&tender.reference.includes("GEM/2026/B/8080797")&&tender.reference.includes("ssbk_with_microscope_2025-08-05"),"tender lead retained by exact tender ID and filename");
+check(tender.evidence_boundary.includes("16.32 MB")&&tender.evidence_boundary.includes("secondary index metadata only")&&tender.evidence_boundary.includes("not an NCERT-authenticated version"),"display size and third-party provenance are not overstated");
+check(blank(tender.expected_byte_count)&&blank(tender.observed_byte_count)&&tender.observed_file_count==="0","tender listing has no acquired or measured bytes");
+check(tender.next_action.includes("official GeM bid attachment route")&&tender.next_action.includes("separate candidate source record"),"next step requires official attachment and separate hash");
+check(fetch.observed_file_count==="0"&&fetch.outcome==="SECONDARY_TENDER_INDEX_PAGES_UNAVAILABLE_TO_DIRECT_RETRIEVER"&&blank(fetch.observed_byte_count),"failed tender page retrieval does not claim payload");
+check(fetch.evidence_boundary.includes("No HTML attachment target")&&fetch.next_action.includes("Do not repeat"),"failed path is not source absence and identical retry is avoided");
+check(queue.outcome==="BOTH_BN01_DETAIL_PAGES_REMAIN_UNINSPECTED"&&queue.reference.includes("SPEC-007")&&queue.reference.includes("SPEC-009"),"both BN-01 page targets remain pending");
+check(queue.evidence_boundary.includes("NOT_VISUALLY_CHECKED_THIS_PASS")&&queue.next_action.includes("Only after complete source identity"),"OCR/index is not promoted to visual verification");
+check(hist.observed_file_count==="2"&&hist.expected_byte_count==="59620970"&&hist.observed_byte_count==="59620970","two historic uploads retain recorded size");
+const hashes=hist.evidence_boundary.match(/\b[a-f0-9]{64}\b/g)||[];
+check(hashes.length===2&&hashes[0]==="c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2"&&hashes[1]==="9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb","both distinct historic SHA-256 fingerprints preserved in order");
+const detail=csv(read("data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv"));
+for(const id of ["NCERT-BIO-WM-SPEC-007","NCERT-BIO-WM-SPEC-009"]){const r=detail.find(x=>x.source_id===id);check(!!r&&r.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS"&&r.detail_pdf_page_checked==="",id+" remains uninspected in canonical detail queue");}
+const candidate=csv(read("data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv"));
+check(candidate.length===10&&candidate.every(x=>x.candidate_decision==="ROLE_SUPPORT_ONLY_NOT_TASK_EQUIVALENT"),"BN-01 ten original candidates remain support-only");
+check(candidate.filter(x=>x.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS").map(x=>x.source_item_id).join(";")==="NCERT-BIO-WM-SPEC-007;NCERT-BIO-WM-SPEC-009","BN-01 retains precisely two pending item detail checks");
+const report=read("docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md");
+const phase=read("docs/PHASE_STATE.md"),roadmap=read("docs/ROADMAP.md"),workflow=read(".github/workflows/labverse-source-data-check.yml");
+check(report.includes("16.32 MB")&&report.includes("not an accepted source")&&report.includes("SPEC-007")&&report.includes("SPEC-009"),"report clearly distinguishes retrieval lead from source acceptance");
+const ptr=["data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv","scripts/validate-biology-with-microscope-source-recovery-recheck.mjs"];
+check(ptr.every(p=>phase.includes(p)&&roadmap.includes(p)),"Phase State and Roadmap include recovery artefacts");
+check(workflow.includes("node scripts/validate-biology-with-microscope-source-recovery-recheck.mjs")&&workflow.includes("node --test scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs"),"source-data CI invokes validator and test suite");
+if(fail){console.error("Biology source-recovery validation failed: "+fail+" failed / "+pass+" passed");process.exit(1);}
+console.log("Biology-with-microscope source-recovery recheck passed: "+pass+" checks; no PDF or item detail promoted.");

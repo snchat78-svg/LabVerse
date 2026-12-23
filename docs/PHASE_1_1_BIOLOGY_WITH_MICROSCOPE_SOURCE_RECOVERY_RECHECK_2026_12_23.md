@@ -1,0 +1,40 @@
+# Phase 1.1 — Biology-with-microscope source recovery recheck (23 December 2026)
+
+**Active practical:** RBSE-XII-BIO-BN-01 — Percentage pollen-germination, register row 26.  
+**Pending detail targets:** SPEC-007 Dropping Bottle (PDF p.16 / printed p.11) and SPEC-009 Pasteur Pipette (PDF p.18 / printed p.13).  
+**Decision:** the registered source binary was not recovered in this session. Both detail pages remain NOT_VISUALLY_CHECKED.
+
+## Current source routes
+
+A refreshed recursive Library PDF listing returned eleven PDFs: 11_2027_copy.pdf, 12_2027_copy.pdf, 20260924_194053.pdf, three 416,020-byte 7-Dec scans, two entries named 5_6334453055039216442.pdf, Document from S_L_K_1998.pdf, MSCL_copy.pdf and मानदेय सूचना.pdf. Neither historical SSBK filename nor a 59,620,970-byte file is present. No current conversation PDF attachment was surfaced and /mnt/data contained no mounted files. This is limited to currently accessible routes; it does not erase old receipts or allow substitution of the Chemistry specification, RBSE syllabus or unrelated files.
+
+The current NCERT specification-index search result still lists separate Grade 11–12 entries for Biology Kit with Microscope and Biology Kit without Microscope: [NCERT Specification Documents](https://ncert.nic.in/division/dek/specification_documents.php?ln=en). This is index evidence, not binary authentication.
+
+## New tender attachment lead — not yet a source
+
+Tender indexes surfaced a new possible retrieval lead. For GeM bid **GEM/2026/B/8080797**, TenderKart lists the attachment:
+
+`ssbk_with_microscope_2025-08-05-14-25-51_86314dd2325c4ac232b0ee8c2b920d97.pdf`
+
+The listing displays **16.32 MB** and describes a 2026 Chhattisgarh procurement for 592 Secondary Stage Biology Kits with microscope; publication 25-Sep-2026 and closure 16-Oct-2026. Another tender index lists the same filename for **GEM/2026/B/7876775** (Uttar Pradesh). References: [TenderKart bid result](https://tenderkart.in/tender/25ef55a0-0150-4d00-b98b-9844498f6e6d), [TenderShark Chhattisgarh listing](https://www.tendershark.com/details/chhattisgarh-tender/school-education-department/c74a5370-fbce-4fb2-bb27-644ed451ab2d), [TenderShark Uttar Pradesh listing](https://www.tendershark.com/details/uttar-pradesh-tender/basic-education-department/c6abf519-8488-4c68-809f-c72721c4a4a5).
+
+**Do not treat this as an accepted source.** The displayed 16.32 MB is not an exact byte measurement. The attachment itself, page count, ETag, SHA-256 and official GeM download target were not obtained. These tender sites are secondary indexes; no proof of NCERT authorship, exact version or byte identity was established. Direct page opens and container-side page download failed. The lead must be retrieved from the official GeM bid attachment, if available.
+
+If official GeM supplies complete bytes, retain them as a separate source variant; record exact filename, byte count and SHA-256; reconcile cover/index/edition before looking at item pages. Never overwrite or merge either historic fingerprint.
+
+## Existing evidence preserved
+
+The two historical user uploads remain distinct at 59,620,970 bytes / 199 pages:
+
+| Filename | SHA-256 |
+|---|---|
+| `SSBK_with_Microscope_copy.pdf` | `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` |
+| `SSBK_with_Microscope_222.pdf` | `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` |
+
+The canonical queue and BN-01 candidate ledger still mark SPEC-007 and SPEC-009 as NOT_VISUALLY_CHECKED_THIS_PASS. Their OCR-derived catalogue details remain unverified. The original ten BN-01 candidate IDs remain support-only; no new tender item was linked to the task and the dashboard read-model was not changed.
+
+## Phase state and next exact action
+
+Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+
+**Next exact action:** retrieve the named 2025-08-05 SSBK attachment using the official GeM bid document route for GEM/2026/B/8080797 or GEM/2026/B/7876775. Only after the complete payload is available: record exact bytes and SHA-256 as a separate source record, verify its cover/index/version, then inspect SPEC-007 p.16 and SPEC-009 p.18. Do not use the tender mirror as the PDF source, do not merge historical hashes, and do not request a repeat upload.

@@ -1,3 +1,23 @@
+# LabVerse — Active Handoff
+
+Repository: https://github.com/snchat78-svg/LabVerse  
+Branch: main  
+Live SHA is dynamic; always inspect the live main ref before resuming.
+
+## 2026-12-23 — Biology-with-microscope source recovery recheck; BN-01 detail pages remain blocked
+
+- Exact work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**. The two remaining detail checks are SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13).
+- New source-recovery report: `docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md`; route ledger: `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`; strict validator and regression suite: `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs` and `scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs`.
+- Refreshed Library inventory has 11 PDFs but no registered SSBK source; current conversation and mounted directory expose no source binary. The two historic 59,620,970-byte/199-page uploads remain separate with SHA-256 `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` and `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`.
+- New retrieval lead only: tender indexes show a named 16.32 MB attachment `ssbk_with_microscope_2025-08-05-14-25-51_86314dd2325c4ac232b0ee8c2b920d97.pdf` on GeM bids GEM/2026/B/8080797 and GEM/2026/B/7876775. No bytes, exact file size, page count, hash or official GeM download URL were obtained. This is NOT an accepted source, not NCERT binary authentication and not a replacement for the registered file. Do not promote from tender-index metadata.
+- SPEC-007 and SPEC-009 stay NOT_VISUALLY_CHECKED; the existing ten BN-01 candidate IDs and dashboard mapping are unchanged. No task candidate, asset, simulator, reagent approval or result was added.
+- Base exact-head CI before this recheck: Source-data run #51271541756 SUCCESS on `00ca53f3d80cfe1028f213a7179f4a0505a660c4`; React app run #51271541803 was IN_PROGRESS at last check on that SHA. Older React run #51270978364 later completed SUCCESS on `71d1ffda1b21302ca3634358421149d1bafa8dc0`; that is not the current HEAD.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** retrieve the named attachment only from the official GeM bid page for GEM/2026/B/8080797 (or /7876775). If complete bytes are obtained, record the new candidate as a separate variant with exact byte count/SHA-256 and inspect its cover/index before any item-page review. Do not use a tender mirror as the source PDF, do not merge the two historic hashes, and do not ask for a repeat upload. Then inspect SPEC-007 p.16 and SPEC-009 p.18 only after source identity/version reconciliation.
+
+---
+
+
 ## 2026-12-23 — BN-01 method-comparator exact-HEAD CI closeout
 
 - Verified implementation/validator HEAD: `cd3826347ed1aea466bcbba4e0b2153cfc78de26`.

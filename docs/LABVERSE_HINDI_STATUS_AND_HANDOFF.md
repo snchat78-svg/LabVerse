@@ -1,3 +1,20 @@
+# LabVerse — हिन्दी handoff (23 दिसंबर 2026)
+
+**Current work:** BN-01 के लिए registered Biology-with-microscope source recovery, खासकर SPEC-007 PDF p.16 और SPEC-009 PDF p.18.
+
+- नई रिपोर्ट: `docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md`
+- Route CSV: `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`
+- Validator/test: `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs` और `scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs`
+- Library में 11 PDFs हैं, लेकिन registered 59,620,970-byte SSBK original नहीं है; mounted folder में भी file नहीं मिली।
+- नया 2026 tender-index lead मिला: GEM/2026/B/8080797 और GEM/2026/B/7876775 में 16.32 MB नाम वाली SSBK attachment सूचीबद्ध है। Actual bytes और official GeM download route अभी नहीं मिले; इसलिए इसे केवल candidate lead माना है, verified NCERT file नहीं।
+- पुराने दो upload SHA-256 अलग-अलग सुरक्षित हैं। SPEC-007 और SPEC-009 pending हैं; BN-01 के दस IDs और dashboard mapping नहीं बदले।
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED.
+
+**Next exact action:** official GeM bid attachment से complete bytes प्राप्त कर exact byte count और SHA-256 दर्ज करें; नया source variant हो तो अलग record बनाएँ। उसके बाद ही SPEC-007/009 page images inspect करें। Tender-index mirror को source PDF न मानें और दोबारा upload न माँगें।
+
+---
+
+## Archived previous handoff
 ## 2026-12-23 — BN-01 method-comparator exact-HEAD CI closeout
 
 - Verified implementation/validator HEAD: `cd3826347ed1aea466bcbba4e0b2153cfc78de26`.
