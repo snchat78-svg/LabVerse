@@ -1,3 +1,13 @@
+## 2026-12-23 — नया GeM route और exact-HEAD CI closeout
+
+- नौवाँ route `SSBK-2026-12-23-09` ledger में जोड़ा गया। GeM के `/all-bids` से CSRF लेकर `/all-bids-data` पर exact bid search और returned `b_id` से `/showbidDocument/{b_id}` खोलने का तरीका community code में दर्ज है; यह अभी verified नहीं है। इस session में POST/official response या PDF bytes प्राप्त नहीं हुए।
+- Validator में नौ-route guard ठीक किया। Exact code/test HEAD `8f717c5703a1d3f7246b059ed76fb1a622fb0bbd` पर [Source-data CI #51279547635 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51279547635); source-recovery validator **28 checks PASS**, focused tests **12/12 PASS, 0 failure**। पूरा source-data workflow सफल हुआ।
+- यह pass उसी exact SHA के लिए है; इसके बाद handoff में केवल documentation refresh हुआ, app/source catalogue/validator/tests नहीं बदले।
+- SPEC-007 (PDF p.16) और SPEC-009 (PDF p.18) अभी pending हैं। Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED.
+- **अगला exact काम:** request-capable session से fresh CSRF लें, दोनों पूरे bid numbers को `/all-bids-data` पर POST करें, exact bid number और returned `b_id` verify करें, फिर official `/showbidDocument/{b_id}` से complete PDF लें। Exact bytes/SHA-256 और version reconciliation के बाद ही SPEC-007/009 inspect करें। कोई guessed ID, tender mirror या नया upload request नहीं।
+
+---
+
 ## 2026-12-23 — नया GeM public-search रास्ता मिला; retrieval अभी नहीं हुआ
 
 - BN-01 (Percentage pollen-germination, row 26) ही active है। SPEC-007 PDF p.16 और SPEC-009 PDF p.18 अभी भी visual inspection से pending हैं।
