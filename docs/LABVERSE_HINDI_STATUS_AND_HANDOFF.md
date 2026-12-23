@@ -1,3 +1,17 @@
+## 2026-12-23 — SPEC-033 Test Tube Holder का Phase 4.1 काम पूरा और CI verified
+
+- Biology stockroom के `NCERT-BIO-WM-SPEC-033 — Test Tube Holder` के लिए अलग NCERT comparator evidence जाँचा गया।
+- चार Class XI Biology tasks में इसे सिर्फ partial/support-only candidate के रूप में जोड़ा: ZM-01 (amylase heating/temperature), ZM-02 (bile-salt branch), ZN-01 (protein/fat assay substeps), ZN-02 (albumin branch)।
+- पुराने candidate IDs/order सुरक्षित रखे। केवल तीन task-index ledgers के candidate fields बदले; `dashboard/data/inventory.json`, `sourceItemIds`, stockroom links, 8-Dec historical snapshot या app code नहीं बदले।
+- [Source-data CI #51314713282](https://github.com/snchat78-svg/LabVerse/actions/runs/51314713282) exact head `e584aab509b3fd01472e46fb2b3fcccb7798d9e7` पर SUCCESS हुआ: **97 workflow steps pass**, नया focused validator पास और **4/4 tests pass**। Dashboard check #51314462734 भी candidate-data commit पर SUCCESS था।
+- SPEC-033 अभी `NOT_PROMOTED` है। इसका uploaded detail OCR-only है; exact physical identity, stock, safety, method, rights और subject-expert approval नहीं हैं।
+- नई रिपोर्ट: `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md`; CSV ledger: `data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv`।
+- **अगला exact काम:** Biology-with-microscope की registered original PDF किसी materially different authorized NCERT/GeM route से प्राप्त करके exact bytes/SHA-256 और edition verify करें; फिर SPEC-007 PDF p.16 और SPEC-009 p.18 के page-image checks करें। पिछला GeM runner connection refused था; वही route repeat न करें। BN-01 तब तक खुला रहेगा।
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-23 — Route-10 validation closeout and current app-check state
 
 - The final route-ledger/validator/tests head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed complete Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 Biology-with-microscope source-recovery checks** and **16/16 focused Node tests**, 0 failures.
