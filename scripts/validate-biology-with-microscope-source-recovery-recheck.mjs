@@ -20,14 +20,15 @@ export function validateRows(rows){
   ["SSBK-2026-12-23-04","PUBLIC_PROCUREMENT_TENDER_INDEX_ATTACHMENT_LEAD"],
   ["SSBK-2026-12-23-05","TENDER_INDEX_PAGE_RETRIEVAL_ATTEMPTS"],
   ["SSBK-2026-12-23-06","BN01_PENDING_DETAIL_PAGE_QUEUE_CROSSCHECK"],
-  ["SSBK-2026-12-23-07","HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION"]
+  ["SSBK-2026-12-23-07","HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION"],
+  ["SSBK-2026-12-23-08","OFFICIAL_GEM_BID_SPECIFIC_PUBLIC_READER_LOOKUP"]
  ];
- check(Array.isArray(rows)&&rows.length===7,"seven ordered route records exist");
+ check(Array.isArray(rows)&&rows.length===8,"seven ordered route records exist");
  if(!Array.isArray(rows)||rows.length!==7)return errors;
  check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at==="2026-12-23"),"route IDs/order/names/dates stable");
  check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
  check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
- const [lib,mounted,index,tender,fetch,queue,hist]=rows;
+ const [lib,mounted,index,tender,fetch,queue,hist,official]=rows;
  check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
  check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
  check(lib.expected_byte_count===""&&lib.observed_byte_count==="","Library listing does not claim PDF bytes");
@@ -45,6 +46,10 @@ export function validateRows(rows){
  check(hist.observed_file_count==="2"&&hist.expected_byte_count==="59620970"&&hist.observed_byte_count==="59620970","two historic uploads retain recorded size");
  const hashes=String(hist.evidence_boundary??"").match(/\b[a-f0-9]{64}\b/g)||[];
  check(hashes.length===2&&hashes[0]==="c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2"&&hashes[1]==="9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb","both distinct historic SHA-256 fingerprints preserved in order");
+check(official.route_check_id==="SSBK-2026-12-23-08"&&official.route==="OFFICIAL_GEM_BID_SPECIFIC_PUBLIC_READER_LOOKUP"&&official.outcome==="OFFICIAL_BID_SPECIFIC_ATTACHMENT_ROUTE_NOT_EXPOSED_TO_CURRENT_PUBLIC_READER","official GeM bid-specific lookup is separately recorded");
+check(String(official.evidence_boundary??"").toLowerCase().includes("internal error")&&String(official.evidence_boundary??"").toLowerCase().includes("global tender enquiry listing")&&String(official.evidence_boundary??"").toLowerCase().includes("not evidence that the bids or attachments are absent"),"official GeM access limitation is scoped without claiming attachment absence");
+check(blank(official.expected_byte_count)&&blank(official.observed_byte_count)&&official.observed_file_count==="0","official GeM route exposes no file payload");
+check(official.next_action.includes("Do not repeat")&&official.next_action.includes("materially new official GeM")&&official.next_action.includes("secondary tender mirrors"),"official GeM next action avoids identical retries and mirror substitution");
  return errors;
 }
 
@@ -54,7 +59,7 @@ const rows=csv(read("data/catalogues/biology_with_microscope_source_recovery_rec
 const contractErrors=validateRows(rows);
 check(contractErrors.length===0,"reusable source-recovery route-ledger contract");
 for(const message of contractErrors)console.error("CONTRACT: "+message);
-check(rows.length===7,"seven ordered route records exist");
+check(rows.length===8,"eight ordered route records exist");
 check(rows.every((r,i)=>r.checked_at==="2026-12-23"&&r.route_check_id===`SSBK-2026-12-23-0${i+1}`),"route IDs/order/names/dates stable");
 check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
 check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
@@ -82,7 +87,7 @@ check(candidate.length===10&&candidate.every(x=>x.candidate_decision==="ROLE_SUP
 check(candidate.filter(x=>x.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS").map(x=>x.source_item_id).join(";")==="NCERT-BIO-WM-SPEC-007;NCERT-BIO-WM-SPEC-009","BN-01 retains precisely two pending item detail checks");
 const report=read("docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md");
 const phase=read("docs/PHASE_STATE.md"),roadmap=read("docs/ROADMAP.md"),workflow=read(".github/workflows/labverse-source-data-check.yml");
-check(report.includes("16.32 MB")&&report.includes("Do not treat this as an accepted source")&&report.includes("SPEC-007")&&report.includes("SPEC-009"),"report clearly distinguishes retrieval lead from source acceptance");
+check(report.includes("16.32 MB")&&report.includes("Do not treat this as an accepted source")&&report.includes("SPEC-007")&&report.includes("SPEC-009")&&report.includes("OFFICIAL_GEM_BID_SPECIFIC_PUBLIC_READER_LOOKUP"),"report clearly distinguishes retrieval lead and official GeM access boundary");
 const ptr=["data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv","scripts/validate-biology-with-microscope-source-recovery-recheck.mjs"];
 check(ptr.every(p=>phase.includes(p)&&roadmap.includes(p)),"Phase State and Roadmap include recovery artefacts");
 check(workflow.includes("node scripts/validate-biology-with-microscope-source-recovery-recheck.mjs")&&workflow.includes("node --test scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs"),"source-data CI invokes validator and test suite");
