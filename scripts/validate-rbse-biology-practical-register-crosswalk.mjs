@@ -103,7 +103,7 @@ for (const row of practicalRows) {
   assert.equal(task.practicalRegisterCrosswalkPath, crosswalkPath);
   assert.ok(task.practicalRegisterMappingStatus);
 }
-assert.equal(gaps.reduce((sum,row)=>sum+split(row.candidate_source_item_ids).length,0), 392, "Candidate references include BM-06, ZM-02, ZM-03 and ZM-04 comparator additions; preserve all task-specific candidate relationships");
+assert.equal(gaps.reduce((sum,row)=>sum+split(row.candidate_source_item_ids).length,0), 394, "Candidate references include BM-06, ZM-02, ZM-03 and ZM-04 comparator additions; preserve all task-specific candidate relationships");
 const sp06 = practicalRows.filter(row => row.canonical_task_id === "RBSE-XI-BIO-SP-06");
 assert.equal(sp06.length, 3);
 assert.ok(sp06.every(row => row.relationship_type === "ONE_CANONICAL_TASK_TO_MULTIPLE_REGISTER_ROWS"));
@@ -118,4 +118,4 @@ assert.equal(tasks.get("RBSE-XII-BIO-PRJ-01").practicalRegisterMappingStatus, "R
 console.log("LabVerse RBSE Biology practical-register to task-catalogue crosswalk: PASS");
 console.log("51/51 practical rows; 50/50 canonical tasks; 52 relationship records including separate project.");
 console.log("Class XI SP-06 3-to-1 relationship and all six Class XII one-from-each spotting records preserved.");
-console.log("392 task-specific candidate references resolve; exact item IDs remain blank; source-byte, rights, safety and expert gates remain open.");
+console.log("394 task-specific candidate references resolve; exact item IDs remain blank; source-byte, rights, safety and expert gates remain open.");

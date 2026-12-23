@@ -9673,9 +9673,11 @@
             "NCERT-BIO-WM-SPEC-057",
             "NCERT-BIO-WM-SPEC-063",
             "NCERT-BIO-WM-SPEC-068",
-            "NCERT-BIO-WM-SPEC-078"
+            "NCERT-BIO-WM-SPEC-078",
+            "NCERT-BIO-WM-SPEC-036",
+            "NCERT-BIO-WM-SPEC-076"
           ],
-          "evidence": "OCR_TEXT",
+          "evidence": "OCR_TEXT | NCERT METHOD COMPARATOR ONLY",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
           "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
           "practicalRegisterRowRefs": [
