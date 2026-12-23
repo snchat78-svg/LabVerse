@@ -17,7 +17,7 @@ function parseCsv(source,label){
  const headers=rows.shift();assert.ok(headers?.length,label+": missing header");
  assert.equal(new Set(headers).size,headers.length,label+": duplicate header");
  for(const record of rows)assert.equal(record.length,headers.length,label+": row width mismatch");
- return rows.filter(r=>r.some(v=>v.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""]));
+ return rows.filter(r=>r.some(v=>v.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""])));
 }
 const ITEM="NCERT-BIO-WM-SPEC-033";
 const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv";
