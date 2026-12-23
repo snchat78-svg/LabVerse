@@ -1,3 +1,20 @@
+## 2026-12-23 — Active next-work register after SPEC-033 follow-up
+
+**Completed this unit:** SPEC-033 Test Tube Holder Phase 4.1 follow-up; see `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md`.
+
+- Four partial NCERT comparator candidate references added: RBSE-XI-BIO-ZM-01, ZM-02, ZN-01, ZN-02.
+- Candidate references only in three task-index fields; existing lists preserved and SPEC-033 appended once.
+- Source-data run [#51314713282](https://github.com/snchat78-svg/LabVerse/actions/runs/51314713282), exact head `e584aab509b3fd01472e46fb2b3fcccb7798d9e7`: SUCCESS, 97 steps. SPEC-033 validator passed; focused tests 4/4. Dashboard integrity #51314462734 passed on candidate data commit 348887c.
+- No inventory, item-level stock, runtime task sourceItemIds, exact mapping, safety, procurement, asset, method approval or result changed. Historical 8-Dec unlinked snapshot kept unchanged.
+
+**Priority 1 — finish registered Biology-with-microscope source authentication / BN-01 gate.** The previous exact GeM runner route was blocked by connection refusal and must not be repeated. Wait for a materially different authorized NCERT/GeM path that returns the complete bytes. Record exact size/SHA-256 as a separate source variant, reconcile cover/index/edition, then visually inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18). Keep the 10 mg vs 10 g boric-acid discrepancy unresolved until authenticated edition/erratum and qualified Botany review. Do not advance to BN-02 before closure.
+
+**Priority 2 — continue bounded Phase 4.1 item-level evidence reviews** only for distinct unlinked inventory items with a source-backed practical role; use candidate-only links in task indexes, no inventory/runtime link or stock approval. The next item is to be selected after reviewing the still-unlinked row and its official source; do not infer relevance from a similar name alone.
+
+**Fixed phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-23 — Route-10 validation closeout and current app-check state
 
 - The final route-ledger/validator/tests head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed complete Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 Biology-with-microscope source-recovery checks** and **16/16 focused Node tests**, 0 failures.
