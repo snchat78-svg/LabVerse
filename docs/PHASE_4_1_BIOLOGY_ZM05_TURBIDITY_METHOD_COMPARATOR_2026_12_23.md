@@ -57,7 +57,7 @@ All eight candidate links remain candidate-only. Exact catalogue item IDs are st
 
 ## 4. Measurement, field safety and implementation boundary
 
-Neither comparator reports NTU. Secchi variants use visibility length/depth; cylinder variants use sediment thickness/clarity observation. Do not generate NTU values, standard curves, calibration records, sample readings or conversions from these sources.
+The catalogue has no turbidimeter/nephelometer or certified standards for an optical/NTU pathway; these NCERT comparator variants do not require them and neither reports NTU. Secchi variants use visibility length/depth; cylinder variants use sediment thickness/clarity observation. Do not generate NTU values, standard curves, calibration records, sample readings or conversions from these sources.
 
 The Class XII manual specifically warns of drowning risk and requires strict teacher supervision for its pond field activity. Do not implement learner water-entry/collection steps or infer fieldwork approval. The kit manual’s Exercise 55 does not state an independent safety approval; no sample provenance or learner handling authorization is on file.
 
