@@ -1,3 +1,15 @@
+## 2026-12-23 — Phase 4.1 Biology Boiling Tube candidate-only follow-up (source-data CI pending)
+
+- New evidence unit: NCERT-BIO-WM-SPEC-070 — Boiling Tube. The frozen 8-Dec stockroom reconciliation recorded no task candidate. Official NCERT Secondary Stage Biology Kit Manual (2018), Exercise 24, printed p.40, lists a boiling tube in the same flower-bud/germinating-seed respiration practical; this is a task-scope comparator for RBSE-XI-BIO-BM-04 only.
+- Appended SPEC-070 once to the existing candidate IDs for RBSE-XI-BIO-BM-04 in the XI Biology traceability CSV, its synchronized consolidated copy and the six-pack task index. No other task row changed.
+- Report: docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_BOILING_TUBE_2026_12_23.md; ledger: data/catalogues/phase4_1_unlinked_item_followup_biology_boiling_tube_2026_12_23.csv; validator and regression suite added and wired into source-data CI. CI outcome is pending at this commit.
+- No runtime sourceItemIds, dashboard inventory, stockroom links, canonical practical-register crosswalk, frozen 8-Dec snapshot, app UI, asset, method, safety, rights, stock or simulator state changed. SPEC-070 remains candidate-only / NOT_PROMOTED; source variant is not byte-authenticated against NCERT.
+- The official manual PDF screenshot endpoint was unavailable; only its extracted text layer was reviewed. No NCERT artwork or copied source text was included.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** complete BN-01's registered Biology-with-microscope source authentication through a materially different authorized route; preserve both old fingerprints, verify any new source variant independently, then inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18). Do not repeat the refused GeM runner path, use mirrors or request another upload.
+
+---
+
 ## 2026-12-23 — Active next-work register after SPEC-033 follow-up
 
 **Completed this unit:** SPEC-033 Test Tube Holder Phase 4.1 follow-up; see `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md`.
