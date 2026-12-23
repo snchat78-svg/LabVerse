@@ -1,3 +1,15 @@
+## 2026-12-23 — Session update: GeM public search/document route discovery; access still blocked
+
+- Active work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination** (register row 26). The prior route `SSBK-2026-12-23-08` was not repeated.
+- A new route hypothesis was found in a community-maintained GeM CLI: establish a session/CSRF token from `https://bidplus.gem.gov.in/all-bids`, POST the exact bid number to `/all-bids-data`, verify returned `b_bid_number`/`b_id`, then open `/showbidDocument/{b_id}` on GeM. Source: [community implementation](https://github.com/arush15june/gem-search/blob/main/gem.py). This is independent code evidence, not an official GeM API specification.
+- Retrieval was **not completed**: the web reader could not submit POST; GETs to `/all-bids` and `/all-bids-data` were inaccessible; container networking failed at DNS resolution before an HTTP request. No internal bid ID, bid response, attachment URL, PDF bytes, exact size, page count, ETag or hash was obtained. New route ledger row: `SSBK-2026-12-23-09`; it records zero acquired files and explicitly keeps this as unverified.
+- Updated the route ledger, validator, regression tests and source-recovery report. The validator now prevents this third-party route description from being promoted to an authenticated GeM response or acquired PDF.
+- **Current truth:** registered Biology-with-microscope binary still not recovered. SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) remain `NOT_VISUALLY_CHECKED_THIS_PASS`; historical source fingerprints remain distinct; no asset, stock, reagent approval, dashboard mapping, simulator or result was added.
+- Phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- **Next exact action:** use a request-capable session to GET `/all-bids`, extract a fresh CSRF token, POST both exact bid numbers to `/all-bids-data`, verify the returned full bid number and internal `b_id`, then open the official `/showbidDocument/{b_id}`. Only after full attachment bytes arrive, record exact size and SHA-256 as a separate variant, reconcile version/cover/index, and inspect SPEC-007/009. Do not infer IDs from secondary indexes, repeat the old bidlists URLs, substitute tender mirrors, merge historical hashes, or request another upload. No Phase 5/6 work or simulator promotion until the Phase 1.1/4.1 gates clear.
+
+---
+
 ## 2026-12-23 — Session update: official GeM route logged; source-recovery CI repair
 
 - Active work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination** (register row 26). Do not advance to BN-02 or create equipment/dashboard links until the source-order blocker is resolved.
