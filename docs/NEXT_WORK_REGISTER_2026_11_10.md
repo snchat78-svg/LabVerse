@@ -1,3 +1,18 @@
+## 2026-12-23 — Active next-work register: BN-01 source recovery remains blocked
+
+**Priority 1 — RBSE-XII-BIO-BN-01, Percentage pollen-germination (practical row 26).**
+
+- Pending original source: registered Biology-with-microscope specification PDF. SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) cannot be visually audited until original bytes/version are authenticated.
+- Completed this session: added read-only GeM public-session probe, five Python regression tests and one restricted GitHub Actions workflow. Run [#51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527), code head `8940439a4f1ba97df461bcde12096ff7de0f22a5`: tests 5/5 passed; real request was refused on initial official GeM GET. No POST, bid ID, attachment URL, PDF bytes, exact size or hash was obtained. The result is recorded as route `SSBK-2026-12-23-10`.
+- Preserve both historical 59,620,970-byte/199-page fingerprints separately. Keep original ten BN-01 IDs candidate-only and unchanged. Keep the 10 mg vs 10 g boric-acid comparator discrepancy unresolved; do not approve a recipe or simulator.
+- **Next action:** no repeated identical GitHub runner attempt. Continue only if a materially different authorized official GeM/NCERT route returns the complete source bytes. Verify exact bid number/internal ID, hash the separate bytes, reconcile version and then inspect SPEC-007/009. Do not use tender mirrors or ask for another upload.
+
+**Priority 2 — do not advance to BN-02 until Priority 1 is closed.** Preserve existing Phase 1.1/4.1 gates and no-promotion rules.
+
+**Fixed phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-23 — Biology-with-microscope source recovery recheck; BN-01 detail pages remain blocked
 
 - Exact work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**. The two remaining detail checks are SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13).
