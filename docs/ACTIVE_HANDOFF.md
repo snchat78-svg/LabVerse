@@ -1,3 +1,15 @@
+## 2026-12-23 — Latest main handoff: GeM request attempt completed; access still blocked
+
+**Latest main source/code commit before this documentation update:** `8940439a4f1ba97df461bcde12096ff7de0f22a5`. See [official GeM probe workflow #51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527).
+
+- Added `scripts/recover_official_gem_ssbk_attachment.py`, five Python provenance tests and `.github/workflows/labverse-gem-official-source-recovery.yml`.
+- The workflow completed SUCCESS and its 5/5 tests passed, but actual GET `/all-bids` returned `URLError: [Errno 111] Connection refused`. No CSRF token or POST was sent, no bid response/internal ID/page/link/PDF was received. Artifact ID `17653251069` contains only a 611-byte JSON failure report. Do not interpret green CI as PDF recovery.
+- Route `SSBK-2026-12-23-10` was added; the route ledger, strict validator and regression suite now protect this no-bytes/no-POST state. BN-01 remains active. SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) remain pending.
+- Phase states do not change: 1.1 IN PROGRESS; 2 BLOCKED; 3 PARTIAL; 4 DONE; 4.1 IN PROGRESS; 5–6 NOT STARTED. No app screen, inventory, candidate link, stock, reagent, asset, simulator or scientific output changed.
+- **Exact next action:** do not repeat the same runner/session request while GeM refuses the connection. Wait for a materially different authorized GeM/NCERT source route; verify full bid number and returned internal ID; capture complete bytes, exact size and SHA-256 as a separate variant; reconcile cover/index/version; only then inspect SPEC-007/009. No tender mirror, guessed ID, hash merge or repeat upload.
+
+---
+
 # LabVerse — Active Handoff
 
 Repository: https://github.com/snchat78-svg/LabVerse  
