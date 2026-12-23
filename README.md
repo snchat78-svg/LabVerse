@@ -1,3 +1,15 @@
+## 2026-12-23 — BN-01 source-recovery attempt from GitHub Actions; GeM egress remains blocked
+
+- Active task remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**; SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) are still uninspected.
+- Added probe `scripts/recover_official_gem_ssbk_attachment.py`, five Python tests `scripts/tests/test_recover_official_gem_ssbk_attachment.py`, and workflow `.github/workflows/labverse-gem-official-source-recovery.yml`. Updated the route ledger `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`, validator `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs` and Node regression suite `scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs`.
+- Exact-head probe workflow [#51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527), code head `8940439a4f1ba97df461bcde12096ff7de0f22a5`: **workflow SUCCESS; 5/5 Python tests passed**.
+- Important: the actual network step returned `URLError: [Errno 111] Connection refused` on the initial GET `/all-bids`. No CSRF token, search POST, bid response, internal ID, official detail page, attachment URL, PDF bytes or SHA-256 was received. Artifact ID `17653251069` contains only a 611-byte JSON failure report. Green CI is not source recovery.
+- Route `SSBK-2026-12-23-10` records `OFFICIAL_GEM_SESSION_CONNECTION_REFUSED_FROM_GITHUB_ACTIONS_RUNNER`, zero files/bytes and the explicit no-POST boundary. The strict validator and focused Node tests now guard this status against being relabelled as a successful bid lookup or PDF download.
+- No app/catalogue/task/dashboard data, source identity, stock, reagent, simulator, asset or scientific result was changed or promoted.
+- **Next exact action:** do not repeat the same runner/session request while GeM refuses the connection. Resume only on a materially different authorized official GeM/NCERT path that supplies complete bytes; verify the full bid number/internal ID, capture a separate exact size/SHA-256, reconcile version, then inspect SPEC-007/009. Do not use a tender mirror, guessed ID, merge historical hashes or ask for another upload.
+
+---
+
 ## 2026-12-23 — Exact-HEAD source-data CI closeout for new GeM route ledger
 
 - Corrected the nine-route count guard after the first test run identified that the reusable validator still returned early at eight rows. The correction is in `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs`; no app source or scientific catalogue data was changed.
