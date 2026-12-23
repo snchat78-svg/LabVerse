@@ -508,14 +508,14 @@ on:
       - "scripts/validate-phase4-1-biology-test-tube-holder-followup.mjs"
       - "scripts/tests/phase4-1-biology-test-tube-holder-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md"
-  workflow_dispatch:
-
-permissions:
-  contents: read
       - "data/catalogues/phase4_1_unlinked_item_followup_biology_boiling_tube_2026_12_23.csv"
       - "scripts/validate-phase4-1-biology-boiling-tube-followup.mjs"
       - "scripts/tests/phase4-1-biology-boiling-tube-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_BOILING_TUBE_2026_12_23.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   source-data-integrity:
