@@ -1,50 +1,43 @@
 #!/usr/bin/env node
-/** ZM-06 source-item evidence validator. Documentary checks only. */
+/** ZM-06 SPM candidate/method comparator validator. Documentary checks only. */
 import fs from "node:fs";import path from "node:path";
 const read=p=>fs.readFileSync(path.join(process.cwd(),p),"utf8");
 function parse(s){const a=[];let v="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++;}else q=!q;}else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;}
 function csv(s){const l=s.replace(/\r/g,"").trimEnd().split("\n"),h=parse(l[0]);return l.slice(1).filter(Boolean).map(x=>{const v=parse(x);return Object.fromEntries(h.map((k,i)=>[k,v[i]??""]));});}
 let pass=0,fail=0;const check=(x,m)=>{if(x){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
-const ids=["NCERT-BIO-WM-SPEC-049","NCERT-BIO-WM-SPEC-068","NCERT-BIO-WM-SPEC-072","NCERT-BIO-WM-SPEC-078"];
-const expectedRoles={"NCERT-BIO-WM-SPEC-049":"Filter-paper consumable only","NCERT-BIO-WM-SPEC-068":"Storage support only","NCERT-BIO-WM-SPEC-072":"Linear-distance support only","NCERT-BIO-WM-SPEC-078":"Mass-measurement support only"};
-const ledger=csv(read("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")),spec=csv(read("data/catalogues/ncert_biology_with_microscope_spec_items.csv")),
- index=csv(read("data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv")),
- queue=csv(read("data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv")),
- manifest=csv(read("data/catalogues/asset_provenance_license_manifest_2026_11_29.csv"));
-const cross=read("data/catalogues/rbse_xii_biology_traceability.csv"),gap=read("data/catalogues/biology_task_level_gap_register.csv"),
- register=read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"),
- phase=read("docs/PHASE_STATE.md"),roadmap=read("docs/ROADMAP.md"),report=read("docs/PHASE_1_1_CLASS_XII_BIOLOGY_ZOOLOGY_MAJOR_ZM06_CANDIDATE_ADJUDICATION_2026_12_03.md"),
- workflow=read(".github/workflows/labverse-source-data-check.yml");
-check(ledger.length===4,"four ZM-06 candidate rows");
-check(ledger.map(x=>x.source_item_id).join(";")===ids.join(";"),"four ZM-06 IDs and canonical order preserved");
-const cw=cross.split(/\r?\n/).filter(x=>x.startsWith('"RBSE-XII-BIO-ZM-06"'));
-const gp=gap.split(/\r?\n/).filter(x=>x.startsWith('"RBSE-XII-BIO-ZM-06"'));
-check(cw.length===1&&gp.length===1,"one canonical ZM-06 row exists in each task register");
-for(const id of ids){
- const l=ledger.find(x=>x.source_item_id===id),s=spec.find(x=>x.source_row_id===id),i=index.find(x=>x.source_id===id),a=manifest.find(x=>x.record_id===id);
- check(!!(l&&s&&i&&a),id+" joins source catalogue, index audit and provenance manifest");
- if(!(l&&s&&i&&a))continue;
- check(l.source_label===s.source_item_label&&l.printed_manual_page===s.printed_manual_page&&l.specification_pdf_page===s.pdf_page,id+" source label and pages match catalogue");
- check(l.index_record_class===i.record_class&&l.index_audit_status===i.index_audit_status&&l.detail_visual_audit_status===s.detail_visual_audit_status,id+" index/detail evidence state reconciles");
- check(l.candidate_decision==="ROLE_SUPPORT_ONLY_NOT_SPM_MEASUREMENT_EQUIVALENT",id+" remains support-only, not an SPM measurement system");
- check(l.candidate_role_assessment===expectedRoles[id],id+" has the correct item-specific descriptive role");
- check(l.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS"&&queue.some(x=>x.source_id===id),id+" detail-page inspection remains open");
- check(l.source_identity_status.includes("OFFICIAL_BYTE_IDENTITY_NOT_VERIFIED")&&l.rights_review_status==="PENDING_RESOURCE_SPECIFIC_RIGHTS_REVIEW",id+" source authentication and rights remain open");
- check(l.asset_status==="NOT_CREATED"&&l.asset_approval_status==="NOT_APPROVED"&&l.physical_stock_status==="NOT_ESTABLISHED",id+" does not imply assets or stock");
- check(l.expert_review_status==="NEEDS_BIOLOGY_SUBJECT_EXPERT_REVIEW",id+" retains qualified Biology review");
+const oldIds=["NCERT-BIO-WM-SPEC-049","NCERT-BIO-WM-SPEC-068","NCERT-BIO-WM-SPEC-072","NCERT-BIO-WM-SPEC-078"],newIds=["NCERT-BIO-WM-SPEC-034","NCERT-BIO-WM-SPEC-040","NCERT-BIO-WM-SPEC-042","NCERT-BIO-WM-SPEC-071","NCERT-BIO-WM-SPEC-076","NCERT-BIO-WM-SPEC-081"],all=[...oldIds,...newIds];
+const ledger=csv(read("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")),methods=csv(read("data/catalogues/rbse_xii_biology_zm06_spm_method_comparator_2026_12_23.csv")),spec=csv(read("undefined"));
+const gap=csv(read("data/catalogues/biology_task_level_gap_register.csv")),trace=csv(read("data/catalogues/rbse_xii_biology_traceability.csv")),con=csv(read("data/catalogues/rbse_xii_biology_traceability_consolidated.csv")),cross=csv(read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"));
+const inventory=JSON.parse(read("dashboard/data/inventory.json")),report=read("docs/PHASE_4_1_BIOLOGY_ZM06_SPM_METHOD_COMPARATOR_2026_12_23.md"),workflow=read(".github/workflows/labverse-source-data-check.yml");
+const task=inventory.subjects.biology.tasks.find(x=>x.id==="RBSE-XII-BIO-ZM-06");
+check(ledger.length===10&&ledger.map(x=>x.source_item_id).join(";")===all.join(";"),"four legacy candidates retained; six possible-role candidates appended");
+for(const id of all){const r=ledger.find(x=>x.source_item_id===id),s=spec.find(x=>x.source_row_id===id);check(!!(r&&s),id+" resolves to catalogue");if(!r||!s)continue;
+check(r.source_label===s.source_item_label&&r.printed_manual_page===s.printed_manual_page&&r.specification_pdf_page===s.pdf_page,id+" source labels/pages reconcile");
+check(r.index_pdf_page===s.index_pdf_page&&r.index_audit_status===s.index_audit_status&&r.detail_visual_audit_status===s.detail_visual_audit_status,id+" index/detail audit states reconcile");
+check(r.raw_source_evidence_status===s.evidence_status&&r.source_material===s.source_material&&r.source_dimensions_technical_details===s.source_dimensions_technical_details&&r.source_quantity===s.source_quantity,id+" raw catalogue specs retained");
+check(r.detail_visual_audit_status==="NOT_VISUALLY_CHECKED_THIS_PASS"&&r.detail_pdf_page_checked==="",id+" detail page remains uninspected");
+check(r.source_identity_status.includes("OFFICIAL_BYTE_IDENTITY_NOT_VERIFIED")&&r.rights_review_status==="PENDING_RESOURCE_SPECIFIC_RIGHTS_REVIEW",id+" identity and rights remain open");
+check(r.asset_status==="NOT_CREATED"&&r.asset_approval_status==="NOT_APPROVED"&&r.physical_stock_status==="NOT_ESTABLISHED",id+" assets/stock not overstated");
+check(r.expert_review_status==="NEEDS_BIOLOGY_SUBJECT_EXPERT_REVIEW",id+" qualified review remains required");
 }
-check(ledger.every(x=>!x.detail_pdf_page_checked),"no uninspected item is presented as detail-page verified");
-check(cw[0]?.includes("No calibrated air sampler, flow meter, PM monitor or conditioning protocol")&&gp[0]?.includes("MEASUREMENT_OR_APPARATUS_GAP"),"calibrated sampler/flow/PM-monitor/conditioning gap remains open");
-check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-049")?.candidate_limitations.includes("not source-verified as a calibrated SPM collection medium"),"generic handmade filter paper is not promoted to validated SPM medium");
-check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-078")?.candidate_limitations.includes("least count of 0.1 g"),"balance 0.1 g least count retained without overclaiming suitability");
-const registerRows=csv(register);
-const current=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-ZM-06")||{};
-check(current.source_register_subject_row_ordinal==="25"&&current.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK","ZM-06 practical-register row 25 mapping retained");
-const next=registerRows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01")||{};
-check(next.source_register_subject_row_ordinal==="26"&&next.canonical_task_title.includes("Percentage pollen-germination")&&next.canonical_choice_group==="BOTANY_MINOR_ANY_ONE","next register task BN-01 is row 26");
-check(next.candidate_source_item_ids==="NCERT-BIO-WM-SPEC-005;NCERT-BIO-WM-SPEC-006;NCERT-BIO-WM-SPEC-007;NCERT-BIO-WM-SPEC-009;NCERT-BIO-WM-SPEC-031;NCERT-BIO-WM-SPEC-043;NCERT-BIO-WM-SPEC-057;NCERT-BIO-WM-SPEC-060;NCERT-BIO-WM-SPEC-073;NCERT-BIO-WM-SPEC-176","next BN-01 ten source IDs preserved");
-check(phase.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&phase.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs")&&roadmap.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&roadmap.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs"),"Phase State and Roadmap link ZM-06 artifacts");
-check(workflow.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&workflow.includes("scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs")&&workflow.includes("node scripts/validate-rbse-xii-biology-zoology-major6-candidate-adjudication.mjs"),"source-data CI invokes ZM-06 validator");
-check(report.includes("data/catalogues/rbse_xii_biology_zoology_major_zm06_candidate_adjudication_2026_12_03.csv")&&report.includes("All four detail pages remain uninspected"),"report links ledger and says all four details uninspected");
-if(fail){console.error("ZM-06 documentary evidence failed: "+fail+" failed / "+pass+" passed");process.exit(1);}
-console.log("ZM-06 documentary candidate adjudication passed: "+pass+" checks; no scientific or safety approval implied.");
+for(const id of oldIds)check(ledger.find(x=>x.source_item_id===id)?.candidate_decision==="NO_MATCH_TO_NCERT_LEAF_DEPOSITION_VARIANTS",id+" preserved as leaf-method mismatch");
+for(const id of newIds)check(ledger.find(x=>x.source_item_id===id)?.candidate_decision==="POSSIBLE_ROLE_OR_VARIANT",id+" possible role only");
+check(task?.sourceItemIds.join(";")===newIds.join(";"),"dashboard maps only six possible-role IDs");
+const t=trace.find(x=>x.rbse_task_id==="RBSE-XII-BIO-ZM-06"),g=gap.find(x=>x.rbse_task_id==="RBSE-XII-BIO-ZM-06"),c=con.find(x=>x.rbse_task_id==="RBSE-XII-BIO-ZM-06"),w=cross.find(x=>x.canonical_task_id==="RBSE-XII-BIO-ZM-06");
+check([t,g,c,w].every(Boolean),"canonical task registers exist");
+check(t.candidate_ncert_biology_source_item_ids===newIds.join(";")&&g.candidate_source_item_ids===newIds.join(";")&&c.candidate_ncert_biology_source_item_ids===newIds.join(";")&&w.candidate_source_item_ids===newIds.join(";"),"six candidate IDs reconcile across canonical registers");
+check(g.candidate_reference_count==="6"&&w.candidate_item_count==="6"&&w.source_register_subject_row_ordinal==="25","ZM-06 count and practical row 25 reconcile");
+const bn=cross.find(x=>x.canonical_task_id==="RBSE-XII-BIO-BN-01");
+check(bn?.source_register_subject_row_ordinal==="26"&&bn?.candidate_item_count==="10"&&bn?.candidate_source_item_ids==="NCERT-BIO-WM-SPEC-005;NCERT-BIO-WM-SPEC-006;NCERT-BIO-WM-SPEC-007;NCERT-BIO-WM-SPEC-009;NCERT-BIO-WM-SPEC-031;NCERT-BIO-WM-SPEC-043;NCERT-BIO-WM-SPEC-057;NCERT-BIO-WM-SPEC-060;NCERT-BIO-WM-SPEC-073;NCERT-BIO-WM-SPEC-176","BN-01 row 26 and ten original IDs preserved");
+check(methods.length===4,"four method comparators present");
+const a=methods.find(x=>x.exercise_or_section==="Exercise 22"),b=methods.find(x=>x.exercise_or_section==="Exercise 57"),h=methods.find(x=>x.method_variant==="HIGH_VOLUME_GRAVIMETRIC_SPM"),p=methods.find(x=>x.method_variant==="SIZE_SELECTIVE_PM10_GRAVIMETRIC");
+check(!!(a&&b&&h&&p),"two NCERT leaf and two CPCB gravimetric methods present");
+check(a.output_unit==="mg/cm² leaf area"&&b.output_unit==="mg/cm² leaf area"&&a.sampling_normalization.includes("no sampled-air volume"),"NCERT methods are leaf-area normalised");
+check(h.output_unit==="µg/m³"&&h.sampling_normalization.includes("1132 L/min")&&h.required_calibration_or_conditioning.includes("Calibrated"),"CPCB high-volume method requires known air volume");
+check(p.output_unit==="µg/m³"&&p.method_scope.includes("PM10")&&p.required_calibration_or_conditioning.includes("Calibrated"),"CPCB PM10 remains separate and size-selective");
+check(methods.every(x=>x.RBSE_approval_status.includes("NOT_RBSE_METHOD_APPROVAL")&&x.visual_review_status.includes("PIXEL_REVIEW_NOT_CLAIMED")),"no RBSE approval or PDF pixel review overstated");
+check(ledger.find(x=>x.source_item_id==="NCERT-BIO-WM-SPEC-078")?.candidate_limitations.includes("milligrams or less"),"pocket-balance mismatch explicit");
+check(report.includes("mg/cm²")&&report.includes("µg/m³")&&report.includes("SPEC-081")&&report.includes("BN-01"),"report covers measurement, candidate and next-task boundaries");
+check(workflow.split("data/catalogues/rbse_xii_biology_zm06_spm_method_comparator_2026_12_23.csv").length===3&&workflow.split("docs/PHASE_4_1_BIOLOGY_ZM06_SPM_METHOD_COMPARATOR_2026_12_23.md").length===3,"push and PR filters include comparator/report files");
+if(fail){console.error("ZM-06 SPM validator failed: "+fail+" / "+pass);process.exit(1);}
+console.log("ZM-06 SPM documentary validation PASS: "+pass+" checks; no field collection, calibration or result implied.");

@@ -9699,12 +9699,14 @@
           "title": "Suspended particulate matter (SPM) in city air at different sites",
           "sourcePages": "144-147",
           "sourceItemIds": [
-            "NCERT-BIO-WM-SPEC-049",
-            "NCERT-BIO-WM-SPEC-068",
-            "NCERT-BIO-WM-SPEC-072",
-            "NCERT-BIO-WM-SPEC-078"
+            "NCERT-BIO-WM-SPEC-034",
+            "NCERT-BIO-WM-SPEC-040",
+            "NCERT-BIO-WM-SPEC-042",
+            "NCERT-BIO-WM-SPEC-071",
+            "NCERT-BIO-WM-SPEC-076",
+            "NCERT-BIO-WM-SPEC-081"
           ],
-          "evidence": "OCR_TEXT",
+          "evidence": "OCR_TEXT | NCERT METHOD COMPARATOR ONLY | CPCB METHOD BOUNDARY",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
           "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
           "practicalRegisterRowRefs": [
