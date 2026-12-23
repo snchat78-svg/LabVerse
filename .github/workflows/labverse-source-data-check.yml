@@ -279,6 +279,13 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLASS_PIPETTE_2026_12_14.md"
       - "scripts/validate-phase4-1-glass-pipette-followup.mjs"
       - "scripts/tests/phase4-1-glass-pipette-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv"
+      - "data/catalogues/rbse_xi_biology_traceability.csv"
+      - "data/catalogues/rbse_xi_biology_traceability_consolidated.csv"
+      - "data/catalogues/rbse_six_pack_task_index_traceability.csv"
+      - "scripts/validate-phase4-1-biology-test-tube-holder-followup.mjs"
+      - "scripts/tests/phase4-1-biology-test-tube-holder-followup.test.mjs"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md"
   pull_request:
     paths:
       - "scripts/validate-physics-source-crosswalk.mjs"
@@ -490,6 +497,13 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_GLASS_PIPETTE_2026_12_14.md"
       - "scripts/validate-phase4-1-glass-pipette-followup.mjs"
       - "scripts/tests/phase4-1-glass-pipette-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_test_tube_holder_2026_12_23.csv"
+      - "data/catalogues/rbse_xi_biology_traceability.csv"
+      - "data/catalogues/rbse_xi_biology_traceability_consolidated.csv"
+      - "data/catalogues/rbse_six_pack_task_index_traceability.csv"
+      - "scripts/validate-phase4-1-biology-test-tube-holder-followup.mjs"
+      - "scripts/tests/phase4-1-biology-test-tube-holder-followup.test.mjs"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TEST_TUBE_HOLDER_2026_12_23.md"
   workflow_dispatch:
 
 permissions:
@@ -622,6 +636,10 @@ jobs:
         run: node scripts/validate-phase4-1-maganin-wire-followup.mjs
       - name: Test Phase 4.1 Maganin wire follow-up
         run: node --test scripts/tests/phase4-1-maganin-wire-followup.test.mjs
+      - name: Validate Phase 4.1 Biology Test Tube Holder candidate-only follow-up
+        run: node scripts/validate-phase4-1-biology-test-tube-holder-followup.mjs
+      - name: Test Phase 4.1 Biology Test Tube Holder follow-up
+        run: node --test scripts/tests/phase4-1-biology-test-tube-holder-followup.test.mjs
       - name: Validate Phase 4.1 sand and emery paper candidate-only follow-up
         run: node scripts/validate-phase4-1-sand-emery-paper-followup.mjs
       - name: Test Phase 4.1 sand and emery paper follow-up
