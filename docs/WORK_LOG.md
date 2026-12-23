@@ -1,3 +1,15 @@
+## 2026-12-23 — Session update: official GeM route logged; source-recovery CI repair
+
+- Active work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination** (register row 26). Do not advance to BN-02 or create equipment/dashboard links until the source-order blocker is resolved.
+- Repaired the source-recovery validator's case-sensitive check for the tender-index phrase and exposed a reusable `validateRows` contract. Added a regression test proving capitalization-only metadata changes do not fail validation. Exact-HEAD Source-data CI passed on commit `11d04a20bee38c99cd33fe66317f2eba3ad122d9`, run [#51277135579](https://github.com/snchat78-svg/LabVerse/actions/runs/51277135579).
+- Added route-ledger record `SSBK-2026-12-23-08` for the official GeM bid-specific public-reader attempt. The two `bidplus.gem.gov.in/bidlists?bid_no=...` requests returned Internal Error; the accessible `bidplus-global.gem.gov.in` page is a Global Tender Enquiry listing and did not expose either domestic bid or its attachment list. The ledger records no bytes, exact size, page count, ETag or hash, and does **not** claim the attachment is absent.
+- New regression coverage rejects promoting the GeM page attempt into acquired bytes or treating the Global Tender page as the bid-detail page.
+- **Current truth:** the registered Biology-with-microscope binary is still not recovered. Historic uploads remain two separate fingerprints. SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) remain `NOT_VISUALLY_CHECKED_THIS_PASS`; no candidate, asset, stock, reagent approval, simulator or result was added.
+- Phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**.
+- **Next exact action:** verify source-data CI on the latest route-ledger/validator commits. Then continue only if a materially new, official GeM bid-detail/attachment route exposes the complete source payload. Record it as a separate variant with byte count and SHA-256, reconcile cover/index/version, and only then inspect SPEC-007 and SPEC-009. Do not repeat the same URLs, use tender mirrors as source PDFs, merge historical fingerprints, or request a repeat upload.
+
+---
+
 ## 2026-12-23 — Biology-with-microscope source recovery recheck; BN-01 detail pages remain blocked
 
 - Exact work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**. The two remaining detail checks are SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13).
