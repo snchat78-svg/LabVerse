@@ -1,3 +1,13 @@
+## 2026-12-23 — Exact-HEAD source-data CI closeout for new GeM route ledger
+
+- Corrected the nine-route count guard after the first test run identified that the reusable validator still returned early at eight rows. The correction is in `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs`; no app source or scientific catalogue data was changed.
+- Exact code/test HEAD `8f717c5703a1d3f7246b059ed76fb1a622fb0bbd`: [Source-data CI run #51279547635 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51279547635). The Biology-with-microscope source-recovery validator passed **28 checks**; its focused regression suite passed **12/12, 0 failures**. All other source-data integrity workflow steps also passed.
+- Route `SSBK-2026-12-23-09` remains an unverified lead only. No GeM response, internal bid ID, attachment URL or PDF bytes were obtained. SPEC-007 and SPEC-009 remain pending; no equipment, dashboard, stock, reagent, simulator, or result promotion was made.
+- Any handoff-only edits after `8f717c5` change documentation only; the successful run above is attributed to its exact tested code/test SHA and is not represented as a CI result on a later docs-only SHA.
+- **Next exact action:** use a request-capable session to obtain a fresh GeM CSRF token, POST exact full bid numbers to `/all-bids-data`, verify returned bid number and `b_id`, then retrieve the official `/showbidDocument/{b_id}` attachment. Only complete bytes can become a separate source variant after exact size/SHA-256 and cover/index/version reconciliation. No tender mirror or guessed internal ID.
+
+---
+
 ## 2026-12-23 — Session update: GeM public search/document route discovery; access still blocked
 
 - Active work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination** (register row 26). The prior route `SSBK-2026-12-23-08` was not repeated.
