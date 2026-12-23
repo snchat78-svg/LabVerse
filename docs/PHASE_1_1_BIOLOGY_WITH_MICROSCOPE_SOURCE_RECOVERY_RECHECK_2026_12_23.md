@@ -66,3 +66,15 @@ A materially new route shape was identified without repeating the prior bid-spec
 
 ---
 
+
+## Follow-up — request-capable GeM route attempted from GitHub Actions (23 December 2026)
+
+- Added a read-only standard-library client, focused Python regression tests and a restricted GitHub Actions workflow: `scripts/recover_official_gem_ssbk_attachment.py`, `scripts/tests/test_recover_official_gem_ssbk_attachment.py` and `.github/workflows/labverse-gem-official-source-recovery.yml`.
+- Exact-head workflow [#51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527), head `8940439a4f1ba97df461bcde12096ff7de0f22a5`, completed **SUCCESS**. Its five Python provenance/regression tests passed **5/5**.
+- The real retrieval step did **not** reach the GeM search process. The initial GET to `https://bidplus.gem.gov.in/all-bids` failed with `URLError: [Errno 111] Connection refused` at 2026-12-23T10:32:57Z. No CSRF token was received; therefore no POST to `/all-bids-data` occurred. No exact `b_bid_number`, internal `b_id`, official `/showbidDocument/{b_id}` page, attachment URL, PDF bytes, exact byte count or SHA-256 was obtained.
+- Artifact `labverse-official-gem-source-recovery` (ID `17653251069`) contains only the 611-byte JSON failure report, not a PDF. The workflow is green because the regression tests passed and the network block was captured as a report; it is **not** a successful source recovery.
+- New ledger row: `SSBK-2026-12-23-10`, route `OFFICIAL_GEM_REQUEST_CAPABLE_GITHUB_ACTIONS_PROBE`, outcome `OFFICIAL_GEM_SESSION_CONNECTION_REFUSED_FROM_GITHUB_ACTIONS_RUNNER`. It records zero files and no measured bytes. The route client accepts only exact full bid-number matches and official `*.gem.gov.in` attachment hosts; source bytes are never auto-committed.
+- Current source truth is unchanged: registered Biology-with-microscope binary not recovered; SPEC-007 (PDF p.16 / printed p.11) and SPEC-009 (PDF p.18 / printed p.13) remain `NOT_VISUALLY_CHECKED_THIS_PASS`; historic upload hashes remain distinct. No candidate, stock, reagent approval, dashboard mapping, 3D asset, simulator or scientific result was promoted.
+- The official NCERT DEK index still lists the Grade 11–12 Biology Kit with Microscope and without Microscope as separate entries, but the index search did not provide the full registered attachment bytes. It is not a replacement file.
+- **Next exact action:** do not repeat this same runner/session attempt while GeM refuses the connection. Continue only when a materially different authorized official GeM/NCERT route can provide the complete attachment. Verify exact full bid number and returned internal ID; retrieve bytes from an official host; record a separate byte count/SHA-256; reconcile cover/index/version; then inspect SPEC-007 and SPEC-009. Do not use a tender mirror, guess a bid ID, merge historic hashes or request a repeat upload.
+
