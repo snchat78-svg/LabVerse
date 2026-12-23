@@ -1,3 +1,15 @@
+## 2026-12-23 — current handoff: BN-01 source route and CI closeout
+
+- Active source work remains **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, row 26. The registered Biology-with-microscope PDF has not been recovered; SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) remain uninspected.
+- Official GeM bid-specific reader attempts for GEM/2026/B/8080797 and GEM/2026/B/7876775 returned Internal Error; the accessible official Global Tender Enquiry page did not expose domestic bid attachments. Route `SSBK-2026-12-23-08` records this access limitation without claiming the attachments are absent. No bytes/hash were obtained.
+- Source-data CI for the complete route-ledger + validator + regression-test head `8ada005d204b7ea29b423eee7c10bb51045d0f98`: [run #51277538381 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51277538381). Biology-with-microscope validator: **27 checks passed**; focused regression tests: **0 failures**.
+- Validator correction, reusable `validateRows` contract and regression tests are committed. The existing two historical SSBK SHA-256 values remain separate. No BN-01 candidate, task mapping, physical stock, live reagent, specimen, 3D asset or simulator result was promoted.
+- This session did **not** change application source. Latest tested app/code baseline remains `3c5228ac33cae6ba8978a27f080e381e6994fbdb`; React app checks #576 and source-data checks #315 are the previously recorded December 17 baseline, not a new React acceptance in this session.
+- Phase states: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Do not bypass the Phase 1.1/4.1 gates or start Phase 5/6.
+- **Next exact action:** continue only when a materially new official GeM bid-detail/attachment route supplies the complete payload. Record its exact bytes and SHA-256 as a separate source variant; reconcile version/cover/index; then visually inspect SPEC-007 and SPEC-009. Do not repeat identical URLs, use tender mirrors, merge historical hashes or ask for another upload.
+
+---
+
 # LabVerse — हिन्दी handoff (23 दिसंबर 2026)
 
 **Current work:** BN-01 के लिए registered Biology-with-microscope source recovery, खासकर SPEC-007 PDF p.16 और SPEC-009 PDF p.18.
