@@ -46,7 +46,7 @@ check(comparator.some(x=>x.exercise==="20(II)"&&x.method_variant==="SAME_HEIGHT_
 check(comparator.some(x=>x.exercise==="55(A)"&&x.method_variant==="SECCHI_DISK_VISIBILITY_DEPTH"),"2018 kit-manual Secchi alternative kept separate");
 check(comparator.some(x=>x.exercise==="55(B)"&&x.method_variant==="100_ML_CYLINDER_OR_GLASS_TUMBLER_SEDIMENTATION"),"2018 kit-manual 100 mL sedimentation alternative kept separate");
 check(comparator.every(x=>x.RBSE_approval_status.includes("NOT_RBSE_APPROVAL")&&x.implementation_status.includes("NO_MODEL_ASSET_RUNTIME_OR_RESULT")),"no RBSE approval or runtime is claimed");
-check(comparator.every(x=>!x.unit_or_category.toLowerCase().includes("ntu")),"no NTU measurement output invented");
+check(comparator.every(x=>!x.observed_or_calculated_output.toLowerCase().includes("ntu")&&!["ntu","nephelometric turbidity units"].includes(x.unit_or_category.trim().toLowerCase())),"no NTU measurement output invented");
 check(comparator.find(x=>x.exercise==="20(I)")?.safety_boundary.includes("drowning")&&comparator.find(x=>x.exercise==="20(I)")?.safety_boundary.includes("teacher supervision"),"Class XII fieldwork drowning warning retained");
 check(comparator.find(x=>x.exercise==="55(B)")?.rights_status.includes("ALL_RIGHTS_RESERVED")&&comparator.find(x=>x.exercise==="55(B)")?.rights_status.includes("REUSE_PERMISSION_NOT_RECORDED"),"2018 manual rights gate recorded");
 check(comparator.every(x=>x.visual_review_status.includes("PIXEL_REVIEW_NOT_CLAIMED")),"PDF screenshot failure is not represented as page-image inspection");
@@ -58,7 +58,7 @@ check(gp.candidate_reference_count==="8"&&cr.candidate_item_count==="8","candida
 check(cr.source_register_subject_row_ordinal==="24"&&cr.relationship_type==="ONE_REGISTER_ROW_TO_ONE_CANONICAL_TASK","RBSE register row 24 one-to-one link retained");
 check(cross.find(x=>x.rbse_task_id==="RBSE-XII-BIO-ZM-06")?.candidate_ncert_biology_source_item_ids==="NCERT-BIO-WM-SPEC-049;NCERT-BIO-WM-SPEC-068;NCERT-BIO-WM-SPEC-072;NCERT-BIO-WM-SPEC-078","next ZM-06 four IDs preserved");
 check(phase.includes("data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv")&&roadmap.includes("data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv"),"Phase State and Roadmap link the new method data");
-check(report.includes("SPEC-036")&&report.includes("SPEC-076")&&report.includes("strict teacher supervision")&&report.includes("Neither comparator reports NTU"),"report records role, safety and unit boundaries");
+check(report.includes("SPEC-036")&&report.includes("SPEC-076")&&report.includes("strict teacher supervision")&&report.includes("The catalogue has no turbidimeter/nephelometer"),"report records role, safety and unit boundaries");
 check(workflow.includes("data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv")&&workflow.includes("docs/PHASE_4_1_BIOLOGY_ZM05_TURBIDITY_METHOD_COMPARATOR_2026_12_23.md")&&workflow.split("data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv").length===3,"both push and pull_request path filters include comparator files");
 if(fail){console.error("ZM-05 method comparator: "+fail+" failures / "+pass+" passes");process.exit(1);}
 console.log("ZM-05 source-method comparator and candidate validator PASS: "+pass+" checks; documentary evidence only.");
