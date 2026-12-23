@@ -1,3 +1,13 @@
+## 2026-12-23 — Route-10 validation closeout and current app-check state
+
+- The final route-ledger/validator/tests head `de9dd2b2c4170309b78c7fc2185dee0c577467e9` passed complete Source-data integrity [#51311262036](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036): **29 Biology-with-microscope source-recovery checks** and **16/16 focused Node tests**, 0 failures.
+- Official GeM probe [#51310367527](https://github.com/snchat78-svg/LabVerse/actions/runs/51310367527): **5/5 Python tests passed**, but the real first GET `/all-bids` was refused with `[Errno 111] Connection refused`; no CSRF or POST, no bid ID, no attachment/PDF. Artifact 17653251069 is only a JSON failure report. Do not call this source recovery.
+- Route `SSBK-2026-12-23-10` records the no-POST/no-bytes boundary; SPEC-007 p.16 and SPEC-009 p.18 stay visually unaudited. No candidate, task mapping, stock, reagent approval, app UI, 3D asset or simulator result changed.
+- React app checks [#51311261442](https://github.com/snchat78-svg/LabVerse/actions/runs/51311261442) on the same tested code/data SHA `de9dd2b` were **IN_PROGRESS at last check**. Latest live `main` is documentation-only commits after that tested SHA. Do not report app CI as passed unless a completed success is visible.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED.
+- **Next exact action:** do not repeat the runner route while GeM refuses connections. Continue only if a materially different authorized official GeM/NCERT route returns the complete attachment. Verify bid number and returned ID, calculate exact bytes/SHA-256 as a separate source variant, reconcile cover/index/version, then inspect SPEC-007 and SPEC-009. No mirror, guessed ID, merged historic hashes or repeat upload.
+---
+
 ## 2026-12-23 — नया official GeM request attempt; connection अभी blocked
 
 - GitHub main पर official GeM public-search के लिए read-only Python probe, पाँच regression tests और सीमित Actions workflow जोड़ा गया।
