@@ -1,4 +1,19 @@
-## 2026-12-23 — ZM-05 turbidity method comparators; next ZM-06
+## 2026-12-23 — BN-01 pollen-germination method comparator; BN-01 remains open
+
+- Current exact work unit: **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, Botany Minor, practical-register row 26.
+- ZM-06 is already implemented on live main and is not repeated. BN-01 already had ten candidate apparatus rows; all ten stay support-only and eight detail pages are previously checked while SPEC-007 and SPEC-009 remain in the existing audit queue.
+- New comparator report: `docs/PHASE_4_1_BIOLOGY_BN01_POLLEN_GERMINATION_METHOD_COMPARATOR_2026_12_23.md`; machine-readable source ledger: `data/catalogues/rbse_xii_biology_bn01_pollen_germination_method_comparator_2026_12_23.csv`; additional apparatus triage: `data/catalogues/rbse_xii_biology_bn01_additional_candidate_triage_2026_12_23.csv`; validator: `scripts/validate-rbse-xii-biology-botany-minor-bn01-method-comparator.mjs`.
+- NCERT Class XII manual Exercise 2 (printed p.13) says 10 mg boric acid per 100 mL and 10-minute observation; the separate 2018 kit manual Exercise 36 (printed p.65) text says 10 g boric acid per 100 mL and 20-minute observation. This is a 1000x composition discrepancy. Both are NCERT comparators only; the RBSE row is title-only. No recipe or simulator is approved from this conflict.
+- Reagent catalogue references exist for boric acid, calcium nitrate and sucrose, but those three rows state NOT_SUPPLIED_WITH_KIT, reference only and no live-use approval. Distilled water has no matching row identified in the reviewed 58-item Biology reagent list.
+- Five additional catalogue items are triaged separately (SPEC-003, 008, 055, 059, 076) but are NOT_LINKED_TO_BN01 and NOT_PROMOTED. The existing ten-ID mapping and dashboard task payload were not changed.
+- The task-gap register now records the method and reagent boundary. Source-data CI will have the dedicated comparator validator. Existing task links, stock, asset and dashboard metadata counts are not expanded by this documentary addition.
+- No pollen specimen, measured sample, field data, source-approved method, stock confirmation, asset, simulator, scientific result or learner safety clearance was created. Source PDF screenshot endpoints were unavailable; only extracted text-layer review is claimed.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next precise work:** authenticate the existing registered Biology-with-microscope specification through an authorized existing route and inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18); then resolve the 10 mg/10 g source conflict with an authenticated edition/corrigendum and qualified Botany review. Do not ask for a repeat upload or substitute an unrelated manual. After BN-01 closes, continue to **RBSE-XII-BIO-BN-02 — Pollen-tube development on flower stigma**, row 27.
+
+---
+
+## Historical handoff entry — 2026-12-23 — ZM-05 turbidity method comparators
 
 - Active task handled as a **documentary/data work unit only**: RBSE-XII-BIO-ZM-05, Turbidity of water samples (practical-register row 24).
 - Implementation commit: [52ba05a](https://github.com/snchat78-svg/LabVerse/commit/52ba05afb95ee14e5df6c9c08cc6c52d0aa3734c). Regression wording correction: [96cac03](https://github.com/snchat78-svg/LabVerse/commit/96cac03c8804cd27b8ac6ba6a1af523617c18da0). Current commit corrects the new validator's unit-text assertion and completes the four-document handoff.
@@ -15,7 +30,7 @@
 - Dashboard integrity on exact SHA 96cac03: [run #357](https://github.com/snchat78-svg/LabVerse/actions/runs/51259006409) **SUCCESS**. App/Chromium checks on implementation SHA 52ba05a are separate; do not treat them as this handoff's exact-head checks.
 - Product-goal alignment: Phase 4.1 updates the Class XI/XII task-to-stockroom evidence and dashboard read-model that feed the practical dashboard. The real interactive 3D bench, versioned experiment runtime, and shared scientific-analysis/notebook workflow remain Phase 5/6 **NOT STARTED**; this task does not claim or replace them. The target remains Physics/Chemistry/Biology practical dashboards for XI/XII, each backed by its subject stockroom, followed by a real empty 3D workbench and synchronized analysis.
 - Phase states unchanged: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. Phase 2 remains blocked pending source/method provenance, rights, hazard/safety and qualified-expert gates.
-- **Next precise task:** RBSE-XII-BIO-ZM-06 — Suspended particulate matter (SPM) in city air at different sites, row 25. Its existing four-ID adjudication and gap report were read this run; preserve SPEC-049, SPEC-068, SPEC-072 and SPEC-078. Do not infer an air sampler, flow meter, PM monitor, conditioning method or result. The ZM-06 report identifies BN-01 as the subsequent canonical row 26 after ZM-06.
+- **Historical next-task pointer (superseded 2026-12-23):** RBSE-XII-BIO-ZM-06 — Suspended particulate matter (SPM) in city air at different sites, row 25. Its existing four-ID adjudication and gap report were read this run; preserve SPEC-049, SPEC-068, SPEC-072 and SPEC-078. Do not infer an air sampler, flow meter, PM monitor, conditioning method or result. The ZM-06 report identifies BN-01 as the subsequent canonical row 26 after ZM-06.
 ---
 ## 2026-12-22 — ZM-04 CI closeout
 

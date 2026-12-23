@@ -2,7 +2,42 @@
 
 Repository: https://github.com/snchat78-svg/LabVerse  
 Branch: main  
-Latest verified main: 0b8833eb9e900eddaefd03393fe083a77c378f2e. Read the live main ref before starting any new work.
+Live SHA is dynamic; always inspect the live main ref before resuming.
+
+## 2026-12-23 — Latest work and continuation point
+
+### Baseline verified before this update
+- Dashboard integrity [#51265939900](https://github.com/snchat78-svg/LabVerse/actions/runs/51265939900): SUCCESS on exact SHA `6a199e48a890d64f3885c33ac1ad599c03b9b1e8`.
+- Scientific source-data [#51265940023](https://github.com/snchat78-svg/LabVerse/actions/runs/51265940023): SUCCESS on the same exact SHA. It passed ZM-06 candidate adjudication, BN-01 ten-candidate adjudication, Biology practical-register crosswalk and stockroom metadata audit.
+- ZM-06 work already existed on main and is not to be repeated.
+
+### Current task
+- **RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, Botany Minor, register row 26, remains IN PROGRESS.
+- Method comparator: [report](PHASE_4_1_BIOLOGY_BN01_POLLEN_GERMINATION_METHOD_COMPARATOR_2026_12_23.md), [CSV evidence](../data/catalogues/rbse_xii_biology_bn01_pollen_germination_method_comparator_2026_12_23.csv), [additional apparatus triage](../data/catalogues/rbse_xii_biology_bn01_additional_candidate_triage_2026_12_23.csv), [validator](../scripts/validate-rbse-xii-biology-botany-minor-bn01-method-comparator.mjs).
+- The NCERT Class XII manual comparator says 10 mg boric acid/100 mL and 10 minutes; the distinct 2018 kit manual text says 10 g/100 mL and 20 minutes. Preserve the 1000x discrepancy. RBSE provides only the task title. No method is approved.
+- Boric acid, calcium nitrate and sucrose reagent catalogue IDs exist, but they are recorded as not supplied with the kit, reference only and no live-use approval.
+- Original ten BN-01 candidate IDs and the dashboard task read-model are unchanged. Five extra records remain in separate candidate triage; they are not linked to BN-01.
+- The gap register now records the method conflict and reagent boundary. The source-data workflow has a dedicated method-comparator validator.
+
+### Next exact work
+1. Authenticate the existing Biology-with-microscope source via an already-authorised route and inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18); do not request a repeat upload or substitute another source.
+2. Resolve 10 mg vs 10 g with authenticated source bytes/corrigendum and qualified Botany review.
+3. Review SPEC-003/008/055/059/076 for detail, material fit, safety and actual stock before any task link.
+4. Establish a traceable pollen species/sample, validated counting criteria and rights-approved reference observations before designing a real-result simulator.
+5. After BN-01 closure, continue to **BN-02 — Pollen-tube development on flower stigma**, row 27.
+
+### Phase states
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+No dashboard payload or app source was changed in this documentary evidence unit; do not claim a new app build, 3D workbench, live experiment, physical stock or scientific result.
+
+---
+
+# LabVerse — Active Handoff
+
+Repository: https://github.com/snchat78-svg/LabVerse  
+Branch: main  
+Live main SHA is dynamic; always inspect the current main ref before starting. Historical SHAs below are retained for audit trail.
 
 ## 2026-12-22 — ZM-04 exact-head verification and regression reconciliation
 
@@ -34,7 +69,7 @@ Latest verified main: 0b8833eb9e900eddaefd03393fe083a77c378f2e. Read the live ma
 - No FAA/formalin item exists in current reagent list; glacial acetic acid is separate and not a substitute. No culturing, unknown-sample handling, learner FAA handling, live-motility claim, micrograph asset or physical stock is approved.
 - Totals expected: 515 records; 1,293 task references; 289 unique linked IDs; 392 Biology candidate references; zero dangling references. The work remains documentary; no model/3D runtime implemented.
 
-## Next exact task — ZM-05
+## Historical next-task pointer (superseded 2026-12-23) — ZM-05
 
 **RBSE-XII-BIO-ZM-05 — Turbidity of water samples**, practical-register row ordinal 24.
 

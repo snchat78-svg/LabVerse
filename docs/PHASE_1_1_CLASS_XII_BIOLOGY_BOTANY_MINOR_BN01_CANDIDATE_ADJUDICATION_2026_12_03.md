@@ -47,3 +47,8 @@ No pollen species, source flower, sample freshness, medium composition/concentra
 Run node scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs. The validator reconciles all ten rows to source catalogue/index/detail/provenance records, confirms the eight/two detail state, forceps hazard, microscope index correction, existing task-gap boundary and next-task continuity. A pass means documentary integrity only, not scientific or biological validation.
 
 **Next canonical task:** **RBSE-XII-BIO-BN-02 — Pollen-tube development on flower stigma**, Botany Minor / **BOTANY_MINOR_ANY_ONE**, practical-register row **27**, pages **144–147**. It retains the same ten source IDs; its existing gap states that flower/stigma sample, pollen source, medium and validated pollen-tube images are not provided.
+
+
+## 2026-12-23 method comparator addendum
+
+The earlier candidate adjudication records equipment roles only and remains valid as a ten-ID support-only review. A separate method comparison has now identified two non-RBSE NCERT variants with a 1000x boric-acid discrepancy (10 mg vs 10 g per 100 mL) and different observation times (10 vs 20 minutes). The RBSE row itself remains title-only. See [BN-01 method comparator report](PHASE_4_1_BIOLOGY_BN01_POLLEN_GERMINATION_METHOD_COMPARATOR_2026_12_23.md), [machine-readable comparator](../data/catalogues/rbse_xii_biology_bn01_pollen_germination_method_comparator_2026_12_23.csv), and [additional candidate triage](../data/catalogues/rbse_xii_biology_bn01_additional_candidate_triage_2026_12_23.csv). These sources do not promote the original ten IDs, create a recipe, approve reagent use or establish a scientific result. The two uninspected original item details (SPEC-007 and SPEC-009) remain queued.

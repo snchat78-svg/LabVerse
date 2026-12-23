@@ -1,6 +1,41 @@
+# LabVerse — हिन्दी handoff (23 दिसंबर 2026)
+
+**Repository:** https://github.com/snchat78-svg/LabVerse  
+**Branch:** main. नई chat में सबसे पहले live main SHA और exact-head Actions जाँचें। इस काम से पहले base SHA `6a199e48a890d64f3885c33ac1ad599c03b9b1e8` था।
+
+## पिछला काम
+- ZM-06 SPM comparator और candidate adjudication पहले ही main में मौजूद थे; उन्हें दोबारा नहीं करना है।
+- Base SHA पर Dashboard CI #51265939900 और Source-data CI #51265940023 दोनों SUCCESS थे; source-data run में ZM-06 तथा BN-01 candidate validators, Biology crosswalk और stockroom metadata audit पास थे।
+
+## अभी का वास्तविक काम — BN-01
+**RBSE-XII-BIO-BN-01 — Percentage pollen-germination**, practical register row 26.
+
+- Method report: `docs/PHASE_4_1_BIOLOGY_BN01_POLLEN_GERMINATION_METHOD_COMPARATOR_2026_12_23.md`
+- Evidence CSV: `data/catalogues/rbse_xii_biology_bn01_pollen_germination_method_comparator_2026_12_23.csv`
+- Extra candidate triage: `data/catalogues/rbse_xii_biology_bn01_additional_candidate_triage_2026_12_23.csv`
+- Validator: `scripts/validate-rbse-xii-biology-botany-minor-bn01-method-comparator.mjs`
+- Task gap register में source conflict और reagent-supply स्थिति जोड़ी गई है; source-data CI में अलग validator जोड़ा गया है।
+
+NCERT Class XII Biology Manual Exercise 2 में boric acid 10 mg/100 mL और observation 10 मिनट है। अलग 2018 Biology Kit Manual Exercise 36 text में 10 g/100 mL और observation 20 मिनट है। Boric acid मात्रा में 1000 गुना अंतर है। RBSE register केवल title देता है। दोनों NCERT variants को मिलाया नहीं गया; कोई recipe/simulator approval नहीं है।
+
+Boric acid, calcium nitrate और sucrose के reference IDs मौजूद हैं, लेकिन manual register कहता है कि ये kit के साथ supplied नहीं हैं और live-use approval नहीं है।
+
+BN-01 के पुराने दस candidate IDs और dashboard mapping नहीं बदले। SPEC-003, 008, 055, 059, 076 अलग triage में हैं और अभी BN-01 से linked नहीं हैं। SPEC-007 और SPEC-009 के detail pages अभी बाकी हैं।
+
+## अगला exact काम
+1. Existing authorised route से Biology-with-microscope specification authenticate करके SPEC-007 PDF p.16 और SPEC-009 PDF p.18 inspect करें। दोबारा upload न माँगें।
+2. 10 mg बनाम 10 g discrepancy को authenticated source/corrigendum और qualified Botany review से resolve करें।
+3. पाँच extra candidate items का detail, material fit, safety और physical stock review करें; उसके बाद ही task link पर निर्णय लें।
+4. BN-01 पूरा होने के बाद BN-02 — Pollen-tube development on flower stigma, row 27 पर जाएँ।
+
+**Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED. 3D workbench और scientific simulator अभी implemented नहीं हैं।
+
+---
+
+## Archived earlier handoff
 # LabVerse — हिन्दी handoff (21 दिसंबर 2026)
 
-**Current main:** [e24d2a551dcbf6599dfff7ca4157a1442abc5f79](https://github.com/snchat78-svg/LabVerse/commit/e24d2a551dcbf6599dfff7ca4157a1442abc5f79)
+**Historical main reference (21 दिसंबर, superseded):** [e24d2a551dcbf6599dfff7ca4157a1442abc5f79](https://github.com/snchat78-svg/LabVerse/commit/e24d2a551dcbf6599dfff7ca4157a1442abc5f79)
 
 ### इस बार का काम और CI
 - ZN-01 ledger में दो नए source-route records जोड़े; strict validator और दो regression tests बढ़ाए।
