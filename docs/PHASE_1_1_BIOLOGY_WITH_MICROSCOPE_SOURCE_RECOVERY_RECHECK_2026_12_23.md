@@ -78,3 +78,12 @@ A materially new route shape was identified without repeating the prior bid-spec
 - The official NCERT DEK index still lists the Grade 11–12 Biology Kit with Microscope and without Microscope as separate entries, but the index search did not provide the full registered attachment bytes. It is not a replacement file.
 - **Next exact action:** do not repeat this same runner/session attempt while GeM refuses the connection. Continue only when a materially different authorized official GeM/NCERT route can provide the complete attachment. Verify exact full bid number and returned internal ID; retrieve bytes from an official host; record a separate byte count/SHA-256; reconcile cover/index/version; then inspect SPEC-007 and SPEC-009. Do not use a tender mirror, guess a bid ID, merge historic hashes or request a repeat upload.
 
+
+## Exact route-ledger validator CI closeout (23 December 2026)
+
+- Final combined code/test/ledger head `de9dd2b2c4170309b78c7fc2185dee0c577467e9`: Source-data integrity [#51311262036 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51311262036). The Biology-with-microscope route validator passed **29 checks** and the focused Node regression suite passed **16/16 (0 failures)**; the full source-data integrity job completed successfully.
+- The tested ledger has ten ordered routes. Route 10 is explicitly recorded as an official GeM session connection refusal; it does not claim a no-results response or acquired file. Existing two historical PDF fingerprints remain distinct. SPEC-007 and SPEC-009 remain pending visual inspection.
+- The later main-branch commits after `de9dd2b` in this handoff sequence are documentation-only; no app source, task mapping, catalogue row, method, stock, reagent, 3D asset or result changed after the exact tested code/data head.
+- React app checks [#51311261442](https://github.com/snchat78-svg/LabVerse/actions/runs/51311261442) were still **IN_PROGRESS** at last check on `de9dd2b`. Do not report that run as passed until its completed conclusion is visible.
+- CI proves the route-ledger/code consistency only. It does not authenticate an NCERT PDF, approve a practical method, validate safety/stock/rights, or close BN-01.
+
