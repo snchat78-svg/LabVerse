@@ -18,7 +18,7 @@ function parseCsv(source,label){
  const headers=rows.shift();assert.ok(headers?.length,label+": missing headers");
  assert.equal(new Set(headers).size,headers.length,label+": duplicate headers");
  for(const values of rows)assert.equal(values.length,headers.length,label+": column-count mismatch");
- return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""]));
+ return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_embedded_moss_fern_hydrilla_2026_12_24.csv"),"embedded plant ledger");
 assert.equal(rows.length,3);
