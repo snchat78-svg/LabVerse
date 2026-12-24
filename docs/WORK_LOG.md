@@ -1,6 +1,6 @@
 ## 2026-12-24 — React app run #797 advances through mobile interaction baseline
 
-- At the last check, React app run #797 (`51575926249`) for SHA `5ed99ba62c817cf7328de4913e50e24c3728562c` had passed steps 1–22, including source-map profiling, PWA/offline, deployment contract and mobile cold-start/offline-resume baseline. Step 23 mobile catalogue/analysis interaction measurement was in progress. Browser smoke/parity/stockroom were pending.
+- At the last check, React app run #797 (`51575926249`) for SHA `5ed99ba62c817cf7328de4913e50e24c3728562c` had passed steps 1–23, including source-map profiling, PWA/offline, deployment contract, mobile cold-start/offline-resume baseline and mobile catalogue/analysis interaction measurement. Step 24 React Profiler attribution was in progress. Service-worker, browser smoke, parity and stockroom checks were pending.
 - Source-data run #577 (`51575570377`) is SUCCESS (102 steps); Cotton Roll, Boiling Tube, Toothpicks and Muslin Cloth focused validators/tests passed.
 - The #793 smoke failure was caused by stale assertions expecting older Notebook transfer status copy. All 18 assertions now target the current concise UI status; #797 is the exact verification.
 - Next: finish #797 steps 23–28 and confirm final SUCCESS before declaring app complete. Then return to BN-01 authorized original-source gate; if still blocked, select the next distinct evidence-audited Phase 4.1 item.
