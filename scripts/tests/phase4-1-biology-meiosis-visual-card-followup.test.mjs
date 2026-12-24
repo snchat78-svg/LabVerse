@@ -81,5 +81,5 @@ test("SPEC-122 remains support-only, unpromoted, and source/rights/safety gates 
  assert.match(row.manual_item_identity_status,/no uploaded SPEC-122-to-VA-39a/);
  assert.match(row.rights_status,/Do not reproduce NCERT VA-39 card artwork/);
  assert.match(row.safety_and_expert_status,/NO_PHYSICAL_STOCK_OR_SAFETY_APPROVAL_ESTABLISHED/);
- assert.match(row.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page scan.*does not match.*SPEC-122 upload fingerprint/);
+ assert.match(row.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page PDF.*does not match.*SPEC-122 upload fingerprint/);
 });
