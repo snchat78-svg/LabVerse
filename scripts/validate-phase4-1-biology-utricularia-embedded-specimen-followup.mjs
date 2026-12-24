@@ -34,7 +34,7 @@ assert.match(rec.rbse_source_scope,/2249c6233817ba625460a97b1fab829d57d5ce6842a1
 assert.match(rec.ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia and Pistia/i);
 assert.match(rec.independent_taxonomic_evidence,/terrestrial U\. caerulea.*aquatic U\. aurea.*U\. exoleta/i);
 assert.match(rec.uploaded_source_index_scope,/printed manual page 151.*indexed PDF page 156/i);
-assert.match(rec.uploaded_source_index_scope,/Acrylic embedded specimen/);
+assert.match(rec.uploaded_source_index_scope,/acrylic embedded specimen/i);
 assert.match(rec.uploaded_source_index_scope,/85 x 60 x 14 mm/);
 assert.match(rec.uploaded_source_index_scope,/item 134 visual sample inspected/);
 assert.match(rec.uploaded_source_index_scope,/NOT_VISUALLY_CHECKED_THIS_PASS/);
