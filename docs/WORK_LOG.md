@@ -1,3 +1,13 @@
+## 2026-12-24 — Phase 4.1 Biology Cotton Roll evidence unit and CI regression repairs
+
+- Added `NCERT-BIO-WM-SPEC-074 — Cotton Roll` as one candidate-only comparator for `RBSE-XI-BIO-BM-04`. Original six XI candidates, including SPEC-070, preserved; SPEC-074 appended once in XI traceability, its byte-identical consolidated mirror and six-pack index.
+- Source boundary: uploaded SPEC-074 OCR says Cotton, Weight 50 g, quantity 2 (PDF p.88 / printed p.83); the uploaded item detail page remains uninspected and the historical upload hash is not official NCERT authentication. Separate NCERT 2018 manual item-index Cotton Roll no.75 and Exercise 24 generic cotton placement support only a preparation-step comparator. No serial equivalence to SPEC-074 or RBSE-method equivalence is claimed.
+- Added the evidence ledger, report, deterministic validator and five regression tests; wired source-data push/PR path filters and steps. No runtime task link, canonical exact mapping, inventory, stockroom, physical stock, safety approval, rights permission, asset or simulator was changed.
+- Source-data Actions #561/#564 failed at the previous Boiling Tube validator because it expected the full BM-04 candidate list to stop at SPEC-070. The new SPEC-074 candidate was correctly appended after SPEC-070. Updated the Boiling Tube validator and test to assert its earlier ordered prefix and SPEC-070 uniqueness without rejecting later candidate additions: `6cc7a3f5b2d5578fb064fee866778593ef27bed5`, `751bf1702eec3398632e36fa2b02144246238a3d`. Fresh source-data run is still required to verify the amended validator and run Cotton tests.
+- React app run #788 passed schema-v5 PWA/offline checks but failed the browser smoke test because a concise Notebook safety sentence no longer matched an older exact phrase. Updated the smoke test to assert the equivalent explicit no-method-validation/no-approval boundary on code SHA `83a498e20be0eb3a8aca5e9a3b08faa897b0932e`. Exact-head React app run #789 (`51574246514`) is IN_PROGRESS; steps 1–16 pass at last check, later browser/parity/stockroom checks pending.
+- Next: verify run #789, then obtain a fresh Source-data run for the new Cotton evidence and Boiling regression fix. BN-01 official-source authentication remains first evidence priority if an authorized materially new route becomes available; do not repeat failed GeM route or substitute a mirror.
+
+---
 ## 2026-12-24 — Research Studio bundle-budget correction (exact-head CI pending)
 
 - Reproduced the #773 regression on prior head `f669593`: TypeScript, paired-dataset unit tests, source-range audits and production build passed; budget failed by 158 bytes in the lazy Research Studio panel and 112 bytes in the worst-case normal task path.
