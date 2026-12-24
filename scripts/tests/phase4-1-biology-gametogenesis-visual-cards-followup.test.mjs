@@ -16,7 +16,7 @@ function parseCsv(source){
  }
  if(value.length||row.length){row.push(value);rows.push(row);}
  const headers=rows.shift();
- return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""]));
+ return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 test("Phase 4.1 Biology gametogenesis visual-card validator passes",()=>{
  const result=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-gametogenesis-visual-cards-followup.mjs"],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
