@@ -1,3 +1,16 @@
+## 2026-12-24 — Phase 3 Research Studio exploratory linear-fit analysis: implemented and verified
+
+- Added pure `fitExploratoryLinearTrend()` analysis for learner-entered paired X–Y datasets. Research Studio now shows least-squares slope/intercept, Pearson r, R², RMSE, an observed-pairs scatter plot with a fit line restricted to the observed X interval, and row-level residuals.
+- Minimum: 3 complete finite numeric pairs and usable X variation. Incomplete/non-finite rows are reported and excluded only from the fit; no raw entry is changed/deleted. Duplicates and IQR-flagged observations are retained in the analysis. Constant-Y data leaves r/R² undefined; unstable numeric cases produce no fit.
+- Explicit scope: descriptive mathematics only—not a validated scientific model, scientific-law verification, causal proof, method approval, predictions/extrapolation, p-values or confidence intervals. The source-backed expected-range registry remains empty until source content, exact variable definition/unit, rights, method, hazard and qualified-review gates all pass.
+- Detailed implementation/limits: [Phase 3 Research Studio exploratory linear-fit report](docs/PHASE_3_RESEARCH_STUDIO_EXPLORATORY_LINEAR_FIT_2026_12_24.md).
+- Exact code/test SHA `1dc91a2f213ea799b65a17ac98bcd5bfcbb8e682`: React app [Actions run #51519260546 — run #739: SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51519260546). TypeScript, research-data tests, production build/bundle, install/offline/PWA, synthetic mobile profiles, React Profiler attribution, service-worker lifecycle, browser smoke (new linear-fit flow), static↔React **16 groups**, and stockroom **515/515 unique IDs + 515/515 cabinet memberships** all passed; no failed steps.
+- Exact build measurements: Research Studio lazy chunk **6,793 B gzip / 8 KiB cap**; Research Studio path **115,052 / 122,880 B**; worst one-subject/one-task path **122,810 / 122,880 B**; CSS **11,221 / 11,264 B**. General task-path and CSS limits were not raised; remaining margins are narrow, so protect the common learning path from extra shared code/global CSS.
+- Phase states remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next overall priority:** continue `RBSE-XII-BIO-BN-01` original Biology-with-microscope source authentication. Do not repeat the refused GeM runner request, use tender mirrors, merge the two historic 59,620,970-byte/199-page fingerprints or ask for a re-upload. Only after a materially new authorized official NCERT/GeM route yields full bytes: capture exact size/page count/SHA-256 as a separate variant, reconcile edition/cover/index, inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18), then resolve the 10 mg vs 10 g boric-acid conflict through authoritative source/corrigendum and qualified Botany review.
+
+---
+
 ## 2026-12-24 — Phase 4.1 Biology Muslin Cloth candidate-only follow-up
 
 - Evidence unit: `NCERT-BIO-WM-SPEC-075 — Muslin Cloth`. The frozen 8-Dec inventory reconciliation had zero candidate task references; the current stockroom audit still says `NOT_LINKED` and has no operational item page.
