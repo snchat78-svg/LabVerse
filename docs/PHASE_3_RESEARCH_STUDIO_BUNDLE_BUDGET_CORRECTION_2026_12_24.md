@@ -29,7 +29,7 @@ No cap was increased.
 
 ## Verification status
 
-Exact-head run #777 (`51540294769`) for `de184e9faf9edd7ff4f2df1a50ae122187ba1b97` was IN_PROGRESS at the time of this report. Steps 1–9 passed, including TypeScript, canonical subject data, Research Studio tests and source-range audits. Chromium installation was in progress. Production build, bundle budget, browser smoke, PWA, parity and stockroom checks are not yet confirmed. Do not change this status to PASS without checking exact-head run.
+The final implementation SHA `a37c47a1efff0b3fa7840d5d198229fda3e55add` is under exact-head React app Actions run #783 (`51540784283`), IN_PROGRESS at the time of this update with checkout underway. The earlier run #777 tested the intermediate SHA `de184e9...`. Typecheck/build/bundle/browser/PWA/parity/stockroom results for #783 are not yet confirmed. Do not change this status to PASS without checking exact-head run.
 
 Run URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540294769
 
