@@ -2,7 +2,7 @@
 
 - Phase 1.1: IN PROGRESS — BN-01 original registered Biology-with-microscope specification bytes still not authenticated.
 - Phase 2: BLOCKED.
-- Phase 3: PARTIAL — Research Studio v5 precision/repeatability and exploratory fit implemented. Exact app run #797 (`51575926249`) for `5ed99ba...`: steps 1–22 pass at last check; step 23 mobile catalogue/analysis interaction measurement in progress; steps 24–28 pending.
+- Phase 3: PARTIAL — Research Studio v5 precision/repeatability and exploratory fit implemented. Exact app run #797 (`51575926249`) for `5ed99ba...`: steps 1–23 pass at last check; step 24 React Profiler attribution in progress; steps 25–28 pending.
 - Phase 4: DONE.
 - Phase 4.1: IN PROGRESS — Cotton Roll SPEC-074 candidate-only follow-up verified by Source-data run #577 SUCCESS (102 steps), together with Boiling Tube, Toothpicks and Muslin Cloth. No operational link or promotion.
 - Phases 5–6: NOT STARTED.
