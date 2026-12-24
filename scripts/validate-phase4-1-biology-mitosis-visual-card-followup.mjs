@@ -45,7 +45,7 @@ assert.equal(rec.operational_task_link_added,"FALSE");
 assert.equal(rec.inventory_or_stock_changed,"FALSE");
 assert.match(rec.source_identity_status,/NOT_BYTE_AUTHENTICATED/);
 assert.equal(rec.source_detail_visual_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
-assert.match(rec.manual_item_identity_status,/no uploaded SPEC-121-to-VA-38a\/VA-38b item-identity crosswalk/i);
+assert.match(rec.manual_item_identity_status,/no uploaded SPEC-121-to-VA-38 item-identity crosswalk/i);
 assert.match(rec.rights_status,/Do not copy NCERT VA-38 card artwork/i);
 assert.match(rec.safety_and_expert_status,/NEEDS_QUALIFIED_BIOLOGY_SUBJECT_REVIEW/);
 assert.match(rec.pdf_visual_review_limit,/SPEC-121.*detail page was not inspected/i);
