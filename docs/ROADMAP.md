@@ -1,6 +1,6 @@
 ## 2026-12-24 — Research Studio bundle regression fixed; exact-HEAD React checks pending
 
-- Current `main` HEAD: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`. This entry supersedes the earlier same-day note that still described the initial implementation as CI-pending.
+- Current implementation/test SHA on `main`: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`; subsequent commits in this handoff update are documentation-only. This entry supersedes the earlier same-day note that still described the initial implementation as CI-pending.
 - Earlier exact-HEAD run #773 (`f669593`) established: TypeScript, canonical subject-data validation, Research Studio dataset-quality unit tests, expected-range source audits and production build passed; bundle budget failed because the Research Studio panel was 8,350 / 8,192 gzip bytes and the worst normal task path was 122,992 / 122,880 bytes.
 - Corrective implementation on `main`: moved the declared-precision/repeatability summary into new lazy component `app/src/ResearchMeasurementSummaryPanel.tsx`; classified that chunk inside the Research Studio budget family in `app/tests/bundle-budget.mjs`; shortened repeated Observation Notebook copy without removing raw-data preservation, local-only storage, import safety or scientific non-approval boundaries. No bundle limit was raised.
 - Corrective commits, in order: `3aaf63c71d47674ff1e78386cbd123799a2eab49`, `c3e3f0971c8ee3b74eafe8ba0c1e7a483c4ac5d6`, `ec86729850c3c4555506145e27bf97bf7d199581`, `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`.
