@@ -38,7 +38,7 @@ test("SPEC-134 catalogue index/sample review metadata is preserved while detail 
 });
 test("NCERT Exercise 51 lists Utricularia as embedded material for ecological adaptations",async()=>{
  const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia")))[0];
- assert.match(row.ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia, Pistia/);
+ assert.match(row.ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia and Pistia/);
  assert.match(row.supported_substep_scope,/another hydric plant/);
  assert.equal(row.relationship_type,"EXISTING_HYDRIC_PLANT_CANDIDATE_POTENTIAL_GENUS_RELEVANCE_SPECIES_ID_UNVERIFIED");
 });
