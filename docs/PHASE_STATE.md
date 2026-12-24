@@ -1,3 +1,15 @@
+## 2026-12-24 — Pages deployment verified; Salvinia Phase 4.1 comparator candidate added
+
+- GitHub Pages deployment run #73 (`51577304626`) completed SUCCESS. Logs show checkout of `08121a75882b65db64712e35f7aaebffd56b8f89`; comparison with verified React app/test SHA `5ed99ba62c817cf7328de4913e50e24c3728562c` shows only four documentation files changed, with no app-code changes. PWA build, bundle, Chromium/offline acceptance and Pages deployment steps all passed. URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51577304626
+
+- New distinct Phase 4.1 evidence unit: `NCERT-BIO-WM-SPEC-139` Embedded Specimen - Salvinia for `RBSE-XI-BIO-SP-02`. RBSE's official Class XI Biology practical syllabus lists Fern in spotting; the official NCERT Class XI Biology Reprint 2026–27 Figure 3.3 (printed p.31) places Salvinia in the Pteridophytes figure alongside a fern illustration. This supports a taxonomy/group comparator only—not exact kit identity, a requirement for Salvinia, or an approved substitution.
+- SPEC-139 appended once after existing 16 IDs in XI traceability, byte-identical XI consolidated mirror and six-pack task index. Status remains `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / `NOT_PROMOTED`.
+- Uploaded row remains index-only; its individual detail page is uninspected; historical upload hash does not authenticate against registered NCERT original; exact identity/provenance remain unknown. Canonical practical crosswalk, its candidate count (16), dashboard `sourceItemIds`, runtime, stockroom and frozen 8-Dec reconciliation were not changed.
+- New candidate evidence CSV, report, validator and focused tests are prepared. Source-data workflow push/PR filters and validation steps include these files. **New source-data CI is pending exact-head verification.**
+- Phase state remains Phase 1.1 IN PROGRESS (BN-01 original source unauthenticated); Phase 2 BLOCKED; Phase 3 PARTIAL (app #797 passed); Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Next exact work: verify the new source-data Actions run for this commit. Then continue BN-01 only through a materially different authorized official NCERT/GeM source route; if still blocked, audit another distinct unlinked item. Do not repeat SPEC-033, SPEC-070, SPEC-074, SPEC-075, SPEC-077 or SPEC-139.
+
+---
 ## 2026-12-24 — Current phase checkpoint after exact app/source-data CI success
 
 - Phase 1.1: IN PROGRESS — BN-01 original registered Biology-with-microscope specification bytes still unauthenticated.
