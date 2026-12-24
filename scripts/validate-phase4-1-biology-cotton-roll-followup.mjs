@@ -122,7 +122,7 @@ assert.match(report,/RBSE-XI-BIO-BM-04/);
 assert.match(report,/NOT_PROMOTED/);
 assert.match(report,/ALL RIGHTS RESERVED/);
 assert.match(report,/No reuse licence or permission/);
-assert.match(report,/individual detail page remains NOT_VISUALLY_CHECKED_THIS_PASS/i);
+assert.match(report,/individual detail page: `NOT_VISUALLY_CHECKED_THIS_PASS`/i);
 
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
 assert.match(workflow,/phase4_1_unlinked_item_followup_biology_cotton_roll_2026_12_24\.csv/);
