@@ -17,4 +17,18 @@ assert.match(workflow, /uses:\s*actions\/upload-pages-artifact@v3\s*\n\s*with:\s
 assert.doesNotMatch(workflow, /path:\s*app\/dist/,
   "app/dist is not Vite's production output");
 
+
+assert.match(workflow, /workflow_run:/,
+  "a successful app-check completion should be able to trigger automatic Pages deployment");
+assert.match(workflow, /workflows:\s*\["LabVerse React app checks"\]/,
+  "automatic deployment must wait for the named full React app check");
+assert.match(workflow, /branches:\s*\[main\]/,
+  "automatic deployment must be limited to main");
+assert.match(workflow, /github\.event\.workflow_run\.conclusion == 'success'/,
+  "failed or cancelled app checks must never deploy");
+assert.match(workflow, /github\.event\.workflow_run\.head_branch == 'main'/,
+  "a non-main workflow run must never deploy");
+assert.match(workflow, /ref:\s*\$\{\{ github\.event_name == 'workflow_run' && github\.event\.workflow_run\.head_sha \|\| github\.sha \}\}/,
+  "the deployment must check out the exact commit whose app checks passed");
+
 console.log("GitHub Pages runner and artifact path contract: PASS");
