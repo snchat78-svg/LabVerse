@@ -26,8 +26,9 @@ function summarizeInstrumentDeclaration(dataset, axis) {
     ? dataset[prefix + "Unit"].trim() : "";
   const blockers = [];
   if (!variableName || !variableDefinition || !unit) blockers.push("exact variable name, operational definition and unit are required");
-  if (!dataset?.sourceMethodReference?.trim() ||
-      dataset?.provenanceStatus !== "REFERENCE_RECORDED_NOT_VERIFIED") {
+  const methodReference = typeof dataset?.sourceMethodReference === "string"
+    ? dataset.sourceMethodReference.trim() : "";
+  if (!methodReference || dataset?.provenanceStatus !== "REFERENCE_RECORDED_NOT_VERIFIED") {
     blockers.push("a method/source reference must be recorded; it remains unverified");
   }
   if (!instrumentName) blockers.push("instrument name/model is missing");
