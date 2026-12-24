@@ -46,7 +46,7 @@ async function main() {
   const notebooks = javascript.filter(item => /^ObservationNotebook-[^.]+\.js$/.test(item.name));
   // Research Studio is a separate workspace. Its quality-review panel is lazy
   // and is not downloaded for the ordinary one-subject/one-task learning path.
-  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|researchDataQuality)-[^.]+\.js$/.test(item.name));
+  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchInstrumentMetadataFields|researchDataQuality)-[^.]+\.js$/.test(item.name));
   const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
@@ -73,9 +73,9 @@ async function main() {
   if (warmTaskPath > limits.worstCaseTaskPathGzip) {
     failures.push("worst-case initial + subject + task path gzip " + warmTaskPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
-  if (research.length !== 1) failures.push("expected exactly one lazy Research Studio quality panel chunk, found " + research.length);
+  if (research.filter(item => /^ResearchDatasetQualityPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one lazy Research Studio quality panel chunk");
   const researchStudioPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
-    (largestResearch?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+    research.reduce((total, item) => total + item.gzip, 0) + (largestShared?.gzip ?? 0);
   if (researchStudioPath > limits.worstCaseTaskPathGzip) {
     failures.push("Research Studio path gzip " + researchStudioPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
