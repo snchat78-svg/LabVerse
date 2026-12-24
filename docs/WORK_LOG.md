@@ -9,6 +9,8 @@
 - Phase states remain unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 - **Next overall priority:** continue `RBSE-XII-BIO-BN-01` original Biology-with-microscope source authentication. Do not repeat the refused GeM runner request, use tender mirrors, merge the two historic 59,620,970-byte/199-page fingerprints or ask for a re-upload. Only after a materially new authorized official NCERT/GeM route yields full bytes: capture exact size/page count/SHA-256 as a separate variant, reconcile edition/cover/index, inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18), then resolve the 10 mg vs 10 g boric-acid conflict through authoritative source/corrigendum and qualified Botany review.
 
+- GitHub Pages delivery was switched from manual-only to automatic-after-successful-main-app-CI. Deployment checks out the exact tested workflow head SHA, retains manual dispatch, and is guarded by `app/tests/pages-workflow-contract.mjs`. React app CI [#746 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51520558306); Pages run [#7 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51520935899) deployed the PWA and static dashboard at https://snchat78-svg.github.io/LabVerse/ from exact code/test SHA `5f80534215a4bdc32ece51304300397f65daf1b7`. Pre-existing offline installations update only after network access and a reload/reopen.
+
 ---
 
 ## 2026-12-24 — Phase 4.1 Biology Muslin Cloth candidate-only follow-up
