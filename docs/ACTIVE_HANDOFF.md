@@ -1,3 +1,14 @@
+## 2026-12-24 — React app #797 advanced through bundle/PWA/mobile checks; source-map attribution running
+
+- Exact app/test SHA: `5ed99ba62c817cf7328de4913e50e24c3728562c`; React app Actions run #797 (`51575926249`) is IN_PROGRESS. Steps 1–16 have completed successfully: TypeScript, canonical subject data, Research Studio paired-dataset tests, source-range audits, Chromium, production build, bundle-budget, preview, CPU profiling, source-mapped bundle build and source-mapped preview. Step 17, “Map production CPU frames to original source locations”, is IN_PROGRESS. Steps 18–28 (static dashboard/dev server, install/offline, Pages contract, mobile tests, React Profiler, service worker, browser smoke, parity and stockroom coverage) remain pending. Run: https://github.com/snchat78-svg/LabVerse/actions/runs/51575926249
+- Run #793's earlier failure was confined to smoke assertions still using the former long Observation Notebook transfer-success message. `app/tests/smoke.mjs` was updated in `5ed99ba...` across all 18 related assertions to check the concise live message (`Result and settings saved locally...`). No saved-record or transfer logic was changed. Run #797 must finish browser smoke before the app CI can be called successful.
+- **Source-data is now verified:** Actions run #577 (`51575570377`) SUCCESS, 102-step job. All four relevant Biology Phase 4.1 units (Boiling Tube, Toothpicks, Muslin Cloth, Cotton Roll) validators and tests passed; Cotton Roll validator and all five focused tests passed. The SPEC-074 candidate-only and no-promotion boundary is retained.
+- Current `main` code/data head before the documentation-only checkpoint is `5ed99ba62c817cf7328de4913e50e24c3728562c`; latest docs commits from this checkpoint only update continuity state.
+- **Resume first:** check run #797's step 17. If successful, continue through steps 18–28 and fix any smoke/parity/stockroom failures against current copy. Don't reimplement or reopen Cotton Roll; source-data run #577 is fully green.
+- After app CI succeeds, return to BN-01 source authentication via a materially different authorized NCERT/GeM route. Current NCERT listing names the Grade 11–12 Biology Kit with Microscope, but no original specification bytes/hash/page count were retrieved. Do not repeat the refused GeM runner route, use tender mirrors, request a re-upload, or merge the two historical fingerprints. If still blocked, next different Phase 4.1 item needs a fresh official-source/task-substep audit; don't repeat SPEC-033, 070, 077, 075 or 074.
+- Phase states: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
 ## 2026-12-24 — Current exact checkpoint: source-data SUCCESS; React app #797 pending
 
 - Latest `main` implementation/test head: `5ed99ba62c817cf7328de4913e50e24c3728562c`.
