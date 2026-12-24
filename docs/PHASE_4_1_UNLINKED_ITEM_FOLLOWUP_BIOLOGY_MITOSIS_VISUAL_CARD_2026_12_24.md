@@ -26,6 +26,8 @@ The historical user-uploaded Biology-with-microscope catalogue records:
 
 The hash identifies the historical uploaded variant only. It does not authenticate that file as the registered original NCERT specification. The index label does not establish the actual artwork, depicted species, card dimensions, material, contents or provenance.
 
+A recovery check of the visible Library file named `MSCL_copy.pdf` did **not** resolve the detail page. That copy has 65 PDF pages and SHA-256 `db08a381ed1d349dc6ee292c05610d74683cd65b1308223e8472cb4ca2fe5b9d`, which differs from the historical SPEC-121 upload fingerprint above. It is therefore a different file and is not used as item-detail evidence; its last scanned page is not a substitute for the indexed PDF page 136. The SPEC-121 individual detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`.
+
 ## RBSE 2026–27 task requirement
 
 The user-uploaded `11_2027_copy.pdf` Class XI Biology practical section was visually reviewed on page 133 (crosswalk scope pages 133–134). Spotting item 5 says to study mitosis in onion root-tip cells and animal cells (grasshopper) **from permanent slides**. The page is headed Biology (Practical), Session 2026–2027, Class XI.
