@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {reviewResearchDataset, matchExpectedRanges} from "../src/researchDataQuality.js";
+import {reviewResearchDataset, matchExpectedRanges, fitExploratoryLinearTrend} from "../src/researchDataQuality.js";
 import {SOURCE_BACKED_EXPECTED_RANGES} from "../src/expectedRangeRegistry.js";
 
 const empty = reviewResearchDataset({pairs:[]});
@@ -56,6 +56,63 @@ assert.ok(zeroIqr.notes.some(note=>/interquartile range is zero/.test(note)));
 
 console.log("Research dataset quality unit tests: incomplete/invalid values, numeric duplicate detection, repeated-X replicate handling, IQR outlier prompts, small-sample and zero-IQR limits, non-mutating raw-data preservation PASS.");
 
+
+
+const perfectLineInput = {pairs:[
+  {x:"1",y:"3"}, {x:"2",y:"5"}, {x:"3",y:"7"}, {x:"4",y:"9"}, {x:"2.0",y:"5.00"}
+]};
+const perfectLineBefore = structuredClone(perfectLineInput);
+const perfectLine = fitExploratoryLinearTrend(perfectLineInput);
+assert.equal(perfectLine.status,"READY");
+assert.equal(perfectLine.sampleCount,5,"all complete pairs, including a duplicate, remain in the fit");
+assert.ok(Math.abs(perfectLine.slope - 2) < 1e-12);
+assert.ok(Math.abs(perfectLine.intercept - 1) < 1e-12);
+assert.ok(Math.abs(perfectLine.rSquared - 1) < 1e-12);
+assert.ok(Math.abs(perfectLine.rmse) < 1e-12);
+assert.deepEqual(perfectLineInput,perfectLineBefore,"exploratory fitting must never mutate raw observations");
+assert.equal(perfectLine.points.length,5);
+assert.equal(perfectLine.line.x1,1);
+assert.equal(perfectLine.line.x2,4);
+assert.match(perfectLine.notes.join(" "),/does not prove causation/);
+
+const noisyLine = fitExploratoryLinearTrend({pairs:[
+  {x:"1",y:"3"}, {x:"2",y:"4"}, {x:"3",y:"7"}, {x:"4",y:"8"}
+]});
+assert.equal(noisyLine.status,"READY");
+assert.ok(Math.abs(noisyLine.slope - 1.8) < 1e-12);
+assert.ok(Math.abs(noisyLine.intercept - 1) < 1e-12);
+assert.ok(Math.abs(noisyLine.rSquared - (1 - 0.8 / 17)) < 1e-12);
+assert.ok(Math.abs(noisyLine.rmse - Math.sqrt(0.2)) < 1e-12);
+
+const excludedPairs = fitExploratoryLinearTrend({pairs:[
+  {x:"1",y:"2"}, {x:"",y:""}, {x:"invalid",y:"3"},
+  {x:"2",y:"4"}, {x:"3",y:"6"}
+]});
+assert.equal(excludedPairs.status,"READY");
+assert.equal(excludedPairs.sampleCount,3);
+assert.deepEqual(excludedPairs.excludedRows,[2,3]);
+assert.ok(Math.abs(excludedPairs.slope - 2) < 1e-12);
+
+const tooFewForFit = fitExploratoryLinearTrend({pairs:[
+  {x:"1",y:"2"}, {x:"2",y:"4"}
+]});
+assert.equal(tooFewForFit.status,"INSUFFICIENT_DATA");
+assert.equal(tooFewForFit.sampleCount,2);
+
+const noXVariation = fitExploratoryLinearTrend({pairs:[
+  {x:"2",y:"1"}, {x:"2",y:"3"}, {x:"2",y:"5"}
+]});
+assert.equal(noXVariation.status,"NO_X_VARIATION");
+
+const constantY = fitExploratoryLinearTrend({pairs:[
+  {x:"1",y:"7"}, {x:"2",y:"7"}, {x:"3",y:"7"}
+]});
+assert.equal(constantY.status,"READY");
+assert.equal(constantY.pearsonR,null);
+assert.equal(constantY.rSquared,null);
+assert.match(constantY.notes.join(" "),/Y has zero variation/);
+
+console.log("Exploratory linear trend unit tests: least-squares coefficients, R², Pearson r, RMSE, residuals, duplicate retention, excluded-row reporting and non-mutating raw data PASS.");
 
 assert.deepEqual(SOURCE_BACKED_EXPECTED_RANGES, [],
   "production range registry stays empty until real source-level gates pass");
