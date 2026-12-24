@@ -293,3 +293,128 @@ export function reviewResearchDataset(dataset, expectedRangeRegistry = SOURCE_BA
     notes
   };
 }
+
+
+/**
+ * Exploratory ordinary least-squares fit for learner-entered paired data.
+ * All complete numeric pairs are retained, including duplicate and IQR-flagged
+ * observations. This is descriptive mathematics, not a validated scientific
+ * law, causal model, expected range, or basis for extrapolation.
+ */
+export function fitExploratoryLinearTrend(dataset) {
+  const rows = Array.isArray(dataset?.pairs) ? dataset.pairs : [];
+  const complete = [];
+  const excludedRows = [];
+
+  rows.forEach((pair, index) => {
+    const x = readFiniteNumber(typeof pair?.x === "string" ? pair.x : "");
+    const y = readFiniteNumber(typeof pair?.y === "string" ? pair.y : "");
+    if (x === null || y === null) {
+      excludedRows.push(index + 1);
+      return;
+    }
+    complete.push({row: index + 1, x, y});
+  });
+
+  const base = {sampleCount: complete.length, excludedRows};
+  if (complete.length < 3) {
+    return {
+      status: "INSUFFICIENT_DATA",
+      ...base,
+      notes: ["At least three complete finite X–Y pairs are required. No fit or prediction was produced."]
+    };
+  }
+
+  const xScale = complete.reduce((maximum, entry) => Math.max(maximum, Math.abs(entry.x)), 0);
+  const yMagnitude = complete.reduce((maximum, entry) => Math.max(maximum, Math.abs(entry.y)), 0);
+  const yScale = yMagnitude || 1;
+  if (xScale === 0) {
+    return {
+      status: "NO_X_VARIATION",
+      ...base,
+      notes: ["All complete X values are zero. A slope cannot be estimated without X variation."]
+    };
+  }
+
+  // Normalize before sums/products to reduce overflow and cancellation risk.
+  const xValues = complete.map(entry => entry.x / xScale);
+  const yValues = complete.map(entry => entry.y / yScale);
+  const meanX = xValues.reduce((sum, value) => sum + value, 0) / xValues.length;
+  const meanY = yValues.reduce((sum, value) => sum + value, 0) / yValues.length;
+  const centered = complete.map((entry, index) => ({
+    ...entry,
+    x: xValues[index],
+    y: yValues[index],
+    dx: xValues[index] - meanX,
+    dy: yValues[index] - meanY
+  }));
+  const sxx = centered.reduce((sum, entry) => sum + entry.dx * entry.dx, 0);
+  const sxy = centered.reduce((sum, entry) => sum + entry.dx * entry.dy, 0);
+  const syy = centered.reduce((sum, entry) => sum + entry.dy * entry.dy, 0);
+
+  if (!(sxx > 0) || !Number.isFinite(sxx)) {
+    return {
+      status: "NO_X_VARIATION",
+      ...base,
+      notes: ["The complete X values have no numerically usable variation. No fit was produced."]
+    };
+  }
+
+  const normalizedSlope = sxy / sxx;
+  const normalizedIntercept = meanY - normalizedSlope * meanX;
+  const slope = normalizedSlope * (yScale / xScale);
+  const intercept = normalizedIntercept * yScale;
+  const pearsonR = syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
+  const rSquared = pearsonR === null ? null : Math.max(0, Math.min(1, pearsonR * pearsonR));
+  const predictedPoints = centered.map(entry => {
+    const predictedNormalized = normalizedIntercept + normalizedSlope * entry.x;
+    const predictedY = predictedNormalized * yScale;
+    const residual = (entry.y - predictedNormalized) * yScale;
+    return {row: entry.row, x: entry.x * xScale, y: entry.y * yScale, predictedY, residual};
+  });
+  const rmseNormalized = Math.sqrt(
+    predictedPoints.reduce((sum, point) => sum + (point.residual / yScale) ** 2, 0) /
+    predictedPoints.length
+  );
+  const rmse = rmseNormalized * yScale;
+  const xMinimum = Math.min(...complete.map(entry => entry.x));
+  const xMaximum = Math.max(...complete.map(entry => entry.x));
+  const lineStartY = (normalizedIntercept + normalizedSlope * (xMinimum / xScale)) * yScale;
+  const lineEndY = (normalizedIntercept + normalizedSlope * (xMaximum / xScale)) * yScale;
+  const numericResults = [slope, intercept, rmse, lineStartY, lineEndY,
+    ...predictedPoints.flatMap(point => [point.predictedY, point.residual])];
+  if (!numericResults.every(Number.isFinite) ||
+      (pearsonR !== null && !Number.isFinite(pearsonR))) {
+    return {
+      status: "NUMERIC_LIMIT",
+      ...base,
+      notes: ["The entered magnitudes exceed the stable numeric range for this exploratory fit. Raw readings were retained; no result was emitted."]
+    };
+  }
+
+  const notes = [
+    "Ordinary least-squares line fitted to all complete finite pairs in the observed X range only.",
+    "Duplicate pairs and statistically flagged observations are retained in the fit; review their context before interpretation.",
+    "This descriptive fit does not prove causation, verify a scientific law, validate a method, or authorize extrapolation.",
+    "No confidence interval, significance test, physical allowable range, or scientific approval is calculated."
+  ];
+  if (excludedRows.length) {
+    notes.push("Incomplete or non-finite pairs at row(s) " + excludedRows.join(", ") + " were excluded from the fit but not changed or deleted.");
+  }
+  if (pearsonR === null) {
+    notes.push("Y has zero variation; Pearson r and R² are undefined for this dataset.");
+  }
+
+  return {
+    status: "READY",
+    ...base,
+    slope,
+    intercept,
+    pearsonR,
+    rSquared,
+    rmse,
+    points: predictedPoints,
+    line: {x1: xMinimum, x2: xMaximum, y1: lineStartY, y2: lineEndY},
+    notes
+  };
+}
