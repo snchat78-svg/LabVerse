@@ -41,7 +41,7 @@ test("SPEC-138 is a fern-allied Pteridophyte comparator candidate, not an exact 
  const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_marsilea_2026_12_24.csv"));
  assert.equal(rows.length,1);
  assert.equal(rows[0].relationship_type,"NCERT_PTERIDOPHYTE_FERN_ALLY_GROUP_COMPARATOR_CANDIDATE_ONLY");
- assert.match(rows[0].ncert_comparator_scope,/Category (E).*Marsilea.*Exercise 51/);
+ assert.match(rows[0].ncert_comparator_scope,/Category \\(E\\).*Marsilea.*Exercise 51/);
  assert.match(rows[0].bsi_taxonomy_scope,/Marsilea quadrifolia.*Polypodiidae.*Salviniales.*Marsileaceae/);
  assert.match(rows[0].excluded_scope,/RBSE specifically requires Marsilea/);
  assert.match(rows[0].excluded_scope,/replace the Dryopteris fern visual card/);
