@@ -17,7 +17,7 @@ The historical user-uploaded Biology-with-microscope catalogue records:
 
 - item/index no. **121**;
 - label **Visual Card - Mitosis**;
-- PDF page **131** / printed page **136**;
+- PDF page **136** / printed page **131**;
 - category `VISUAL_CARD`;
 - index row visually confirmed on uploaded PDF page 4;
 - source material and dimensions: `NOT_VERIFIED`;
