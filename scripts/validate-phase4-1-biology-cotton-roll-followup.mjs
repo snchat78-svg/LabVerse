@@ -37,7 +37,7 @@ assert.equal(record.manual_exercise,"Exercise 24");
 assert.equal(record.manual_printed_page,"Printed p.40");
 assert.equal(record.manual_item_index_number,"75");
 assert.match(record.manual_evidence_scope,/lists cotton and describes cotton being placed/i);
-assert.match(record.supported_substep_scope,/general cotton placement/i);
+assert.match(record.supported_substep_scope,/cotton's general placement\/use/i);
 assert.match(record.excluded_scope,/does not establish that the manual's item-index no.75 is the same identifier/i);
 assert.equal(record.relationship_type,"NCERT_PREPARATION_STEP_COMPARATOR_CANDIDATE_ONLY");
 assert.equal(record.task_candidate_status,"CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
