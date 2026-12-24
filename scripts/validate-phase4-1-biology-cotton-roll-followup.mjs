@@ -87,7 +87,7 @@ for(const [rows,field,label] of [
 const crosswalk=parseCsv(await read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"),"canonical Biology crosswalk")
   .filter(row=>row.canonical_task_id===TASK);
 assert.equal(crosswalk.length,1);
-assert.equal(crosswalk[0].candidate_item_count,"6");
+assert.equal(crosswalk[0].candidate_item_count,"5");
 assert.equal(crosswalk[0].exact_catalogue_item_ids,"");
 assert.ok(!crosswalk[0].candidate_source_item_ids.split(";").includes(ITEM));
 assert.equal(crosswalk[0].candidate_item_link_status,"CANDIDATE_ONLY_NOT_EXACT_ITEM_MATCH_NOT_PHYSICAL_STOCK");
