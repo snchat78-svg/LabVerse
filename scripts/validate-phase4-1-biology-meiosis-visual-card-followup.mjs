@@ -51,7 +51,7 @@ assert.equal(rec.source_detail_visual_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.match(rec.manual_item_identity_status,/no uploaded SPEC-122-to-VA-39a/);
 assert.match(rec.rights_status,/Do not reproduce NCERT VA-39 card artwork/i);
 assert.match(rec.safety_and_expert_status,/NEEDS_QUALIFIED_BIOLOGY_SUBJECT_REVIEW/);
-assert.match(rec.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page scan.*does not match.*9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/i);
+assert.match(rec.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page PDF.*does not match.*9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/i);
 
 const spec=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),"source catalogue").filter(row=>row.source_row_id===ITEM);
 assert.equal(spec.length,1);
