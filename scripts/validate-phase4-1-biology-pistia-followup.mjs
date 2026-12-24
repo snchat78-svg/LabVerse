@@ -114,7 +114,7 @@ const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_PISTIA_20
 assert.match(report,/Category \(E\).*Acrylic Embedded Specimens/);
 assert.match(report,/Pistia stratiotes.*Monocot/);
 assert.match(report,/NOT_PROMOTED/);
-assert.match(report,/does(?: \\*\\*)?not(?:\\*\\*)? authenticate the file against the registered original NCERT specification/i);
+assert.match(report,report.replaceAll("**",""),/does not authenticate the file against the registered original NCERT specification/i);
 assert.match(report,/NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(report,/RBSE specifically requires Pistia/i);
 assert.match(report,/NCERT text and artwork are not copied/i);
