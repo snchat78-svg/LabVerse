@@ -32,7 +32,7 @@ assert.equal(rec.item_name,"Visual Card - Mitosis");
 assert.equal(rec.target_rbse_task_id,TASK);
 assert.match(rec.rbse_source_scope,/2026–2027.*permanent slides/i);
 assert.match(rec.ncert_manual_evidence,/VA-38a.*VA-38b.*permanent slides.*Prophase.*Metaphase.*Anaphase.*Telophase/i);
-assert.match(rec.uploaded_source_index_scope,/PDF p\.131.*printed p\.136/i);
+assert.match(rec.uploaded_source_index_scope,/PDF p\.136.*printed p\.131/i);
 assert.match(rec.uploaded_source_index_scope,/NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(rec.uploaded_source_index_scope,/9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/);
 assert.equal(rec.relationship_type,"MITOSIS_VISUAL_AID_SUPPORT_ONLY_NOT_PERMANENT_SLIDE");
