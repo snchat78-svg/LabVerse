@@ -26,8 +26,8 @@ test("Phase 4.1 Biology Salvinia validator passes",()=>{
  assert.equal(result.status,0,result.stderr||result.stdout);
  assert.match(result.stdout,/Biology Salvinia follow-up: PASS/);
 });
-test("SPEC-139 is appended once after SP-02's original sixteen candidate IDs",async()=>{
- const expected=["NCERT-BIO-WM-SPEC-103","NCERT-BIO-WM-SPEC-104","NCERT-BIO-WM-SPEC-105","NCERT-BIO-WM-SPEC-106","NCERT-BIO-WM-SPEC-107","NCERT-BIO-WM-SPEC-108","NCERT-BIO-WM-SPEC-109","NCERT-BIO-WM-SPEC-110","NCERT-BIO-WM-SPEC-111","NCERT-BIO-WM-SPEC-112","NCERT-BIO-WM-SPEC-135","NCERT-BIO-WM-SPEC-136","NCERT-BIO-WM-SPEC-142","NCERT-BIO-WM-SPEC-143","NCERT-BIO-WM-SPEC-144","NCERT-BIO-WM-SPEC-145","NCERT-BIO-WM-SPEC-139","NCERT-BIO-WM-SPEC-140"];
+test("SPEC-139 remains after the original sixteen IDs; SPEC-140 and SPEC-138 append without reordering",async()=>{
+ const expected=["NCERT-BIO-WM-SPEC-103","NCERT-BIO-WM-SPEC-104","NCERT-BIO-WM-SPEC-105","NCERT-BIO-WM-SPEC-106","NCERT-BIO-WM-SPEC-107","NCERT-BIO-WM-SPEC-108","NCERT-BIO-WM-SPEC-109","NCERT-BIO-WM-SPEC-110","NCERT-BIO-WM-SPEC-111","NCERT-BIO-WM-SPEC-112","NCERT-BIO-WM-SPEC-135","NCERT-BIO-WM-SPEC-136","NCERT-BIO-WM-SPEC-142","NCERT-BIO-WM-SPEC-143","NCERT-BIO-WM-SPEC-144","NCERT-BIO-WM-SPEC-145","NCERT-BIO-WM-SPEC-139","NCERT-BIO-WM-SPEC-140","NCERT-BIO-WM-SPEC-138"];
  for(const [path,field] of [
   ["data/catalogues/rbse_xi_biology_traceability.csv","candidate_ncert_biology_source_item_ids"],
   ["data/catalogues/rbse_xi_biology_traceability_consolidated.csv","candidate_ncert_biology_source_item_ids"],
