@@ -1,3 +1,13 @@
+## 2026-12-24 — Research Studio bundle-budget correction (exact-head CI pending)
+
+- Reproduced the #773 regression on prior head `f669593`: TypeScript, paired-dataset unit tests, source-range audits and production build passed; budget failed by 158 bytes in the lazy Research Studio panel and 112 bytes in the worst-case normal task path.
+- Moved the repeatability/declared-precision summary into lazy `ResearchMeasurementSummaryPanel`; updated the budget classifier to include that chunk; trimmed duplicate Observation Notebook prose while retaining import, storage, raw-value and scientific-scope safeguards. Budget caps remain 8 KiB and 120 KiB.
+- Commits: `3aaf63c71d47674ff1e78386cbd123799a2eab49`; `c3e3f0971c8ee3b74eafe8ba0c1e7a483c4ac5d6`; `ec86729850c3c4555506145e27bf97bf7d199581`; `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`.
+- Run #777 (`51540294769`) tests exact `main` head `de184e9...`; at last check, steps 1–9 passed and Chromium installation was still in progress. Build, budget and browser checks are not yet confirmed. Never report success until exact-head run concludes SUCCESS.
+- Official NCERT DEK listing rechecked: Grade 11–12 Biology kit with microscope is named in its specification list, but the direct PDF remains inaccessible; no bytes/hash/page count recovered. Do not substitute the Biology kit manual.
+- Next: verify exact-head run #777, then return to BN-01 original official specification-source authentication via a materially different authorized route. Keep no-mirror/no-same-GeM-route/no-upload-request and source-fingerprint guards.
+
+---
 ## 2026-12-24 — Research Studio precision declarations and repeatability increment (implementation pushed; CI pending)
 
 - Added six schema-v5 Research Studio dataset fields: X/Y instrument name, user-stated positive finite ± uncertainty, and specification/calibration reference. Schemas v1–v4 migrate with these fields blank; prior raw pairs and protocol content are retained.
