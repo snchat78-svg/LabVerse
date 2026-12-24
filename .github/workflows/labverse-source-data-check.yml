@@ -294,6 +294,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TOOTHPICKS_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-toothpicks-followup.mjs"
       - "scripts/tests/phase4-1-biology-toothpicks-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_muslin_cloth_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_MUSLIN_CLOTH_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-muslin-cloth-followup.mjs"
+      - "scripts/tests/phase4-1-biology-muslin-cloth-followup.test.mjs"
       - "data/catalogues/rbse_xi_biology_traceability.csv"
       - "data/catalogues/rbse_xi_biology_traceability_consolidated.csv"
       - "data/catalogues/rbse_six_pack_task_index_traceability.csv"
@@ -523,6 +527,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TOOTHPICKS_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-toothpicks-followup.mjs"
       - "scripts/tests/phase4-1-biology-toothpicks-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_muslin_cloth_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_MUSLIN_CLOTH_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-muslin-cloth-followup.mjs"
+      - "scripts/tests/phase4-1-biology-muslin-cloth-followup.test.mjs"
       - "data/catalogues/rbse_xi_biology_traceability.csv"
       - "data/catalogues/rbse_xi_biology_traceability_consolidated.csv"
       - "data/catalogues/rbse_six_pack_task_index_traceability.csv"
@@ -730,5 +738,9 @@ jobs:
         run: node scripts/validate-phase4-1-biology-toothpicks-followup.mjs
       - name: Test Phase 4.1 Biology Toothpicks follow-up
         run: node --test scripts/tests/phase4-1-biology-toothpicks-followup.test.mjs
+      - name: Validate Phase 4.1 Biology Muslin Cloth candidate-only follow-up
+        run: node scripts/validate-phase4-1-biology-muslin-cloth-followup.mjs
+      - name: Test Phase 4.1 Biology Muslin Cloth follow-up
+        run: node --test scripts/tests/phase4-1-biology-muslin-cloth-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
