@@ -73,7 +73,7 @@ test("uploaded source identity, specimen detail, rights and expert-review bounda
  assert.equal(source.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
  assert.equal(source.source_material,"NOT_VERIFIED");
  const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SALVINIA_2026_12_24.md");
- assert.match(report,/not byte-authenticated/i);
+ assert.match(report,/does not authenticate this copy against the registered original NCERT specification/i);
  assert.match(report,/individual item detail page: `NOT_VISUALLY_CHECKED_THIS_PASS`/i);
  assert.match(report,/no NCERT illustration, photo, textbook page image or copied lesson text/i);
  assert.match(report,/qualified Biology review/i);
