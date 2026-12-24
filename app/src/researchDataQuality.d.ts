@@ -7,6 +7,14 @@ export type ResearchDatasetQualityInput = {
   yVariableName?: string;
   yVariableDefinition?: string;
   yUnit?: string;
+  sourceMethodReference?: string;
+  provenanceStatus?: "NOT_PROVIDED" | "REFERENCE_RECORDED_NOT_VERIFIED";
+  xInstrumentName?: string;
+  xInstrumentUncertainty?: string;
+  xInstrumentReference?: string;
+  yInstrumentName?: string;
+  yInstrumentUncertainty?: string;
+  yInstrumentReference?: string;
   pairs: Array<{x: string; y: string}>;
 };
 export type ResearchDatasetQualityStatus =
@@ -82,3 +90,34 @@ export type ExploratoryLinearTrend = {
 export function fitExploratoryLinearTrend(
   dataset: ResearchDatasetQualityInput
 ): ExploratoryLinearTrend;
+
+export type ResearchInstrumentDeclaration = {
+  axis: "x" | "y";
+  status: "RECORDED_NOT_VERIFIED" | "INCOMPLETE_OR_INVALID";
+  instrumentName: string;
+  instrumentReference: string;
+  uncertainty: number | null;
+  unit: string;
+  blockers: string[];
+};
+export type ResearchRepeatabilityGroup = {
+  x: number;
+  rows: number[];
+  count: number;
+  meanY: number;
+  sampleStandardDeviation: number;
+  range: number;
+};
+export type ResearchMeasurementSummary = {
+  xInstrument: ResearchInstrumentDeclaration;
+  yInstrument: ResearchInstrumentDeclaration;
+  repeatability: {
+    status: "NO_REPEATED_X_GROUPS" | "BLOCKED_INCOMPLETE_METADATA" | "DESCRIPTIVE_REPEATED_READINGS";
+    groups: ResearchRepeatabilityGroup[];
+    blockers: string[];
+    notes: string[];
+  };
+};
+export function summarizeResearchMeasurement(
+  dataset: ResearchDatasetQualityInput
+): ResearchMeasurementSummary;
