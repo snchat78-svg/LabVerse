@@ -71,5 +71,5 @@ test("SPEC-121 is not promoted to a task-equipment candidate or physical stock",
  assert.match(row.source_identity_status,/NOT_BYTE_AUTHENTICATED/);
  assert.match(row.manual_item_identity_status,/no uploaded SPEC-121-to-VA-38 item-identity crosswalk/);
  assert.match(row.rights_status,/Do not copy NCERT VA-38 card artwork/);
- assert.match(row.safety_and_expert_status,/SAFETY_REVIEW_REQUIRED/);
+ assert.match(row.safety_and_expert_status,/NO_PHYSICAL_STOCK_OR_SAFETY_APPROVAL_ESTABLISHED/);
 });
