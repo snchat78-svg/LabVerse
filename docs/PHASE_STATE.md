@@ -1,3 +1,15 @@
+## 2026-12-24 — Phase 4.1 Biology SPEC-140 Pistia monocot comparator added; exact-head CI pending
+
+- Audited a distinct unlinked Biology item, `NCERT-BIO-WM-SPEC-140` (Embedded Specimen - Pistia), against its uploaded catalogue row and frozen 8-Dec task/stockroom reconciliations. The historical upload index row is visually confirmed on PDF p.4; its detail page is still `NOT_VISUALLY_CHECKED_THIS_PASS`. Upload SHA-256 `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` is not authentication against the registered original NCERT PDF.
+- Independent evidence: official RBSE Class XI Biology Practical syllabus (2025–26) includes one monocotyledon in the spotting set; official NCERT 2018 Biology kit manual places Pistia in Category (E), Acrylic Embedded Specimens; USDA NRCS PLANTS classifies `Pistia stratiotes` as a monocot; BSI 2024 flora provides a species/morphology/habitat comparator. This supports a monocot comparator candidate only, not an exact kit match or RBSE-required Pistia species.
+- Appended SPEC-140 once after the original 16 SP-02 candidate IDs and SPEC-139 in the XI Biology traceability, byte-identical consolidated mirror and six-pack index. Relation: `NCERT_MONOCOT_SPECIMEN_SPOTTING_COMPARATOR_CANDIDATE_ONLY`; status `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED`; promotion `NOT_PROMOTED`.
+- Added a structured evidence ledger, report, deterministic validator and five focused regression tests; added the new paths and checks to source-data CI. Core implementation commit: `3c2ab3c2c81e1939cef116612363ceffb6c7d300`. Exact-head CI is pending; do not report tests green until the run finishes on the exact tested SHA.
+- No canonical practical crosswalk candidate list or count, dashboard/runtime `sourceItemIds`, stockroom mapping, item page, physical stock, frozen reconciliation, procurement, specimen/method/safety approval, simulator/result or 3D asset changed. NCERT manual text/artwork/images are not copied.
+- Phase states unchanged: Phase 1.1 IN PROGRESS (BN-01 original source bytes unauthenticated); Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** verify the exact-head source-data Actions run for SPEC-140, fixing only real validator/test failures. Then resume BN-01 only through a materially new authorized official route; do not repeat refused GeM endpoints, use tender mirrors or request a re-upload. If still blocked, audit SPEC-138 only after its own official-source/task-substep review. Do not repeat SPEC-033, SPEC-070, SPEC-074, SPEC-075, SPEC-077, SPEC-139 or SPEC-140.
+
+---
+
 ## 2026-12-24 — Salvinia Phase 4.1 gate SUCCESS; app checks and Pages deployment verified
 
 - **Source-data integrity run #606** (`51580327830`) completed **SUCCESS** on exact main SHA `75d9d92baff65160068453e7ae974336d735ae43`. All 104 numbered steps passed. New Phase 4.1 Salvinia validator step 102, focused test step 103, and final reagent-reference audit step 104 all passed. Earlier Biology follow-up units (Boiling Tube, Toothpicks, Muslin Cloth, Cotton Roll) also passed. Run: https://github.com/snchat78-svg/LabVerse/actions/runs/51580327830
