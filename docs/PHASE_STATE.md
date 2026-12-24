@@ -1,3 +1,15 @@
+## 2026-12-24 — Current checkpoint after Research Studio bundle correction
+
+- Phase 1.1: IN PROGRESS — BN-01 exact official Biology-with-microscope specification binary still not authenticated; current NCERT listing exists, direct attachment inaccessible.
+- Phase 2: BLOCKED.
+- Phase 3: PARTIAL — exploratory linear fit and declared instrument precision/repeatability implemented; latest corrective exact-head React app Actions run #777 is IN PROGRESS, not yet verified end-to-end.
+- Phase 4: DONE.
+- Phase 4.1: IN PROGRESS.
+- Phases 5–6: NOT STARTED.
+- Current `main` checkpoint: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`. Run #777 URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540294769. Steps 1–9 pass at last check; Chromium setup remains in progress. Do not overstate completion.
+- Immediate next action: inspect exact-head run #777. If successful, resume BN-01 using only a materially different authorized official route returning complete bytes. Do not repeat the refused GeM route, use mirrors or request a re-upload.
+
+---
 ## 2026-12-24 — Research Studio precision declarations and repeatability increment (implementation pushed; CI pending)
 
 - Added six schema-v5 Research Studio dataset fields: X/Y instrument name, user-stated positive finite ± uncertainty, and specification/calibration reference. Schemas v1–v4 migrate with these fields blank; prior raw pairs and protocol content are retained.
