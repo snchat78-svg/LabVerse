@@ -1,3 +1,14 @@
+## 2026-12-24 — Current phase checkpoint after exact app/source-data CI success
+
+- Phase 1.1: IN PROGRESS — BN-01 original registered Biology-with-microscope specification bytes still unauthenticated.
+- Phase 2: BLOCKED.
+- Phase 3: PARTIAL — React app run #797 (`51575926249`) SUCCESS on app/test SHA `5ed99ba...`. All steps 1–28 passed, including Research Studio tests, bundle budget, PWA/offline, browser smoke 92 groups, parity 16 groups, and stockroom 515/515 unique IDs + 515/515 memberships.
+- Phase 4: DONE.
+- Phase 4.1: IN PROGRESS — Cotton Roll SPEC-074 candidate-only unit complete; Source-data run #577 SUCCESS (102 steps) with Cotton/Boiling Tube/Toothpicks/Muslin validators and tests passing. No runtime item promotion.
+- Phases 5–6: NOT STARTED.
+- Immediate next: verify automatic Pages publication corresponding to app run #797; deployment run for exact SHA has not yet been confirmed. Then return to BN-01 official source gate via materially different authorized route; if blocked, audit next distinct unlinked Phase 4.1 item.
+
+---
 ## 2026-12-24 — Current phase checkpoint: app run #797 step 23; Cotton source data verified
 
 - Phase 1.1: IN PROGRESS — BN-01 original registered Biology-with-microscope specification bytes still not authenticated.
