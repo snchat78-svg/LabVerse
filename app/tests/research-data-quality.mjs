@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {reviewResearchDataset, matchExpectedRanges, fitExploratoryLinearTrend} from "../src/researchDataQuality.js";
+import {reviewResearchDataset, matchExpectedRanges, fitExploratoryLinearTrend, summarizeResearchMeasurement} from "../src/researchDataQuality.js";
 import {SOURCE_BACKED_EXPECTED_RANGES} from "../src/expectedRangeRegistry.js";
 
 const empty = reviewResearchDataset({pairs:[]});
@@ -204,3 +204,71 @@ assert.equal(blockedReview.status,"REVIEW_FLAGS",
   "an exact identity match with incomplete provenance/review gates must remain visible for review");
 assert.deepEqual(blockedReview.expectedRanges.x.exactMatches[0].outOfRangeRows,[],
   "an exact metadata match cannot be evaluated unless every evidence gate passes");
+
+const measurementDataset = {
+  xVariableName:"Applied temperature",
+  xVariableDefinition:"Temperature recorded at the declared sample location before each reading.",
+  xUnit:"°C",
+  yVariableName:"Sample extension",
+  yVariableDefinition:"Length change measured from the fixed reference mark.",
+  yUnit:"mm",
+  sourceMethodReference:"Synthetic test protocol reference; not external evidence.",
+  provenanceStatus:"REFERENCE_RECORDED_NOT_VERIFIED",
+  xInstrumentName:"Digital thermometer model T",
+  xInstrumentUncertainty:"0.2",
+  xInstrumentReference:"Synthetic instrument specification, section 2.",
+  yInstrumentName:"Digital caliper model C",
+  yInstrumentUncertainty:"0.01",
+  yInstrumentReference:"Synthetic calibration note, entry 4.",
+  pairs:[
+    {x:"20",y:"2"},{x:"20.0",y:"4"},
+    {x:"30",y:"6"},{x:"30",y:"8"}
+  ]
+};
+const measurementBefore = structuredClone(measurementDataset);
+const measurementSummary = summarizeResearchMeasurement(measurementDataset);
+assert.equal(measurementSummary.xInstrument.status,"RECORDED_NOT_VERIFIED");
+assert.equal(measurementSummary.yInstrument.status,"RECORDED_NOT_VERIFIED");
+assert.equal(measurementSummary.xInstrument.uncertainty,0.2,
+  "reported uncertainty must be kept exactly as entered, not halved as an assumed least count");
+assert.equal(measurementSummary.yInstrument.uncertainty,0.01);
+assert.equal(measurementSummary.repeatability.status,"DESCRIPTIVE_REPEATED_READINGS");
+assert.equal(measurementSummary.repeatability.groups.length,2);
+assert.deepEqual(measurementSummary.repeatability.groups[0],{
+  x:20,rows:[1,2],count:2,meanY:3,sampleStandardDeviation:Math.sqrt(2),range:2
+});
+assert.deepEqual(measurementSummary.repeatability.groups[1],{
+  x:30,rows:[3,4],count:2,meanY:7,sampleStandardDeviation:Math.sqrt(2),range:2
+});
+assert.match(measurementSummary.repeatability.notes.join(" "),/not combined with this scatter/);
+assert.match(measurementSummary.repeatability.notes.join(" "),/not independently authenticated/);
+assert.deepEqual(measurementDataset,measurementBefore,"measurement summary must not mutate raw readings");
+
+const missingInstrumentReference = summarizeResearchMeasurement({
+  ...measurementDataset, yInstrumentReference:""
+});
+assert.equal(missingInstrumentReference.yInstrument.status,"INCOMPLETE_OR_INVALID");
+assert.equal(missingInstrumentReference.yInstrument.uncertainty,null);
+assert.equal(missingInstrumentReference.repeatability.status,"BLOCKED_INCOMPLETE_METADATA");
+
+const zeroDeclaredUncertainty = summarizeResearchMeasurement({
+  ...measurementDataset, yInstrumentUncertainty:"0"
+});
+assert.equal(zeroDeclaredUncertainty.yInstrument.status,"INCOMPLETE_OR_INVALID");
+assert.ok(zeroDeclaredUncertainty.yInstrument.blockers.some(note=>/greater than zero/.test(note)));
+assert.equal(zeroDeclaredUncertainty.repeatability.status,"BLOCKED_INCOMPLETE_METADATA");
+
+const noMethodProvenance = summarizeResearchMeasurement({
+  ...measurementDataset, sourceMethodReference:"", provenanceStatus:"NOT_PROVIDED"
+});
+assert.equal(noMethodProvenance.xInstrument.status,"INCOMPLETE_OR_INVALID");
+assert.equal(noMethodProvenance.repeatability.status,"BLOCKED_INCOMPLETE_METADATA");
+
+const noRepeatedX = summarizeResearchMeasurement({
+  ...measurementDataset,
+  pairs:[{x:"1",y:"2"},{x:"2",y:"3"},{x:"3",y:"4"}]
+});
+assert.equal(noRepeatedX.repeatability.status,"NO_REPEATED_X_GROUPS");
+assert.deepEqual(noRepeatedX.repeatability.groups,[]);
+
+console.log("Declared instrument precision and repeatability tests: explicit positive uncertainty retained as entered, missing/invalid precision or method provenance blocks summaries, same-X sample SD/range computed separately, no input mutation PASS.");
