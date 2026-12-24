@@ -1,3 +1,27 @@
+## 2026-12-24 — Latest active handoff: Research Studio linear-fit analysis verified; BN-01 remains first priority
+
+### Completed app work
+- Research Studio now runs a generic exploratory ordinary least-squares fit on learner-entered X–Y pairs: slope/intercept, Pearson r, R², RMSE, observed-range scatter/fit plot and row-level residuals.
+- Complete numeric pairs are retained—including duplicates and IQR-flagged values. Incomplete/non-finite rows are identified and excluded only from the fit, never edited/deleted. Minimum 3 complete pairs and X variation; constant Y leaves r/R² undefined.
+- The UI clearly states this is descriptive mathematics only: it does not validate an experiment method, prove causality, verify a scientific law, predict/extrapolate or grant safety/scientific approval. The production expected-range registry remains empty pending full source, rights, method, exact units/definitions and qualified review gates.
+- Report: `docs/PHASE_3_RESEARCH_STUDIO_EXPLORATORY_LINEAR_FIT_2026_12_24.md`.
+- Exact code/test SHA `1dc91a2f213ea799b65a17ac98bcd5bfcbb8e682` passed [React app Actions #51519260546 — run #739](https://github.com/snchat78-svg/LabVerse/actions/runs/51519260546): typecheck/tests/build/bundle, PWA/offline, profiling, browser smoke, parity **16 groups**, stockroom **515/515 IDs + 515/515 routes**. No failed steps.
+- Bundle at exact head: Research Studio lazy panel 6,793 B gzip / 8 KiB cap; Research Studio route 115,052/122,880 B; task path 122,810/122,880 B; CSS 11,221/11,264 B. Keep common path and CSS lean.
+
+### Overall next exact work — BN-01 source gate
+- Task: `RBSE-XII-BIO-BN-01 — Percentage pollen-germination`.
+- The official NCERT DEK specification list names the Biology-with-microscope kit, but this pass did not recover the original attachment bytes. The two historic 59,620,970-byte/199-page fingerprints remain separate: `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` and `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`.
+- Do not repeat the refused GeM runner route, use tender mirrors or request another upload. Continue only with a materially new authorized official NCERT/GeM route that returns complete bytes. Record exact size/page count/SHA-256 as a separate source variant and reconcile edition/cover/index before visually inspecting SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18).
+- Keep the 10 mg vs 10 g boric-acid discrepancy and any live pollen practical blocked until an authoritative source/corrigendum and qualified Botany review resolve it.
+
+### Next Phase 3 product increment
+After the BN-01 source-gate attempt, continue the Research Studio toward repeatability and measurement-uncertainty summaries only when instrument precision and measurement provenance are explicit. Do not assume half-least-count, use generic acceptance bands, or prefill experimental results.
+
+### Phase boundaries
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No 3D simulator, physical sensor integration or validated domain model is claimed.
+
+---
+
 ## 2026-12-24 — Latest active handoff: Muslin Cloth evidence added; BN-01 source gate still open
 
 - Completed a bounded Phase 4.1 unit for `NCERT-BIO-WM-SPEC-075 — Muslin Cloth`, historically unlinked in the 8-Dec inventory snapshot.
