@@ -112,7 +112,7 @@ assert.match(report,/Category \(E\).*Acrylic Embedded Specimens/);
 assert.match(report,/Exercise 51.*hydric and xeric plants/);
 assert.match(report,/Marsilea quadrifolia L/);
 assert.match(report,/NOT_PROMOTED/);
-assert.match(report,/does not establish byte identity with the registered original NCERT specification/i);
+assert.match(report.replaceAll("**",""),/does not establish byte identity with the registered original NCERT specification/i);
 assert.match(report,/NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(report,/do not establish that the uploaded acrylic object is/i);
 assert.match(report,/No NCERT manual artwork, photos, specimen images and copied manual text are not included|NCERT manual artwork, photos, specimen images and copied manual text are not included/i);

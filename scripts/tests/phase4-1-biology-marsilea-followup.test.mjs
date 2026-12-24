@@ -68,7 +68,7 @@ test("uploaded item detail, provenance, rights and safety boundaries remain expl
  assert.equal(source.source_dimensions_technical_details,"NOT_VERIFIED");
  assert.equal(source.detail_audit_source_sha256,"");
  const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_MARSILEA_2026_12_24.md");
- assert.match(report,/does not establish byte identity with the registered original NCERT specification/i);
+ assert.match(report.replaceAll("**",""),/does not establish byte identity with the registered original NCERT specification/i);
  assert.match(report,/individual item detail page: `NOT_VISUALLY_CHECKED_THIS_PASS`/i);
  assert.match(report,/No NCERT manual artwork, photos, specimen images and copied manual text are not included|NCERT manual artwork, photos, specimen images and copied manual text are not included/i);
  assert.match(report,/qualified Biology review/i);
