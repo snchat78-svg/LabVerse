@@ -683,7 +683,7 @@ async function main() {
     results.push("Vernier calculator rejects off-scale MSR/coincidence inputs and remains responsive on mobile");
 
     await vernierPage.getByRole("button", {name:"Save corrected result to Observation Notebook"}).click();
-    await vernierPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor();
+    await vernierPage.getByText(/Result and settings saved locally/i).waitFor();
     const transferredVernier = await vernierPage.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
     assert.equal(transferredVernier.records.length, 1);
@@ -772,7 +772,7 @@ async function main() {
     results.push("Screw Gauge rejects invalid circular divisions and remains responsive on a mobile viewport");
 
     await screwPage.getByRole("button", {name:"Save corrected result to Observation Notebook"}).click();
-    await screwPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor();
+    await screwPage.getByText(/Result and settings saved locally/i).waitFor();
     const transferredScrew = await screwPage.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
     assert.equal(transferredScrew.records.length, 2);
@@ -824,7 +824,7 @@ async function main() {
     assert.ok(spherometerResultText.includes("150.5 mm"));
     assert.equal(await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).isEnabled(), true);
     await spherometerPage.getByRole("button", {name:"Save radius of curvature to Observation Notebook"}).click();
-    await spherometerPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await spherometerPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredSpherometer = await spherometerPage.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
     assert.equal(transferredSpherometer.records[0].taskId, "RBSE-XI-PHY-EXP-03");
@@ -874,7 +874,7 @@ async function main() {
     ]) await beamPage.getByLabel(label).check();
     assert.equal(await beamPage.getByRole("button",{name:"Save both object masses to Observation Notebook"}).isEnabled(),true);
     await beamPage.getByRole("button",{name:"Save both object masses to Observation Notebook"}).click();
-    await beamPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await beamPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredBeam = await beamPage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredBeam.records.length,2);
@@ -934,7 +934,7 @@ async function main() {
     ]) await parallelogramPage.getByLabel(label).check();
     assert.equal(await parallelogramPage.getByRole("button",{name:"Save mean results and readings to Observation Notebook"}).isEnabled(),true);
     await parallelogramPage.getByRole("button",{name:"Save mean results and readings to Observation Notebook"}).click();
-    await parallelogramPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await parallelogramPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredParallelogram = await parallelogramPage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredParallelogram.records.length,2);
@@ -994,7 +994,7 @@ async function main() {
     ]) await pendulumPage.getByLabel(label).check();
     assert.equal(await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).isEnabled(),true);
     await pendulumPage.getByRole("button",{name:"Save pendulum graph results and readings to Observation Notebook"}).click();
-    await pendulumPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await pendulumPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredPendulum = await pendulumPage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredPendulum.records.length,3);
@@ -1043,7 +1043,7 @@ async function main() {
     ]) await frictionPage.getByLabel(label).check();
     assert.equal(await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).isEnabled(),true);
     await frictionPage.getByRole("button",{name:"Save friction results and readings to Observation Notebook"}).click();
-    await frictionPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await frictionPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredFriction=await frictionPage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredFriction.records.length,3);
@@ -1101,7 +1101,7 @@ async function main() {
     ]) await inclinePage.getByLabel(label).check();
     assert.equal(await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).isEnabled(),true);
     await inclinePage.getByRole("button",{name:"Save inclined-plane graph results and readings to Observation Notebook"}).click();
-    await inclinePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await inclinePage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredIncline=await inclinePage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredIncline.records.length,3);
@@ -1165,7 +1165,7 @@ async function main() {
     ]) await searlePage.getByLabel(label).check();
     assert.equal(await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).isEnabled(),true);
     await searlePage.getByRole("button",{name:"Save Young's modulus graph and readings to Observation Notebook"}).click();
-    await searlePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await searlePage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredSearle=await searlePage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredSearle.records.length,3);
@@ -1230,7 +1230,7 @@ async function main() {
     assert.match(springResults,/20\.000/);
     assert.match(springResults,/0\.020000/);
     await springPage.getByRole("button",{name:"Save spring constant, effective mass and readings to Observation Notebook"}).click();
-    await springPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await springPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredSpring=await springPage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredSpring.records.length,3);
@@ -1316,7 +1316,7 @@ async function main() {
     assert.match(boyleSummary,/730\.000/);
     assert.match(boyleSummary,/5 \/ 3/);
     await boylePage.getByRole("button",{name:"Save Boyle’s law readings and graphs to Observation Notebook"}).click();
-    await boylePage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await boylePage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredBoyle=await boylePage.evaluate(()=>
       JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.equal(transferredBoyle.records.length,3);
@@ -1389,7 +1389,7 @@ async function main() {
     ]) await capillaryPage.getByLabel(label).check();
     assert.equal(await capillaryPage.getByRole("button",{name:"Save surface-tension result and readings to Observation Notebook"}).isEnabled(),true);
     await capillaryPage.getByRole("button",{name:"Save surface-tension result and readings to Observation Notebook"}).click();
-    await capillaryPage.getByText(/Calculated result and instrument settings saved locally/i).waitFor({timeout:3000});
+    await capillaryPage.getByText(/Result and settings saved locally/i).waitFor({timeout:3000});
     const transferredCapillary=await capillaryPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredCapillary.records.some(record=>record.taskId==="RBSE-XI-PHY-EXP-12"&&record.unit==="N/m"));
     const capillaryRecord=transferredCapillary.records.find(record=>record.taskId==="RBSE-XI-PHY-EXP-12");
@@ -1835,7 +1835,7 @@ async function main() {
     await momentsPage.getByText(/Mass estimate, individual readings and setup\/source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
     // The calculator queues a React state transfer; wait for the Notebook effect to persist it.
     await momentsPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredMoments=await momentsPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredMoments,"Observation Notebook must persist ACT-A02 records before the test reads storage");
@@ -1919,7 +1919,7 @@ async function main() {
     await graphSave.click();
     await graphPage.getByText(/Graph title, raw data, instrument precision and selected graph scales sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await graphPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredGraph=await graphPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredGraph,"Observation Notebook must persist ACT-A03 records before the test reads storage");
@@ -2012,7 +2012,7 @@ async function main() {
     await rollingSave.click();
     await rollingPage.getByText(/Rolling-friction observations, threshold forces, apparatus details and source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await rollingPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredRolling=await rollingPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredRolling,"Observation Notebook must persist ACT-A04 records before the test reads storage");
@@ -2090,7 +2090,7 @@ async function main() {
     await waterJetSave.click();
     await waterJetPage.getByText(/Measured angle-range observations, setup notes and source boundary sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await waterJetPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredWaterJet=await waterJetPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredWaterJet,"Observation Notebook must persist ACT-A05 records before the test reads storage");
@@ -2161,7 +2161,7 @@ async function main() {
     await rollingBallSave.click();
     await rollingBallPage.getByText(/Measured height observations, endpoint calculations and source notes sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await rollingBallPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredRollingBall=await rollingBallPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredRollingBall,"Observation Notebook must persist ACT-A06 records before the test reads storage");
@@ -2245,7 +2245,7 @@ async function main() {
     await pendulumSave.click();
     await pendulumDissipationPage.getByText(/Raw amplitude, elapsed-time, cycle-count and provenance records sent to the local Observation Notebook/i).waitFor({timeout:3000});
     await pendulumDissipationPage.locator(".observation-storage-status").filter({
-      hasText:"Calculated result and instrument settings saved locally with the practical link."
+      hasText:"Result and settings saved locally with the practical link"
     }).waitFor({timeout:3000});
     const transferredA07Energy=await pendulumDissipationPage.evaluate(()=>JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics")||"null"));
     assert.ok(transferredA07Energy,"Observation Notebook must persist ACT-A07 records before the test reads storage");
