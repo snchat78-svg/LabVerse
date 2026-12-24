@@ -1,3 +1,16 @@
+## 2026-12-24 — Research Studio precision declarations and repeatability increment (implementation pushed; CI pending)
+
+- Added six schema-v5 Research Studio dataset fields: X/Y instrument name, user-stated positive finite ± uncertainty, and specification/calibration reference. Schemas v1–v4 migrate with these fields blank; prior raw pairs and protocol content are retained.
+- Added `summarizeResearchMeasurement()`: displays the entered uncertainty unchanged and labels it recorded/not verified; groups equal numeric X readings and reports count, mean Y, sample SD and observed range only when both axes have complete instrument metadata and a method/source reference.
+- No half-least-count inference, unit conversion, external reference authentication, automatic combination of instrument uncertainty with repeatability spread, or raw data mutation.
+- Added unit and browser smoke tests for the new summaries, invalid/missing metadata blockers, v5 autosave/export and v1–v4 migration. Actions verification is pending; do not call the tests passed until an exact-HEAD successful run is visible.
+- Report: `docs/PHASE_3_RESEARCH_STUDIO_DECLARED_PRECISION_REPEATABILITY_2026_12_24.md`.
+- BN-01 official-source recheck: NCERT's current official specification page links `https://ncert.nic.in/division/dek/pdf/SSBK_with_Microscope.pdf`, but the PDF download failed in this session during DNS resolution. No source bytes/hash/page count were obtained; SPEC-007 and SPEC-009 remain uninspected and BN-01 remains blocked. The historical SHA-256 fingerprints remain separate.
+- Latest feature commits: `6075a4c` (calculation), `d2d23ee` (types), `976a3e8` (schema-v5 UI/migration), `35a8890` (panel), `5237a3e` (unit tests), `769d292` (browser smoke tests), `0efdedf` (input hardening); report commit follows these.
+- **Resume:** verify React app Actions for the latest main HEAD; fix any failures without disturbing existing behavior. Keep BN-01 source authentication as the first Phase 1.1 evidence priority; do not retry the refused GeM route or replace source bytes with a mirror. If still blocked, proceed to the next distinct roadmap item only once its own source/safety/rights gates are audited.
+
+---
+
 ## 2026-12-24 — GitHub Pages auto-deployment enabled; verified PWA publication
 
 - `main` now auto-deploys the learner-facing React PWA and static dashboard only after the named **LabVerse React app checks** workflow completes successfully on `main`. The deployment job checks out the exact `workflow_run.head_sha`, then typechecks, verifies canonical subject data, builds, checks bundle budget, runs PWA/offline acceptance, and uploads/deploys the GitHub Pages artifact. Manual `workflow_dispatch` remains available.
