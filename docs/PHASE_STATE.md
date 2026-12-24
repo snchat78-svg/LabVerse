@@ -1,3 +1,14 @@
+## 2026-12-24 — Current phase checkpoint after Cotton Roll source-data verification
+
+- Phase 1.1: IN PROGRESS — BN-01 original Biology-with-microscope specification bytes still not authenticated.
+- Phase 2: BLOCKED.
+- Phase 3: PARTIAL — Research Studio v5 instrument declarations/repeatability and exploratory linear fit implemented. Exact React app run #793 (`51575206037`) is IN_PROGRESS at app/test SHA `63a1b5fc...`; steps 1–23 passed at last check, step 24 profiling running, final smoke/parity/stockroom pending.
+- Phase 4: DONE.
+- Phase 4.1: IN PROGRESS — Cotton Roll SPEC-074 candidate-only follow-up and all Biology related source-data validators/tests passed exact Source-data run #577 (`51575570377`), SUCCESS. Candidate is not promoted and does not affect runtime source links.
+- Phases 5–6: NOT STARTED.
+- Immediate next: finish React app run #793; if successful, continue BN-01 through only a materially different authorized official source route. If unavailable, next distinct unlinked Phase 4.1 item needs a fresh official-source and task-substep audit; don't repeat SPEC-033/070/077/075/074.
+
+---
 ## 2026-12-24 — Current Phase checkpoint: Research Studio verification + Biology Cotton Roll candidate
 
 - Phase 1.1: IN PROGRESS — BN-01 complete official Biology-with-microscope specification bytes still not authenticated. Keep two historical upload hashes separate.
