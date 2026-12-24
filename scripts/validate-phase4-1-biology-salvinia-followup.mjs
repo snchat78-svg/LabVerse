@@ -23,7 +23,7 @@ function parseCsv(source,label){
 }
 const ITEM="NCERT-BIO-WM-SPEC-139", TASK="RBSE-XI-BIO-SP-02";
 const oldIds=["NCERT-BIO-WM-SPEC-103","NCERT-BIO-WM-SPEC-104","NCERT-BIO-WM-SPEC-105","NCERT-BIO-WM-SPEC-106","NCERT-BIO-WM-SPEC-107","NCERT-BIO-WM-SPEC-108","NCERT-BIO-WM-SPEC-109","NCERT-BIO-WM-SPEC-110","NCERT-BIO-WM-SPEC-111","NCERT-BIO-WM-SPEC-112","NCERT-BIO-WM-SPEC-135","NCERT-BIO-WM-SPEC-136","NCERT-BIO-WM-SPEC-142","NCERT-BIO-WM-SPEC-143","NCERT-BIO-WM-SPEC-144","NCERT-BIO-WM-SPEC-145"];
-const expectedIds=[...oldIds,ITEM];
+const expectedIds=[...oldIds,ITEM,"NCERT-BIO-WM-SPEC-140"];
 const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_salvinia_2026_12_24.csv";
 const ledger=parseCsv(await read(ledgerPath),ledgerPath);
 assert.equal(ledger.length,1);
