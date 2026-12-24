@@ -2325,6 +2325,20 @@ async function main() {
     assert.match(qualityReviewText, /Potential statistical outlier on Y at row 5/);
     assert.match(qualityReviewText, /valid repeated trial/);
     assert.match(qualityReviewText, /not a physical or domain-approved allowable range/);
+
+    const linearFitText = await page.locator("#research-linear-fit").innerText();
+    assert.match(linearFitText, /EXPLORATORY FIT — NOT LAW VERIFICATION/);
+    assert.match(linearFitText, /7 pairs included/);
+    assert.match(linearFitText, /Pearson correlation/);
+    assert.match(linearFitText, /R²/);
+    assert.match(linearFitText, /RMSE/);
+    assert.match(linearFitText, /does not prove causation/i);
+    assert.equal(await page.locator("#research-linear-fit svg circle").count(), 7,
+      "the exploratory plot must retain every complete pair, including duplicates and flagged observations");
+    await page.locator("#research-linear-fit details summary").click();
+    assert.match(await page.locator("#research-linear-fit details").innerText(), /Residual/);
+    results.push("Research Studio runs an exploratory least-squares fit with observed-range graph and residuals while retaining all complete raw pairs and clearly withholding law/causal claims");
+
     const expectedRangeReviewText = await page.locator("#research-expected-range-heading").locator("..").innerText();
     assert.match(expectedRangeReviewText, /Expected ranges/);
     assert.match(expectedRangeReviewText, /No matching source-backed range record is registered/);
