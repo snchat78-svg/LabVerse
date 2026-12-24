@@ -48,7 +48,7 @@ assert.match(record.source_identity_status,/NOT_BYTE_AUTHENTICATED/);
 assert.match(record.source_detail_visual_status,/NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(record.rights_status,/ALL RIGHTS RESERVED/);
 assert.match(record.rights_status,/no reuse licence or permission/i);
-assert.match(record.pdf_visual_review_limit,/only extracted text layer/i);
+assert.match(record.pdf_visual_review_limit,/only extracted text was reviewed/i);
 
 const source=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),"Biology source catalogue")
   .filter(row=>row.source_row_id===ITEM);
