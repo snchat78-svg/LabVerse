@@ -14,6 +14,9 @@ const limits = {
   calculatorGzip: 8 * KiB,
   notebookGzip: 12 * KiB,
   sharedGzip: 4 * KiB,
+  // Research Studio is lazy-loaded separately from the normal learning/task path;
+  // its measured fit plot and residual diagnostics use a dedicated 8 KiB cap.
+  researchGzip: 8 * KiB,
   worstCaseTaskPathGzip: 120 * KiB,
   totalCssGzip: 11 * KiB
 };
@@ -62,7 +65,7 @@ async function main() {
   for (const item of subjects) if (item.gzip > limits.subjectGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds subject cap " + limits.subjectGzip);
   for (const item of calculators) if (item.gzip > limits.calculatorGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds calculator cap " + limits.calculatorGzip);
   for (const item of notebooks) if (item.gzip > limits.notebookGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds Observation Notebook cap " + limits.notebookGzip);
-  for (const item of research) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds lazy Research Studio cap " + limits.sharedGzip);
+  for (const item of research) if (item.gzip > limits.researchGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds lazy Research Studio cap " + limits.researchGzip);
   for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
 
   const warmTaskPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
