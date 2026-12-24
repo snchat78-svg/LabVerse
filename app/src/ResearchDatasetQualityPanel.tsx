@@ -1,4 +1,4 @@
-import {useMemo} from "react";
+import {lazy, Suspense, useMemo} from "react";
 import {
   fitExploratoryLinearTrend,
   reviewResearchDataset,
@@ -10,7 +10,18 @@ import type {
   ResearchMeasurementSummary
 } from "./researchDataQuality.js";
 
-type Props = {dataset: ResearchDatasetQualityInput};
+type InstrumentMetadataField =
+  | "xInstrumentName" | "xInstrumentUncertainty" | "xInstrumentReference"
+  | "yInstrumentName" | "yInstrumentUncertainty" | "yInstrumentReference";
+type Props = {
+  dataset: ResearchDatasetQualityInput & {
+    xInstrumentName: string; xInstrumentUncertainty: string; xInstrumentReference: string;
+    yInstrumentName: string; yInstrumentUncertainty: string; yInstrumentReference: string;
+  };
+  onInstrumentChange: (field: InstrumentMetadataField, value: string) => void;
+  maxReferenceLength: number;
+};
+const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 
 function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
@@ -181,7 +192,7 @@ function InstrumentPrecisionAndRepeatability({summary}: {summary: ResearchMeasur
   );
 }
 
-export default function ResearchDatasetQualityPanel({dataset}: Props) {
+export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, maxReferenceLength}: Props) {
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
   const trend = useMemo(() => fitExploratoryLinearTrend(dataset), [dataset]);
   const measurementSummary = useMemo(() => summarizeResearchMeasurement(dataset), [dataset]);
@@ -207,6 +218,13 @@ export default function ResearchDatasetQualityPanel({dataset}: Props) {
         {quality.notes.map((note, index) => <p key={index}>{note}</p>)}
       </div>
       <ExploratoryLinearFit dataset={dataset} trend={trend}/>
+      <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
+        <ResearchInstrumentMetadataFields
+          dataset={dataset}
+          onChange={onInstrumentChange}
+          maxReferenceLength={maxReferenceLength}
+        />
+      </Suspense>
       <InstrumentPrecisionAndRepeatability summary={measurementSummary}/>
       <section aria-labelledby="research-expected-range-heading">
         <h4 id="research-expected-range-heading">Expected ranges</h4>
