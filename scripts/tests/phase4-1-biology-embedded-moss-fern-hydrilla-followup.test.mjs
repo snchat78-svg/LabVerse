@@ -60,7 +60,6 @@ test("Existing SP-02 and SP-B03 task candidate/runtime arrays remain unchanged",
  assert.deepEqual(inventory.subjects.biology.tasks.find(x=>x.id==="RBSE-XI-BIO-SP-02").sourceItemIds,xi);
  assert.deepEqual(inventory.subjects.biology.tasks.find(x=>x.id==="RBSE-XII-BIO-SP-B03").sourceItemIds,b03);
 });
-});
 test("Embedded plant candidates stay unpromoted and physical/rights/expert gates remain open",async()=>{
  const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_embedded_moss_fern_hydrilla_2026_12_24.csv"));
  assert.equal(rows.length,3);
