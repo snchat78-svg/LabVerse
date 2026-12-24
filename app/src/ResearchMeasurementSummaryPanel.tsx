@@ -27,7 +27,7 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
       <div className="research-protocol-heading">
         <h3 id="research-repeatability-heading">Declared instrument precision & repeated-reading summary</h3>
       </div>
-      <p>Only user-entered instrument uncertainty is displayed. It is not inferred from scale divisions, converted, verified or combined with the spread of readings.</p>
+      <p>Only user-entered instrument uncertainty is displayed. It is not inferred from scale divisions, converted, verified or combined with this scatter.</p>
       {renderInstrument("X instrument", summary.xInstrument)}
       {renderInstrument("Y instrument", summary.yInstrument)}
       <div className="protocol-readiness" role="status">
