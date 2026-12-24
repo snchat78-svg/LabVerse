@@ -1,3 +1,11 @@
+## 2026-12-24 — Exact-head React app and source-data verification SUCCESS
+
+- React app Actions #797 (`51575926249`) SUCCESS on exact app/test SHA `5ed99ba62c817cf7328de4913e50e24c3728562c`. All steps 1–28 passed: TypeScript, generated source data, Research Studio and source-range tests, production build and bundle budget, CPU/source-map profiling, static dashboard/dev server, offline PWA, Pages deployment contract, synthetic mobile baseline and interactions, React Profiler, service-worker lifecycle, browser smoke (92 groups), static↔React parity (16 groups), stockroom coverage (515/515 unique IDs + 515/515 cabinet route memberships).
+- Source-data Actions #577 (`51575570377`) SUCCESS, 102 numbered steps. Cotton Roll SPEC-074, Boiling Tube SPEC-070, Toothpicks SPEC-077 and Muslin Cloth SPEC-075 validators and focused regression suites all passed. Cotton Roll remains candidate-only.
+- GitHub Pages automatic-after-successful-main-app-CI workflow is configured and its contract passed, but the exact deployment run for SHA `5ed99ba...` is not yet confirmed. Verify it separately before claiming the newest PWA/dashboard deployment.
+- Next exact action: verify Pages deployment for app run #797, then resume BN-01 original-source authentication by a materially different authorized route. If no original bytes route is available, proceed to the next distinct unlinked Phase 4.1 evidence audit.
+
+---
 ## 2026-12-24 — React app run #797 advances through mobile interaction baseline
 
 - At the last check, React app run #797 (`51575926249`) for SHA `5ed99ba62c817cf7328de4913e50e24c3728562c` had passed steps 1–23, including source-map profiling, PWA/offline, deployment contract, mobile cold-start/offline-resume baseline and mobile catalogue/analysis interaction measurement. Step 24 React Profiler attribution was in progress. Service-worker, browser smoke, parity and stockroom checks were pending.
