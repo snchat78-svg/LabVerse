@@ -19,7 +19,7 @@ function parseCsv(source){
  return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 test("Phase 4.1 Biology Utricularia embedded specimen validator passes",()=>{
- const result=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-utr​​icularia-embedded-specimen-followup.mjs".replace("utr​​icularia","utricularia")],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
+ const result=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-utricularia-embedded-specimen-followup.mjs".replace("utricularia","utricularia")],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
  assert.equal(result.status,0,result.stderr||result.stdout);
  assert.match(result.stdout,/Biology Utricularia embedded specimen role audit: PASS/);
 });
@@ -37,13 +37,13 @@ test("SPEC-134 catalogue index/sample review metadata is preserved while detail 
  assert.equal(row.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 });
 test("NCERT Exercise 51 lists Utricularia as embedded material for ecological adaptations",async()=>{
- const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utr​​icularia_embedded_specimen_2026_12_24.csv".replace("utr​​icularia","utricularia")))[0];
+ const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia")))[0];
  assert.match(row.ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia, Pistia/);
  assert.match(row.supported_substep_scope,/another hydric plant/);
  assert.equal(row.relationship_type,"EXISTING_HYDRIC_PLANT_CANDIDATE_POTENTIAL_GENUS_RELEVANCE_SPECIES_ID_UNVERIFIED");
 });
 test("Utricularia genus-level identity cannot be blanket-classified as hydric without species identification",async()=>{
- const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utr​​icularia_embedded_specimen_2026_12_24.csv".replace("utr​​icularia","utricularia")))[0];
+ const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia")))[0];
  assert.match(row.independent_taxonomic_evidence,/U\. caerulea.*terrestrial.*U\. aurea.*U\. exoleta.*aquatic/);
  assert.match(row.excluded_scope,/Does not establish which Utricularia species is represented/);
  assert.match(row.manual_item_identity_status,/does not establish uploaded SPEC-134 item identity/);
@@ -56,7 +56,7 @@ test("Existing SP-B03 six candidate IDs and app runtime are unchanged; no promot
  assert.deepEqual(trace.candidate_ncert_biology_source_item_ids.split(";"),ids);
  const inventory=JSON.parse(await read("dashboard/data/inventory.json"));
  assert.deepEqual(inventory.subjects.biology.tasks.find(x=>x.id==="RBSE-XII-BIO-SP-B03").sourceItemIds,ids);
- const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utr​​icularia_embedded_specimen_2026_12_24.csv".replace("utr​​icularia","utricularia")))[0];
+ const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia")))[0];
  assert.equal(row.promotion_status,"NOT_PROMOTED");assert.equal(row.operational_task_link_changed,"FALSE");assert.equal(row.inventory_or_stock_changed,"FALSE");
  assert.match(row.safety_and_expert_status,/NO_PHYSICAL_STOCK_OR_SAFETY_APPROVAL_ESTABLISHED/);
 });
