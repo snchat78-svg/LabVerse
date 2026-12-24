@@ -44,7 +44,7 @@ test("NCERT Exercise 51 lists Utricularia as embedded material for ecological ad
 });
 test("Utricularia genus-level identity cannot be blanket-classified as hydric without species identification",async()=>{
  const row=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia")))[0];
- assert.match(row.independent_taxonomic_evidence,/U\. caerulea.*terrestrial.*U\. aurea.*U\. exoleta.*aquatic/);
+ assert.match(row.independent_taxonomic_evidence,/terrestrial U\. caerulea.*aquatic U\. aurea.*U\. exoleta/);
  assert.match(row.excluded_scope,/Does not establish which Utricularia species is represented/);
  assert.match(row.manual_item_identity_status,/does not establish uploaded SPEC-134 item identity/);
 });
