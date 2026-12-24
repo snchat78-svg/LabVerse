@@ -84,7 +84,7 @@ for(const [path,field] of [
  assert.equal(new Set(found[0][field].split(";")).size,expectedIds.length,path+": no duplicate candidate ID");
  assert.equal(found[0].candidate_match_status,"CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
  assert.match(found[0].source_evidence_status,/FIGURE_3_3_PTERIDOPHYTE_GROUP_COMPARATOR/);
- assert.match(found[0].unresolved_gaps,/not proof of exact kit identity, RBSE-required Salvinia/i);
+ assert.match(found[0].unresolved_gaps,/does not prove the uploaded item.*RBSE specifically requires Salvinia|not proof of exact kit identity, RBSE-required Salvinia/i);
  assert.match(found[0].implementation_status,/DESIGN_ONLY/);
 }
 
