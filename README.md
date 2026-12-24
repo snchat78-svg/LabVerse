@@ -1,3 +1,13 @@
+## 2026-12-24 — Phase 4.1 Biology Toothpick candidate-only follow-up: verified
+
+- Added `NCERT-BIO-WM-SPEC-077 — A Box of Toothpicks` once as a preparation-step comparator candidate for `RBSE-XI-BIO-SP-04` only. Official NCERT Biology Kit Manual (2018), Exercise 5, printed p.4, describes a toothpick in cheek-cell collection for a temporary squamous-epithelium slide. This does not make the toothpick a tissue slide/specimen or approve an RBSE method.
+- Preserved all earlier SP-04 candidate IDs/order and synchronized the XI Biology traceability file, its consolidated copy and the six-pack task index. Added a one-row evidence ledger, report, CI validator and five focused regression tests.
+- Source-data run [#51508937204 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51508937204) on exact code/test HEAD `c507e01f946dbb6c1f5ae565d540696ff5821260`: **101/101 job steps**, focused tests **5/5 PASS**. See [evidence report](docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_TOOTHPICKS_2026_12_24.md).
+- SPEC-077 remains NOT_PROMOTED and not byte-authenticated against NCERT; detail page is not visually checked. No runtime sourceItemIds, inventory, physical stock, safety/consent, expert or rights approval, 3D asset or simulator was changed.
+- Next priority remains BN-01 source authentication; inspect SPEC-007 and SPEC-009 only after a materially new authorized official route yields the complete registered PDF. Do not repeat the refused GeM route or use tender mirrors. Phase states are unchanged.
+
+---
+
 ## 2026-12-23 — Phase 4.1 Biology Test Tube Holder follow-up: verified
 
 - New evidence unit: `NCERT-BIO-WM-SPEC-033 — Test Tube Holder`. Four partial NCERT comparator candidate references were added to the existing candidate-ID fields for RBSE-XI-BIO-ZM-01, ZM-02, ZN-01 and ZN-02. The support is substep-specific only (amylase heating/temperature, bile-salt branch, protein/fat heating substeps, and albumin-test heating).
