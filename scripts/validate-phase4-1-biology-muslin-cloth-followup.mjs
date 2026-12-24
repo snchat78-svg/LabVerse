@@ -50,7 +50,7 @@ assert.equal(rec.inventory_or_stock_changed, "FALSE");
 assert.match(rec.source_identity_status, /NOT_BYTE_AUTHENTICATED/);
 assert.match(rec.source_detail_visual_status, /NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(rec.rights_status, /ALL RIGHTS RESERVED/);
-assert.match(rec.rights_status, /No reuse licence\/permission/);
+assert.match(rec.rights_status, /no reuse licence\/permission/i);
 assert.match(rec.safety_status, /solvent/i);
 assert.match(rec.pdf_visual_review_limit, /screenshot requests failed/i);
 
