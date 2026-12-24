@@ -67,7 +67,7 @@ test("uploaded detail, identity, rights and expert-review boundaries remain expl
  assert.equal(source.source_dimensions_technical_details,"NOT_VERIFIED");
  assert.equal(source.detail_audit_source_sha256,"");
  const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_PISTIA_2026_12_24.md");
- assert.match(report,/does not authenticate the file against the registered original NCERT specification/i);
+ assert.match(report,/does(?: \\*\\*)?not(?:\\*\\*)? authenticate the file against the registered original NCERT specification/i);
  assert.match(report,/individual item detail page: `NOT_VISUALLY_CHECKED_THIS_PASS`/i);
  assert.match(report,/NCERT text and artwork are not copied/i);
  assert.match(report,/qualified Biology review/i);
