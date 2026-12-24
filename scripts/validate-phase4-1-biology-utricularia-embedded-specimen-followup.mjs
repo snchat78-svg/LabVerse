@@ -21,7 +21,7 @@ function parseCsv(source,label){
  return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 const ITEM="NCERT-BIO-WM-SPEC-134",TASK="RBSE-XII-BIO-SP-B03";
-const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_utr​​icularia_embedded_specimen_2026_12_24.csv".replace("utr​​icularia","utricularia");
+const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_utricularia_embedded_specimen_2026_12_24.csv".replace("utricularia","utricularia");
 const ledger=parseCsv(await read(ledgerPath),ledgerPath);
 assert.equal(ledger.length,1);
 const rec=ledger[0];
