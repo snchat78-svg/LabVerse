@@ -10,6 +10,135 @@ function readFiniteNumber(value) {
   return Number.isFinite(number) ? (Object.is(number, -0) ? 0 : number) : null;
 }
 
+function summarizeInstrumentDeclaration(dataset, axis) {
+  const prefix = axis === "x" ? "x" : "y";
+  const instrumentName = typeof dataset?.[prefix + "InstrumentName"] === "string"
+    ? dataset[prefix + "InstrumentName"].trim() : "";
+  const uncertaintyText = typeof dataset?.[prefix + "InstrumentUncertainty"] === "string"
+    ? dataset[prefix + "InstrumentUncertainty"].trim() : "";
+  const instrumentReference = typeof dataset?.[prefix + "InstrumentReference"] === "string"
+    ? dataset[prefix + "InstrumentReference"].trim() : "";
+  const variableName = typeof dataset?.[prefix + "VariableName"] === "string"
+    ? dataset[prefix + "VariableName"].trim() : "";
+  const variableDefinition = typeof dataset?.[prefix + "VariableDefinition"] === "string"
+    ? dataset[prefix + "VariableDefinition"].trim() : "";
+  const unit = typeof dataset?.[prefix + "Unit"] === "string"
+    ? dataset[prefix + "Unit"].trim() : "";
+  const blockers = [];
+  if (!variableName || !variableDefinition || !unit) blockers.push("exact variable name, operational definition and unit are required");
+  if (!dataset?.sourceMethodReference?.trim() ||
+      dataset?.provenanceStatus !== "REFERENCE_RECORDED_NOT_VERIFIED") {
+    blockers.push("a method/source reference must be recorded; it remains unverified");
+  }
+  if (!instrumentName) blockers.push("instrument name/model is missing");
+  if (!instrumentReference) blockers.push("instrument specification or calibration reference is missing");
+  const uncertainty = readFiniteNumber(uncertaintyText);
+  if (uncertaintyText && uncertainty === null) blockers.push("declared uncertainty is not a finite numeric value");
+  else if (uncertainty !== null && uncertainty <= 0) blockers.push("declared uncertainty must be greater than zero");
+  if (!uncertaintyText) blockers.push("declared instrument uncertainty is missing");
+  return {
+    axis,
+    status: blockers.length ? "INCOMPLETE_OR_INVALID" : "RECORDED_NOT_VERIFIED",
+    instrumentName,
+    instrumentReference,
+    uncertainty: blockers.length ? null : uncertainty,
+    unit,
+    blockers
+  };
+}
+
+/**
+ * Summarize only learner-entered instrument declarations and repeated-X groups.
+ * This does not infer least-count/2, convert units, authenticate references, or
+ * combine instrument declarations with observed scatter.
+ */
+export function summarizeResearchMeasurement(dataset) {
+  const xInstrument = summarizeInstrumentDeclaration(dataset, "x");
+  const yInstrument = summarizeInstrumentDeclaration(dataset, "y");
+  const provenanceReady = Boolean(
+    typeof dataset?.sourceMethodReference === "string" &&
+    dataset.sourceMethodReference.trim() &&
+    dataset.provenanceStatus === "REFERENCE_RECORDED_NOT_VERIFIED"
+  );
+  const repeatabilityBlockers = [];
+  if (!provenanceReady) repeatabilityBlockers.push("record a method/source reference; its authenticity is not verified");
+  if (xInstrument.status !== "RECORDED_NOT_VERIFIED") {
+    repeatabilityBlockers.push("X instrument precision metadata is incomplete or invalid");
+  }
+  if (yInstrument.status !== "RECORDED_NOT_VERIFIED") {
+    repeatabilityBlockers.push("Y instrument precision metadata is incomplete or invalid");
+  }
+
+  const rows = Array.isArray(dataset?.pairs) ? dataset.pairs : [];
+  const groups = new Map();
+  rows.forEach((pair, index) => {
+    const x = readFiniteNumber(typeof pair?.x === "string" ? pair.x : "");
+    const y = readFiniteNumber(typeof pair?.y === "string" ? pair.y : "");
+    if (x === null || y === null) return;
+    const group = groups.get(x) ?? [];
+    group.push({row: index + 1, y});
+    groups.set(x, group);
+  });
+
+  const repeatedGroups = [...groups.entries()]
+    .filter(([, values]) => values.length >= 2)
+    .map(([x, values]) => {
+      let mean = 0;
+      let sumSquares = 0;
+      let minimum = Infinity;
+      let maximum = -Infinity;
+      values.forEach((entry, index) => {
+        const delta = entry.y - mean;
+        mean += delta / (index + 1);
+        sumSquares += delta * (entry.y - mean);
+        minimum = Math.min(minimum, entry.y);
+        maximum = Math.max(maximum, entry.y);
+      });
+      const sampleStandardDeviation = values.length > 1
+        ? Math.sqrt(Math.max(0, sumSquares / (values.length - 1))) : null;
+      return {
+        x, rows: values.map(entry => entry.row), count: values.length,
+        meanY: mean, sampleStandardDeviation, range: maximum - minimum
+      };
+    });
+
+  if (!repeatabilityBlockers.length && repeatedGroups.length === 0) {
+    return {
+      xInstrument, yInstrument,
+      repeatability: {
+        status: "NO_REPEATED_X_GROUPS",
+        groups: [],
+        blockers: [],
+        notes: ["No X value has two or more complete paired readings."]
+      }
+    };
+  }
+  if (repeatabilityBlockers.length) {
+    return {
+      xInstrument, yInstrument,
+      repeatability: {
+        status: "BLOCKED_INCOMPLETE_METADATA",
+        groups: [],
+        blockers: repeatabilityBlockers,
+        notes: ["Repeatability statistics are withheld until both axes have explicit instrument declarations and a recorded method/source reference."]
+      }
+    };
+  }
+  return {
+    xInstrument, yInstrument,
+    repeatability: {
+      status: "DESCRIPTIVE_REPEATED_READINGS",
+      groups: repeatedGroups,
+      blockers: [],
+      notes: [
+        "Same-X readings are only candidate repeats; confirm they were independent measurements made under the same method and conditions.",
+        "Sample standard deviation and observed range describe the entered Y readings only. Instrument-declared uncertainty is shown separately and is not combined with this scatter.",
+        "Instrument declarations and method references are user-entered, recorded but not independently authenticated."
+      ]
+    }
+  };
+}
+
 function quantile(sorted, probability) {
   const position = (sorted.length - 1) * probability;
   const lower = Math.floor(position);
