@@ -287,6 +287,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_UTRICULARIA_EMBEDDED_SPECIMEN_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-utricularia-embedded-specimen-followup.mjs"
       - "scripts/tests/phase4-1-biology-utricularia-embedded-specimen-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_embedded_moss_fern_hydrilla_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_EMBEDDED_MOSS_FERN_HYDRILLA_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-embedded-moss-fern-hydrilla-followup.mjs"
+      - "scripts/tests/phase4-1-biology-embedded-moss-fern-hydrilla-followup.test.mjs"
       - "scripts/validate-phase4-1-maganin-wire-followup.mjs"
       - "scripts/tests/phase4-1-maganin-wire-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MAGANIN_WIRE_2026_12_13.md"
@@ -568,6 +572,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_UTRICULARIA_EMBEDDED_SPECIMEN_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-utricularia-embedded-specimen-followup.mjs"
       - "scripts/tests/phase4-1-biology-utricularia-embedded-specimen-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_embedded_moss_fern_hydrilla_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_EMBEDDED_MOSS_FERN_HYDRILLA_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-embedded-moss-fern-hydrilla-followup.mjs"
+      - "scripts/tests/phase4-1-biology-embedded-moss-fern-hydrilla-followup.test.mjs"
       - "scripts/validate-phase4-1-maganin-wire-followup.mjs"
       - "scripts/tests/phase4-1-maganin-wire-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MAGANIN_WIRE_2026_12_13.md"
@@ -874,5 +882,9 @@ jobs:
         run: node scripts/validate-phase4-1-biology-utricularia-embedded-specimen-followup.mjs
       - name: Test Phase 4.1 Biology Utricularia embedded specimen role audit
         run: node --test scripts/tests/phase4-1-biology-utricularia-embedded-specimen-followup.test.mjs
+      - name: Validate Phase 4.1 Biology embedded Funaria/Dryopteris/Hydrilla role audit
+        run: node scripts/validate-phase4-1-biology-embedded-moss-fern-hydrilla-followup.mjs
+      - name: Test Phase 4.1 Biology embedded Funaria/Dryopteris/Hydrilla role audit
+        run: node --test scripts/tests/phase4-1-biology-embedded-moss-fern-hydrilla-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
