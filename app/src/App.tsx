@@ -54,7 +54,6 @@ function measureDerived<T>(id: string, calculate: () => T): T {
 }
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 const ResearchDatasetQualityPanel = lazy(() => import("./ResearchDatasetQualityPanel"));
-const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
@@ -1937,13 +1936,6 @@ export default function App() {
                         : "Reference recorded — not verified. A text entry is not source authentication or permission."}
                       {" "}Data origin is a user declaration and is not independently verified.
                     </p>
-                    <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
-                      <ResearchInstrumentMetadataFields
-                        dataset={researchDraft.dataset}
-                        onChange={updateResearchDatasetText}
-                        maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
-                      />
-                    </Suspense>
                     <div className="research-dataset-pairs">
                       {researchDraft.dataset.pairs.length === 0 && (
                         <p>No measurement pairs entered. Add a row when raw X and Y observations are available.</p>
@@ -1974,7 +1966,11 @@ export default function App() {
                     </div>
                   </section>
                   <Suspense fallback={<p role="status">Loading data-quality review…</p>}>
-                    <ResearchDatasetQualityPanel dataset={researchDraft.dataset} />
+                    <ResearchDatasetQualityPanel
+                      dataset={researchDraft.dataset}
+                      onInstrumentChange={updateResearchDatasetText}
+                      maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
+                    />
                   </Suspense>
                   <div className="research-draft-actions">
                     <button type="submit" className="setup-button">Preview research draft</button>
