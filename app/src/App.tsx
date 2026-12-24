@@ -54,7 +54,6 @@ function measureDerived<T>(id: string, calculate: () => T): T {
 }
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 const ResearchDatasetQualityPanel = lazy(() => import("./ResearchDatasetQualityPanel"));
-const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
@@ -201,6 +200,14 @@ type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-er
 type ResearchDraftEnvelope = { schemaVersion: 5; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
 const RESEARCH_DRAFT_SCHEMA_VERSION = 5;
+const RESEARCH_INSTRUMENT_FIELDS = [
+  ["research-x-instrument-name", "X instrument name / model", "xInstrumentName", 200, "text"],
+  ["research-x-instrument-uncertainty", "X stated uncertainty (±, same unit as X)", "xInstrumentUncertainty", 64, "decimal"],
+  ["research-x-instrument-reference", "X specification / calibration reference", "xInstrumentReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH, "text"],
+  ["research-y-instrument-name", "Y instrument name / model", "yInstrumentName", 200, "text"],
+  ["research-y-instrument-uncertainty", "Y stated uncertainty (±, same unit as Y)", "yInstrumentUncertainty", 64, "decimal"],
+  ["research-y-instrument-reference", "Y specification / calibration reference", "yInstrumentReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH, "text"]
+] as const;
 const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
@@ -1937,13 +1944,21 @@ export default function App() {
                         : "Reference recorded — not verified. A text entry is not source authentication or permission."}
                       {" "}Data origin is a user declaration and is not independently verified.
                     </p>
-                    <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
-                      <ResearchInstrumentMetadataFields
-                        dataset={researchDraft.dataset}
-                        onChange={updateResearchDatasetText}
-                        maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
-                      />
-                    </Suspense>
+                    <section className="research-protocol-section" aria-labelledby="research-instrument-metadata-heading">
+                      <div className="research-protocol-heading">
+                        <h4 id="research-instrument-metadata-heading">Instrument precision — enter only the value stated by the instrument or calibration source</h4>
+                      </div>
+                      <p>Enter the absolute ± uncertainty exactly as documented, in the same unit as that axis. Do not halve the least count or convert units. A reference entry is not independently verified.</p>
+                      <div className="research-protocol-grid">
+                        {RESEARCH_INSTRUMENT_FIELDS.map(([id, label, field, maxLength, inputMode]) => (
+                          <label key={id}>{label}
+                            <input id={id} maxLength={maxLength} inputMode={inputMode}
+                              value={researchDraft.dataset[field]}
+                              onChange={event => updateResearchDatasetText(field, event.target.value)} />
+                          </label>
+                        ))}
+                      </div>
+                    </section>
                     <div className="research-dataset-pairs">
                       {researchDraft.dataset.pairs.length === 0 && (
                         <p>No measurement pairs entered. Add a row when raw X and Y observations are available.</p>
