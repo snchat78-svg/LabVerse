@@ -18,7 +18,7 @@ function parseCsv(source,label){
  const headers=rows.shift();assert.ok(headers?.length,label+": missing headers");
  assert.equal(new Set(headers).size,headers.length,label+": duplicate headers");
  for(const values of rows)assert.equal(values.length,headers.length,label+": column-count mismatch");
- return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""]));
+ return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 const TASK="RBSE-XII-BIO-SP-Z01";
 const ids=["NCERT-BIO-WM-SPEC-047","NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-060","NCERT-BIO-WM-SPEC-123","NCERT-BIO-WM-SPEC-124","NCERT-BIO-WM-SPEC-176"];
