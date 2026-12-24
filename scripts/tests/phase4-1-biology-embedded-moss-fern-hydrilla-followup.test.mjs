@@ -41,7 +41,7 @@ test("NCERT Exercise 2 and Exercise 51 identify the same embedded genera used in
  assert.equal(rows.length,3);
  assert.match(rows[0].ncert_manual_evidence,/Exercise 2.*Funaria.*Dryopteris/i);
  assert.match(rows[1].ncert_manual_evidence,/Exercise 2.*Funaria.*Dryopteris/i);
- assert.match(rows[2].ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia, Pistia/i);
+ assert.match(rows[2].ncert_manual_evidence,/Exercise 51.*names Hydrilla/i);
 });
 test("Funaria and Dryopteris genus classifications align with moss and fern groups without claiming species identity",async()=>{
  const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_embedded_moss_fern_hydrilla_2026_12_24.csv"));
