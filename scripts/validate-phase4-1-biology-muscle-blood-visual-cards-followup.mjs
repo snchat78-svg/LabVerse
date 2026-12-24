@@ -46,7 +46,7 @@ for(const [id,label,printed,pdf,va,role] of [
  assert.equal(rec.inventory_or_stock_changed,"FALSE");
  assert.match(rec.source_identity_status,/NOT_BYTE_AUTHENTICATED/);
  assert.equal(rec.source_detail_visual_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
- assert.match(rec.manual_item_identity_status,new RegExp("no uploaded "+id+"-to-"+va+" exact item-identity crosswalk"));
+ assert.match(rec.manual_item_identity_status,new RegExp("no uploaded "+id.replace("NCERT-BIO-WM-","")+"-to-"+va+" exact item-identity crosswalk"));
  assert.match(rec.rights_status,/Do not copy NCERT/);
  assert.match(rec.safety_and_expert_status,/NEEDS_QUALIFIED_BIOLOGY_SUBJECT_REVIEW/);
  assert.match(rec.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page PDF.*does not match.*9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/);
