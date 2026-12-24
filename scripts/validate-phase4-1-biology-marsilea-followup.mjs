@@ -18,7 +18,7 @@ function parseCsv(source,label){
  const headers=rows.shift();assert.ok(headers?.length,label+": missing headers");
  assert.equal(new Set(headers).size,headers.length,label+": duplicate headers");
  for(const values of rows)assert.equal(values.length,headers.length,label+": column-count mismatch");
- return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""]));
+ return rows.filter(values=>values.some(value=>value.length)).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??""])));
 }
 const ITEM="NCERT-BIO-WM-SPEC-138", TASK="RBSE-XI-BIO-SP-02";
 const originalIds=["NCERT-BIO-WM-SPEC-103","NCERT-BIO-WM-SPEC-104","NCERT-BIO-WM-SPEC-105","NCERT-BIO-WM-SPEC-106","NCERT-BIO-WM-SPEC-107","NCERT-BIO-WM-SPEC-108","NCERT-BIO-WM-SPEC-109","NCERT-BIO-WM-SPEC-110","NCERT-BIO-WM-SPEC-111","NCERT-BIO-WM-SPEC-112","NCERT-BIO-WM-SPEC-135","NCERT-BIO-WM-SPEC-136","NCERT-BIO-WM-SPEC-142","NCERT-BIO-WM-SPEC-143","NCERT-BIO-WM-SPEC-144","NCERT-BIO-WM-SPEC-145"];
@@ -114,7 +114,7 @@ assert.match(report,/Marsilea quadrifolia L/);
 assert.match(report,/NOT_PROMOTED/);
 assert.match(report,/does not establish byte identity with the registered original NCERT specification/i);
 assert.match(report,/NOT_VISUALLY_CHECKED_THIS_PASS/);
-assert.match(report,/not establish.*actual specimen.*species/i);
+assert.match(report,/do not establish that the uploaded acrylic object is/i);
 assert.match(report,/No NCERT manual artwork, photos, specimen images and copied manual text are not included|NCERT manual artwork, photos, specimen images and copied manual text are not included/i);
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
 assert.match(workflow,/phase4_1_unlinked_item_followup_biology_marsilea_2026_12_24\.csv/);
