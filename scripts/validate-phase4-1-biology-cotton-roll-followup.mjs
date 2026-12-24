@@ -116,7 +116,7 @@ assert.equal(frozen[0].task_link_added,"FALSE");
 assert.equal(frozen[0].catalogue_mutated,"FALSE");
 
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_COTTON_ROLL_2026_12_24.md");
-assert.match(report,/manual item-index number 75 is not the uploaded specification's item ID SPEC-074/i);
+assert.match(report,/manual's item-index number 75 is not the uploaded specification's item ID SPEC-074/i);
 assert.match(report,/Exercise 24/);
 assert.match(report,/RBSE-XI-BIO-BM-04/);
 assert.match(report,/NOT_PROMOTED/);
