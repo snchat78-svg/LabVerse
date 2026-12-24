@@ -1,3 +1,14 @@
+## 2026-12-24 — Current phase checkpoint: app run #797 step 23; Cotton source data verified
+
+- Phase 1.1: IN PROGRESS — BN-01 original registered Biology-with-microscope specification bytes still not authenticated.
+- Phase 2: BLOCKED.
+- Phase 3: PARTIAL — Research Studio v5 precision/repeatability and exploratory fit implemented. Exact app run #797 (`51575926249`) for `5ed99ba...`: steps 1–22 pass at last check; step 23 mobile catalogue/analysis interaction measurement in progress; steps 24–28 pending.
+- Phase 4: DONE.
+- Phase 4.1: IN PROGRESS — Cotton Roll SPEC-074 candidate-only follow-up verified by Source-data run #577 SUCCESS (102 steps), together with Boiling Tube, Toothpicks and Muslin Cloth. No operational link or promotion.
+- Phases 5–6: NOT STARTED.
+- Next exact action: finish app run #797; if SUCCESS, resume BN-01 authorized source authentication. If blocked, next distinct unlinked Phase 4.1 item requires separate official-source/task evidence audit; do not repeat SPEC-033/070/077/075/074.
+
+---
 ## 2026-12-24 — Current checkpoint: Cotton source-data verified; React app #797 step 17 pending
 
 - Phase 1.1: IN PROGRESS — BN-01 registered Biology-with-microscope specification bytes still not authenticated.
