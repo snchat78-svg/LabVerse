@@ -1,3 +1,12 @@
+## 2026-12-24 — Cotton Roll candidate follow-up and source-data CI verified
+
+- Source-data Actions #577 (`51575570377`) completed SUCCESS on current Cotton validator/test changes. All 102 job steps passed. The four relevant Biology Phase 4.1 units—Boiling Tube, Toothpicks, Muslin Cloth and Cotton Roll—each passed their validators and focused regression suites.
+- Cotton Roll SPEC-074 was appended once to the XI Biology candidate traceability, consolidated identical copy, and six-pack task index for BM-04. Official NCERT manual evidence supports generic cotton placement only; no exact item equivalence, RBSE method approval or physical stock. Uploaded detail page remains uninspected and original bytes unauthenticated. No operational mapping/runtime/catalogue/stock changes.
+- Cotton report, CSV evidence ledger, validator and five regression tests are stored in the repository. Full evidence limits and rights boundary are in the report.
+- Latest app run #793 (`51575206037`) for browser/test SHA `63a1b5fc109e6791bfd9b429109c8577b725da37` remains IN_PROGRESS. At last check steps 1–23 passed, step 24 profiling attribution in progress; browser smoke/parity/stockroom still pending. Don't report app CI success yet.
+- Next: finish #793; then return to BN-01 original specification authentication on a materially different authorized route. If blocked, select next different unlinked Phase 4.1 item only after source/task audit. Do not repeat completed SPEC-033, 070, 077, 075, 074.
+
+---
 ## 2026-12-24 — Phase 4.1 Biology Cotton Roll evidence unit and CI regression repairs
 
 - Added `NCERT-BIO-WM-SPEC-074 — Cotton Roll` as one candidate-only comparator for `RBSE-XI-BIO-BM-04`. Original six XI candidates, including SPEC-070, preserved; SPEC-074 appended once in XI traceability, its byte-identical consolidated mirror and six-pack index.
