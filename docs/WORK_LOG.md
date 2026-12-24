@@ -1,3 +1,11 @@
+## 2026-12-24 — React app run #797 in progress after fixing Notebook status smoke expectations
+
+- `app/tests/smoke.mjs` now aligns all 18 Notebook instrument-transfer success-message checks with the concise component status (`Result and settings saved locally...`). Commit/test SHA `5ed99ba62c817cf7328de4913e50e24c3728562c`.
+- Exact-head React app Actions run #797 (`51575926249`) is IN_PROGRESS. Steps 1–16 pass, including TypeScript, Research Studio tests, production build/bundle, profiling and source-map preview. Step 17 source-frame mapping remains in progress; later PWA/mobile/smoke/parity/stockroom steps are not yet confirmed.
+- Source-data Actions run #577 (`51575570377`) is SUCCESS (102 steps), including four Biology Phase 4.1 follow-up validators/tests: Boiling Tube, Toothpicks, Muslin Cloth and Cotton Roll. Cotton Roll focused tests: all five passed.
+- Next: finish run #797; exact next status is source-map attribution step 17. If browser smoke later fails, inspect the exact new assertion rather than restoring redundant long UI copy. Then parity and full 515/515 stockroom coverage must run.
+
+---
 ## 2026-12-24 — Source-data run #577 SUCCESS; React notebook smoke copy aligned
 
 - Source-data run #577 (`51575570377`) finished SUCCESS (102 steps) on source/data SHA `4dff42cd2459bf36e071fada5023f41196fd9abd`. It passed the Boiling Tube, Toothpicks, Muslin Cloth and Cotton Roll validators/tests; Cotton Roll focused regression suite passed.
