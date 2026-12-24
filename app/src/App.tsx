@@ -200,6 +200,8 @@ type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-er
 type ResearchDraftEnvelope = { schemaVersion: 5; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
 const RESEARCH_DRAFT_SCHEMA_VERSION = 5;
+const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
+const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_INSTRUMENT_FIELDS = [
   ["research-x-instrument-name", "X instrument name / model", "xInstrumentName", 200, "text"],
   ["research-x-instrument-uncertainty", "X stated uncertainty (±, same unit as X)", "xInstrumentUncertainty", 64, "decimal"],
@@ -208,8 +210,6 @@ const RESEARCH_INSTRUMENT_FIELDS = [
   ["research-y-instrument-uncertainty", "Y stated uncertainty (±, same unit as Y)", "yInstrumentUncertainty", 64, "decimal"],
   ["research-y-instrument-reference", "Y specification / calibration reference", "yInstrumentReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH, "text"]
 ] as const;
-const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
-const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
 const RESEARCH_DATASET_MAX_PAIRS = 500;
 const RESEARCH_DATASET_MAX_VALUE_LENGTH = 64;
