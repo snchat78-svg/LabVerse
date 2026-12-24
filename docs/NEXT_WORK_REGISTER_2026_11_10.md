@@ -1,3 +1,23 @@
+## 2026-12-24 — Research Studio analysis increment verified; resume from BN-01 source gate
+
+**Completed Phase 3 app increment**
+- Added exploratory OLS fit for learner-entered paired research data: slope/intercept, Pearson r, R², RMSE, scatter/fit line restricted to observed X range and residual table.
+- Added pure unit tests and end-to-end Research Studio browser smoke assertions. Raw data is not changed; all complete pairs (including duplicates/IQR flags) remain included; incomplete/non-finite rows are reported and excluded only from the fit. The UI disclaims law verification, causal conclusions, predictions, extrapolation and approvals.
+- Full report: `docs/PHASE_3_RESEARCH_STUDIO_EXPLORATORY_LINEAR_FIT_2026_12_24.md`.
+- Exact app code/test SHA `1dc91a2f213ea799b65a17ac98bcd5bfcbb8e682`: [React app CI run #739 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51519260546). TypeScript, tests, build, 8 KiB research chunk cap, PWA/offline, mobile/profile checks, browser smoke, **16/16 parity groups**, and **515/515 stockroom IDs/routes** passed.
+- Research lazy panel measured 6,793 B gzip under 8 KiB cap. Research Studio path 115,052/122,880 B, common task path 122,810/122,880 B, CSS 11,221/11,264 B; common path margins remain narrow.
+
+**Priority 1 — RBSE-XII-BIO-BN-01 source authentication**
+- Preserve both historical 59,620,970-byte/199-page fingerprints separately: `c88112e9013d37028091214dc5473eb81af6bf6cc54e71b266aee779826517d2` and `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`.
+- Do not repeat the same failed GeM runner, use third-party tender mirrors, merge hashes or request re-upload. Try only a materially different authorized official NCERT/GeM retrieval route. If complete bytes arrive, preserve as a new source variant, verify bytes/page count/SHA-256/edition/cover/index, then inspect SPEC-007 PDF p.16 and SPEC-009 PDF p.18.
+- Keep the 10 mg versus 10 g boric-acid method discrepancy and live pollen practical blocked pending authoritative source/corrigendum and qualified Botany review.
+
+**Next Phase 3 increment:** measurement uncertainty and repeatability summaries, but only with declared instrument precision and provenance. No assumed uncertainty rules or generic expected bands.
+
+**Never skip gates:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5–6 NOT STARTED. No physical apparatus stock/approval, 3D simulator or validated scientific law/result was added by this analysis increment.
+
+---
+
 ## 2026-12-24 — Phase 4.1 Biology Muslin Cloth candidate-only follow-up
 
 - Evidence unit: `NCERT-BIO-WM-SPEC-075 — Muslin Cloth`. The frozen 8-Dec inventory reconciliation had zero candidate task references; the current stockroom audit still says `NOT_LINKED` and has no operational item page.
