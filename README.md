@@ -1,3 +1,12 @@
+## 2026-12-24 — Verified Research Studio analysis and automatic PWA deployment
+
+- Research Studio adds exploratory least-squares analysis on learner-entered data (slope/intercept, r, R², RMSE, observed-range graph and residuals). It retains complete observations and explicitly does not claim causal results, scientific-law verification, prediction or method approval. Details: [Phase 3 report](docs/PHASE_3_RESEARCH_STUDIO_EXPLORATORY_LINEAR_FIT_2026_12_24.md).
+- React app [Actions run #746 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51520558306) verified the deployment workflow gate and its tests; prior app run [#739 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51519260546) verified the exploratory-fit implementation.
+- GitHub Pages now auto-deploys after successful React app checks on `main`, using the exact tested commit. Successful Pages run [#51520935899](https://github.com/snchat78-svg/LabVerse/actions/runs/51520935899) published the PWA and static dashboard to https://snchat78-svg.github.io/LabVerse/. Manual deployment remains available.
+- An already-installed offline PWA updates only after network access, service-worker update and reload/reopen.
+
+---
+
 ## 2026-12-24 — Phase 3 Research Studio exploratory linear-fit analysis: implemented and verified
 
 - Added pure `fitExploratoryLinearTrend()` analysis for learner-entered paired X–Y datasets. Research Studio now shows least-squares slope/intercept, Pearson r, R², RMSE, an observed-pairs scatter plot with a fit line restricted to the observed X interval, and row-level residuals.
