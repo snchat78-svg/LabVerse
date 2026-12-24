@@ -118,7 +118,7 @@ const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SALVINIA_
 assert.match(report,/Figure 3\.3 \(printed p\.31\)/);
 assert.match(report,/Fern and Salvinia/);
 assert.match(report,/NOT_PROMOTED/);
-assert.match(report,/NOT_BYTE_AUTHENTICATED/);
+assert.match(report,/does not authenticate this copy against the registered original NCERT specification/i);
 assert.match(report,/NOT_VISUALLY_CHECKED_THIS_PASS/);
 assert.match(report,/does not establish that the RBSE spotting station specifically requires Salvinia/i);
 assert.match(report,/no NCERT illustration, photo, textbook page image or copied lesson text/i);
