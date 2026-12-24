@@ -1,3 +1,17 @@
+## 2026-12-24 — Phase 4.1 Biology Toothpicks candidate-only follow-up: implementation committed; exact-head CI pending
+
+- New evidence unit: `NCERT-BIO-WM-SPEC-077 — A Box of Toothpicks`. The frozen 8-Dec unlinked-inventory row recorded zero task candidates; the current stockroom item audit still says `NOT_LINKED`, with no operational item page.
+- The separate official NCERT *Manual of Secondary Stage Biology Laboratory Kit* (2018), Exercise 5, printed p.4, names a toothpick in temporary animal-tissue slide preparation and describes the cheek-cell/squamous-epithelium preparation step. This is **preparation-step comparator evidence only** for the squamous-epithelium component of `RBSE-XI-BIO-SP-04`; it does not identify the tissue slide/specimen or establish an RBSE method.
+- Added SPEC-077 once to the candidate-only fields for SP-04 in `rbse_xi_biology_traceability.csv`, its synchronized consolidated copy, and the six-pack task index. Existing candidate order preserved; no other task row changed. Added the evidence ledger, report, deterministic validator and 5 focused regression tests; both push and pull_request source-data CI path filters and steps are wired.
+- Source catalogue says wooden, one pointed end, 63 mm, one box of 100; its historical uploaded-source hash is retained separately and is **not byte-authenticated against NCERT**. The current source row says the individual detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`. No detail-page visual inspection is claimed.
+- No canonical practical-register crosswalk, dashboard `sourceItemIds`, inventory, physical stock, procurement, method approval, specimen/consent/biosafety/teacher approval, rights permission, 3D asset, simulator or scientific result changed. SPEC-077 remains `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / `NOT_PROMOTED`.
+- The NCERT manual carries **ALL RIGHTS RESERVED** and a kit-only distribution note; no reuse permission was established. The official PDF screenshot endpoint was unavailable, so only its extracted text layer was reviewed.
+- **Verification state:** exact-head source-data CI and focused tests are pending; record a PASS only after GitHub Actions reports the same `main` HEAD as the workflow `head_sha`.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** priority 1 remains BN-01 source authentication via a materially different authorized official NCERT/GeM route; preserve the two historic fingerprints, authenticate/version-check any newly retrieved bytes, then inspect SPEC-007 PDF p.16 and SPEC-009 PDF p.18. Do not repeat the refused GeM runner path, use tender mirrors, merge historical hashes, or ask for another upload. Keep the 10 mg vs 10 g method discrepancy and live pollen practical blocked pending authenticated source/erratum and qualified Botany review. If the primary route remains unavailable, continue with the next distinct unlinked Phase 4.1 item only after its own official-source evidence audit; do not repeat SPEC-033 or SPEC-070.
+
+---
+
 ## 2026-12-23 — Phase 4.1 Biology Boiling Tube candidate-only follow-up: verified
 
 - New evidence unit: NCERT-BIO-WM-SPEC-070 — Boiling Tube. The frozen 8-Dec stockroom reconciliation recorded no task candidate. Official NCERT Secondary Stage Biology Kit Manual (2018), Exercise 24, printed p.40, names a boiling tube in the same flower-bud/germinating-seed respiration practical; this is a task-scope comparator for RBSE-XI-BIO-BM-04 only.
