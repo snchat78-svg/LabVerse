@@ -32,7 +32,7 @@ assert.equal(rec.followup_id,"PH4.1-BIO-SALVINIA-01");
 assert.equal(rec.item_id,ITEM);
 assert.equal(rec.item_name,"Embedded Specimen - Salvinia");
 assert.equal(rec.target_rbse_task_id,TASK);
-assert.match(rec.rbse_source_scope,/Fern.*spotting item 2/i);
+assert.match(rec.rbse_source_scope,/spotting Section B item 2 lists Fern/i);
 assert.match(rec.ncert_comparator_scope,/Figure 3\.3.*printed p\.31.*Pteridophytes.*Fern.*Salvinia/i);
 assert.match(rec.uploaded_source_index_scope,/PDF p\.161.*printed p\.156/i);
 assert.match(rec.uploaded_source_index_scope,/not inspected/i);
