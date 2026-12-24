@@ -50,7 +50,7 @@ test("RBSE Z01 asks for permanent T.S. slides, not a visual card",async()=>{
  const rows=parseCsv(await read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"));
  const row=rows.find(x=>x.canonical_task_id==="RBSE-XII-BIO-SP-Z01");assert.ok(row);
  assert.equal(row.canonical_task_title,"Permanent T.S. slide of testis/ovary");
- assert.match(row.rbse_source_title,/permanent slide of T\.S\. of testis\/ovary/i);
+ assert.match(row.rbse_source_title,/permanent slide of T\.S\. testis\/ovary/i);
  assert.equal(row.rbse_source_pdf_page_range,"145–147");
  assert.equal(row.rbse_source_official_byte_identity_status,"NOT_VERIFIED");
 });
