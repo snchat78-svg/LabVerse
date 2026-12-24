@@ -1,3 +1,12 @@
+## 2026-12-24 — GitHub Pages auto-deployment enabled; verified PWA publication
+
+- `main` now auto-deploys the learner-facing React PWA and static dashboard only after the named **LabVerse React app checks** workflow completes successfully on `main`. The deployment job checks out the exact `workflow_run.head_sha`, then typechecks, verifies canonical subject data, builds, checks bundle budget, runs PWA/offline acceptance, and uploads/deploys the GitHub Pages artifact. Manual `workflow_dispatch` remains available.
+- The deployment gate and exact-commit checkout are covered by `app/tests/pages-workflow-contract.mjs`; app-check run #746 includes that test.
+- Successful deployment run [#51520935899 — run #7](https://github.com/snchat78-svg/LabVerse/actions/runs/51520935899) created the Pages deployment for exact verified code/test SHA `5f80534215a4bdc32ece51304300397f65daf1b7`. The Pages workflow log evaluated the environment URL as **https://snchat78-svg.github.io/LabVerse/**.
+- This does not alter the offline cache already installed on a device. An installed PWA needs network access to receive the service-worker update; reload/reopen after the update is available.
+
+---
+
 ## 2026-12-24 — Latest active handoff: Research Studio linear-fit analysis verified; BN-01 remains first priority
 
 ### Completed app work
