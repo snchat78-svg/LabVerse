@@ -6,7 +6,7 @@
 - Phase 4: DONE.
 - Phase 4.1: IN PROGRESS.
 - Phases 5–6: NOT STARTED.
-- Current `main` checkpoint: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`. Run #777 URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540294769. Steps 1–9 pass at last check; Chromium setup remains in progress. Do not overstate completion.
+- Current implementation/test SHA on `main`: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`; documentation-only commits follow it. Run #777 URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540294769. Steps 1–9 pass at last check; Chromium setup remains in progress. Do not overstate completion.
 - Immediate next action: inspect exact-head run #777. If successful, resume BN-01 using only a materially different authorized official route returning complete bytes. Do not repeat the refused GeM route, use mirrors or request a re-upload.
 
 ---
