@@ -173,10 +173,18 @@ type ResearchDataset = {
   origin: ResearchDatasetOrigin;
   sourceMethodReference: string;
   provenanceStatus: ResearchDatasetProvenanceStatus;
+  xInstrumentName: string;
+  xInstrumentUncertainty: string;
+  xInstrumentReference: string;
+  yInstrumentName: string;
+  yInstrumentUncertainty: string;
+  yInstrumentReference: string;
   pairs: ResearchDataPair[];
 };
 type ResearchDatasetTextField = "xVariableName" | "xVariableDefinition" | "xUnit" |
-  "yVariableName" | "yVariableDefinition" | "yUnit" | "sourceMethodReference";
+  "yVariableName" | "yVariableDefinition" | "yUnit" | "sourceMethodReference" |
+  "xInstrumentName" | "xInstrumentUncertainty" | "xInstrumentReference" |
+  "yInstrumentName" | "yInstrumentUncertainty" | "yInstrumentReference";
 type ResearchDraft = {
   question: string; hypothesis: string; alternative: string; independentVariable: string;
   dependentVariable: string; controls: string; protocolObjective: string; methodProvenance: string;
@@ -191,7 +199,7 @@ type ResearchDraftLoad = {
 type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
 type ResearchDraftEnvelope = { schemaVersion: 4; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
-const RESEARCH_DRAFT_SCHEMA_VERSION = 4;
+const RESEARCH_DRAFT_SCHEMA_VERSION = 5;
 const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
@@ -210,7 +218,10 @@ const EMPTY_RESEARCH_DATASET: ResearchDataset = {
   xVariableName: "", xVariableDefinition: "", xUnit: "",
   yVariableName: "", yVariableDefinition: "", yUnit: "",
   origin: "LEARNER_ENTERED", sourceMethodReference: "",
-  provenanceStatus: "NOT_PROVIDED", pairs: []
+  provenanceStatus: "NOT_PROVIDED",
+  xInstrumentName: "", xInstrumentUncertainty: "", xInstrumentReference: "",
+  yInstrumentName: "", yInstrumentUncertainty: "", yInstrumentReference: "",
+  pairs: []
 };
 const EMPTY_RESEARCH_DRAFT: ResearchDraft = {
   question: "", hypothesis: "", alternative: "", independentVariable: "",
@@ -236,7 +247,7 @@ function isFiniteNumericObservation(value: string): boolean {
   return /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/.test(trimmed) &&
     Number.isFinite(Number(trimmed));
 }
-function parseResearchDataset(value: unknown, legacySchemaV3 = false): ResearchDataset | null {
+function parseResearchDataset(value: unknown, legacySchemaV3 = false, legacyPrecisionFields = false): ResearchDataset | null {
   if (!isRecord(value)) return null;
   const boundedText = (key: string, limit: number) =>
     typeof value[key] === "string" && (value[key] as string).length <= limit;
@@ -247,6 +258,12 @@ function parseResearchDataset(value: unknown, legacySchemaV3 = false): ResearchD
        !boundedText("yVariableDefinition", RESEARCH_DATASET_MAX_DEFINITION_LENGTH))) ||
       !boundedText("xUnit", 64) || !boundedText("yVariableName", 200) || !boundedText("yUnit", 64) ||
       !boundedText("sourceMethodReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH) ||
+      (!legacyPrecisionFields && (
+        !boundedText("xInstrumentName", 200) || !boundedText("xInstrumentUncertainty", 64) ||
+        !boundedText("xInstrumentReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH) ||
+        !boundedText("yInstrumentName", 200) || !boundedText("yInstrumentUncertainty", 64) ||
+        !boundedText("yInstrumentReference", RESEARCH_DRAFT_MAX_FIELD_LENGTH)
+      )) ||
       (value.origin !== "LEARNER_ENTERED" && value.origin !== "IMPORTED") ||
       (value.provenanceStatus !== "NOT_PROVIDED" &&
        value.provenanceStatus !== "REFERENCE_RECORDED_NOT_VERIFIED") ||
@@ -285,7 +302,14 @@ function parseResearchDataset(value: unknown, legacySchemaV3 = false): ResearchD
     yVariableDefinition: legacyDefinitionsMissing ? "" : value.yVariableDefinition as string,
     yUnit: value.yUnit as string,
     origin: value.origin as ResearchDatasetOrigin, sourceMethodReference,
-    provenanceStatus: expectedStatus, pairs
+    provenanceStatus: expectedStatus,
+    xInstrumentName: legacyPrecisionFields ? "" : value.xInstrumentName as string,
+    xInstrumentUncertainty: legacyPrecisionFields ? "" : value.xInstrumentUncertainty as string,
+    xInstrumentReference: legacyPrecisionFields ? "" : value.xInstrumentReference as string,
+    yInstrumentName: legacyPrecisionFields ? "" : value.yInstrumentName as string,
+    yInstrumentUncertainty: legacyPrecisionFields ? "" : value.yInstrumentUncertainty as string,
+    yInstrumentReference: legacyPrecisionFields ? "" : value.yInstrumentReference as string,
+    pairs
   };
 }
 function hasResearchDraftContent(draft: ResearchDraft): boolean {
@@ -295,7 +319,9 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
   const dataset = draft.dataset;
   const datasetMetadata = [
     dataset.xVariableName, dataset.xVariableDefinition, dataset.xUnit,
-    dataset.yVariableName, dataset.yVariableDefinition, dataset.yUnit, dataset.sourceMethodReference
+    dataset.yVariableName, dataset.yVariableDefinition, dataset.yUnit, dataset.sourceMethodReference,
+    dataset.xInstrumentName, dataset.xInstrumentUncertainty, dataset.xInstrumentReference,
+    dataset.yInstrumentName, dataset.yInstrumentUncertainty, dataset.yInstrumentReference
   ].some(value => value.trim().length > 0);
   const datasetPairs = dataset.pairs.some(pair =>
     pair.x.trim().length > 0 || pair.y.trim().length > 0
@@ -304,7 +330,8 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
 }
 function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
   if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2 &&
-      value.schemaVersion !== 3 && value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
+      value.schemaVersion !== 3 && value.schemaVersion !== 4 &&
+      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
       typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
       !isRecord(value.draft)) return null;
   const draftRecord = value.draft;
@@ -322,8 +349,13 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
         status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
     if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
   }
-  if (value.schemaVersion === 3 || value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
-    const dataset = parseResearchDataset(draftRecord.dataset, value.schemaVersion === 3);
+  if (value.schemaVersion === 3 || value.schemaVersion === 4 ||
+      value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
+    const dataset = parseResearchDataset(
+      draftRecord.dataset,
+      value.schemaVersion === 3,
+      value.schemaVersion === 3 || value.schemaVersion === 4
+    );
     if (!dataset) return null;
     draft.dataset = dataset;
   }
@@ -1904,6 +1936,38 @@ export default function App() {
                         : "Reference recorded — not verified. A text entry is not source authentication or permission."}
                       {" "}Data origin is a user declaration and is not independently verified.
                     </p>
+                    <section className="research-protocol-section" aria-labelledby="research-instrument-metadata-heading">
+                      <div className="research-protocol-heading">
+                        <h4 id="research-instrument-metadata-heading">Instrument precision — enter only the value stated by the instrument or calibration source</h4>
+                      </div>
+                      <p>Enter the absolute ± uncertainty exactly as documented, in the same unit as that axis. Do not halve the least count or convert units. A reference entry is not independently verified.</p>
+                      <div className="research-protocol-grid">
+                        <label>X instrument name / model
+                          <input id="research-x-instrument-name" maxLength={200} value={researchDraft.dataset.xInstrumentName}
+                            onChange={event => updateResearchDatasetText("xInstrumentName", event.target.value)} />
+                        </label>
+                        <label>X stated uncertainty (±, same unit as X)
+                          <input id="research-x-instrument-uncertainty" inputMode="decimal" maxLength={64} value={researchDraft.dataset.xInstrumentUncertainty}
+                            onChange={event => updateResearchDatasetText("xInstrumentUncertainty", event.target.value)} />
+                        </label>
+                        <label>X specification / calibration reference
+                          <input id="research-x-instrument-reference" maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH} value={researchDraft.dataset.xInstrumentReference}
+                            onChange={event => updateResearchDatasetText("xInstrumentReference", event.target.value)} />
+                        </label>
+                        <label>Y instrument name / model
+                          <input id="research-y-instrument-name" maxLength={200} value={researchDraft.dataset.yInstrumentName}
+                            onChange={event => updateResearchDatasetText("yInstrumentName", event.target.value)} />
+                        </label>
+                        <label>Y stated uncertainty (±, same unit as Y)
+                          <input id="research-y-instrument-uncertainty" inputMode="decimal" maxLength={64} value={researchDraft.dataset.yInstrumentUncertainty}
+                            onChange={event => updateResearchDatasetText("yInstrumentUncertainty", event.target.value)} />
+                        </label>
+                        <label>Y specification / calibration reference
+                          <input id="research-y-instrument-reference" maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH} value={researchDraft.dataset.yInstrumentReference}
+                            onChange={event => updateResearchDatasetText("yInstrumentReference", event.target.value)} />
+                        </label>
+                      </div>
+                    </section>
                     <div className="research-dataset-pairs">
                       {researchDraft.dataset.pairs.length === 0 && (
                         <p>No measurement pairs entered. Add a row when raw X and Y observations are available.</p>
