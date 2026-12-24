@@ -2,11 +2,11 @@
 
 - Phase 1.1: IN PROGRESS — BN-01 exact official Biology-with-microscope specification binary still not authenticated; current NCERT listing exists, direct attachment inaccessible.
 - Phase 2: BLOCKED.
-- Phase 3: PARTIAL — exploratory linear fit and declared instrument precision/repeatability implemented; latest corrective exact-head React app Actions run #777 is IN PROGRESS, not yet verified end-to-end.
+- Phase 3: PARTIAL — exploratory linear fit and declared instrument precision/repeatability implemented; final code SHA `a37c47a...` is under exact-head React app Actions run #783 IN PROGRESS, not yet verified end-to-end.
 - Phase 4: DONE.
 - Phase 4.1: IN PROGRESS.
 - Phases 5–6: NOT STARTED.
-- Current implementation/test SHA on `main`: `de184e9faf9edd7ff4f2df1a50ae122187ba1b97`; documentation-only commits follow it. Run #777 URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540294769. Steps 1–9 pass at last check; Chromium setup remains in progress. Do not overstate completion.
+- Current implementation/test SHA on `main`: `a37c47a1efff0b3fa7840d5d198229fda3e55add`; documentation-only commits follow it. Run #783 URL: https://github.com/snchat78-svg/LabVerse/actions/runs/51540784283. Steps 1–9 pass at last check; Chromium setup remains in progress. Do not overstate completion.
 - Immediate next action: inspect exact-head run #777. If successful, resume BN-01 using only a materially different authorized official route returning complete bytes. Do not repeat the refused GeM route, use mirrors or request a re-upload.
 
 ---
