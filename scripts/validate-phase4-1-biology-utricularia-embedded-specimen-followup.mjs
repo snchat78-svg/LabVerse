@@ -32,7 +32,7 @@ assert.equal(rec.target_rbse_task_id,TASK);
 assert.match(rec.rbse_source_scope,/2026–2027.*PDF page 146.*Hydrilla, Vallisneria or any other hydric plant/i);
 assert.match(rec.rbse_source_scope,/2249c6233817ba625460a97b1fab829d57d5ce6842a19bb12be80794c40e7e34.*18,279,805 bytes/);
 assert.match(rec.ncert_manual_evidence,/Exercise 51.*Utricularia, Hydrilla, Marsilea, Salvinia and Pistia/i);
-assert.match(rec.independent_taxonomic_evidence,/U\. caerulea.*terrestrial.*U\. aurea.*U\. exoleta.*aquatic/i);
+assert.match(rec.independent_taxonomic_evidence,/terrestrial U\. caerulea.*aquatic U\. aurea.*U\. exoleta/i);
 assert.match(rec.uploaded_source_index_scope,/printed manual page 151.*indexed PDF page 156/i);
 assert.match(rec.uploaded_source_index_scope,/Acrylic embedded specimen/);
 assert.match(rec.uploaded_source_index_scope,/85 x 60 x 14 mm/);
