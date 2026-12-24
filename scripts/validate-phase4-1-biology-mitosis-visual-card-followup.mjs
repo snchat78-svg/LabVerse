@@ -49,6 +49,7 @@ assert.match(rec.manual_item_identity_status,/no uploaded SPEC-121-to-VA-38 item
 assert.match(rec.rights_status,/Do not copy NCERT VA-38 card artwork/i);
 assert.match(rec.safety_and_expert_status,/NEEDS_QUALIFIED_BIOLOGY_SUBJECT_REVIEW/);
 assert.match(rec.pdf_visual_review_limit,/SPEC-121.*detail page was not inspected/i);
+assert.match(rec.pdf_visual_review_limit,/MSCL_copy\.pdf.*65 PDF pages.*db08a381ed1d349dc6ee292c05610d74683cd65b1308223e8472cb4ca2fe5b9d.*does not match.*9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/i);
 
 const spec=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),"source catalogue").filter(row=>row.source_row_id===ITEM);
 assert.equal(spec.length,1);
