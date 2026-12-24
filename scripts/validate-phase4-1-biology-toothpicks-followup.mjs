@@ -22,7 +22,7 @@ assert.match(rec.excluded_scope,/does not prove this uploaded toothpick is an NC
 assert.equal(rec.relationship_type,"NCERT_PREPARATION_STEP_COMPARATOR_CANDIDATE_ONLY");
 assert.equal(rec.promotion_status,"NOT_PROMOTED");assert.equal(rec.operational_task_link_added,"FALSE");assert.equal(rec.inventory_or_stock_changed,"FALSE");
 assert.match(rec.source_identity_status,/NOT_BYTE_AUTHENTICATED/);assert.match(rec.source_detail_visual_status,/NOT_VISUALLY_CHECKED_THIS_PASS/);
-assert.match(rec.rights_status,/ALL RIGHTS RESERVED/);assert.match(rec.rights_status,/No reuse permission/);
+assert.match(rec.rights_status,/ALL RIGHTS RESERVED/);assert.match(rec.rights_status,/No reuse licence or permission/);
 assert.match(rec.safety_status,/consent process/);assert.match(rec.pdf_visual_review_limit,/screenshot endpoint was unavailable/i);
 
 const src=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),"Biology source catalogue").filter(r=>r.source_row_id===ITEM);assert.equal(src.length,1);
