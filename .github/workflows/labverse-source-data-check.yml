@@ -271,6 +271,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_GAMETOGENESIS_VISUAL_CARDS_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-gametogenesis-visual-cards-followup.mjs"
       - "scripts/tests/phase4-1-biology-gametogenesis-visual-cards-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_blastula_visual_card_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_BLASTULA_VISUAL_CARD_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-blastula-visual-card-followup.mjs"
+      - "scripts/tests/phase4-1-biology-blastula-visual-card-followup.test.mjs"
       - "scripts/validate-phase4-1-maganin-wire-followup.mjs"
       - "scripts/tests/phase4-1-maganin-wire-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MAGANIN_WIRE_2026_12_13.md"
@@ -536,6 +540,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_GAMETOGENESIS_VISUAL_CARDS_2026_12_24.md"
       - "scripts/validate-phase4-1-biology-gametogenesis-visual-cards-followup.mjs"
       - "scripts/tests/phase4-1-biology-gametogenesis-visual-cards-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_blastula_visual_card_2026_12_24.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_BLASTULA_VISUAL_CARD_2026_12_24.md"
+      - "scripts/validate-phase4-1-biology-blastula-visual-card-followup.mjs"
+      - "scripts/tests/phase4-1-biology-blastula-visual-card-followup.test.mjs"
       - "scripts/validate-phase4-1-maganin-wire-followup.mjs"
       - "scripts/tests/phase4-1-maganin-wire-followup.test.mjs"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_MAGANIN_WIRE_2026_12_13.md"
@@ -826,5 +834,9 @@ jobs:
         run: node scripts/validate-phase4-1-biology-gametogenesis-visual-cards-followup.mjs
       - name: Test Phase 4.1 Biology gametogenesis visual-card role audit
         run: node --test scripts/tests/phase4-1-biology-gametogenesis-visual-cards-followup.test.mjs
+      - name: Validate Phase 4.1 Biology blastula visual-card role audit
+        run: node scripts/validate-phase4-1-biology-blastula-visual-card-followup.mjs
+      - name: Test Phase 4.1 Biology blastula visual-card role audit
+        run: node --test scripts/tests/phase4-1-biology-blastula-visual-card-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
