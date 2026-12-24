@@ -466,14 +466,14 @@ export default function ObservationNotebook({
   const statusMessage: Record<NotebookStatus, string> = {
     empty: "No observations saved for this subject yet.",
     saved: "Observations saved locally on this device. They are not uploaded or synced.",
-    invalid: "An invalid or unsupported notebook was ignored. Exported backups are not changed.",
-    unavailable: "Browser storage is unavailable. Export a backup before closing this page.",
-    "invalid-entry": "Check the observation fields: label/value are required; trial must be a whole number from 1 to 1,000.",
-    "import-error": "Import rejected. Choose a valid LabVerse notebook JSON for this subject; the current entries were not changed.",
-    exported: "Notebook export prepared. Keep the file as a backup or open the CSV in a spreadsheet.",
-    full: "This notebook reached its 1,000-record limit. Export a backup before removing older entries.",
-    "transfer-saved": "Calculated result and instrument settings saved locally with the practical link. They are not uploaded or synced.",
-    "transfer-error": "Instrument result was not saved. Check its practical link and notebook field limits, then try again."
+    invalid: "Invalid/unsupported notebook ignored; exported backups are unchanged.",
+    unavailable: "Storage unavailable. Export a backup before closing.",
+    "invalid-entry": "Label and value are required; trial must be a whole number from 1 to 1,000.",
+    "import-error": "Import rejected. Choose valid LabVerse notebook JSON for this subject; existing entries are unchanged.",
+    exported: "Export prepared. Keep a backup; CSV opens in a spreadsheet.",
+    full: "Notebook full (1,000 records). Export before removing older entries.",
+    "transfer-saved": "Result and settings saved locally with the practical link; not uploaded or synced.",
+    "transfer-error": "Result not saved. Check the practical link and notebook field limits."
   };
 
   return (
@@ -486,7 +486,7 @@ export default function ObservationNotebook({
         <span className="observation-count">{records.length} / {NOTEBOOK_MAX_RECORDS} entries</span>
       </div>
       <p className="observation-intro">
-        Record raw observations or explicitly transferred instrument calculations. Transferred results retain calculator settings, scale readings, zero correction and the practical link.
+        Record raw readings or transferred results with calculator settings, scale readings, zero correction and the practical link.
       </p>
 
       <div className="observation-form-context">
@@ -657,12 +657,12 @@ export default function ObservationNotebook({
           </p>
         )}
         <p className="observation-analysis-note">
-          Descriptive statistics only. Readings are grouped by practical, exact measurement label and unit. Raw entries are not changed; no outliers are removed and no prediction, instrument-accuracy claim, uncertainty estimate or practical approval is generated.
+          Descriptive statistics only; grouped by practical, exact label and unit. Raw entries and outliers are retained.
         </p>
       </section>
 
       <p className="observation-boundary">
-        The notebook preserves the original observations. The summary above describes only the saved numeric values; it does not validate the method, calibrate an instrument, predict a result or certify a practical.
+        Original entries are preserved. This summary does not validate methods, calibrate instruments, estimate uncertainty, predict results or approve a practical.
       </p>
     </section>
   );
