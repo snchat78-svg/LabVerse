@@ -1,3 +1,15 @@
+## 2026-12-24 — Research Studio exploratory linear-fit analysis VERIFIED
+
+- Added `fitExploratoryLinearTrend()` to the paired-dataset analysis path. Research Studio now displays OLS slope/intercept, Pearson r, R², RMSE, an observed-pairs scatter plot with a fit line limited to the observed X interval, and an expandable residual table.
+- All complete finite numeric pairs are retained, including duplicates and IQR-flagged observations. Incomplete/non-finite rows are reported and excluded only from the fit; raw entries remain unchanged. Minimum 3 complete pairs and X variation are required.
+- Explicit limits: descriptive statistics only, no causal claim, no law verification, no extrapolation/predictions, no p-values or confidence intervals, and no source-backed expected range without all evidence/review gates. This does not turn the workspace into a validated scientific model.
+- Exact code/test SHA `1dc91a2f213ea799b65a17ac98bcd5bfcbb8e682`: React app Actions [#51519260546 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/51519260546). TypeScript, pure tests, production build/budget, offline/PWA, mobile diagnostics, React smoke, 16 parity groups and stockroom 515/515 IDs + 515/515 memberships all passed.
+- Bundle measurement: Research Studio lazy chunk **6,793 B gzip / 8 KiB cap**; Research Studio path **115,052 / 122,880 B**; worst one-subject/one-task path **122,810 / 122,880 B**; CSS **11,221 / 11,264 B**. Keep common-path additions and global CSS very small.
+- Detailed report: `docs/PHASE_3_RESEARCH_STUDIO_EXPLORATORY_LINEAR_FIT_2026_12_24.md`.
+- **Next app work:** improve repeatability and measurement-uncertainty review only after instrument precision and data provenance are captured explicitly. Keep source-backed expected ranges empty until their content, exact unit/definition, rights, method, hazard and qualified-review gates pass. Overall repository next priority remains BN-01 original source authentication.
+
+---
+
 ## 2026-12-15 — Phase 3 cross-subject Analysis + Notebook isolation VERIFIED
 
 - Latest exact code/test head: https://github.com/snchat78-svg/LabVerse/commit/0d86d69e4f3b0700259afe62fbd09252d8914595. React app [Actions #516 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/49559159320), matching `head_sha=0d86d69e4f3b0700259afe62fbd09252d8914595`.
