@@ -1,3 +1,17 @@
+## 2026-12-24 — Latest active handoff: Muslin Cloth evidence added; BN-01 source gate still open
+
+- Completed a bounded Phase 4.1 unit for `NCERT-BIO-WM-SPEC-075 — Muslin Cloth`, historically unlinked in the 8-Dec inventory snapshot.
+- Official NCERT Secondary Stage Biology Kit Manual (2018), Exercise 23, printed p.38, and official Class XI Biology Laboratory Manual (2025–26), Exercise 23, support only the muslin-cloth filtration substep in plant-pigment paper chromatography. Candidate task: `RBSE-XI-BIO-BN-03`. This does not establish RBSE method equivalence or exact kit item identity.
+- Candidate SPEC-075 was appended once after the six previous IDs to the XI Biology traceability, its consolidated mirror (kept byte-identical), and six-pack task index. Canonical crosswalk, runtime dashboard sourceItemIds, inventory and stock records were not changed.
+- Uploaded catalogue record is OCR-only: material not specified, dimensions 150 × 150 mm, quantity one, PDF p.89 / printed p.84. Individual item detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`; historical uploaded hash is not NCERT byte authentication. No filter-grade/size-fit claim.
+- Evidence/report: `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_MUSLIN_CLOTH_2026_12_24.md`; row ledger: `data/catalogues/phase4_1_unlinked_item_followup_biology_muslin_cloth_2026_12_24.csv`; validator/test paths: `scripts/validate-phase4-1-biology-muslin-cloth-followup.mjs` and `scripts/tests/phase4-1-biology-muslin-cloth-followup.test.mjs`. Push/PR Source-data CI path filters and steps have been added; exact integrated-head run still needs verification.
+- Rights/safety: 2018 manual states ALL RIGHTS RESERVED and kit-only distribution. No reuse permission, physical stock, solvent handling approval, teacher/expert approval, asset or simulator output is claimed. Official PDF screenshot endpoint was unavailable; text-layer review only.
+- **Resume:** first priority remains `RBSE-XII-BIO-BN-01` registered Biology-with-microscope source authentication. The official NCERT DEK specification list names the kit, but the actual original attachment bytes remain inaccessible in this pass. Keep both historic 59,620,970-byte/199-page hashes separate; no same runner retry, no tender mirrors, no reupload request. On a materially new authorized source yielding full bytes: verify byte count, SHA-256, page count and edition/cover/index; then inspect SPEC-007 PDF p.16 and SPEC-009 PDF p.18; keep the 10 mg/10 g boric-acid discrepancy unresolved pending authoritative corrigendum and qualified Botany review.
+- If BN-01 remains blocked, continue only with the next distinct unlinked Phase 4.1 item after its official-source and task-substep audit. Do not repeat SPEC-033, SPEC-070, SPEC-077 or SPEC-075.
+- Phase states: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-24 — Latest main handoff: Biology Toothpick candidate-only follow-up verified
 
 - Completed Phase 4.1 evidence unit: `NCERT-BIO-WM-SPEC-077 — A Box of Toothpicks`, frozen unlinked-inventory row from 8-Dec. The official NCERT *Manual of Secondary Stage Biology Laboratory Kit* (2018), Exercise 5, printed p.4, names a toothpick for temporary animal-tissue slide preparation and describes cheek-cell collection for a squamous-epithelium slide. It supports only a preparation-step comparator for `RBSE-XI-BIO-SP-04`; it is not the slide/specimen or an RBSE method approval.
