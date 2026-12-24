@@ -56,3 +56,29 @@ export function reviewResearchDataset(
   dataset: ResearchDatasetQualityInput,
   expectedRangeRegistry?: readonly ExpectedRangeRecord[]
 ): ResearchDatasetQuality;
+
+export type ExploratoryLinearTrendStatus =
+  | "INSUFFICIENT_DATA" | "NO_X_VARIATION" | "NUMERIC_LIMIT" | "READY";
+export type ExploratoryLinearTrendPoint = {
+  row: number;
+  x: number;
+  y: number;
+  predictedY: number;
+  residual: number;
+};
+export type ExploratoryLinearTrend = {
+  status: ExploratoryLinearTrendStatus;
+  sampleCount: number;
+  excludedRows: number[];
+  slope?: number;
+  intercept?: number;
+  pearsonR?: number | null;
+  rSquared?: number | null;
+  rmse?: number;
+  points?: ExploratoryLinearTrendPoint[];
+  line?: {x1: number; x2: number; y1: number; y2: number};
+  notes: string[];
+};
+export function fitExploratoryLinearTrend(
+  dataset: ResearchDatasetQualityInput
+): ExploratoryLinearTrend;
