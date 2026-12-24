@@ -486,7 +486,7 @@ export default function ObservationNotebook({
         <span className="observation-count">{records.length} / {NOTEBOOK_MAX_RECORDS} entries</span>
       </div>
       <p className="observation-intro">
-        Record raw readings or transferred results with calculator settings, scale readings, zero correction and the practical link.
+        Record raw readings or calculator results with settings, corrections and practical links.
       </p>
 
       <div className="observation-form-context">
@@ -575,11 +575,11 @@ export default function ObservationNotebook({
         </div>
         <p className="observation-analysis-scope">
           {selectedTask
-            ? "Analysing entries linked to " + selectedTask.title + ". Other practicals are kept separate."
-            : "No practical is selected. Only standalone observations are included; choose a practical above to analyse its entries."}
+            ? "Entries linked to " + selectedTask.title + "; other practicals are separate."
+            : "Standalone entries only; select a practical above to analyse its readings."}
         </p>
         {descriptiveAnalysis.summaries.length === 0 ? (
-          <p className="observation-analysis-empty">No numeric readings in this scope yet. Add numeric values with a consistent measurement label and unit. Qualitative observations remain saved but are excluded from numeric statistics.</p>
+          <p className="observation-analysis-empty">No numeric readings here. Add values with a consistent measurement label and unit. Qualitative entries remain saved but are excluded.</p>
         ) : (
           <div className="observation-analysis-groups" style={{display:"grid", gap:8, marginTop:10}}>
             {descriptiveAnalysis.summaries.map(summary => (
@@ -592,10 +592,10 @@ export default function ObservationNotebook({
                   <div className="observation-analysis-sequence" style={{marginTop:12}}>
                     <div style={{fontSize:11, fontWeight:700, marginBottom:4}}>Reading sequence</div>
                     <svg role="img"
-                      aria-label={`${summary.label} recorded reading sequence, oldest to newest; vertical axis unit ${summary.unit || "unspecified units"}; horizontal axis is recorded order. Points are not fitted.`}
+                      aria-label={`${summary.label} readings by recorded order (oldest to newest); Y unit ${summary.unit || "unspecified"}; points not fitted.`}
                       viewBox="0 0 360 156" width="100%"
                       style={{display:"block", maxWidth:480, overflow:"visible"}}>
-                      <title>{summary.label}: numeric readings in recorded order, with a unit-labelled vertical scale</title>
+                      <title>{summary.label}: readings in recorded order; Y unit {summary.unit || "unspecified"}</title>
                       <text x={SEQUENCE_CHART.left} y="10" fontSize="9" fill="#65758a" fontWeight="600">
                         {`Reading (${summary.unit || "unit not specified"})`}
                       </text>
@@ -662,7 +662,7 @@ export default function ObservationNotebook({
       </section>
 
       <p className="observation-boundary">
-        Original entries are preserved. This summary does not validate methods, calibrate instruments, estimate uncertainty, predict results or approve a practical.
+        Original entries stay unchanged. No method validation, instrument calibration, uncertainty estimate, prediction or practical approval.
       </p>
     </section>
   );
