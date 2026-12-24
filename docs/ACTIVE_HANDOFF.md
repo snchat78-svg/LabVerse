@@ -1,3 +1,19 @@
+## 2026-12-24 — SPEC-121 mitosis visual-card support-only audit completed; permanent-slide boundary protected
+
+- Audited `NCERT-BIO-WM-SPEC-121` — `Visual Card - Mitosis`: catalogue index no. 121; **printed manual page 131 / indexed PDF page 136**; category `VISUAL_CARD`. The index row is visually confirmed on uploaded PDF p.4. Its detail page is still `NOT_VISUALLY_CHECKED_THIS_PASS`; source material and dimensions remain `NOT_VERIFIED`.
+- The historic upload fingerprint is `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`. It identifies the uploaded variant only, not an authenticated original NCERT file.
+- Investigated Library file `MSCL_copy.pdf`: 65 pages; SHA-256 `db08a381ed1d349dc6ee292c05610d74683cd65b1308223e8472cb4ca2fe5b9d`. It is a different file (hash mismatch) and has no indexed p.136; it was not used as SPEC-121 detail evidence. Do not claim the item detail was visually inspected.
+- RBSE uploaded `11_2027_copy.pdf`, page 133, visually confirms spotting item 5 asks mitosis study in onion root-tip / grasshopper somatic cells from **permanent slides**. Its byte identity against the Board-hosted original remains `NOT_VERIFIED`.
+- Official NCERT 2018 Biology Kit Manual separately lists VA-38 (38_a/38_b) visual cards and permanent slides for Prophase, Metaphase, Anaphase and Telophase; Exercise 6 uses cards **and** slides. This supports supplementary visual-aid context only; it does not prove uploaded SPEC-121 is the VA-38 pair.
+- Decision: `MITOSIS_VISUAL_AID_SUPPORT_ONLY_NOT_PERMANENT_SLIDE`; `SUPPORTING_VISUAL_AID_ONLY_NOT_TASK_EQUIPMENT_CANDIDATE`; `NOT_PROMOTED`. Operational task link and inventory/stock changes are both `FALSE`.
+- SPEC-121 was not added to RBSE SP-05 candidate IDs, canonical practical crosswalk, dashboard/runtime `sourceItemIds`, stockroom, procurement, practical method, safety approval, simulator or 3D assets. The existing six SP-05 IDs are preserved: SPEC-156, SPEC-157, SPEC-158, SPEC-159, SPEC-073 and SPEC-176.
+- Added a Phase 4.1 evidence ledger, detailed audit report, deterministic validator, five regression tests and CI wiring. Exact-head source-data CI **SUCCESS**: run [#51593075106](https://github.com/snchat78-svg/LabVerse/actions/runs/51593075106), implementation head `237d0c23d8f8c9ae660f55cd4889188260737a7b`, 112/112 steps; SPEC-121 validator PASS, 5/5 tests PASS, reagent-reference final audit PASS.
+- No learner-facing app feature, source artwork, model, stock, procurement record, method approval or safety approval was implemented in this audit. Overall phase statuses remain unchanged.
+
+**Next exact Phase 4.1 queue item:** `NCERT-BIO-WM-SPEC-122` — Visual Card - Meiosis, detail-audit queue order 97 (printed page 133 / indexed PDF page 138). Start with its own source identity and page-evidence audit; do not infer an RBSE task link or promotion from the label. SPEC-121 remains open in detail-audit queue order 96 until its matching historical source variant/detail page is obtained through an authorized route. Continue BN-01 source authentication only through a materially new authorized NCERT/GeM route; do not repeat refused endpoints, use tender mirrors or request re-upload.
+
+Resume rule: open this checkpoint and the queue row for SPEC-122 before any implementation. Do not repeat SPEC-121’s completed support-only audit; do not silently close its unresolved detail-page verification.
+
 ## 2026-12-24 — SPEC-138 Marsilea candidate-only audit complete; exact-head source-data CI SUCCESS
 
 - **Completed Phase 4.1 unit:** `NCERT-BIO-WM-SPEC-138` — Embedded Specimen - Marsilea. The historical uploaded catalogue records item 138, PDF p.160 / printed p.155, index visually confirmed on uploaded PDF p.4; the individual detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Historical SHA-256 `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` identifies only the uploaded variant, not the registered original NCERT specification.
