@@ -549,7 +549,7 @@ async function main() {
     await statsTaskPicker.selectOption("");
     assert.equal(await analysisStatsPage.locator(".observation-analysis-group").count(), 0,
       "clearing the practical selection must not mix task-linked readings into standalone analysis");
-    assert.match(await analysisStatsPage.locator(".observation-analysis-scope").innerText(), /Only standalone observations/i);
+    assert.match(await analysisStatsPage.locator(".observation-analysis-scope").innerText(), /Standalone entries only/i);
     await statsTaskPicker.selectOption("RBSE-XI-PHY-EXP-01");
     await analysisStatsPage.setViewportSize({width:390,height:844});
     assert.equal(await analysisStatsPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false,
