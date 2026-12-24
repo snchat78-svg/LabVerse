@@ -54,6 +54,7 @@ function measureDerived<T>(id: string, calculate: () => T): T {
 }
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 const ResearchDatasetQualityPanel = lazy(() => import("./ResearchDatasetQualityPanel"));
+const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
@@ -1936,38 +1937,13 @@ export default function App() {
                         : "Reference recorded — not verified. A text entry is not source authentication or permission."}
                       {" "}Data origin is a user declaration and is not independently verified.
                     </p>
-                    <section className="research-protocol-section" aria-labelledby="research-instrument-metadata-heading">
-                      <div className="research-protocol-heading">
-                        <h4 id="research-instrument-metadata-heading">Instrument precision — enter only the value stated by the instrument or calibration source</h4>
-                      </div>
-                      <p>Enter the absolute ± uncertainty exactly as documented, in the same unit as that axis. Do not halve the least count or convert units. A reference entry is not independently verified.</p>
-                      <div className="research-protocol-grid">
-                        <label>X instrument name / model
-                          <input id="research-x-instrument-name" maxLength={200} value={researchDraft.dataset.xInstrumentName}
-                            onChange={event => updateResearchDatasetText("xInstrumentName", event.target.value)} />
-                        </label>
-                        <label>X stated uncertainty (±, same unit as X)
-                          <input id="research-x-instrument-uncertainty" inputMode="decimal" maxLength={64} value={researchDraft.dataset.xInstrumentUncertainty}
-                            onChange={event => updateResearchDatasetText("xInstrumentUncertainty", event.target.value)} />
-                        </label>
-                        <label>X specification / calibration reference
-                          <input id="research-x-instrument-reference" maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH} value={researchDraft.dataset.xInstrumentReference}
-                            onChange={event => updateResearchDatasetText("xInstrumentReference", event.target.value)} />
-                        </label>
-                        <label>Y instrument name / model
-                          <input id="research-y-instrument-name" maxLength={200} value={researchDraft.dataset.yInstrumentName}
-                            onChange={event => updateResearchDatasetText("yInstrumentName", event.target.value)} />
-                        </label>
-                        <label>Y stated uncertainty (±, same unit as Y)
-                          <input id="research-y-instrument-uncertainty" inputMode="decimal" maxLength={64} value={researchDraft.dataset.yInstrumentUncertainty}
-                            onChange={event => updateResearchDatasetText("yInstrumentUncertainty", event.target.value)} />
-                        </label>
-                        <label>Y specification / calibration reference
-                          <input id="research-y-instrument-reference" maxLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH} value={researchDraft.dataset.yInstrumentReference}
-                            onChange={event => updateResearchDatasetText("yInstrumentReference", event.target.value)} />
-                        </label>
-                      </div>
-                    </section>
+                    <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
+                      <ResearchInstrumentMetadataFields
+                        dataset={researchDraft.dataset}
+                        onChange={updateResearchDatasetText}
+                        maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
+                      />
+                    </Suspense>
                     <div className="research-dataset-pairs">
                       {researchDraft.dataset.pairs.length === 0 && (
                         <p>No measurement pairs entered. Add a row when raw X and Y observations are available.</p>
