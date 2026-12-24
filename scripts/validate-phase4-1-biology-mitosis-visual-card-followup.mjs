@@ -84,7 +84,7 @@ assert.equal(cross.length,1);
 assert.equal(cross[0].candidate_item_count,"6");
 assert.deepEqual(cross[0].candidate_source_item_ids.split(";"),expectedIds);
 assert.equal(cross[0].candidate_item_link_status,"CANDIDATE_ONLY_NOT_EXACT_ITEM_MATCH_NOT_PHYSICAL_STOCK");
-assert.match(cross[0].task_title,/permanent slides/i);
+assert.match(cross[0].canonical_task_title,/permanent slides/i);
 assert.ok(!cross[0].candidate_source_item_ids.split(";").includes(ITEM));
 
 const inventory=JSON.parse(await read("dashboard/data/inventory.json"));
