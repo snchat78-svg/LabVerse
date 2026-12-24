@@ -197,7 +197,7 @@ type ResearchDraftLoad = {
   status: "empty" | "saved" | "migrated" | "invalid" | "unavailable";
 };
 type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
-type ResearchDraftEnvelope = { schemaVersion: 4; savedAt: string; draft: ResearchDraft };
+type ResearchDraftEnvelope = { schemaVersion: 5; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
 const RESEARCH_DRAFT_SCHEMA_VERSION = 5;
 const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
