@@ -27,8 +27,8 @@ test("SPEC-121 is an index-only visual card with its detail page still uninspect
  const source=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv")).find(row=>row.source_row_id==="NCERT-BIO-WM-SPEC-121");
  assert.ok(source);
  assert.equal(source.index_no,"121");
- assert.equal(source.pdf_page,"131");
- assert.equal(source.printed_manual_page,"136");
+ assert.equal(source.pdf_page,"136");
+ assert.equal(source.printed_manual_page,"131");
  assert.equal(source.labverse_category,"VISUAL_CARD");
  assert.equal(source.source_material,"NOT_VERIFIED");
  assert.equal(source.source_dimensions_technical_details,"NOT_VERIFIED");
