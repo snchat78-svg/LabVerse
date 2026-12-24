@@ -41,7 +41,7 @@ for(const [id,task,role,va,category] of expected){
  assert.equal(rec.relationship_type,role);
  assert.match(rec.ncert_manual_evidence,new RegExp(va));
  assert.match(rec.uploaded_source_index_scope,/NOT_VISUALLY_CHECKED_THIS_PASS/);
- assert.match(rec.uploaded_source_index_scope,/9df41c69800ae3e8da8cac3fa265b8a6c4a4035e4deec16325c32b225309dcb/);
+ assert.match(rec.uploaded_source_index_scope,/9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb/);
  assert.equal(rec.task_candidate_status,role==="EXISTING_CANDIDATE_SUBJECT_MISMATCH_NOT_SUPPORTED"?"EXISTING_CANDIDATE_SUBJECT_MISMATCH_NOT_SUPPORTED_FOR_THIS_TASK":"EXISTING_VISUAL_AID_CANDIDATE_NOT_SPECIMEN_IDENTITY_VERIFIED");
  assert.equal(rec.promotion_status,"NOT_PROMOTED");
  assert.equal(rec.operational_task_link_changed,"FALSE");
