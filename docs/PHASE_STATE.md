@@ -1,3 +1,15 @@
+## 2026-12-24 — Current Phase checkpoint: Research Studio verification + Biology Cotton Roll candidate
+
+- Phase 1.1: IN PROGRESS — BN-01 complete official Biology-with-microscope specification bytes still not authenticated. Keep two historical upload hashes separate.
+- Phase 2: BLOCKED.
+- Phase 3: PARTIAL — Research Studio v5 declarations/repeatability and exploratory fit implemented. Exact React app run #789 (`51574246514`) is IN_PROGRESS for code SHA `83a498e...`; steps 1–16 pass at last check, subsequent smoke/parity/stockroom checks pending.
+- Phase 4: DONE.
+- Phase 4.1: IN PROGRESS — Cotton Roll SPEC-074 candidate-only evidence added to BM-04 traceability; no operational item link or promotion. A fresh Source-data run is still needed after correcting old Boiling Tube regression expectations.
+- Phases 5–6: NOT STARTED.
+- Candidate task: `RBSE-XI-BIO-BM-04`; candidate ID `NCERT-BIO-WM-SPEC-074`; evidence is generic-cotton comparator only, not exact roll or RBSE method approval. Uploaded detail page uninspected; rights, physical stock, safety and expert review remain open.
+- Immediate next work: finish React app run #789; run Source-data integrity on amended Boiling Tube validator/test plus Cotton Roll validator/test. Then continue BN-01 only with a materially different authorized source route, otherwise next distinct Phase 4.1 source audit.
+
+---
 ## 2026-12-24 — Current checkpoint after Research Studio bundle correction
 
 - Phase 1.1: IN PROGRESS — BN-01 exact official Biology-with-microscope specification binary still not authenticated; current NCERT listing exists, direct attachment inaccessible.
