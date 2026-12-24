@@ -36,7 +36,7 @@ test("SPEC-121 is an index-only visual card with its detail page still uninspect
  assert.equal(source.detail_audit_source_sha256,"");
  const ledger=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_mitosis_visual_card_2026_12_24.csv")).find(row=>row.item_id==="NCERT-BIO-WM-SPEC-121");
  assert.ok(ledger);
- assert.match(ledger.pdf_visual_review_limit,/MSCL_copy\.pdf.*65 PDF pages.*does not match.*SPEC-121 upload fingerprint/i);
+ assert.match(ledger.pdf_visual_review_limit,/MSCL_copy\.pdf.*65-page PDF.*does not match.*SPEC-121 upload fingerprint/i);
 });
 test("NCERT Exercise 6 treats visual cards and permanent slides as distinct complementary materials",async()=>{
  const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_mitosis_visual_card_2026_12_24.csv"));
