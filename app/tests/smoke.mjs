@@ -2579,8 +2579,35 @@ async function main() {
     assert.equal(migratedV3.draft.dataset.yVariableDefinition, "");
     assert.equal(migratedV3.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
     assert.deepEqual(migratedV3.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
-    results.push("Research Studio v3 import migrates to schema v4 with blank definitions while preserving raw paired data and provenance");
+    results.push("Research Studio v3 import migrates to schema v5 with blank definitions while preserving raw paired data and provenance");
 
+    const legacyV4Draft = {...storedDraft.draft, dataset:{...storedDraft.draft.dataset}};
+    delete legacyV4Draft.dataset.xInstrumentName;
+    delete legacyV4Draft.dataset.xInstrumentUncertainty;
+    delete legacyV4Draft.dataset.xInstrumentReference;
+    delete legacyV4Draft.dataset.yInstrumentName;
+    delete legacyV4Draft.dataset.yInstrumentUncertainty;
+    delete legacyV4Draft.dataset.yInstrumentReference;
+    await importInput.setInputFiles({
+      name:"legacy-v4.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({
+        schemaVersion:4, savedAt:new Date().toISOString(), draft:legacyV4Draft
+      }))
+    });
+    await page.waitForFunction(() => {
+      const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
+      return stored?.schemaVersion === 5 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+    });
+    const migratedV4 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV4.schemaVersion, 5);
+    assert.equal(migratedV4.draft.dataset.xInstrumentName, "");
+    assert.equal(migratedV4.draft.dataset.xInstrumentUncertainty, "");
+    assert.equal(migratedV4.draft.dataset.xInstrumentReference, "");
+    assert.equal(migratedV4.draft.dataset.yInstrumentName, "");
+    assert.equal(migratedV4.draft.dataset.yInstrumentUncertainty, "");
+    assert.equal(migratedV4.draft.dataset.yInstrumentReference, "");
+    assert.deepEqual(migratedV4.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
+    results.push("Research Studio schema-v4 import migrates to v5 with blank instrument declarations and preserves raw paired data");
 
     await page.locator("#protocol-repeats").fill("101");
     await page.getByText(/Planned repeats must be a whole number/i).waitFor();
