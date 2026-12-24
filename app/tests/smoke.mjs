@@ -2345,7 +2345,7 @@ async function main() {
     assert.match(await page.locator("#research-linear-fit details").innerText(), /Residual/);
     results.push("Research Studio runs an exploratory least-squares fit with observed-range graph and residuals while retaining all complete raw pairs and clearly withholding law/causal claims");
 
-    const measurementSummaryText = await page.locator("#research-repeatability-heading").locator("..").innerText();
+    const measurementSummaryText = await page.locator("#research-repeatability-heading").locator("xpath=../..").innerText();
     assert.match(measurementSummaryText, /RECORDED NOT VERIFIED/);
     assert.match(measurementSummaryText, /±0.5 lux/);
     assert.match(measurementSummaryText, /±0.01 mL\/min/);
