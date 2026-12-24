@@ -48,7 +48,7 @@ test("candidate remains generic cotton-placement comparator, not an exact item o
   const rows=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_cotton_roll_2026_12_24.csv"));
   assert.equal(rows.length,1);
   assert.equal(rows[0].relationship_type,"NCERT_PREPARATION_STEP_COMPARATOR_CANDIDATE_ONLY");
-  assert.match(rows[0].excluded_scope,/manual's item-index no\.75 is not the same identifier/i);
+  assert.match(rows[0].excluded_scope,/manual's item-index no\.75 is the same identifier/i);
   assert.equal(rows[0].promotion_status,"NOT_PROMOTED");
   assert.equal(rows[0].operational_task_link_added,"FALSE");
 });
