@@ -1,3 +1,11 @@
+## 2026-12-24 — Source-data run #577 SUCCESS; React notebook smoke copy aligned
+
+- Source-data run #577 (`51575570377`) finished SUCCESS (102 steps) on source/data SHA `4dff42cd2459bf36e071fada5023f41196fd9abd`. It passed the Boiling Tube, Toothpicks, Muslin Cloth and Cotton Roll validators/tests; Cotton Roll focused regression suite passed.
+- App run #793 (`51575206037`) progressed through TypeScript, subject data, Research Studio unit/source-range tests, Chromium, production build, bundle budget, profiling, offline/PWA, Pages contract, mobile baselines and service-worker checks. It failed in `app/tests/smoke.mjs` because 18 Notebook transfer-success assertions still expected old long copy while component `ObservationNotebook.tsx` already used concise local-save copy.
+- Updated all 18 smoke assertions; exact new app test head `5ed99ba62c817cf7328de4913e50e24c3728562c` triggers React app run #797 (`51575926249`), IN_PROGRESS at last check. Do not report final app CI success until #797 completes.
+- Next: verify #797; then BN-01 official original binary source gate remains first overall priority. No repeat of same refused GeM route or mirrors. If blocked, next distinct Phase 4.1 item requires separate official source and task evidence audit.
+
+---
 ## 2026-12-24 — Cotton Roll candidate follow-up and source-data CI verified
 
 - Source-data Actions #577 (`51575570377`) completed SUCCESS on current Cotton validator/test changes. All 102 job steps passed. The four relevant Biology Phase 4.1 units—Boiling Tube, Toothpicks, Muslin Cloth and Cotton Roll—each passed their validators and focused regression suites.
