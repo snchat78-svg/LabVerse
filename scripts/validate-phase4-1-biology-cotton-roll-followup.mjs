@@ -81,7 +81,7 @@ for(const [rows,field,label] of [
   assert.equal(found[0][field],expectedIds,label+": preserve original six IDs/order and append SPEC-074 exactly once");
   assert.equal(found[0].candidate_match_status,"CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
   assert.match(found[0].implementation_status,/DESIGN_ONLY/);
-  assert.match(found[0].unresolved_gaps,/manual's item-index no\.75 is not equated to uploaded specification SPEC-074/i);
+  assert.match(found[0].unresolved_gaps,/manual item numbering is not equated to uploaded SPEC-074/i);
 }
 
 const crosswalk=parseCsv(await read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"),"canonical Biology crosswalk")
