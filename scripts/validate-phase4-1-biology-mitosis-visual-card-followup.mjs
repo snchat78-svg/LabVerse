@@ -53,8 +53,8 @@ assert.match(rec.pdf_visual_review_limit,/SPEC-121.*detail page was not inspecte
 const spec=parseCsv(await read("data/catalogues/ncert_biology_with_microscope_spec_items.csv"),"source catalogue").filter(row=>row.source_row_id===ITEM);
 assert.equal(spec.length,1);
 assert.equal(spec[0].index_no,"121");
-assert.equal(spec[0].pdf_page,"131");
-assert.equal(spec[0].printed_manual_page,"136");
+assert.equal(spec[0].pdf_page,"136");
+assert.equal(spec[0].printed_manual_page,"131");
 assert.equal(spec[0].source_item_label,"Visual Card - Mitosis");
 assert.equal(spec[0].labverse_category,"VISUAL_CARD");
 assert.equal(spec[0].source_material,"NOT_VERIFIED");
