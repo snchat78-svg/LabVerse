@@ -1,3 +1,9 @@
+## 2026-12-25 — Current unlinked-item snapshot after SPEC-149 SP-04 candidate link
+
+The 2026-12-08 46-item summary below is preserved as a historical baseline. SPEC-149 now appears exactly once as a possible SP-04 meristem-microscopy candidate, so it is no longer part of the current unlinked set. Current counts: **41 unlinked inventory items** (Physics 10, Chemistry 8, Biology 23), of which five are existing Physics support-only candidates and 36 have no candidate relationship in the reviewed ledgers. SPEC-149 remains unpromoted and its uploaded detail page 171, exact item identity, physical stock, safety, rights and expert-review status remain unverified.
+
+---
+
 # Phase 4.1 — Unlinked stockroom item reconciliation (2026-12-08)
 
 ## Objective and scope

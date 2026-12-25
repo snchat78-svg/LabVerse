@@ -1,3 +1,9 @@
+## 2026-12-25 — Current unlinked-inventory snapshot after SPEC-149 SP-04 candidate link
+
+The 2026-12-08 baseline and its original 46-row totals below are retained as historical evidence. In the current inventory read model, SPEC-149 now has one candidate-only SP-04 task reference and has therefore been removed from the current unlinked-item ledger; its identity, stock, safety, rights and expert-review gates are still open. The live unlinked set is now **41 items**: Physics 10, Chemistry 8, Biology 23. Five existing Physics source-backed candidates remain NOT_PROMOTED; 36 records remain without a task candidate in the reviewed scope. This update does not promote SPEC-149 as an exact item or physical-stock match.
+
+---
+
 # Phase 4.1 — Unlinked inventory reconciliation (2026-12-08)
 
 ## Purpose and boundaries
