@@ -2358,9 +2358,16 @@ async function main() {
     const expectedRangeReviewText = await page.locator("#research-expected-range-heading").locator("..").innerText();
     assert.match(expectedRangeReviewText, /Expected ranges/);
     assert.match(expectedRangeReviewText, /No matching source-backed range record is registered/);
-    const analysisDownloadWait = page.waitForEvent("download");
-    await page.getByRole("button", {name:"Download analysis report (.md)"}).click();
-    const analysisDownload = await analysisDownloadWait;
+    // Verify the report generator chunk is available to the installed PWA offline.
+    let analysisDownload;
+    await page.context().setOffline(true);
+    try {
+      const analysisDownloadWait = page.waitForEvent("download");
+      await page.getByRole("button", {name:"Download analysis report (.md)"}).click();
+      analysisDownload = await analysisDownloadWait;
+    } finally {
+      await page.context().setOffline(false);
+    }
     assert.match(analysisDownload.suggestedFilename(), /^labverse-research-analysis-report-\d{4}-\d{2}-\d{2}\.md$/);
     const analysisReportPath = await analysisDownload.path();
     const analysisReport = await readFile(analysisReportPath, "utf8");
@@ -2370,7 +2377,7 @@ async function main() {
     assert.match(analysisReport, /EXPLORATORY FIT ONLY/);
     assert.match(analysisReport, /does not validate a method/i);
     assert.match(analysisReport, /not authenticated/i);
-    results.push("Research Studio exports all raw X-Y rows, quality flags, exploratory fit, declared precision and safety/provenance boundaries to a Markdown analysis report");
+    results.push("Research Studio downloads the complete Markdown analysis report offline and the downloaded file can be reopened");
 
     const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(populatedChecklist, /Protocol objective/);
