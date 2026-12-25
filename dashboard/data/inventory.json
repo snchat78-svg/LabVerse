@@ -8980,9 +8980,10 @@
             "NCERT-BIO-WM-SPEC-099",
             "NCERT-BIO-WM-SPEC-100",
             "NCERT-BIO-WM-SPEC-101",
-            "NCERT-BIO-WM-SPEC-102"
+            "NCERT-BIO-WM-SPEC-102",
+            "NCERT-BIO-WM-SPEC-146"
           ],
-          "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_CONFIRMED; item 84 visual sample inspected; INDEX_ONLY; individual specification page not OCR-verified; NOT_BYTE_AUTHENTICATED",
+          "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; INDEX_CONFIRMED; item 84 visual sample inspected; INDEX_ONLY; individual specification page not OCR-verified; NOT_BYTE_AUTHENTICATED; SPEC-146 index-only Amoeba permanent-slide candidate for microscopy subcomponent; item page and exact physical identity not verified",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
           "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
           "practicalRegisterRowRefs": [
@@ -8999,7 +9000,7 @@
           "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
           "candidateAdjudicationCounts": {
             "directSourceLabelCandidates": 14,
-            "possibleRoleOrVariantCandidates": 3,
+            "possibleRoleOrVariantCandidates": 4,
             "noVerifiedCatalogueEquivalentCandidates": 0,
             "requirementGapRecords": 1
           }
