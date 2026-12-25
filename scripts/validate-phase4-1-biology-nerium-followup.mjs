@@ -81,7 +81,7 @@ assert.equal(decisionRows.length,13);assert.equal(gapRows.length,2);
 assert.match(gap.unresolved_gap_text,/SPEC-147.*spongy and palisade tissue/i);
 assert.match(gap.unresolved_gap_text,/does not name Nerium/i);
 assert.match(gap.unresolved_gap_text,/guard cells are not specifically established/i);
-assert.match(gap.unresolved_gap_text,/SPEC-077 remains a separate comparator/i);
+assert.match(gap.unresolved_gap_text,/SPEC-077 is only an NCERT comparator for the cheek-cell preparation substep; it remains a separate comparator reference/i);
 assert.equal(stockRow.linked_task_ids,TASK);assert.equal(stockRow.record_status,"USER_UPLOADED_CANDIDATE / NOT_BYTE_AUTHENTICATED");
 assert.equal(stockRow.item_page_evidence,"ITEM_PAGE_NOT_PRESENT_IN_READ_MODEL");
 assert.equal(stockRow.procurement_or_supply_note,"1 per indexed slide");
