@@ -140,6 +140,7 @@ export function buildResearchAnalysisReport(dataset, generatedAt = new Date().to
     "## Interpretation and safety boundary",
     "",
     "- This is a descriptive summary of learner-entered values, not an experimental result or proof of a scientific law.",
+    "- The observed association does not prove causation; treat fitted relationships as exploratory only.",
     "- No causal conclusion, prediction, extrapolation, confidence interval or significance test is produced.",
     "- Instrument declarations and source references are user-entered and not authenticated; uncertainty is not inferred, converted or combined with observed scatter.",
     "- Statistical flags require human context review. Raw values are not removed or automatically corrected.",
