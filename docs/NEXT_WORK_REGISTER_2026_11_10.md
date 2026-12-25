@@ -1,3 +1,19 @@
+## 2026-12-25 — SPEC-142 focused-test syntax repair; exact-head source CI queued
+
+**Verified main code/test head:** `a4f6f0cbe305380a2cb0904790c76a252f11eb21` — [commit](https://github.com/snchat78-svg/LabVerse/commit/a4f6f0cbe305380a2cb0904790c76a252f11eb21).
+
+- Inspected live `main`, all four execution documents and canonical `docs/PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md` before acting.
+- Exact-head source-data run on previous head `926adf5...`, [#51716252844](https://github.com/snchat78-svg/LabVerse/actions/runs/51716252844), failed only at step 127, `Test Phase 4.1 Biology SPEC-142 Oscillatoria candidate audit`. Its validator passed; Node reported `SyntaxError: Unexpected token ','` in `scripts/tests/phase4-1-biology-oscillatoria-followup.test.mjs` because the CSV assertion had a missing regex delimiter.
+- Corrected only that test assertion to match the quoted CSV fields `"FALSE","FALSE"`; no catalogue, candidate links, inventory, task mappings, methods, rights, hazards, stock or model data were changed. Commit above.
+- New exact-head source-data run [#51718515873](https://github.com/snchat78-svg/LabVerse/actions/runs/51718515873) is QUEUED on the exact code/test SHA above. Do not claim SPEC-142 focused tests or the full source-data workflow passed until this run completes successfully; inspect its steps/logs if it fails.
+- Previous React app checks [#51716252815](https://github.com/snchat78-svg/LabVerse/actions/runs/51716252815) passed on SHA `926adf5...` (TypeScript, generated subject data, Research Studio tests, build, budget, PWA/offline, browser smoke, parity and stockroom coverage). This test-only change does not alter app runtime.
+- PWA deployment [#51718105212](https://github.com/snchat78-svg/LabVerse/actions/runs/51718105212) succeeded on SHA `926adf5...`; it is not a deployment of the later test-only commit.
+- SPEC-142 remains an existing SP-02 candidate exactly once, 16-item crosswalk unchanged, `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / `NOT_PROMOTED`. Its individual detail page and official-source byte identity remain unverified.
+- **Next exact task:** verify source-data run #51718515873 against its `head_sha`; if it passes SPEC-142 focused tests, proceed to Phase 4.1 queue order **118**, `NCERT-BIO-WM-SPEC-143` (W.M. Spirogyra), preserving the existing SP-02 reference without duplicate append. If it fails, inspect the exact failed step/log and fix only the reproduced defect.
+- Phase 1.1 remains IN PROGRESS (BN-01 original Biology-with-microscope bytes unavailable/authentication and two detail pages open); Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No 3D/runtime feature or scientific approval is claimed.
+
+---
+
 ## 2026-12-24 — Research Studio analysis increment verified; resume from BN-01 source gate
 
 **Completed Phase 3 app increment**
