@@ -81,7 +81,7 @@ assert.match(ledger[0].ncert_manual_comparator_scope,/Exercise 4, Section B/);
 assert.equal(ledger[0].operational_task_link_changed,"FALSE");assert.equal(ledger[0].physical_stock_or_procurement_changed,"FALSE");
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_LOTUS_PETIOLE_2026_12_25.md");
 assert.match(report,/Exercise 4, Section B/);assert.match(report,/aerenchyma/i);assert.match(report,/It does not name Lotus or explicitly request aerenchyma/);
-assert.match(report,/individual detail page 170 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);
+assert.match(report,/individual item detail page 170 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);
 assert.match(report,/alternative `stem` wording/);assert.match(report,/SPEC-077 as a separate cheek-cell preparation comparator/);
 assert.match(report,/No 3D slide asset/);assert.match(report,/queue order 124.*SPEC-149/);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
