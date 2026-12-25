@@ -4,20 +4,6 @@ function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
 
-async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
-  const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
-  const report = buildResearchAnalysisReport(dataset);
-  const blob = new Blob([report], {type:"text/markdown;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = "labverse-research-analysis-report-" + new Date().toISOString().slice(0, 10) + ".md";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function ExploratoryFitPlot({
   trend,
   xLabel,

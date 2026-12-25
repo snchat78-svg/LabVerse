@@ -22,6 +22,20 @@ const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrument
 const ResearchMeasurementSummaryPanel = lazy(() => import("./ResearchMeasurementSummaryPanel"));
 const ResearchExploratoryFitPanel = lazy(() => import("./ResearchExploratoryFitPanel"));
 
+async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
+  const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
+  const report = buildResearchAnalysisReport(dataset);
+  const blob = new Blob([report], {type:"text/markdown;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "labverse-research-analysis-report-" + new Date().toISOString().slice(0, 10) + ".md";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, maxReferenceLength}: Props) {
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
   const trend = useMemo(() => fitExploratoryLinearTrend(dataset), [dataset]);
