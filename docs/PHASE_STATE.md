@@ -1,3 +1,27 @@
+## 2026-12-25 — Phase 4.1 queue-118 SPEC-143 Spirogyra candidate audit; exact-head CI passed
+
+**Verified implementation/test head:** `cbc6a98bd54a1afaa783df5b2622a4e71a0fc9d8`.  
+**Audit/data commit:** [4927c450](https://github.com/snchat78-svg/LabVerse/commit/4927c450c9ca630fd281d9ed6a2b116632826cd7).  
+**Validator wording repair:** [9430393](https://github.com/snchat78-svg/LabVerse/commit/94303939c8c550f314dda7e44f0e8a1c1ed6c72a).  
+**Focused-test wording repair:** [cbc6a98](https://github.com/snchat78-svg/LabVerse/commit/cbc6a98bd54a1afaa783df5b2622a4e71a0fc9d8).
+
+- The SPEC-142 dependency gate passed first: source-data run [#51722751392](https://github.com/snchat78-svg/LabVerse/actions/runs/51722751392), run 699, `head_sha=044b75c4043caee16c91775e59615e6b8d7b5495`, SUCCESS.
+- SPEC-143's final exact-head source-data workflow: [#51723579756](https://github.com/snchat78-svg/LabVerse/actions/runs/51723579756), run 702, `head_sha=cbc6a98bd54a1afaa783df5b2622a4e71a0fc9d8`, SUCCESS; 133/133 job steps completed, zero failed steps. Steps 124–129 (SPEC-141/142/143 validate and focused tests) and step 130 (reagent-reference evidence audit) all succeeded. No workflow artifacts were produced.
+- Parallel dashboard check [#51723246528](https://github.com/snchat78-svg/LabVerse/actions/runs/51723246528) passed on exact implementation/data commit `4927c450c9ca630fd281d9ed6a2b116632826cd7`. Subsequent changes were test/validator text predicates only; no app runtime code was modified.
+- Intermediate source runs #700 and #701 exposed report-wording assertion mismatches; the focused log for #701 was inspected, the single remaining case check was corrected, and final run #702 passed. Do not omit the intermediate failures from history.
+
+**SPEC-143 queue-118 work:** added the Spirogyra candidate evidence ledger, audit report, validator, focused Node test and source-data workflow wiring. The registered RBSE Library copy `11_2027_copy.pdf` was 23,343,499 bytes and SHA-256 `a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5`, matching the existing registry values; the official-byte-identity flag nevertheless remains `NOT_VERIFIED`. The inspected page 133 names Spirogyra in Class XI 2026–2027 Section B spotting. The official NCERT 2018 kit manual Category (F) lists W.M. Spirogyra as a permanent slide (1 pc), and Exercise 2 includes Spirogyra in its permanent-slide study list. See [Category (F)](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=24) and [Exercise 2](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=33).
+
+- The uploaded item index row is `NCERT-BIO-WM-SPEC-143`, printed page 160 / indexed specification PDF page 165 / index page 4; item detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Uploaded-index hash `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` fingerprints the uploaded variant only, not original NCERT bytes.
+- Existing one-to-many SP-02 candidate links remain exactly once in source traceability, consolidated mirror, six-pack traceability, practical-register crosswalk and dashboard `sourceItemIds`; crosswalk count remains 16. No link was appended or promoted; exact item IDs remain blank and exact item linkage is not established.
+- No stock, procurement, inventory, physical quantity, preparation, stain, method, hazard approval, expert approval, rights permission, 3D asset, simulator rule or scientific result was added or claimed. The NCERT “1 pc” and uploaded-index “1 per indexed slide” are source-list quantities, not verified physical stock.
+
+**Phase state unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Open gates: BN-01/original Biology-with-microscope source authentication, SPEC-143 item detail-page review, qualified Biology expert review, safety review before physical handling, rights review and exact source/item identity. No Phase 2 or 3D/runtime gate is cleared by this audit.
+
+**Exact next task:** Phase 4.1 queue order **119**, `NCERT-BIO-WM-SPEC-144` — Permanent Slide, W.M. Rhizopus. Inspect its own queue/index evidence and independent comparators, preserve existing candidate links and exact-vs-possible distinctions, and do not infer detail-page contents from its label.
+
+---
+
 ## 2026-12-25 — SPEC-142 focused-test syntax repair; exact-head source CI queued
 
 **Verified main code/test head:** `a4f6f0cbe305380a2cb0904790c76a252f11eb21` — [commit](https://github.com/snchat78-svg/LabVerse/commit/a4f6f0cbe305380a2cb0904790c76a252f11eb21).
