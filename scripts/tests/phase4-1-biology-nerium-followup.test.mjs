@@ -15,7 +15,7 @@ test("Nerium is a possible tissue-role candidate only, not promoted",async()=>{
  assert.match(ledger,/POSSIBLE_ROLE_VARIANT_FOR_SPONGY_PALISADE_TISSUE_ONLY/);
  assert.match(ledger,/NOT_PROMOTED/);assert.match(ledger,/NOT_VISUALLY_CHECKED_THIS_PASS/);
  assert.match(ledger,/,FALSE,FALSE,/);
- assert.match(report,/RBSE does \*\*not\*\* name Nerium/);assert.match(report,/guard cells/);assert.match(report,/exact physical match/);
+ assert.match(report,/The RBSE source does \*\*not\*\* name Nerium/);assert.match(report,/guard cells/);assert.match(report,/exact physical match/);
 });
 test("existing SP-04 links and SPEC-077 legacy comparator are preserved",()=>{
  const r=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-nerium-followup.mjs"],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
