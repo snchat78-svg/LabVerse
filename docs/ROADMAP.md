@@ -1,3 +1,38 @@
+## 2026-12-25 — Offline Research Studio report export CI passed; latest Biology source CI queued
+
+**Implementation head reviewed before this checkpoint update:** `9cecc487b1ef672175ddc7c1834f13cfd6e1232e`.
+
+### Newly verified Phase 3 completion
+
+- React app run [#51715429161](https://github.com/snchat78-svg/LabVerse/actions/runs/51715429161) **SUCCESS**, 32/32 steps, on app/test SHA `f9a292e5cb617e0f854a1bfda7f985c58a9e86f3`.
+- The browser smoke explicitly switches network offline *before* first-click loading of the lazy report generator, downloads `labverse-research-analysis-report-YYYY-MM-DD.md`, restores network, reopens/reads the downloaded file, and checks raw observations, outlier status, exploratory-fit label and provenance/safety boundaries.
+- This new offline report-export check passed alongside TypeScript, production build, the existing 8 KiB lazy-chunk budget, five report unit tests, offline app shell/manifest, Pages contract, synthetic mobile cold-start/resume, service-worker update/precache recovery, static dashboard parity and complete stockroom coverage.
+- Earlier React implementation run [#51713639651](https://github.com/snchat78-svg/LabVerse/actions/runs/51713639651) also passed 32/32 on SHA `484ba73a5a6d5c3959c874f631e8f3645ddfa3a1`; dashboard run [#51713591003](https://github.com/snchat78-svg/LabVerse/actions/runs/51713591003) passed.
+- The offline download behavior is now tested; this is not a claim that Android device acceptance has been completed.
+
+### Biology source-data CI — test corrections and current run
+
+- SPEC-141 focused test was corrected after the exact logs exposed two test-only mismatches: an assertion used a different sentence subject than the evidence report, and raw CSV assertions failed to account for every field being quoted. The test now matches the documented phrase and the quoted pair `"FALSE","FALSE"`. The last correction is commit `9cecc487b1ef672175ddc7c1834f13cfd6e1232e`.
+- Earlier source run [#51715647622](https://github.com/snchat78-svg/LabVerse/actions/runs/51715647622) failed on the earlier SHA `52f284c...` at the unquoted CSV test assertion. It is superseded by the current corrected source run [#51716004345](https://github.com/snchat78-svg/LabVerse/actions/runs/51716004345), which is **QUEUED** on SHA `9cecc487...`; no current exact-head SPEC-141/142 source-data pass is claimed yet.
+- SPEC-141's deterministic validator itself passed in the prior run; the focused test is the remaining gate before SPEC-142 steps execute.
+- SPEC-141 (queue 116) and SPEC-142 (queue 117) remain candidate-only and not promoted; both individual uploaded detail pages remain uninspected and uploaded-byte hashes do not authenticate original NCERT files. SPEC-141's prior Class XII SP-Z02 candidate association is pre-existing and preserved; SPEC-142's existing SP-02 reference remains exactly once. No physical stock, procurement, method, expert, safety or rights approval is inferred.
+
+### Deployment state
+
+- PWA deployment [#51714613942](https://github.com/snchat78-svg/LabVerse/actions/runs/51714613942) succeeded in 18/18 steps on build SHA `dd64ade139d457f55985d36f0a7965d0843402a2`; the workflow emitted [https://snchat78-svg.github.io/LabVerse/](https://snchat78-svg.github.io/LabVerse/). This deployment includes the current app feature code; subsequent changes are test/docs/checkpoint-only.
+- A newer deploy run [#51715863135](https://github.com/snchat78-svg/LabVerse/actions/runs/51715863135) on `52f284c...` was queued at last check. Do not describe the newest checkpoint commit as a newly deployed release until a matching deployment succeeds.
+
+### Exact next work
+
+1. Check source-data run #51716004345 (and any newer run from this documentation commit); verify SPEC-141 focused test, then SPEC-142 validator and focused test, in sequence. Fix only failures present in the current exact SHA.
+2. Continue Phase 4.1 queue order **118**, `NCERT-BIO-WM-SPEC-143`, only after SPEC-142 source validation passes. It is a W.M. Spirogyra permanent-slide candidate already in SP-02 references; preserve the one existing candidate/runtime entry and do not append duplicates. Its queue index says printed page 160, indexed detail page 165, index p.4; its item-specific page is not inspected.
+3. Confirm latest-source redeployment if the deployment workflow for the latest code/test checkpoint runs. Existing successful published URL is above.
+4. Phase 1.1 BN-01 remains blocked on registered original Biology-with-microscope catalogue bytes; do not substitute `MSCL_copy.pdf` or retry the unchanged refused route.
+
+Phase state remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — Research Studio offline export test and Biology test corrections; latest CI pending
 
 **Implementation head reviewed before this checkpoint update:** `52f284c1a5125fb2ab4994032193e92c073d08c9`.
