@@ -1,3 +1,18 @@
+## 2026-12-25 — Single-command parallel execution checkpoint
+
+- Adopted `docs/SINGLE_COMMAND_EXECUTION_PROTOCOL.md` as the canonical operating contract for the user's one-command LabVerse instruction.
+- Trigger: “LabVerse ka next process start kare roadmap ke according.” A new session must re-read live `main`, the protocol, Phase Workflow, Active Handoff, Phase State, Roadmap, Work Log, current queues/reports and relevant CI. Do not assume an old chat pointer is current.
+- Parallel lanes authorised within the existing roadmap: (A) Phase 1.1 official source/equipment evidence; (B) Phase 4.1 sequential source/task/stockroom audit; (C) Phase 3 independent offline/PWA/performance/accessibility/Research Studio engineering; (D) shared integration, CI and checkpoint. Run independent tasks concurrently where tools allow; serialize edits to shared canonical files. If one lane is blocked, continue other eligible lanes.
+- Strict gates unchanged: Phase 2 BLOCKED; Phase 5 real 3D workbench and Phase 6 scientific runtime remain NOT STARTED until dependencies/evidence/rights/hazard/expert-review gates pass. No invented physical stock, calibration, safety approval, licence or scientific validity.
+- Live baseline observed before this protocol update: `main` head `fac6952bc0b3e63195ff9557cfce3ffb54a8e1ad`; scientific source-data Actions run #672 SUCCESS on that exact head. React app checks run #821 SUCCESS on app SHA `27a09b4896` (verify the full SHA and newer run before reuse). This records automated verification only, not physical Android acceptance.
+- Phase snapshot from repository: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- Queue reconciliation: the old SPEC-122 pointer is stale because later reports/validators for SPEC-122 through SPEC-140 are already on `main`. The 150-row Biology-with-microscope detail queue still marks each individual detail page `NOT_VISUALLY_CHECKED_THIS_PASS`; item-role evidence reports do not close those page inspections. At the current queue snapshot, order 116 is `NCERT-BIO-WM-SPEC-141` — Permanent Slide, W.M. Spirillum. Re-read the live queue and all reports before acting; use it as the next candidate only if no newer distinct work has superseded it.
+- First resume actions: (1) recheck whether a materially new authorised BN-01 original-source retrieval route exists; do not repeat the refused GeM/browser/download route, substitute the manual or request re-upload; (2) continue the first uncompleted Phase 4.1 queue item, currently candidate queue order 116 / SPEC-141 after a fresh duplicate check; (3) in parallel, select the first unchecked Phase 3 task whose dependencies are already satisfied. Do not start Phase 5/6 early.
+- No application feature, 3D asset, simulation engine, task promotion, physical-stock claim, calibration, safety approval, source-rights approval or scientific result was created by this documentation-only protocol change.
+- New operating procedure is committed in the protocol and Phase Workflow. Each subsequent implementation session must update ACTIVE_HANDOFF, PHASE_STATE, ROADMAP and WORK_LOG with its actual work and exact tested/committed SHAs.
+
+---
+
 ## 2026-12-24 — SPEC-121 mitosis visual-card support-only audit completed; permanent-slide boundary protected
 
 - Audited `NCERT-BIO-WM-SPEC-121` — `Visual Card - Mitosis`: catalogue index no. 121; **printed manual page 131 / indexed PDF page 136**; category `VISUAL_CARD`. The index row is visually confirmed on uploaded PDF p.4. Its detail page is still `NOT_VISUALLY_CHECKED_THIS_PASS`; source material and dimensions remain `NOT_VERIFIED`.
