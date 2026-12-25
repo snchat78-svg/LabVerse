@@ -44,3 +44,8 @@ The XI file and its consolidated copy remain byte-identical. No other task candi
 **Phase states remain:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
 
 **Primary next task:** recover/authenticate the registered Biology-with-microscope original through a materially different authorized official NCERT/GeM route; preserve both historical hashes separately; then reconcile cover/index/version and inspect SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) for BN-01. Do not repeat the refused GeM runner route, use tender mirrors, merge hashes, or request another upload. Keep the 10 mg vs 10 g boric-acid discrepancy and live pollen practical blocked until authoritative source/erratum and qualified Botany review.
+
+
+## 2026-12-25 additive traceability note
+
+A later Phase 4.1 audit added `NCERT-BIO-WM-SPEC-149` exactly once after SPEC-077 in the legacy XI and six-pack candidate lists for SP-04. This does not change the 24-Dec Toothpicks decision or promote SPEC-077: the cheek-cell preparation comparator remains candidate-only, and the canonical dashboard/crosswalk still does not include SPEC-077.

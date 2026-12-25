@@ -11,7 +11,8 @@ function parseCsv(source,label){
  return rows.filter(r=>r.some(v=>v.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""])));
 }
 const ITEM="NCERT-BIO-WM-SPEC-077",TASK="RBSE-XI-BIO-SP-04";
-const prior="NCERT-BIO-WM-SPEC-073;NCERT-BIO-WM-SPEC-147;NCERT-BIO-WM-SPEC-148;NCERT-BIO-WM-SPEC-151;NCERT-BIO-WM-SPEC-152;NCERT-BIO-WM-SPEC-153;NCERT-BIO-WM-SPEC-154;NCERT-BIO-WM-SPEC-155;NCERT-BIO-WM-SPEC-126;NCERT-BIO-WM-SPEC-127;NCERT-BIO-WM-SPEC-176",expectedIds=prior+";"+ITEM;
+const SHOOT_APEX="NCERT-BIO-WM-SPEC-149";
+const prior="NCERT-BIO-WM-SPEC-073;NCERT-BIO-WM-SPEC-147;NCERT-BIO-WM-SPEC-148;NCERT-BIO-WM-SPEC-151;NCERT-BIO-WM-SPEC-152;NCERT-BIO-WM-SPEC-153;NCERT-BIO-WM-SPEC-154;NCERT-BIO-WM-SPEC-155;NCERT-BIO-WM-SPEC-126;NCERT-BIO-WM-SPEC-127;NCERT-BIO-WM-SPEC-176",expectedIds=prior+";"+ITEM+";"+SHOOT_APEX;
 const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_toothpicks_2026_12_24.csv";
 const led=parseCsv(await read(ledgerPath),ledgerPath);assert.equal(led.length,1);
 const rec=led[0];
@@ -38,6 +39,8 @@ for(const [rows,field,label] of [[xi,"candidate_ncert_biology_source_item_ids","
  const found=rows.filter(r=>r.rbse_task_id===TASK);assert.equal(found.length,1);
  assert.equal(found[0][field],expectedIds,label+": existing IDs preserved; SPEC-077 appended once");
  assert.equal((found[0][field].match(/NCERT-BIO-WM-SPEC-077/g)||[]).length,1);
+ assert.equal((found[0][field].match(/NCERT-BIO-WM-SPEC-149/g)||[]).length,1,label+": SPEC-149 occurs once after SPEC-077");
+ assert.ok(found[0][field].indexOf(ITEM)<found[0][field].indexOf(SHOOT_APEX),label+": later SPEC-149 append preserves SPEC-077 order");
  assert.equal(found[0].candidate_match_status,"CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
  assert.match(found[0].implementation_status,/DESIGN_ONLY/);assert.match(found[0].expert_review_status,/NEEDS_BIOLOGY_SUBJECT_EXPERT_REVIEW/);
  assert.match(found[0].unresolved_gaps,/SPEC-077 is only an NCERT comparator for the cheek-cell preparation substep/i);
