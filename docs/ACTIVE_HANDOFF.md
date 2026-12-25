@@ -1,3 +1,34 @@
+## 2026-12-25 — React app CI verified; Biology source-data re-run queued after SPEC-141 test fix
+
+**Implementation head reviewed before this checkpoint update:** `dd64ade139d457f55985d36f0a7965d0843402a2`.
+
+### Verified Phase 3 work
+
+- Research Studio now has **Download analysis report (.md)**. It exports every entered X–Y observation (including incomplete rows), variable definitions/units, duplicate and IQR outlier flags, exploratory linear-fit/residuals where permitted, declared instrument precision/provenance, repeat-reading and expected-range reviews, and explicit limits on causation, validation, source authentication and safety.
+- Five focused Node tests and a browser download smoke test are included. The report builder and fit view are lazy-loaded separately; the established 8 KiB per-chunk Research Studio bundle limit was retained.
+- React checks [run #51713639651](https://github.com/snchat78-svg/LabVerse/actions/runs/51713639651) **SUCCESS**, 32/32 steps, on app implementation SHA `484ba73a5a6d5c3959c874f631e8f3645ddfa3a1`. This includes TypeScript, production build, bundle budget, report tests, offline app-shell/manifest, Pages contract, synthetic mobile cold-start/resume and interaction checks, React Profiler diagnostic, service-worker update/precache recovery, browser download smoke, dashboard parity and complete item-level stockroom coverage. This is automated CI, not physical Android acceptance.
+- Dashboard checks [run #51713591003](https://github.com/snchat78-svg/LabVerse/actions/runs/51713591003) **SUCCESS** on `bddb045891ae884ae5969801104b07aa59471925`.
+
+### Phase 4.1 — candidate audit checkpoint
+
+- SPEC-141 W.M. Spirillum (queue 116) and SPEC-142 W.M. Oscillatoria (queue 117) each have dedicated candidate-only evidence report/ledger/validator/tests. Both source-item detail pages remain `NOT_VISUALLY_CHECKED_THIS_PASS`; the historic uploaded PDF SHA identifies the uploaded variant only and does not authenticate original NCERT bytes.
+- SPEC-141 evidence compares NCERT Category (F)/Exercise 2 with the official RBSE Class XI 2025–2026 spotting list, which names bacteria generically, not Spirillum specifically. Its pre-existing Class XII Zoology `SP-Z02` candidate/runtime/stockroom association was discovered and preserved; it is not an expert-verified exact slide match.
+- SPEC-142 evidence compares NCERT Category (F)/Exercise 2 and the official RBSE 2025–2026 spotting list, both of which name Oscillatoria. SPEC-142 already existed in the SP-02 candidate trace arrays, canonical 16-item candidate crosswalk, runtime `sourceItemIds` and stockroom record. It was not appended again. SPEC-104 Visual Card - Algae remains a different modality.
+- Both remain `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / `NOT_PROMOTED`. No physical stock, procurement, method, rights, safety or expert approval is inferred; no simulator/3D item/slide photo/scientific result was created.
+- The previous source-data runs exposed a malformed SPEC-141 test assertion (regex delimiter missing). It was corrected in `dd64ade139d457f55985d36f0a7965d0843402a2`. The new source-data run [#51714264957](https://github.com/snchat78-svg/LabVerse/actions/runs/51714264957) is **QUEUED** on that corrected SHA; do not call SPEC-141/142 source-data CI verified until it passes. Earlier failure [#51713900720](https://github.com/snchat78-svg/LabVerse/actions/runs/51713900720) was on the pre-fix `ffc4523...` SHA and must not be presented as the current test result.
+
+### Deployment state and next exact work
+
+- PWA deployment [run #51714613942](https://github.com/snchat78-svg/LabVerse/actions/runs/51714613942) is **QUEUED** on `dd64ade...`; the deployed live site is not yet verified.
+- First check source-data run #51714264957. Read the complete failure logs and fix only defects reproduced on its exact SHA.
+- After SPEC-142 validator/tests pass, continue Phase 4.1 queue order **118**, `NCERT-BIO-WM-SPEC-143` — Permanent Slide, W.M. Spirogyra. Current queue row: printed manual page 160, indexed detail PDF page 165, index page 4; individual detail page still uninspected. Official RBSE 2025–2026 spotting item 2 and NCERT 2018 Category (F) provide subject-level comparator evidence, but the existing SP-02 candidate/runtime reference must be preserved without duplicate append or exact-item promotion.
+- Continue Phase 3 with report-export accessibility and offline download/reopen after the current app CI success. Keep all bundle limits intact. Verify deployment run before describing PWA as newly deployed.
+- Phase 1.1 BN-01 remains blocked on registered original Biology-with-microscope PDF bytes; do not substitute `MSCL_copy.pdf` or another unrelated file, nor retry unchanged refused routes.
+
+Phase status is unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — SPEC-141/142 Biology audits + Research Studio report export; exact-head CI pending
 
 **Current implementation/checkpoint main head before this documentation update:** `9fff7ab0b996d415f2914c46c1b227ec7001da90`.
