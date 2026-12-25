@@ -45,8 +45,8 @@ assert.equal(decision.exact_catalogue_item_ids,"");assert.equal(decision.physica
 assert.equal(decision.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");assert.equal(decision.detail_pdf_page_checked,"");
 assert.match(decision.decision_notes,/NCERT Laboratory Manual: Biology Class XI, Exercise 4, Section B/i);
 assert.match(decision.decision_notes,/T\.S\. of Lotus petiole for observation of aerenchyma/i);
-assert.match(decision.decision_notes,/RBSE does not name Lotus or aerenchyma/i);
-assert.match(decision.decision_notes,/uploaded item label also includes stem/i);
+assert.match(decision.decision_notes,/RBSE lists parenchyma but does not specifically name aerenchyma or Lotus/i);
+assert.match(decision.decision_notes,/uploaded item label also includes stem, which is not specifically established by the cited petiole comparator/i);
 assert.equal(decision.source_upload_identity_status,"HISTORICAL_UPLOAD_VARIANT_HASH_RECORDED; OFFICIAL_BYTE_IDENTITY_NOT_VERIFIED");
 assert.equal(decision.rights_status,"NCERT_UPLOADED_CONTENT_REUSE_RIGHTS_PENDING");
 assert.equal(decision.expert_review_status,"NEEDS_BIOLOGY_SUBJECT_EXPERT_REVIEW");
@@ -80,9 +80,9 @@ assert.equal(ledger.length,1);assert.equal(ledger[0].item_id,ID);assert.equal(le
 assert.match(ledger[0].ncert_manual_comparator_scope,/Exercise 4, Section B/);
 assert.equal(ledger[0].operational_task_link_changed,"FALSE");assert.equal(ledger[0].physical_stock_or_procurement_changed,"FALSE");
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_LOTUS_PETIOLE_2026_12_25.md");
-assert.match(report,/Exercise 4, Section B/);assert.match(report,/aerenchyma/i);assert.match(report,/RBSE does not name Lotus or aerenchyma/);
-assert.match(report,/uploaded detail page 170 remains NOT_VISUALLY_CHECKED_THIS_PASS/);
-assert.match(report,/alternative stem wording/);assert.match(report,/SPEC-077 as a separate cheek-cell preparation comparator/);
+assert.match(report,/Exercise 4, Section B/);assert.match(report,/aerenchyma/i);assert.match(report,/RBSE does not name Lotus or explicitly request aerenchyma/);
+assert.match(report,/uploaded detail page 170 remains `?NOT_VISUALLY_CHECKED_THIS_PASS`?/);
+assert.match(report,/alternative `stem` wording/);assert.match(report,/SPEC-077 as a separate cheek-cell preparation comparator/);
 assert.match(report,/No 3D slide asset/);assert.match(report,/queue order 124.*SPEC-149/);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
