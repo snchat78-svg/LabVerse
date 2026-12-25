@@ -1,5 +1,4 @@
 import {lazy, Suspense, useMemo} from "react";
-import {buildResearchAnalysisReport} from "./researchAnalysisReport.js";
 import {
   fitExploratoryLinearTrend,
   reviewResearchDataset,
@@ -27,7 +26,8 @@ function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
 
-function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): void {
+async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
+  const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
   const report = buildResearchAnalysisReport(dataset);
   const blob = new Blob([report], {type:"text/markdown;charset=utf-8"});
   const url = URL.createObjectURL(blob);
@@ -165,8 +165,7 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
     <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
       <div className="research-protocol-heading">
         <h3 id="research-dataset-quality-heading">Data quality review</h3>
-        <button type="button" className="export-draft-button" onClick={() => downloadResearchAnalysisReport(dataset)}
-          disabled={quality.completePairCount === 0} aria-label="Download analysis report (.md)"
+        <button type="button" className="export-draft-button" onClick={() => { void downloadResearchAnalysisReport(dataset); }} aria-label="Download analysis report (.md)"
           title="Export raw observations and clearly labelled exploratory analysis">
           Download analysis report (.md)
         </button>
