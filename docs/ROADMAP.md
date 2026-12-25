@@ -1,3 +1,34 @@
+## 2026-12-25 — SPEC-149 current unlinked ledgers reconciled; PWA deploy verified
+
+**Current main:** `e137462350cf50174e9e6b3e64abae612ca21426`.
+
+### Additional Phase 4.1 reconciliation
+
+- SPEC-149 has a candidate-only SP-04 reference, so it no longer belongs in either current “unlinked inventory” reconciliation. Removed its stale row from:
+  - `data/catalogues/unlinked_inventory_reconciliation_2026_12_08.csv`
+  - `data/catalogues/stockroom_unlinked_item_reconciliation_2026_12_08.csv`
+- Updated both deterministic validators to expect **41** current unlinked inventory rows, not 42; the 36 records without a task candidate in the reviewed scope remain unlinked. Live per-subject unlinked totals are Physics 10, Chemistry 8, Biology 23. The 2026-12-08 documents preserve the original 46-item baseline and now add this current snapshot.
+- SPEC-149 is no longer counted as unlinked, but remains a possible role/format candidate only. It is not exact-match or physical-stock evidence.
+
+### Deployment and CI evidence
+
+- GitHub Pages deployment [#51750551662](https://github.com/snchat78-svg/LabVerse/actions/runs/51750551662) completed **SUCCESS** on commit `66ffa50c4f1eb6570238354728092e4508895bbe` with every deployment step passed: typecheck, generated subject data, production PWA build, unchanged bundle budget, Chromium/offline acceptance, static dashboard preservation and Pages deployment.
+- Dashboard checks [#51750270400](https://github.com/snchat78-svg/LabVerse/actions/runs/51750270400) completed **SUCCESS** on the same `66ffa50` commit.
+- React app checks [#51749795490](https://github.com/snchat78-svg/LabVerse/actions/runs/51749795490) completed **SUCCESS** on `207204d`; separate deployment verification above confirms the production PWA built/deployed from `66ffa50`.
+- Source-data run [#51750270333](https://github.com/snchat78-svg/LabVerse/actions/runs/51750270333) passed the Biology candidate adjudication (84 relationships / 72 unique IDs) and stockroom metadata audit (1,299 task references / 292 linked IDs / zero dangling references), then exposed the stale 42-row unlinked reconciliation expectation. Both unlinked ledgers and validators were corrected in `e137462`.
+- Latest exact-head source-data run [#51750794924](https://github.com/snchat78-svg/LabVerse/actions/runs/51750794924) is **QUEUED** on `e137462` at this checkpoint. The source reconciliation validators still need their exact-head pass before this unit is closed.
+- Latest deployment remains the verified PWA on `66ffa50`; no later PWA deployment is claimed for `e137462` (changes there are reconciliation/docs/validator changes only).
+
+### Exact next work
+
+1. Verify run #51750794924 passes both current 41-row unlinked reconciliation validators and the new SPEC-149 validator/test.
+2. Confirm latest dashboard checks for `e137462`; do not advance the queue while exact-head source validation is failing or pending.
+3. Once queue 124 is exact-head green, continue Phase 4.1 queue order **125** — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — Queue 124 audit committed; dependent validation totals reconciled; final CI pending
 
 **Current main at this checkpoint:** `66ffa50c4f1eb6570238354728092e4508895bbe`.
