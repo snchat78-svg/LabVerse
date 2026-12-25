@@ -55,7 +55,7 @@ assert.equal(decision.promotion_status,"NOT_PROMOTED");assert.equal(decision.app
 assert.equal(decision.exact_catalogue_item_ids,"");assert.equal(decision.physical_stock_status,"NOT_ESTABLISHED");
 assert.equal(decision.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.match(decision.decision_notes,/Exercise 4, Section A/i);assert.match(decision.decision_notes,/meristem/i);
-assert.match(decision.decision_notes,/not mapped to SP-05/);assert.match(decision.decision_notes,/not mapped to SP-07/);
+assert.match(decision.decision_notes,/not mapped to SP-05 \(onion root-tip\/grasshopper mitosis slides\) or SP-07 \(apical-bud-removal experimental setup\)/);
 assert.equal(crossRow.candidate_item_count,"12");assert.equal(split(crossRow.candidate_source_item_ids).length,12);
 assert.equal(split(crossRow.candidate_source_item_ids).filter(x=>x===ID).length,1);
 assert.equal(gap.candidate_reference_count,"12");assert.equal(split(gap.candidate_source_item_ids).length,12);
