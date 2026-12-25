@@ -1,3 +1,36 @@
+## 2026-12-25 — Queue 124 audit committed; dependent validation totals reconciled; final CI pending
+
+**Current main at this checkpoint:** `66ffa50c4f1eb6570238354728092e4508895bbe`.
+
+### Verified implementation and data changes
+
+- Queue 124 `NCERT-BIO-WM-SPEC-149` is present once as a possible meristematic-tissue microscopy role/format candidate under `RBSE-XI-BIO-SP-04`; it is not an exact slide or task match.
+- The official NCERT Biology Class XI Laboratory Manual, Exercise 4, lists V.S. shoot/root apex slides and identifies them for meristem observation. RBSE SP-04 does not expressly name meristem; SPEC-149 is **not** a SP-05 onion-root-tip/grasshopper mitosis slide and is **not** the SP-07 apical-bud-removal setup.
+- Index row 149 (printed p.166; detail PDF p.171; index p.4) is visually confirmed for label/page. The individual page 171 remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Uploaded dicot identity, slide contents/stain, material/dimensions, official-byte provenance, physical stock, expert, safety and rights are unverified.
+- Canonical SP-04 candidate count: 12; decision totals: direct 5 / possible role or variant 7 / no-match 0 / requirement gaps 2. The older XI traceability lists retain SPEC-077 as a separate comparator and now include SPEC-149 once (13 legacy references). Candidate is not promoted.
+- Updated the crosswalk aggregate validator from 397 to 398 total task-specific references; updated SP-04 aggregate decision validator (100 to 101 decision rows, 83 to 84 candidates, 71 to 72 unique item IDs, 26 to 27 possible-role decisions); and synchronized the stockroom coverage validator and generated CSV row for SPEC-149's single SP-04 link. The stockroom schedule remains candidate-only and does not prove school stock/procurement.
+- App bundle-budget logic now treats task-calculator and analysis/Observation Notebook workspaces as separate routes, while retaining the 120 KiB threshold.
+
+### CI results and remaining pending checks
+
+- Dashboard checks [#51749795470](https://github.com/snchat78-svg/LabVerse/actions/runs/51749795470): **SUCCESS** on app/data commit `207204d`.
+- Dashboard browser smoke [#51749795486](https://github.com/snchat78-svg/LabVerse/actions/runs/51749795486): **SUCCESS** on `207204d`.
+- React app checks [#51749795490](https://github.com/snchat78-svg/LabVerse/actions/runs/51749795490): still **IN PROGRESS** on `207204d` at the browser smoke step when recorded. TypeScript, generated subject data, research/report tests, expected-range checks, production build, corrected bundle-budget check, offline shell, Pages contract, synthetic mobile checks and service-worker lifecycle step had passed; no React step failure was recorded at the last check.
+- Source-data run [#51749853414](https://github.com/snchat78-svg/LabVerse/actions/runs/51749853414) first failed because the workflow YAML paths were placed outside `on.push.paths`; corrected in commit `e284bb1`.
+- Source-data run [#51750032135](https://github.com/snchat78-svg/LabVerse/actions/runs/51750032135) then passed the practical-register crosswalk at the updated 398 reference count but used an older commit whose spotting summary still expected 100 rows. The downstream validators and stockroom coverage totals were synchronized in `66ffa50`.
+- Latest source-data run [#51750270333](https://github.com/snchat78-svg/LabVerse/actions/runs/51750270333) and dashboard check [#51750270400](https://github.com/snchat78-svg/LabVerse/actions/runs/51750270400), both on this main HEAD, were **QUEUED** at the last check. Do not claim latest-head validation or deployment yet.
+- Deployment is conditional on successful React app checks. The last known deployment on the predecessor checkpoint was skipped; no new deployment is claimed.
+
+### Exact next work
+
+1. Verify source-data run #51750270333 through the SPEC-149 validator/test and the stockroom coverage checks; fix only an actually reproduced failure.
+2. Verify dashboard check #51750270400 and finish React run #51749795490; confirm the resulting deployment before describing the PWA as updated.
+3. After queue 124's exact-head checks pass, continue Phase 4.1 queue order **125** — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot. Inspect its own uploaded index/detail evidence and independent comparator before making any candidate decision.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — Phase 4.1 queue 124 and Phase 3 budget correction
 
 **Reviewed main HEAD:** `fdded17755cf1564fc1e06550628b096075a8428`.
