@@ -1,3 +1,33 @@
+## 2026-12-25 — Phase 4.1 queue-122 SPEC-147 Nerium slide-role comparator audit; exact-head CI passed
+
+**Verified implementation/data HEAD:** `fa00f3e1212c859de932c69cf42e0d84fa1ea986`.
+**SPEC-147 Nerium audit commits:** [candidate evidence + task views](https://github.com/snchat78-svg/LabVerse/commit/b3585c082e34d56a6733aad0c1afd6f913da6b8d), [audit ledger](https://github.com/snchat78-svg/LabVerse/commit/51b7c2ace16f4e52e5c48580120c3fff86bf9fe3), [report](https://github.com/snchat78-svg/LabVerse/commit/f1685d4848a7ef800f931249bf9bc1deeacfb208), [validator](https://github.com/snchat78-svg/LabVerse/commit/845be0214c66e6e58f7548805d84555b789ebde9), [focused tests](https://github.com/snchat78-svg/LabVerse/commit/1a96112f96b6491042fe3678b68295c57a2d5030), [CI workflow integration](https://github.com/snchat78-svg/LabVerse/commit/7239a088dfe95d9e72e471e06a4a04f590100875). The register/gap wording, validator and test were refined in subsequent commits through the verified head.
+
+**Exact-head scientific source-data CI:** [run #762](https://github.com/snchat78-svg/LabVerse/actions/runs/51738414689), `head_sha=fa00f3e1212c859de932c69cf42e0d84fa1ea986`: **SUCCESS, 141/141 steps, zero failures**. Crosswalk, ZM-04, stockroom coverage, both unlinked reconciliations, KIT-105, Toothpicks, SPEC-141–SPEC-147 validators/tests and reagent-reference evidence audit passed. Nerium focused tests: **3/3 PASS**.
+
+## Queue 122 — SPEC-147 Nerium leaf transverse section
+
+Existing catalogue item `NCERT-BIO-WM-SPEC-147`, `Permanent Slide - T.S. of Nerium Leaf`, was already linked once as `POSSIBLE_ROLE_OR_VARIANT` to `RBSE-XI-BIO-SP-04`. This increment strengthens the evidence for the palisade/spongy leaf-mesophyll microscopy subcomponent only; it does not append a new task reference.
+
+**Independent NCERT comparator:** the official `Laboratory Manual: Biology Class XI`, Exercise 4, Section B, lists a permanent T.S. Nerium leaf slide for observation of spongy and palisade tissue: [official NCERT manual](https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf). This establishes a source-backed educational role for the slide format, not identity with the user's uploaded slide.
+
+**RBSE boundary:** Class XI Section B spotting item 4, `11_2027_copy.pdf`, pages 133–134, covers plant/animal cells and tissues via temporary/permanent slides, with examples including palisade cells, guard cells, other plant tissues, squamous epithelium, muscle fibres and mammalian blood smear. It does not name Nerium or require this exact slide. The registered Library copy hash/size match the repository registry, but official-byte identity remains `NOT_VERIFIED`.
+
+**Uploaded item limit:** queue/index row 147 is visually confirmed for label/page only (printed manual page 164; detail PDF page 169; index page 4). Individual detail page 169 was not located and remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Uploaded index hash is `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`; it fingerprints the index variant, not the original NCERT specification. Material, dimensions, stain, preparation, exact contents and physical identity remain unverified.
+
+**Mapping/stockroom state:** SP-04 canonical practical crosswalk, task-level gap register and dashboard keep 11 candidate IDs, with SPEC-147 exactly once. Older XI traceability/six-pack views retain 12 references because SPEC-077 remains a separate cheek-cell preparation comparator; it is not added to canonical task `sourceItemIds`. SP-04 adjudication counts remain 5 direct-label, 6 possible role/variant, 0 non-matching and 2 requirement gaps. Exact item IDs remain blank; no new task link, stockroom object, physical stock or procurement was created. Stockroom item-page evidence remains absent; asset/action readiness remain `NOT_ASSESSED`.
+
+**Boundaries:** no Nerium-specific guard-cell coverage, full RBSE slide-set coverage, expert acceptance, safety/biosafety approval, physical handling method or reuse permission is inferred. No NCERT image/diagram/slide photo was copied. No 3D slide asset or simulator behaviour was implemented.
+
+## Continuity and phase state
+
+Four continuity documents have been updated in this commit. Phase states remain: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Exact next task:** Phase 4.1 queue order 123 — `NCERT-BIO-WM-SPEC-148`, Permanent Slide - T.S. of Lotus Petiole/Stem. Inspect its own index/detail evidence and independent comparator; preserve existing task references once, retain exact-vs-possible boundaries, and keep source identity, rights, safety and expert-review gates open.
+
+
+---
+
 ## 2026-12-25 — Phase 4.1 queue-121 SPEC-146 Amoeba candidate audit; exact-head CI passed
 
 **Verified implementation/data HEAD:** `717506b31d9094dbd4bfb9f4004324d43c4a0ac5`.
