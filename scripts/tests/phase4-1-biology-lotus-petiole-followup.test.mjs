@@ -15,7 +15,7 @@ test("Lotus aerenchyma is a possible ground-tissue role candidate only, not prom
  assert.match(ledger,/POSSIBLE_ROLE_VARIANT_FOR_AERENCHYMA_PARENCHYMA_GROUND_TISSUE_ONLY/);
  assert.match(ledger,/NOT_PROMOTED/);assert.match(ledger,/NOT_VISUALLY_CHECKED_THIS_PASS/);
  assert.match(ledger,/,FALSE,FALSE,/);
- assert.match(report,/RBSE does not name Lotus or aerenchyma/);assert.match(report,/alternative stem wording/);
+ assert.match(report,/RBSE does not name Lotus or explicitly request aerenchyma/);assert.match(report,/alternative `stem` wording/);
  assert.match(report,/same specimen\/slide/);
 });
 test("existing SP-04 links and SPEC-077 legacy comparator are preserved",()=>{
