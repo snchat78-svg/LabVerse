@@ -46,7 +46,7 @@ async function main() {
   const notebooks = javascript.filter(item => /^ObservationNotebook-[^.]+\.js$/.test(item.name));
   // Research Studio is a separate workspace. Its quality-review panel is lazy
   // and is not downloaded for the ordinary one-subject/one-task learning path.
-  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality|researchAnalysisReport)-[^.]+\.js$/.test(item.name));
+  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchExploratoryFitPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality|researchAnalysisReport)-[^.]+\.js$/.test(item.name));
   const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
