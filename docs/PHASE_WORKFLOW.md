@@ -90,3 +90,12 @@ On the next session, repeat the source-of-truth checks and resume that task. Nev
 - DONE: every exit criterion passed and evidence is committed and verified.
 
 Never use DONE as a synonym for drafted, attempted, uploaded or merged.
+
+
+## Single-command parallel session rule
+
+The canonical user command is: **“LabVerse ka next process start kare roadmap ke according.”** Treat this as authorisation to execute the full current session, not merely report status.
+
+Follow `docs/SINGLE_COMMAND_EXECUTION_PROTOCOL.md`: read the live main-branch checkpoint and current workflows; reconcile stale next pointers against queues/reports; run all independent, roadmap-authorised Phase 1.1, Phase 4.1 and Phase 3 work lanes to the maximum useful extent; do not skip blocked dependencies or pretend background work completed; validate and commit each real work unit; then synchronise ACTIVE_HANDOFF, PHASE_STATE, ROADMAP and WORK_LOG with the exact commit, tested SHA, CI links, blockers and next task.
+
+Phase 3 app hardening may run alongside independent Phase 1.1/4.1 evidence work. Phase 5/6 remain gated and must not be started or represented as complete until the live roadmap dependencies are met. If one lane is externally blocked, continue another eligible lane. The user should need only one command and should not be asked to repeat known project requirements or re-upload already available sources.
