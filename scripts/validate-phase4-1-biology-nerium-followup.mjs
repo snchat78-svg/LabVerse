@@ -91,7 +91,7 @@ assert.match(stockRow.audit_flags,/TASK_ROLE_ONLY_NOT_EXACT_ITEM/);
 assert.match(stockRow.audit_flags,/DETAIL_PAGE_NOT_INSPECTED/);
 const reg=register.find(x=>x.class==="XI"&&x.subject==="Biology"&&x.source_file==="11_2027_copy.pdf"&&x.source_title?.includes("Plant/animal cells and tissues"));
 assert.ok(reg);assert.equal(reg.pdf_pages,"133–134");assert.equal(reg.practical_kind,"SPOTTING");
-assert.match(reg.source_title,/palisade cells/);assert.equal(reg.catalogue_item_ids,"");assert.equal(reg.mapping_status,"PENDING_ITEM_LEVEL_JOIN");
+assert.equal(reg.source_title,"Plant/animal cells and tissues via temporary/permanent slides (examples listed in source)");assert.equal(reg.catalogue_item_ids,"");assert.equal(reg.mapping_status,"PENDING_ITEM_LEVEL_JOIN");
 const ledger=parseCsv(await read("data/catalogues/phase4_1_unlinked_item_followup_biology_nerium_2026_12_25.csv"),"Nerium ledger");
 assert.equal(ledger.length,1);assert.equal(ledger[0].item_id,ID);assert.equal(ledger[0].existing_canonical_reference_count,"11");
 assert.match(ledger[0].ncert_manual_comparator_scope,/Exercise 4, Section B/);
