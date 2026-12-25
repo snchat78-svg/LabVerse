@@ -65,7 +65,7 @@ assert.equal(item.pdf_page,"169");assert.equal(item.source_material,"NOT_VERIFIE
 assert.equal(item.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.equal(crossRow.candidate_item_count,"11");assert.equal(gap.candidate_reference_count,"11");
 assert.equal(split(crossRow.candidate_source_item_ids).length,11);assert.equal(split(gap.candidate_source_item_ids).length,11);
-assert.equal(split(task.sourceItemIds).length,11);
+assert.equal(task.sourceItemIds.length,11);assert.equal(task.sourceItemIds.filter(x=>x===ID).length,1);
 for(const [label,ids] of [
  ["practical crosswalk",crossRow.candidate_source_item_ids],["task-level gap register",gap.candidate_source_item_ids],
  ["dashboard task",task.sourceItemIds.join(";")],["primary traceability",primaryRow.candidate_ncert_biology_source_item_ids],
