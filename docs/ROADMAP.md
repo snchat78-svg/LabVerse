@@ -1,3 +1,38 @@
+## 2026-12-25 — Research Studio offline export test and Biology test corrections; latest CI pending
+
+**Implementation head reviewed before this checkpoint update:** `52f284c1a5125fb2ab4994032193e92c073d08c9`.
+
+### Phase 3 — Research Studio export
+
+- The learner-facing Markdown report export is implemented and its earlier app CI passed on implementation SHA `484ba73a5a6d5c3959c874f631e8f3645ddfa3a1` (run [#51713639651](https://github.com/snchat78-svg/LabVerse/actions/runs/51713639651), 32/32 steps). It includes raw X–Y observations, definitions/units, data-quality flags, duplicate/outlier review, exploratory linear fit/residuals, declared instrument precision/provenance, repeatability and explicit limits.
+- The browser smoke was strengthened to turn network offline before the first report-download click, then reopen/read the downloaded Markdown file after restoring connectivity. This specifically tests that the report's lazy-loaded generator chunk is available to an installed/offline PWA; the earlier successful browser smoke only tested online download.
+- The offline-download test is in `app/tests/smoke.mjs`. Latest related React run [#51715429161](https://github.com/snchat78-svg/LabVerse/actions/runs/51715429161) is **IN PROGRESS** on SHA `f9a292e5cb617e0f854a1bfda7f985c58a9e86f3`; at last check it had passed offline app shell, Pages contract and mobile cold-start/offline-resume checks, with browser smoke still pending. Do not claim the new offline-report test has passed until this run completes or a newer run validates it.
+- Earlier React app check [#51713639651](https://github.com/snchat78-svg/LabVerse/actions/runs/51713639651) is **SUCCESS** (32/32) on the implementation SHA noted above. Dashboard run [#51713591003](https://github.com/snchat78-svg/LabVerse/actions/runs/51713591003) is **SUCCESS**.
+
+### Phase 4.1 — Biology SPEC-141 / SPEC-142 validation
+
+- SPEC-141 test corrections now align the focused test with the exact report language and the official RBSE syllabus wording. The current test file was corrected in commit `52f284c1a5125fb2ab4994032193e92c073d08c9`; prior failures on runs #51714264957, #51714986168 and #51715184011 were all on earlier SHAs and should not be treated as the current test result.
+- Latest source-data run [#51715647622](https://github.com/snchat78-svg/LabVerse/actions/runs/51715647622) is **QUEUED** on the corrected SHA `52f284c1a5125fb2ab4994032193e92c073d08c9`. When last checked, the run had not started; SPEC-141/142 tests are not yet CI-verified. The SPEC-141 validator did pass in the earlier run before its focused test assertion failed.
+- SPEC-142 continues as the queue-117 existing-candidate audit: do not add a duplicate ID or promote. Its NCERT Category (F)/Exercise 2 and RBSE 2025–2026 spotting evidence support only the existing task-scope candidate association; its individual uploaded detail page is still `NOT_VISUALLY_CHECKED_THIS_PASS`.
+- SPEC-141 and SPEC-142 both remain `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED` / `NOT_PROMOTED`. The Class XII SP-Z02 SPEC-141 association is pre-existing. Uploaded SHA fingerprints do not authenticate original NCERT bytes. Physical inventory, procurement, method, rights, expert and biosafety approvals remain open.
+
+### PWA deployment
+
+- A complete 18-step deploy succeeded in run [#51714613942](https://github.com/snchat78-svg/LabVerse/actions/runs/51714613942) on build SHA `dd64ade139d457f55985d36f0a7965d0843402a2`. It passed build, generated-data checks, bundle budget, Chromium acceptance, manifest/offline learner workflow, static dashboard route and GitHub Pages deploy. The published site URL emitted by the run is [https://snchat78-svg.github.io/LabVerse/](https://snchat78-svg.github.io/LabVerse/).
+- Latest-source redeploy [#51715647077](https://github.com/snchat78-svg/LabVerse/actions/runs/51715647077) is **QUEUED** on `52f284c...`. It is not yet a deployment of the latest tests/docs commit.
+
+### Exact next work
+
+1. Check source-data run #51715647622 (and newer run created by this documentation checkpoint, if any). Confirm SPEC-141 focused test and SPEC-142 validator plus focused tests complete; inspect logs and fix only failures reproduced on the exact SHA.
+2. Check React run #51715429161 for the new offline report-download smoke; also check the newer run triggered by this checkpoint if present. If offline lazy import fails, correct precache/lazy-chunk behavior without weakening the chunk budget.
+3. Verify latest-source deploy run #51715647077 or its newer counterpart, then re-check GitHub Pages URL. The dd64ade deployment is verified, but the latest code/test checkpoint is not yet redeployed.
+4. Only after SPEC-142 source validator/tests pass, continue Phase 4.1 queue order **118**, `NCERT-BIO-WM-SPEC-143` — W.M. Spirogyra permanent slide. It is already referenced in RBSE SP-02 candidate/runtime lists; preserve that one existing reference, do not append a duplicate. Its queue row shows printed page 160 / indexed detail PDF page 165 / index page 4; individual item page remains uninspected.
+5. Phase 1.1 BN-01 remains blocked on the registered original Biology-with-microscope catalogue bytes. Do not substitute `MSCL_copy.pdf` or retry the unchanged refused route.
+
+Phase status remains: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — React app CI verified; Biology source-data re-run queued after SPEC-141 test fix
 
 **Implementation head reviewed before this checkpoint update:** `dd64ade139d457f55985d36f0a7965d0843402a2`.
