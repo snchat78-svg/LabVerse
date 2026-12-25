@@ -46,3 +46,8 @@ The existing single stockroom metadata object remains associated with SP-04 for 
 ## 6. Exact next work
 
 Phase 4.1 queue order 124 — `NCERT-BIO-WM-SPEC-149`, Permanent Slide - V.S. of Shoot Apex of a Dicot. Inspect its own source/index evidence and independent comparator, preserve existing links exactly once, and keep detail-page, identity, rights, safety and expert-review gates open.
+
+
+## 2026-12-25 additive traceability note
+
+Later Phase 4.1 queue 124 added SPEC-149 once as a separate possible meristematic-tissue role candidate. The current SP-04 canonical count is 12 and possible-role/variant count is 7; legacy XI/six-pack views have 13 references and preserve SPEC-077 once. SPEC-148 remains unpromoted and its item-specific detail page remains uninspected.

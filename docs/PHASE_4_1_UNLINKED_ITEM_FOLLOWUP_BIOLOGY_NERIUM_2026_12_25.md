@@ -46,3 +46,8 @@ The existing single stockroom metadata object remains associated with SP-04 for 
 ## 6. Exact next work
 
 Phase 4.1 queue order 123 — `NCERT-BIO-WM-SPEC-148`, Permanent Slide - T.S. of Lotus Petiole/Stem. Inspect its own source/index evidence and independent comparator, preserve existing links exactly once, and keep detail-page, identity, rights, safety and expert-review gates open.
+
+
+## 2026-12-25 additive traceability note
+
+Later Phase 4.1 work added SPEC-148 and SPEC-149 as separate possible-role candidates to the existing SP-04 scope. The current canonical candidate count is 12, with 7 possible-role/variant candidates; the older XI/six-pack lists contain 13 references and preserve SPEC-077 once. SPEC-147 remains once as a Nerium palisade/spongy microscopy candidate, and its item-specific detail page remains uninspected.
