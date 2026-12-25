@@ -15,16 +15,18 @@ The official NCERT *Manual of Secondary Stage Biology Laboratory Kit for Grades 
 - https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=24
 - https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=33
 
-The RBSE Class XI Biology Practical syllabus 2026–27, Section B spotting item 2, names **Bacteria** generically in its specimen-identification set; it does not name Spirillum as a required species or exact slide:
-- https://www.rajasthanboard.com/syllabus/rbse-class-11-syllabus-biology.pdf#page=6
+The official Board of Secondary Education Rajasthan Class XI Biology Practical syllabus for session 2025–2026, Section B spotting item 2, lists **Bacteria** generically; it does not name Spirillum as a required species or exact slide:
+- https://rajeduboard.rajasthan.gov.in/anudeshika-etc/11_2026.pdf
 
 Together these sources support only a bacteria-identification comparator candidate. They do not establish that RBSE specifically requires Spirillum, that uploaded SPEC-141 is the same slide described in the NCERT manual, or that its organism is correctly identified.
 
 ## Candidate and non-promotion boundary
 
+The repository also has a pre-existing Class XII Zoology spotting candidate reference: `RBSE-XII-BIO-SP-Z02` includes SPEC-141 once among six candidate slide references, its current `sourceItemIds` contains the same candidate, and the stockroom audit records class link `XII`. That is an existing candidate-level association, not proof that this uploaded slide exactly matches an organism required by RBSE, and it is not a new link created by this XI follow-up. The XI traceability addition is separate; neither class association is promoted to an expert-verified exact item match.
+
 SPEC-141 is appended once to the existing `RBSE-XI-BIO-SP-02` candidate-reference list in the XI traceability, byte-identical consolidated mirror and six-pack index. Relationship: `NCERT_SPIRILLUM_PERMANENT_SLIDE_BACTERIA_IDENTIFICATION_COMPARATOR_CANDIDATE_ONLY`.
 
-Unchanged: canonical practical-register crosswalk/count; dashboard/runtime `sourceItemIds`; stockroom task links, inventory, physical stock and procurement; task method, specimen identity, safety, rights or expert approval; any source photograph, 3D asset, simulator or scientific result. The candidate remains `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED`; promotion remains `NOT_PROMOTED`. Do not reuse uploaded slide photography.
+Unchanged by this follow-up: existing canonical task crosswalks/counts; the pre-existing Class XII `SP-Z02` candidate association and runtime `sourceItemIds`; stockroom task links, inventory, physical stock and procurement; task method, specimen identity, safety, rights or expert approval; any source photograph, 3D asset, simulator or scientific result. The candidate remains `CANDIDATE_MATCH_NOT_EXPERT_VERIFIED`; promotion remains `NOT_PROMOTED`. Do not reuse uploaded slide photography.
 
 ## Verification and next exact work
 
