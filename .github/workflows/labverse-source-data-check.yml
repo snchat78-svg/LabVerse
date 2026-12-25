@@ -690,16 +690,16 @@ on:
       - "data/catalogues/rbse_xi_biology_traceability.csv"
       - "data/catalogues/rbse_xi_biology_traceability_consolidated.csv"
       - "data/catalogues/rbse_six_pack_task_index_traceability.csv"
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
       - "data/catalogues/phase4_1_unlinked_item_followup_biology_shoot_apex_2026_12_25.csv"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SHOOT_APEX_2026_12_25.md"
       - "scripts/validate-phase4-1-biology-shoot-apex-followup.mjs"
       - "scripts/tests/phase4-1-biology-shoot-apex-followup.test.mjs"
       - "app/tests/bundle-budget.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   source-data-integrity:
     runs-on: ubuntu-24.04
