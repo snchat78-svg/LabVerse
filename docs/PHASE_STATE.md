@@ -1,3 +1,33 @@
+## 2026-12-25 — Phase 4.1 queue-119 SPEC-144 Rhizopus audit; exact-head CI passed
+
+**Verified audit/data commit:** [112cb593](https://github.com/snchat78-svg/LabVerse/commit/112cb593dbdeaa6726376b6b3251d1c082c7e812).  
+**Validator wording correction:** [3a412c7](https://github.com/snchat78-svg/LabVerse/commit/3a412c795fd677cd784d6f6f8c48ca84f33d5c6b).  
+**Verified implementation/test head:** `3a412c795fd677cd784d6f6f8c48ca84f33d5c6b`.
+
+- The initial source-data run [#51724441444](https://github.com/snchat78-svg/LabVerse/actions/runs/51724441444), run 704, failed only at SPEC-144 validator step 130 because one report-wording assertion expected “does not establish” while the audit report stated “They do not establish”. A 73-check independent reproduction showed 72 checks passed and only that wording predicate failed. No source data, task links, inventory or stock records were changed to resolve it.
+- The exact-wording assertion alone was corrected in `3a412c7`. Final source-data run [#51724556184](https://github.com/snchat78-svg/LabVerse/actions/runs/51724556184), run 705, on exact `head_sha=3a412c795fd677cd784d6f6f8c48ca84f33d5c6b`: **SUCCESS, 135/135 steps, zero failures**. SPEC-141, SPEC-142, SPEC-143 and SPEC-144 validators/tests (steps 124–131) all passed; reagent-reference evidence step 132 passed. No workflow artifacts were produced.
+- Parallel dashboard run [#51724441422](https://github.com/snchat78-svg/LabVerse/actions/runs/51724441422), dashboard workflow run 407, on audit/data commit `112cb593...`: **SUCCESS, 9/9 steps**. The subsequent change only altered a validator wording predicate; no app runtime code changed.
+
+**SPEC-144 queue-119 work:** added the Rhizopus candidate evidence ledger, report, validator, focused Node test and source-data workflow wiring:
+- `data/catalogues/phase4_1_unlinked_item_followup_biology_rhizopus_2026_12_25.csv`
+- `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_RHIZOPUS_2026_12_25.md`
+- `scripts/validate-phase4-1-biology-rhizopus-followup.mjs`
+- `scripts/tests/phase4-1-biology-rhizopus-followup.test.mjs`
+- `.github/workflows/labverse-source-data-check.yml`
+
+**Source evidence and limits:** The RBSE Class XI 2026–2027 registered Library file `11_2027_copy.pdf` was rechecked at **23,343,499 bytes**, SHA-256 `a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5`, matching the repository registry. The registry's official-byte-identity flag remains `NOT_VERIFIED`. The visually inspected RBSE PDF page 133 names Rhizopus in Section B spotting. Official NCERT 2018 kit-manual Category (F) lists W.M. Rhizopus as a permanent slide (1 pc), and Exercise 2 includes Rhizopus in the slide study set: [Category (F)](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=24), [Exercise 2](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=33). NCERT Class XI Biology Laboratory Manual 2025–2026, Exercise 2, also lists Rhizopus among microscopy requirements and instructs observation of permanent slides of microscopic organisms: [Exercise 2](https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm302.pdf).
+
+- Uploaded item `NCERT-BIO-WM-SPEC-144` is index row 144, printed manual page 161 / indexed specification PDF page 166 / index PDF page 4. Index row is visually confirmed in the uploaded variant; **individual detail page remains `NOT_VISUALLY_CHECKED_THIS_PASS`**. The current Library PDF listing did not contain a separate Biology-with-microscope specification PDF for item-page inspection. Index SHA-256 `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` fingerprints the uploaded index variant only; it does not authenticate original NCERT specification bytes.
+- Existing SPEC-144 candidate references remain exactly once in primary traceability, consolidated mirror, six-pack traceability, practical-register crosswalk and dashboard task `sourceItemIds`. Canonical crosswalk remains at 16 candidates; exact catalogue IDs remain blank; link status remains `CANDIDATE_ONLY_NOT_EXACT_ITEM_MATCH_NOT_PHYSICAL_STOCK`.
+- No duplicate was appended, no candidate was promoted and no new operational link, inventory item, procurement or physical stock was created. NCERT “1 pc” and uploaded-index “1 per indexed slide” are list quantities, not school stock.
+- No slide identity, stain, preparation, visible structures, physical handling method, material or dimensions were inferred. Qualified Biology review, safety review, source rights and exact-item authentication remain open. No NCERT image/text/slide photograph copied; no 3D asset or scientific simulation rule added.
+
+**Phase status unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Phase 2 remains BLOCKED; no 3D/runtime implementation is claimed.
+
+**Exact next task:** Phase 4.1 queue order **120**, `NCERT-BIO-WM-SPEC-145` — Permanent Slide, W.M. Yeast Budding. Inspect its own queue/index evidence and independent comparators; retain candidate-only status and do not infer detail-page content from the label.
+
+---
+
 ## 2026-12-25 — Phase 4.1 queue-118 SPEC-143 Spirogyra candidate audit; exact-head CI passed
 
 **Verified implementation/test head:** `cbc6a98bd54a1afaa783df5b2622a4e71a0fc9d8`.  
