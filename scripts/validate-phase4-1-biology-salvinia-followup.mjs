@@ -23,7 +23,7 @@ function parseCsv(source,label){
 }
 const ITEM="NCERT-BIO-WM-SPEC-139", TASK="RBSE-XI-BIO-SP-02";
 const oldIds=["NCERT-BIO-WM-SPEC-103","NCERT-BIO-WM-SPEC-104","NCERT-BIO-WM-SPEC-105","NCERT-BIO-WM-SPEC-106","NCERT-BIO-WM-SPEC-107","NCERT-BIO-WM-SPEC-108","NCERT-BIO-WM-SPEC-109","NCERT-BIO-WM-SPEC-110","NCERT-BIO-WM-SPEC-111","NCERT-BIO-WM-SPEC-112","NCERT-BIO-WM-SPEC-135","NCERT-BIO-WM-SPEC-136","NCERT-BIO-WM-SPEC-142","NCERT-BIO-WM-SPEC-143","NCERT-BIO-WM-SPEC-144","NCERT-BIO-WM-SPEC-145"];
-const expectedIds=[...oldIds,ITEM,"NCERT-BIO-WM-SPEC-140","NCERT-BIO-WM-SPEC-138"];
+const expectedIds=[...oldIds,ITEM,"NCERT-BIO-WM-SPEC-140","NCERT-BIO-WM-SPEC-138","NCERT-BIO-WM-SPEC-141"];
 const ledgerPath="data/catalogues/phase4_1_unlinked_item_followup_biology_salvinia_2026_12_24.csv";
 const ledger=parseCsv(await read(ledgerPath),ledgerPath);
 assert.equal(ledger.length,1);
@@ -80,7 +80,7 @@ for(const [path,field] of [
  const rows=parseCsv(await read(path),path);
  const found=rows.filter(row=>row.rbse_task_id===TASK);
  assert.equal(found.length,1,path+": exactly one SP-02 row");
- assert.deepEqual(found[0][field].split(";"),expectedIds,path+": preserve original 16 candidates/order and append SPEC-139 exactly once");
+ assert.deepEqual(found[0][field].split(";"),expectedIds,path+": preserve original candidate order and append audited SPEC-139/140/138/141 references exactly once");
  assert.equal(new Set(found[0][field].split(";")).size,expectedIds.length,path+": no duplicate candidate ID");
  assert.equal(found[0].candidate_match_status,"CANDIDATE_MATCH_NOT_EXPERT_VERIFIED");
  assert.match(found[0].source_evidence_status,/FIGURE_3_3_PTERIDOPHYTE_GROUP_COMPARATOR/);

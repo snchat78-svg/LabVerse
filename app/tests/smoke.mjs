@@ -2358,6 +2358,20 @@ async function main() {
     const expectedRangeReviewText = await page.locator("#research-expected-range-heading").locator("..").innerText();
     assert.match(expectedRangeReviewText, /Expected ranges/);
     assert.match(expectedRangeReviewText, /No matching source-backed range record is registered/);
+    const analysisDownloadWait = page.waitForEvent("download");
+    await page.getByRole("button", {name:"Download analysis report (.md)"}).click();
+    const analysisDownload = await analysisDownloadWait;
+    assert.match(analysisDownload.suggestedFilename(), /^labverse-research-analysis-report-\d{4}-\d{2}-\d{2}\.md$/);
+    const analysisReportPath = await analysisDownload.path();
+    const analysisReport = await readFile(analysisReportPath, "utf8");
+    assert.match(analysisReport, /Raw paired observations/);
+    assert.match(analysisReport, /600\.0/);
+    assert.match(analysisReport, /Potential statistical outlier/);
+    assert.match(analysisReport, /EXPLORATORY FIT ONLY/);
+    assert.match(analysisReport, /does not validate a method/i);
+    assert.match(analysisReport, /not authenticated/i);
+    results.push("Research Studio exports all raw X-Y rows, quality flags, exploratory fit, declared precision and safety/provenance boundaries to a Markdown analysis report");
+
     const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();
     assert.match(populatedChecklist, /Protocol objective/);
     assert.match(populatedChecklist, /Method\/source provenance/);

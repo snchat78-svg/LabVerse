@@ -1,4 +1,5 @@
 import {lazy, Suspense, useMemo} from "react";
+import {buildResearchAnalysisReport} from "./researchAnalysisReport.js";
 import {
   fitExploratoryLinearTrend,
   reviewResearchDataset,
@@ -24,6 +25,19 @@ const ResearchMeasurementSummaryPanel = lazy(() => import("./ResearchMeasurement
 
 function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
+}
+
+function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): void {
+  const report = buildResearchAnalysisReport(dataset);
+  const blob = new Blob([report], {type:"text/markdown;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "labverse-research-analysis-report-" + new Date().toISOString().slice(0, 10) + ".md";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function ExploratoryFitPlot({
@@ -151,6 +165,11 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
     <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
       <div className="research-protocol-heading">
         <h3 id="research-dataset-quality-heading">Data quality review</h3>
+        <button type="button" className="export-draft-button" onClick={() => downloadResearchAnalysisReport(dataset)}
+          disabled={quality.completePairCount === 0} aria-label="Download analysis report (.md)"
+          title="Export raw observations and clearly labelled exploratory analysis">
+          Download analysis report (.md)
+        </button>
       </div>
       <p>Checks entry, duplicate and IQR issues. Ranges require exact variable names, definitions and units.</p>
       <div className="protocol-readiness" id="research-dataset-quality" role="status" aria-live="polite">

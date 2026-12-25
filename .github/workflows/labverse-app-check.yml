@@ -69,6 +69,8 @@ jobs:
 
       - name: Test Research Studio paired-dataset quality rules
         run: npm run test:research-data-quality
+      - name: Test Research Studio Markdown analysis report export
+        run: npm run test:research-analysis-report
 
       - name: Test source-backed expected-range audit gates
         run: npm run test:expected-range-source-audit

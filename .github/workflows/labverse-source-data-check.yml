@@ -901,7 +901,8 @@ jobs:
       - name: Validate Phase 4.1 Biology SPEC-141 Spirillum candidate-only follow-up
         run: node scripts/validate-phase4-1-biology-spirillum-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-141 Spirillum follow-up
-        run: node --test scripts/tests/phase4-1-biology-spirillum-followup.test.mjs      - name: Validate Phase 4.1 Biology SPEC-142 Oscillatoria candidate audit
+        run: node --test scripts/tests/phase4-1-biology-spirillum-followup.test.mjs
+      - name: Validate Phase 4.1 Biology SPEC-142 Oscillatoria candidate audit
         run: node scripts/validate-phase4-1-biology-oscillatoria-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-142 Oscillatoria candidate audit
         run: node --test scripts/tests/phase4-1-biology-oscillatoria-followup.test.mjs

@@ -21,6 +21,7 @@
     "test:mobile-interaction-baseline": "node tests/mobile-interaction-baseline.mjs",
     "test:react-render-attribution": "node tests/react-render-attribution.mjs",
     "test:research-data-quality": "node tests/research-data-quality.mjs",
+    "test:research-analysis-report": "node tests/research-analysis-report.mjs",
     "test:expected-range-source-audit": "node tests/expected-range-source-audit.mjs",
     "test:expected-range-exp07-source-audit": "node tests/expected-range-exp07-source-audit.mjs"
   },
