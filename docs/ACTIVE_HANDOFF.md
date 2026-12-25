@@ -1,3 +1,14 @@
+
+
+## 2026-12-25 — SPEC-141 Spirillum comparator audit implemented; exact-head CI pending
+
+- Resumed Phase 4.1 at live queue order 116: `NCERT-BIO-WM-SPEC-141`, Permanent Slide - W.M. Spirillum. Official NCERT 2018 Biology kit manual Category (F)/Exercise 2 lists W.M. Spirillum; RBSE Class XI 2026–27 spotting item 2 names bacteria generically, not Spirillum specifically. This supports only a bacteria-identification comparator candidate.
+- Added evidence ledger, report, deterministic validator, focused tests and source-data CI wiring. Appended SPEC-141 once to the three SP-02 traceability mirrors; XI primary/consolidated CSVs remain byte-identical.
+- No canonical crosswalk count, dashboard/runtime sourceItemIds, stockroom task link, inventory, physical stock, procurement, method, safety, rights, expert approval, simulator or 3D asset changed. Uploaded detail page remains uninspected; historical upload hash is not original NCERT authentication.
+- Parallel Phase 3 verification: React app checks #824 SUCCESS and source-data checks #675 SUCCESS on exact pre-audit head `483b5ba049c31bb7059488f2bd558bcd6d339101`. PWA deploy attempts #85/#86 were cancelled; no new deployment claim.
+- Exact-head source-data CI for this implementation commit is pending; do not call this unit CI-verified until it passes.
+- **Next Phase 4.1 item:** queue order 117, `NCERT-BIO-WM-SPEC-142` — Permanent Slide, W.M. Oscillatoria. **Independent Phase 3 next action:** inspect current Research Studio v5 tests and bundle limits, then choose a bounded learner-facing improvement. Phase 1.1 remains blocked on registered BN-01 original PDF bytes; do not retry the unchanged refused route. Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5/6 NOT STARTED.
+
 ## 2026-12-25 — Single-command parallel execution checkpoint
 
 - Adopted `docs/SINGLE_COMMAND_EXECUTION_PROTOCOL.md` as the canonical operating contract for the user's one-command LabVerse instruction.
