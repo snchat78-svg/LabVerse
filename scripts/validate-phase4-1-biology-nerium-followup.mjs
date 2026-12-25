@@ -8,7 +8,7 @@ function parseCsv(source,path){
  if(quoted)throw Error(path+": unterminated CSV quote");if(value.length||row.length){row.push(value.replace(/\r$/,""));rows.push(row);}
  const headers=rows.shift();assert.ok(headers?.length,path+": missing header");assert.equal(new Set(headers).size,headers.length,path+": duplicate header");
  for(const [i,r] of rows.entries())assert.equal(r.length,headers.length,path+": width mismatch at row "+(i+2));
- return rows.filter(r=>r.some(x=>x.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""]));
+ return rows.filter(r=>r.some(x=>x.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""])));
 }
 const split=v=>String(v||"").split(";").map(x=>x.trim()).filter(Boolean);
 const ID="NCERT-BIO-WM-SPEC-147",TASK="RBSE-XI-BIO-SP-04";
