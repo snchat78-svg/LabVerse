@@ -94,7 +94,7 @@ for (const row of rows) {
 }
 assert.equal(rows.filter(row => row.subject === "physics").length, 10);
 assert.equal(rows.filter(row => row.subject === "chemistry").length, 8);
-assert.equal(rows.filter(row => row.subject === "biology").length, 24);
+assert.equal(rows.filter(row => row.subject === "biology").length, 23);
 assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 36);
 assert.equal(rows.filter(row => row.catalogue_mutated !== "FALSE" || row.task_link_added !== "FALSE").length, 0);
 

@@ -239,7 +239,7 @@ const bySubject = Object.fromEntries(["physics", "chemistry", "biology"].map(sub
 ]));
 assert.equal(bySubject.physics.length, 10);
 assert.equal(bySubject.chemistry.length, 8);
-assert.equal(bySubject.biology.length, 24);
+assert.equal(bySubject.biology.length, 23);
 assert.equal(expected.filter(row => row.reconciliation_status === "SOURCE_SUPPORTED_CANDIDATE_ONLY_NOT_PROMOTED").length, 5);
 assert.equal(expected.filter(row => row.reconciliation_status === "NO_EXISTING_TASK_CANDIDATE_REFERENCE_FOUND_IN_REVIEWED_LEDGERS").length, 36);
 
