@@ -983,6 +983,7 @@ jobs:
         run: node scripts/validate-phase4-1-biology-lotus-petiole-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-148 Lotus petiole slide role audit
         run: node --test scripts/tests/phase4-1-biology-lotus-petiole-followup.test.mjs
+      # The validator protects the candidate-only SP-04 role and explicit SP-05/SP-07 exclusions.
       - name: Validate Phase 4.1 Biology SPEC-149 shoot apex meristem role audit
         run: node scripts/validate-phase4-1-biology-shoot-apex-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-149 shoot apex meristem role audit

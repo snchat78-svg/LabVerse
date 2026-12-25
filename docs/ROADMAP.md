@@ -1,3 +1,36 @@
+## 2026-12-25 — Queue 124 source evidence committed; dependent validators aligned; SPEC-149 assertion fix pending exact-head CI
+
+**Current main:** `d81be7a5214f13aac7ae2fe71688c6a5d6d6ceb9`.
+
+### Phase 4.1 — Queue 124 / SPEC-149
+
+- Added `NCERT-BIO-WM-SPEC-149` once as a `POSSIBLE_ROLE_OR_VARIANT` for meristematic-tissue microscopy only under RBSE-XI-BIO-SP-04. The NCERT Biology Class XI Laboratory Manual, Exercise 4, lists permanent V.S. shoot-apex/root-apex slides and uses them for meristem observation.
+- RBSE SP-04 does not name meristem/shoot apex. SPEC-149 is explicitly excluded from SP-05 (onion-root-tip/grasshopper mitosis slides) and SP-07 (apical-bud-removal setup); it is not an exact catalogue item match.
+- User-uploaded index row 149: printed p.166, indexed detail PDF p.171, index p.4. Index label/page is visually confirmed, but detail page 171 remains `NOT_VISUALLY_CHECKED_THIS_PASS`; dicot identity, slide content/stain, material/dimensions, official source bytes and physical stock remain unverified.
+- Canonical SP-04 candidate count is 12: direct 5 / possible role or variant 7 / no-match 0 / requirement gaps 2. The legacy XI and six-pack lists each retain 13 IDs, preserving SPEC-077 once and appending SPEC-149 once after it. The canonical dashboard does not adopt SPEC-077.
+- Current unlinked inventory is 41 items: Physics 10, Chemistry 8, Biology 23; 36 records remain without a candidate relationship in the reviewed scope. SPEC-149 was removed from both stale unlinked ledgers after it received its candidate-only SP-04 association.
+
+### Cross-view validator and CI corrections
+
+- Updated aggregate crosswalk (398 refs), spotting candidate summary (101 adjudication rows / 84 candidate rows / 72 unique item IDs), and stockroom metadata coverage (1,299 refs / 292 linked IDs / no dangling refs).
+- Updated both unlinked reconciliation ledgers and validators to 41 current rows / 36 unresolved; SPEC-149 is no longer incorrectly listed as unlinked.
+- Updated the Toothpicks legacy-order validator so SPEC-077 remains once and SPEC-149 follows once in the legacy XI traceability/six-pack views.
+- Updated SPEC-147 Nerium and SPEC-148 Lotus dependent validators/tests to SP-04 canonical count 12, role-variant count 7, legacy count 13, and one SPEC-149 occurrence; their historic item-level audit counts/ledger timestamps are preserved.
+- Updated SPEC-126/127 muscle/blood visual-card validator/test to the 12-ID canonical list and 13-ID legacy traceability list; the visual aids remain not-promoted and are not equated to tissue slides or a blood-smear method.
+- React app and PWA acceptance remain green: React checks [#51750900817](https://github.com/snchat78-svg/LabVerse/actions/runs/51750900817) succeeded. PWA deployment [#51751476924](https://github.com/snchat78-svg/LabVerse/actions/runs/51751476924) succeeded with all 18 steps on `240ecdbe`; it verifies the current app build/bundle/PWA, while subsequent source-validator/docs changes do not alter app code. Published URL: https://snchat78-svg.github.io/LabVerse/
+- Source-data CI [#51751800027](https://github.com/snchat78-svg/LabVerse/actions/runs/51751800027) on `d626b439` passed the crosswalk, candidate counts, stockroom/unlinked reconciliations, Toothpicks, muscle/blood visual cards, Nerium and Lotus checks, then failed at the SPEC-149 validator on a wording assertion: the decision note says “not mapped to SP-05 (…) or SP-07 (…)”, while the test looked for a separate “not mapped to SP-07” phrase. This was not a data mismatch. The validator now checks the combined, exact scope wording in commit `d81be7a`.
+- A new exact-head source run on `d81be7a` is not yet visible; the workflow file receives a comment-only audit clarification in this checkpoint so the source-data CI trigger rechecks the fixed validator and its focused test. Do not claim SPEC-149 validation complete until that run passes.
+
+### Exact next work
+
+1. Verify the newest source-data CI run on current main through the SPEC-149 validator, SPEC-149 focused test and final reagent-reference audit.
+2. Keep detail-page, exact item/source identity, physical stock, rights, Biology expert and lab-safety gates open.
+3. Only after queue 124 is exact-head green, continue Phase 4.1 queue order **125** — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — SPEC-149 current unlinked ledgers reconciled; PWA deploy verified
 
 **Current main:** `e137462350cf50174e9e6b3e64abae612ca21426`.
