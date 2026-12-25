@@ -95,3 +95,8 @@ Added a two-row role/evidence ledger, detailed report, deterministic validator, 
 ## Next exact work
 
 Resume detail-audit queue order **103**: `NCERT-BIO-WM-SPEC-128` — Visual Card - Adaptation: Xeric (Animals). Compare it only to existing RBSE syllabus/task records after its own source identity and task evidence review. Keep SPEC-121 through SPEC-127 detail-page checks open until their matching historical source variant/detail pages are available via an authorized route.
+
+
+## 2026-12-25 additive cross-view note
+
+A later Phase 4.1 source audit added `NCERT-BIO-WM-SPEC-149` once to the current SP-04 candidate list. The canonical crosswalk and dashboard/runtime task now contain 12 IDs, with SPEC-149 appended after SPEC-176. The XI legacy traceability list keeps SPEC-077 as a separate cheek-cell preparation comparator and then appends SPEC-149, for 13 entries. This does not change the role or promotion boundary for SPEC-126/127: both remain unpromoted visual aids, not tissue slides or blood-smear slides.
