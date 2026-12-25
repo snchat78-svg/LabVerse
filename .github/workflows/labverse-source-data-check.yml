@@ -182,6 +182,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_RHIZOPUS_2026_12_25.md"
       - "scripts/validate-phase4-1-biology-rhizopus-followup.mjs"
       - "scripts/tests/phase4-1-biology-rhizopus-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_yeast_budding_2026_12_25.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_YEAST_BUDDING_2026_12_25.md"
+      - "scripts/validate-phase4-1-biology-yeast-budding-followup.mjs"
+      - "scripts/tests/phase4-1-biology-yeast-budding-followup.test.mjs"
       - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
       - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
       - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
@@ -427,6 +431,10 @@ on:
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_RHIZOPUS_2026_12_25.md"
       - "scripts/validate-phase4-1-biology-rhizopus-followup.mjs"
       - "scripts/tests/phase4-1-biology-rhizopus-followup.test.mjs"
+      - "data/catalogues/phase4_1_unlinked_item_followup_biology_yeast_budding_2026_12_25.csv"
+      - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_YEAST_BUDDING_2026_12_25.md"
+      - "scripts/validate-phase4-1-biology-yeast-budding-followup.mjs"
+      - "scripts/tests/phase4-1-biology-yeast-budding-followup.test.mjs"
       - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
       - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xi_biology_botany_major_candidate_adjudication_2026_12_01.csv"
@@ -930,5 +938,9 @@ jobs:
         run: node scripts/validate-phase4-1-biology-rhizopus-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-144 Rhizopus candidate audit
         run: node --test scripts/tests/phase4-1-biology-rhizopus-followup.test.mjs
+      - name: Validate Phase 4.1 Biology SPEC-145 Yeast Budding candidate audit
+        run: node scripts/validate-phase4-1-biology-yeast-budding-followup.mjs
+      - name: Test Phase 4.1 Biology SPEC-145 Yeast Budding candidate audit
+        run: node --test scripts/tests/phase4-1-biology-yeast-budding-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs

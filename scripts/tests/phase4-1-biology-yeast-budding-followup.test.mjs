@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {readFile} from "node:fs/promises";
+const root=new URL("../../",import.meta.url);
+test("SPEC-145 deterministic candidate audit validator passes",()=>{const r=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-yeast-budding-followup.mjs"],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/SPEC-145 Yeast Budding candidate audit: PASS/);});
+test("SPEC-145 remains candidate-only and is not promoted",async()=>{const s=await readFile(new URL("data/catalogues/phase4_1_unlinked_item_followup_biology_yeast_budding_2026_12_25.csv",root),"utf8");assert.match(s,/CANDIDATE_MATCH_NOT_EXPERT_VERIFIED/);assert.match(s,/NOT_PROMOTED/);assert.match(s,/"FALSE","FALSE"/);});
+test("RBSE, NCERT kit manual and Class XI morphology comparator support task scope but detail page remains open",async()=>{const s=await readFile(new URL("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_YEAST_BUDDING_2026_12_25.md",root),"utf8");assert.match(s,/RBSE Class XI, session 2026–2027/);assert.match(s,/Category \(F\).*W\.M\. Yeast budding/);assert.match(s,/Exercise 2.*Yeast budding/);assert.match(s,/Saccharomyces \(Yeast\)/);assert.match(s,/chains of buds/);assert.match(s,/NOT_VISUALLY_CHECKED_THIS_PASS/);assert.match(s,/do not authenticate the uploaded SPEC-145 detail page/i);});
+test("one-to-many reference counts and duplicate prevention are retained",async()=>{const s=await readFile(new URL("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_YEAST_BUDDING_2026_12_25.md",root),"utf8");assert.match(s,/20 candidate references/);assert.match(s,/16 references/);assert.match(s,/SPEC-145 occurs exactly once in each view/);assert.match(s,/No duplicate was appended/);assert.match(s,/No operational link/);});
