@@ -72,7 +72,7 @@ const b03=cross.find(x=>x.canonical_task_id==="RBSE-XII-BIO-SP-B03");assert.ok(b
 assert.equal(b03.candidate_item_count,"6");assert.deepEqual(b03.candidate_source_item_ids.split(";"),b03Ids);
 const trace=parseCsv(await read("data/catalogues/rbse_xi_biology_traceability.csv"),"XI trace");
 const xiTrace=trace.find(x=>x.rbse_task_id==="RBSE-XI-BIO-SP-02");assert.ok(xiTrace);
-assert.deepEqual(xiTrace.candidate_ncert_biology_source_item_ids.split(";"),[...xiIds,"NCERT-BIO-WM-SPEC-139","NCERT-BIO-WM-SPEC-140","NCERT-BIO-WM-SPEC-138"]);
+assert.deepEqual(xiTrace.candidate_ncert_biology_source_item_ids.split(";"),[...xiIds,"NCERT-BIO-WM-SPEC-139","NCERT-BIO-WM-SPEC-140","NCERT-BIO-WM-SPEC-138","NCERT-BIO-WM-SPEC-141"]);
 const traceXii=parseCsv(await read("data/catalogues/rbse_xii_biology_traceability.csv"),"XII trace");
 const b03Trace=traceXii.find(x=>x.rbse_task_id==="RBSE-XII-BIO-SP-B03");assert.ok(b03Trace);
 assert.deepEqual(b03Trace.candidate_ncert_biology_source_item_ids.split(";"),b03Ids);
