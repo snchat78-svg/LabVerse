@@ -1,3 +1,24 @@
+## 2026-12-25 — Work log: SPEC-149 shoot-apex meristem comparator and React bundle-budget correction
+
+**Reviewed main HEAD:** `fdded17755cf1564fc1e06550628b096075a8428`.
+
+### Phase 4.1 source-data work
+
+- Added SPEC-149 once to SP-04 candidate adjudication, canonical practical crosswalk, task-level gap register, dashboard inventory, both XI traceability mirrors, six-pack traceability and candidate-only stockroom record.
+- Added a queue-124 follow-up ledger and evidence report, deterministic cross-view validator, focused Node test and CI workflow steps.
+- Independent comparator: official NCERT Laboratory Manual: Biology Class XI, Exercise 4, Section A/B. It lists V.S. shoot/root apex and uses these slides to observe meristem. This only supports a possible role/format under the broad SP-04 tissue microscopy task; no exact RBSE match claimed.
+- Candidate count: canonical 12, legacy XI lists 13 (SPEC-077 retained); SP-04 counts now direct 5 / possible 7 / no-match 0 / requirement gaps 2. The item detail page 171 remains uninspected. No physical stock, procurement or simulation/asset work is claimed.
+
+### Phase 3 CI-test correction
+
+- React run [#51739959087](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959087) passed typecheck, generated data, source-range audits and production build, then failed the route budget by 5 gzip bytes because the test combined a task calculator and the analysis-only Observation Notebook.
+- App.tsx shows ObservationNotebook is rendered only inside the separate Scientific Analysis workspace. Updated budget logic to measure those routes separately while preserving the 120 KiB ceiling. The test correction itself awaits exact-head CI.
+- Scientific source-data run [#51739959123](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959123) passed on predecessor HEAD only. Deployment workflow was skipped after the React CI failure.
+
+**Next:** verify exact-head source and React CI; then inspect queue 125 SPEC-150 (V.S. root apex of dicot). Maintain source/detail, physical stock, expert, safety and rights gates.
+
+---
+
 ## 2026-12-25 — Work log: SPEC-148 Lotus petiole aerenchyma comparator and exact CI verification
 
 **Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.

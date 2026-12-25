@@ -9023,9 +9023,10 @@
             "NCERT-BIO-WM-SPEC-155",
             "NCERT-BIO-WM-SPEC-126",
             "NCERT-BIO-WM-SPEC-127",
-            "NCERT-BIO-WM-SPEC-176"
+            "NCERT-BIO-WM-SPEC-176",
+            "NCERT-BIO-WM-SPEC-149"
           ],
-          "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY; OCR_TEXT; INDEX_ONLY; individual slide page not inspected; INDEX_ONLY; individual specification page not OCR-verified; VISUAL_CHECK; NOT_BYTE_AUTHENTICATED",
+          "evidence": "USER_UPLOADED_BIO_WITH_MICROSCOPE_COPY;OCR_TEXT;INDEX_ONLY;individual slide page not inspected;INDEX_ONLY;individual specification page not OCR-verified;VISUAL_CHECK;NOT_BYTE_AUTHENTICATED;NCERT Laboratory Manual: Biology Class XI, Exercise 4, Section A lists V.S. of shoot apex and root apex as permanent slides; Section B identifies them for meristem observation. Independent meristematic-tissue microscopy role comparator only; RBSE SP-04 does not name meristem or shoot apex; uploaded dicot identity is not established; detail page 171 remains uninspected; official-byte identity, exact contents, physical stock, safety, rights and expert approval remain open.",
           "status": "DESIGN_ONLY; MODEL_NOT_IMPLEMENTED; TESTS_NOT_RUN",
           "practicalRegisterCrosswalkPath": "data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv",
           "practicalRegisterRowRefs": [
@@ -9042,7 +9043,7 @@
           "candidateAdjudicationStatus": "LABEL_LEVEL_ADJUDICATION_RECORDED; NOT_EXPERT_APPROVED; NOT_EXACT_PHYSICAL_MATCH",
           "candidateAdjudicationCounts": {
             "directSourceLabelCandidates": 5,
-            "possibleRoleOrVariantCandidates": 6,
+            "possibleRoleOrVariantCandidates": 7,
             "noVerifiedCatalogueEquivalentCandidates": 0,
             "requirementGapRecords": 2
           }

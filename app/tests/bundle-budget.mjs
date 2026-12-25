@@ -68,10 +68,17 @@ async function main() {
   for (const item of research) if (item.gzip > limits.researchGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds lazy Research Studio cap " + limits.researchGzip);
   for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
 
+  // The task worksheet and the Observation Notebook live in separate
+  // workspaces. Do not budget them as if both lazy chunks load on one route.
   const warmTaskPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
-    (largestCalculator?.gzip ?? 0) + (largestNotebook?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+    (largestCalculator?.gzip ?? 0) + (largestShared?.gzip ?? 0);
   if (warmTaskPath > limits.worstCaseTaskPathGzip) {
     failures.push("worst-case initial + subject + task path gzip " + warmTaskPath + " exceeds " + limits.worstCaseTaskPathGzip);
+  }
+  const analysisNotebookPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
+    (largestNotebook?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+  if (analysisNotebookPath > limits.worstCaseTaskPathGzip) {
+    failures.push("analysis + Observation Notebook path gzip " + analysisNotebookPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
   if (research.filter(item => /^ResearchDatasetQualityPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one lazy Research Studio quality panel chunk");
   const researchStudioPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
@@ -89,6 +96,7 @@ async function main() {
   console.log("Lazy Research Studio panel: " + (largestResearch ? largestResearch.name + " — " + largestResearch.gzip : "missing") + " gzip bytes.");
   console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
+  console.log("Analysis + Observation Notebook path: " + analysisNotebookPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Research Studio path: " + researchStudioPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");
   for (const item of javascript) console.log("JS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");

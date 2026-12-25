@@ -1,3 +1,15 @@
+## 2026-12-25 — Verified scope for Phase 4.1 queue 124 (SPEC-149)
+
+- Queue 124 is now tracked as a possible meristematic-tissue microscopy candidate for RBSE-XI-BIO-SP-04 only. NCERT Biology Class XI Laboratory Manual Exercise 4 lists vertical sections of shoot apex/root apex and identifies these for meristem observation. RBSE SP-04 does not name meristem or shoot apex, so this is not an exact/direct match.
+- Do not conflate SPEC-149 with SP-05 mitosis slides (onion root tip / grasshopper somatic cells) or SP-07 apical-bud-removal experimental setup.
+- Canonical SP-04 references rise from 11 to 12; possible role/variant candidates rise from 6 to 7; direct candidates remain 5; explicit gaps remain 2. SPEC-077 remains a separate comparator in legacy views.
+- Uploaded item detail page 171 remains uninspected; exact dicot identity, stain/content, source authenticity, physical stock, expert/safety and reuse-rights gates remain open.
+- Phase 3 app bundle budget test now counts the normal task route and separate analysis + Observation Notebook route independently; ceiling remains 120 KiB. Exact-head CI result pending.
+
+**Next roadmap task:** Phase 4.1 queue 125 — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot.
+
+---
+
 ## 2026-12-25 — Verified Phase 4.1 increment (queue 123)
 
 **Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.

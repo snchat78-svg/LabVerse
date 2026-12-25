@@ -1,3 +1,19 @@
+## 2026-12-25 — Phase 4.1 queue 124 and Phase 3 budget correction
+
+**Reviewed main HEAD:** `fdded17755cf1564fc1e06550628b096075a8428`.
+
+- Phase 4.1 queue 124 SPEC-149 is recorded as one possible meristematic-tissue microscopy role/format candidate for RBSE-XI-BIO-SP-04. Official NCERT Exercise 4 supports shoot-apex/root-apex V.S. slides for meristem observation. RBSE SP-04 does not name meristem; SP-05 mitosis and SP-07 apical-bud-removal remain excluded.
+- Canonical SP-04 candidate references: 12; direct candidates 5; possible role/variant 7; no-match 0; requirement gaps 2. Legacy traceability preserves SPEC-077 and adds SPEC-149 exactly once.
+- Uploaded individual detail PDF page 171 remains uninspected. Exact slide content, dicot identity, source-byte identity, stock, expert, safety and rights are not approved.
+- React app run [#51739959087](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959087) exposed a 5-byte false aggregate caused by adding two mutually exclusive workspace chunks. The task and analysis-notebook paths are now measured separately; unchanged 120 KiB limits. New exact-head CI result pending.
+- Scientific source-data workflow [#51739959123](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959123) passed for the reviewed predecessor HEAD; it does not validate the new SPEC-149 increment.
+
+**Phase status unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact unit:** Queue 125 — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot.
+
+---
+
 ## 2026-12-25 — Phase 4.1 queue-123 SPEC-148 Lotus petiole comparator audit; exact-head CI passed
 
 **Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.

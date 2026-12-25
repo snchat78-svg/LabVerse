@@ -1,3 +1,34 @@
+## 2026-12-25 — Queue 124 SPEC-149 candidate audit and app bundle-path CI correction
+
+**Reviewed main HEAD:** `fdded17755cf1564fc1e06550628b096075a8428`.
+
+### Phase 4.1 — Biology queue 124 / SPEC-149
+
+- Added `NCERT-BIO-WM-SPEC-149`, Permanent Slide - V.S. of Shoot Apex of a Dicot, once as a `POSSIBLE_ROLE_OR_VARIANT` candidate for RBSE Class XI Biology SP-04 meristematic-tissue microscopy only.
+- Official NCERT Laboratory Manual: Biology Class XI, Exercise 4 lists V.S. shoot/root apex slides and uses them for meristem observation: https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf
+- RBSE SP-04 does not explicitly name meristem/shoot apex. Do not map this slide to SP-05 onion-root-tip/grasshopper mitosis or SP-07 apical-bud-removal setup.
+- Uploaded index row 149: printed p.166, detail PDF p.171, index p.4. Index label is visually confirmed, but individual detail page 171 remains `NOT_VISUALLY_CHECKED_THIS_PASS`; exact dicot identity, slide contents/stain, official-byte identity and physical stock remain unverified.
+- Canonical SP-04 candidate count is now 12; possible-role/variant count 7, direct-label count 5, no-match count 0 and requirement-gap count 2. Existing SPEC-077 remains separate and preserved in legacy lists; SPEC-149 occurs once in every updated source view.
+- Candidate-only stockroom metadata is associated with SP-04; no physical stock, procurement, method/action contract, 3D asset or simulation result was created.
+- Report: `docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SHOOT_APEX_2026_12_25.md`; validator/test: `scripts/validate-phase4-1-biology-shoot-apex-followup.mjs` and `scripts/tests/phase4-1-biology-shoot-apex-followup.test.mjs`.
+
+### Phase 3 — React app bundle budget
+
+- Exact React app CI run [#51739959087](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959087) failed only at the bundle-path aggregate by 5 gzip bytes (122,885 vs 122,880). TypeScript, generated subject-data checks, source-backed expected-range audits and production build passed.
+- The test incorrectly added the task-scoped calculator chunk and the analysis-only Observation Notebook chunk as if they load on the same route. App code renders the notebook only inside the separate Scientific Analysis workspace.
+- Corrected the budget script to check the one-subject/one-task route and the one-subject/analysis-notebook route separately. The 120 KiB ceiling was not raised. Exact-head React CI must still pass before this is treated as verified.
+- The scientific source-data workflow on reviewed HEAD passed: [run #51739959123](https://github.com/snchat78-svg/LabVerse/actions/runs/51739959123). The deployment workflow was skipped after the React checks failed; do not describe the latest HEAD as redeployed.
+
+### Exact next work
+
+1. Run and inspect exact-head CI for SPEC-149 source validator/test and React app bundle path; fix only reproduced failures.
+2. Continue Phase 4.1 queue order **125**, `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot; inspect its own evidence before adjudication.
+3. Keep the individual detail-page, official-byte, physical-stock, Biology expert, safety and rights gates open until evidence is actually available.
+
+Phase states remain: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — Offline Research Studio report export CI passed; latest Biology source CI queued
 
 **Implementation head reviewed before this checkpoint update:** `9cecc487b1ef672175ddc7c1834f13cfd6e1232e`.
