@@ -1,3 +1,33 @@
+## 2026-12-25 — Verified Phase 4.1 increment (queue 120)
+
+**Audit/data commit:** [9a5cf318](https://github.com/snchat78-svg/LabVerse/commit/9a5cf3189f184a734fe2d41251c42ec86f1873c5).
+**Wording-predicate repairs:** [be2d771](https://github.com/snchat78-svg/LabVerse/commit/be2d771be604917a82f331f51af7b549a1be4cee) and [f570d8b](https://github.com/snchat78-svg/LabVerse/commit/f570d8b3f06cd2564087f7e7389b3c1ab27c4509).
+**Final focused-test repair / verified implementation head:** [1024535b](https://github.com/snchat78-svg/LabVerse/commit/1024535bf7a27e90f25a90a4b7c7afdad0074a58).
+
+- Final exact-head source-data workflow [#51726703691](https://github.com/snchat78-svg/LabVerse/actions/runs/51726703691), run 710, head_sha = 1024535bf7a27e90f25a90a4b7c7afdad0074a58: **SUCCESS, 137/137 steps, zero failed steps**. SPEC-141/142/143/144/145 validate/test steps 124–133 all passed; reagent-reference evidence step 134 passed. No workflow artifacts were produced.
+- Dashboard integrity workflow [#51726402685](https://github.com/snchat78-svg/LabVerse/actions/runs/51726402685), dashboard run 408, on audit/data commit 9a5cf3189f184a734fe2d41251c42ec86f1873c5: **SUCCESS, 9/9 steps**. No app runtime/dashboard source was changed in this work unit.
+- Intermediate failures were wording-only checks: source run #707 found a report/validator phrase mismatch; the validator predicate was aligned. Source run #709 then found a case-sensitive test phrase mismatch; the focused-test assertion was made case-insensitive. The final #710 exact-head workflow passed. Source mapping, inventory, stock and task-reference data were not changed to resolve these text assertions.
+
+**SPEC-145 queue-120 audit files added/updated:**
+- data/catalogues/phase4_1_unlinked_item_followup_biology_yeast_budding_2026_12_25.csv
+- docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_YEAST_BUDDING_2026_12_25.md
+- scripts/validate-phase4-1-biology-yeast-budding-followup.mjs
+- scripts/tests/phase4-1-biology-yeast-budding-followup.test.mjs
+- .github/workflows/labverse-source-data-check.yml
+
+**Evidence and source boundaries:** The registered RBSE Class XI 2026–2027 Library copy, 11_2027_copy.pdf, was rechecked at 23,343,499 bytes and SHA-256 a1899f74bdf72303c0ada379c96b515f11ac3e61ba0d10c30f146b56e345a8c5, matching the existing registry values. Its rendered page 133 identifies generic Yeast in Section B spotting; RBSE does not say “budding”. The registry official-byte-identity flag remains NOT_VERIFIED.
+- Official NCERT 2018 Biology Kit Manual Category (F), item 5, lists W.M. Yeast budding as a permanent slide (1 pc); Exercise 2 lists Yeast budding among the slides used in the fungi/plant-group study: [Category (F)](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=24), [Exercise 2](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf#page=33).
+- Official NCERT Class XI Biology Laboratory Manual 2025–2026 Exercise 2 describes Saccharomyces (Yeast) oval/spherical cells and chains of buds: [Exercise 2](https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm302.pdf#page=1). This is a morphology comparator, not authentication of uploaded item page 167.
+- Uploaded index row 145 points to printed manual page 162 / indexed specification PDF page 167 / index PDF page 4. The individual item-detail page remains NOT_VISUALLY_CHECKED_THIS_PASS. Index SHA 9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb fingerprints the uploaded index variant only; original NCERT byte identity remains unauthenticated.
+
+**Existing one-to-many references preserved exactly once:** primary Biology XI traceability, its consolidated mirror and six-pack view each retain 20 references; the practical-register crosswalk and dashboard inventory task each retain 16. SPEC-145 is present once in every view. The crosswalk retains CANDIDATE_ONLY_NOT_EXACT_ITEM_MATCH_NOT_PHYSICAL_STOCK and blank exact catalogue IDs. No duplicate, promotion, operational link, procurement or stock change was made.
+
+**Phase status unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Item-page inspection, source authentication, exact physical slide identity, expert Biology review, safety and rights gates remain open. No 3D slide model, microscope runtime, simulator rule or scientific result was implemented or claimed.
+
+**Roadmap continuation pointer:** queue 121 — NCERT-BIO-WM-SPEC-146, Permanent Slide - W.M. Amoeba. Do not skip to later phases. Phase 2 remains BLOCKED until source/method provenance, rights and hazard/expert gates pass.
+
+---
+
 ## 2026-12-25 — Verified Phase 4.1 increment (queue 119)
 
 **Verified audit/data commit:** [112cb593](https://github.com/snchat78-svg/LabVerse/commit/112cb593dbdeaa6726376b6b3251d1c082c7e812).  
