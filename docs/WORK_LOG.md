@@ -1,3 +1,43 @@
+## 2026-12-25 — Work log: SPEC-148 Lotus petiole aerenchyma comparator and exact CI verification
+
+**Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.
+**SPEC-148 Lotus petiole audit commits:** [SP-04 candidate evidence updates](https://github.com/snchat78-svg/LabVerse/commit/df2fac1ead9cd4ecba1a62d72c80f3dc3a1a9879), [audit ledger](https://github.com/snchat78-svg/LabVerse/commit/970d6070ed854f49ad16a7e71f154e79926fbb31), [report](https://github.com/snchat78-svg/LabVerse/commit/f17bbcfd84837b88da73abaf3109d203ffdca8d5), [validator](https://github.com/snchat78-svg/LabVerse/commit/68858d56e400c50bd36b5ff62640a51bd5464c8f), [focused tests](https://github.com/snchat78-svg/LabVerse/commit/195b5dfec0fa9b50f456d76c3e50746a80e5b3ad), [workflow integration](https://github.com/snchat78-svg/LabVerse/commit/9d4e6fdceb830fd4044d20bd7c41f04082a708e5). The validator/test received source-wording corrections through the verified head.
+
+**Exact-head scientific source-data CI:** [run #775](https://github.com/snchat78-svg/LabVerse/actions/runs/51739669028), `head_sha=b4208d16f1ef48563cd10f41a0367710fb333cc6`: **SUCCESS, 143/143 steps, zero failures**. Biology practical crosswalk, Class XII ZM-04, stockroom metadata, both unlinked reconciliations, KIT-105, Toothpicks, SPEC-141 through SPEC-148 validators/tests and reagent-reference task-evidence audit passed. SPEC-148 focused tests passed; SPEC-147 Nerium checks also passed in the same run.
+
+## Queue 123 — SPEC-148 Lotus petiole/stem permanent T.S.
+
+Existing catalogue item `NCERT-BIO-WM-SPEC-148`, `Permanent Slide - T.S. of Lotus Petiole/Stem`, was already recorded exactly once as `POSSIBLE_ROLE_OR_VARIANT` against `RBSE-XI-BIO-SP-04`. This increment strengthens the supporting evidence for a possible aerenchyma / ground-tissue / parenchyma microscopy role variant only. No new task reference or candidate count change was made.
+
+**Independent NCERT comparator:** the official `Laboratory Manual: Biology Class XI`, Exercise 4, Section B, PDF page 2 (printed footer page 32), lists a permanent T.S. of Lotus petiole for observing aerenchyma: [official NCERT manual](https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf). RBSE SP-04 lists parenchyma among plant tissues, so the source supports a related ground-tissue role variant; RBSE does not name Lotus or explicitly request aerenchyma.
+
+**Important label boundary:** the uploaded index label says `Lotus Petiole/Stem`; the NCERT comparator specifically says Lotus petiole. The comparator does not prove that the uploaded stem alternative is the same specimen/slide. No exact item match is established.
+
+**Uploaded item limit:** queue/index row 148 is visually confirmed for label/page only (printed manual page 165; detail PDF page 170; index page 4). Individual item detail page 170 was not located and remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Uploaded index SHA `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb` fingerprints the uploaded index variant, not the original NCERT specification. Material, dimensions, stain, preparation, exact contents and physical identity remain unverified.
+
+## Task-link and stockroom state
+
+- Correct RBSE target remains SP-04, not another task. SPEC-148 is retained once in each existing candidate view; canonical crosswalk, task-level gap register and dashboard each remain at 11 candidate references. Older XI traceability and six-pack views remain at 12 because SPEC-077 stays as a separate cheek-cell preparation comparator; it is not added to canonical `sourceItemIds`.
+- SP-04 adjudication summary remains 5 direct-label candidates, 6 possible role/variant candidates, 0 no-match candidates and 2 explicit requirement gaps. Exact catalogue item IDs remain blank, register mapping remains `PENDING_ITEM_LEVEL_JOIN`, and candidate status remains `NOT_PROMOTED`.
+- The existing stockroom metadata object is unchanged except for candidate evidence flags. It remains `USER_UPLOADED_CANDIDATE / NOT_BYTE_AUTHENTICATED`; item-page evidence is absent from the stockroom read model; the `1 per indexed slide` value is catalogue metadata, not physical school stock; procurement/supply, asset readiness and action-contract readiness are not approved/assessed.
+- No inventory object, operational task link, physical stock, procurement, slide photograph, 3D asset, microscope runtime, simulator rule or scientific result was created.
+
+## Verification and remaining limits
+
+- The uploaded item detail page 170 is uninspected. Exact uploaded slide identity, material, dimensions, stain, preparation, provenance and official NCERT byte identity remain open.
+- RBSE names parenchyma but not Lotus/aerenchyma. The petiole comparator does not establish the uploaded stem alternative or the rest of the SP-04 plant/animal tissue set.
+- Qualified Biology subject review, physical handling/safety review, biosafety/method approval, stock verification and rights/reuse permission remain open.
+- No NCERT protected text, figure or slide photograph was copied.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**No runtime implementation:** this work strengthened comparator evidence for an existing candidate-only SP-04 reference. No new dashboard source ID, stockroom object, operational task link, physical stock, procurement, 3D asset, microscope behaviour or simulator rule was created.
+
+**Next exact work:** Queue 124 — `NCERT-BIO-WM-SPEC-149`, Permanent Slide - V.S. of Shoot Apex of a Dicot.
+
+
+---
+
 ## 2026-12-25 — Work log: SPEC-147 Nerium slide role comparator and exact CI verification
 
 **Verified implementation/data HEAD:** `fa00f3e1212c859de932c69cf42e0d84fa1ea986`.
