@@ -78,7 +78,7 @@ assert.equal(ledger[0].operational_task_link_changed,"FALSE");assert.equal(ledge
 assert.equal(ledger[0].promotion_status,"NOT_PROMOTED");assert.equal(ledger[0].source_detail_page_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.match(ledger[0].excluded_scope,/SP-05/);assert.match(ledger[0].excluded_scope,/SP-07/);
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SHOOT_APEX_2026_12_25.md");
-assert.match(report,/Exercise 4, independently lists permanent vertical sections \\(V\\.S\\.\\) of shoot apex and root apex among the required slides \\(Section A\\)/);assert.match(report,/for meristem/);assert.match(report,/queue order \\*\\*125\\*\\*.*SPEC-150/);
+assert.match(report,/Exercise 4, independently lists permanent vertical sections \(V\.S\.\) of shoot apex and root apex among the required slides \(Section A\)/);assert.match(report,/for meristem/);assert.match(report,/queue order \*\*125\*\*.*SPEC-150/);
 assert.match(report,/detail page 171 remains NOT_VISUALLY_CHECKED_THIS_PASS/);assert.match(report,/not SP-05/);assert.match(report,/not SP-07/);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
