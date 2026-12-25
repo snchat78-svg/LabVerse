@@ -1,3 +1,25 @@
+## 2026-12-25 — SPEC-149 report assertion aligned with audited wording; exact-head source CI pending
+
+**Current main:** `504558d2bc00b563898394166e8b0b8339a2b079`.
+
+### Phase 4.1 — Queue 124 / SPEC-149 verification recovery
+
+- Inspected current-main source-data Actions run [#51752233474](https://github.com/snchat78-svg/LabVerse/actions/runs/51752233474). The preceding crosswalk, Physics/Chemistry/Biology candidate, stockroom and unlinked-inventory checks passed; the SPEC-149 validator failed at its report assertion, and the focused test plus final reagent-reference audit were skipped.
+- Failure was a wording mismatch only: the validator expected `/Exercise 4, Section A/`, while the existing audit report states that Exercise 4 independently lists permanent V.S. shoot/root-apex sections and marks the source list `(Section A)`. The CSV adjudication row already contains the precise `Exercise 4, Section A` wording and the same meristem comparator; candidate/source data was not changed for this correction.
+- Corrected only the report assertion in `scripts/validate-phase4-1-biology-shoot-apex-followup.mjs` to match the report's complete evidence wording. Commit: `504558d2bc00b563898394166e8b0b8339a2b079` (`Align SPEC-149 report assertion with audited comparator wording`). An isolated Node assertion for the new regex passes.
+- Full validator and focused test have **not** yet been run against this commit. A local repository clone was unavailable in this environment, and no GitHub Actions run is currently associated with `504558d`; therefore this is **not** an exact-head green result. The source-data workflow is active and includes the SPEC-149 validator, focused test and report in its path filter.
+- App checks remain green on the preceding app code: [#51752233322](https://github.com/snchat78-svg/LabVerse/actions/runs/51752233322) passed on `f91dd58`; PWA deployment [#51754501681](https://github.com/snchat78-svg/LabVerse/actions/runs/51754501681) succeeded on the same app code. The `504558d` change is validator-only; no app code or deployment claim is added.
+
+### Exact next work — do not skip the gate
+
+1. Obtain an exact-head `LabVerse scientific source-data integrity` run for `504558d`; require the SPEC-149 validator, focused test and final reagent-reference audit to pass. If the workflow was not automatically triggered by this API-authored commit, dispatch it from GitHub Actions or make a normal authenticated push that triggers the existing `main` path filter. Do not mark queue 124 complete before a green run.
+2. Only after queue 124 is exact-head green, start Phase 4.1 queue order **125** — `NCERT-BIO-WM-SPEC-150`, Permanent Slide - V.S. of Root Apex of a Dicot. Inspect its own uploaded index/detail evidence and independent comparator; do not infer its contents from SPEC-149.
+3. Keep detail-page identity, exact item/source identity, physical stock, rights, Biology subject-expert review and lab-safety gates open until independently evidenced.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-25 — Queue 124 source evidence committed; dependent validators aligned; SPEC-149 assertion fix pending exact-head CI
 
 **Current main:** `d81be7a5214f13aac7ae2fe71688c6a5d6d6ceb9`.
