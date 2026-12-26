@@ -29,7 +29,7 @@ test("SPEC-149 decision preserves candidate-only semantics and open approval gat
  assert.equal(rows.length,1,"SPEC-149 must have one SP-04 decision row");
  const row=rows[0];
  assert.match(row,/"POSSIBLE_ROLE_OR_VARIANT"/);
- assert.match(row,/"NOT_APPROVED","NOT_PROMOTED"/);
+ assert.match(row,/"NOT_APPROVED","NOT_PROMOTED"/);\n assert.match(row,/,"","NOT_VISUALLY_CHECKED_THIS_PASS"/,"exact catalogue item ID must remain blank while detail page is uninspected");
  assert.match(row,/"NOT_VERIFIED","NOT_VERIFIED"/);
  assert.match(row,/not explicitly name meristem or shoot apex/i);
  assert.match(row,/not mapped to SP-05 .* or SP-07/);
