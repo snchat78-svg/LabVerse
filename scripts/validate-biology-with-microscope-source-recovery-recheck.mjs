@@ -23,14 +23,15 @@ export function validateRows(rows){
   ["SSBK-2026-12-23-07","HISTORICAL_UPLOAD_FINGERPRINT_RECONCILIATION"],
   ["SSBK-2026-12-23-08","OFFICIAL_GEM_BID_SPECIFIC_PUBLIC_READER_LOOKUP"],
   ["SSBK-2026-12-23-09","COMMUNITY_DOCUMENTED_GEM_PUBLIC_SEARCH_ENDPOINT_DISCOVERY"],
-  ["SSBK-2026-12-23-10","OFFICIAL_GEM_REQUEST_CAPABLE_GITHUB_ACTIONS_PROBE"]
+  ["SSBK-2026-12-23-10","OFFICIAL_GEM_REQUEST_CAPABLE_GITHUB_ACTIONS_PROBE"],
+  ["SSBK-2026-12-26-01","CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"]
  ];
- check(Array.isArray(rows)&&rows.length===10,"ten ordered route records exist");
- if(!Array.isArray(rows)||rows.length!==10)return errors;
- check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at==="2026-12-23"),"route IDs/order/names/dates stable");
+ check(Array.isArray(rows)&&rows.length===11,"eleven ordered route records exist");
+ if(!Array.isArray(rows)||rows.length!==11)return errors;
+ check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at===(i===10?"2026-12-26":"2026-12-23")),"route IDs/order/names/dates stable");
  check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
  check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
- const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe]=rows;
+ const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck]=rows;
  check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
  check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
  check(lib.expected_byte_count===""&&lib.observed_byte_count==="","Library listing does not claim PDF bytes");
@@ -64,20 +65,26 @@ check(search.next_action.includes("Do not infer the internal ID")&&search.next_a
  check(probeEvidence.includes("connection refused")&&probeEvidence.includes("no post")&&probeEvidence.includes("5/5")&&probeEvidence.includes("not evidence that the bids/attachments are absent"),"runner failure, no-POST boundary and passing test count are not overstated");
  check(blank(requestProbe.expected_byte_count)&&blank(requestProbe.observed_byte_count)&&requestProbe.observed_file_count==="0","runner refusal records no acquired bytes or files");
  check(requestProbe.next_action.includes("Do not repeat the same GitHub Actions runner probe")&&requestProbe.next_action.includes("separate source variant"),"next action does not repeat blocked route and retains exact provenance gate");
+ const recheckEvidence=String(libraryRecheck.evidence_boundary??"").toLowerCase();
+ check(libraryRecheck.route_check_id==="SSBK-2026-12-26-01"&&libraryRecheck.route==="CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"&&libraryRecheck.outcome==="REGISTERED_BIOLOGY_SOURCE_BYTES_NOT_RETRIEVED_IN_THIS_PASS","26-Dec Library recheck is recorded as a failed source retrieval, not Biology source authentication");
+ check(libraryRecheck.checked_at==="2026-12-26"&&libraryRecheck.observed_file_count==="11"&&blank(libraryRecheck.expected_byte_count)&&blank(libraryRecheck.observed_byte_count),"Library recheck records only 11 listed files, not a measured Biology PDF payload");
+ check(recheckEvidence.includes("mscl_copy.pdf")&&recheckEvidence.includes("micro scale chemistry laboratory kit")&&recheckEvidence.includes("remaining opaque files were not all content-authenticated")&&recheckEvidence.includes("no exact new biology file bytes"),"MSCL and RBSE Hindi syllabi are rejected without claiming every opaque PDF was inspected");
+ check(libraryRecheck.next_action.includes("Do not substitute MSCL or a syllabus")&&libraryRecheck.next_action.includes("materially different authorized route"),"Library recheck retains official-source-only next action");
  return errors;
 }
 
 let pass=0,fail=0;const check=(ok,m)=>{if(ok){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
 const blank=v=>v===undefined||v===null||v==="";
 const rows=csv(read("data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"));
+const expectedRouteId=i=>i===10?"SSBK-2026-12-26-01":`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`;
 const contractErrors=validateRows(rows);
 check(contractErrors.length===0,"reusable source-recovery route-ledger contract");
 for(const message of contractErrors)console.error("CONTRACT: "+message);
-check(rows.length===10,"ten ordered route records exist");
-check(rows.every((r,i)=>r.checked_at==="2026-12-23"&&r.route_check_id===`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`),"route IDs/order/names/dates stable");
+check(rows.length===11,"eleven ordered route records exist");
+check(rows.every((r,i)=>r.checked_at===(i===10?"2026-12-26":"2026-12-23")&&r.route_check_id===expectedRouteId(i)),"route IDs/order/names/dates stable");
 check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
 check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
-const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe]=rows;
+const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck]=rows;
 check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
 check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
 check(blank(lib.expected_byte_count)&&blank(lib.observed_byte_count),"Library listing does not claim PDF bytes");

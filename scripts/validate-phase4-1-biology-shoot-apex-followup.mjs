@@ -11,7 +11,7 @@ function parseCsv(source,path){
  return rows.filter(r=>r.some(x=>x.length)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""])));
 }
 const split=v=>String(v||"").split(";").map(x=>x.trim()).filter(Boolean);
-const ID="NCERT-BIO-WM-SPEC-149",TASK="RBSE-XI-BIO-SP-04";
+const ID="NCERT-BIO-WM-SPEC-149",ROOT_APEX="NCERT-BIO-WM-SPEC-150",TASK="RBSE-XI-BIO-SP-04";
 const paths=[
 "data/catalogues/biology_with_microscope_detail_audit_queue_2026_11_10.csv",
 "data/catalogues/ncert_biology_with_microscope_index_audit_2026_11_10.csv",
@@ -56,15 +56,16 @@ assert.equal(decision.exact_catalogue_item_ids,"");assert.equal(decision.physica
 assert.equal(decision.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.match(decision.decision_notes,/Exercise 4, Section A/i);assert.match(decision.decision_notes,/meristem/i);
 assert.match(decision.decision_notes,/not mapped to SP-05 \(onion root-tip\/grasshopper mitosis slides\) or SP-07 \(apical-bud-removal experimental setup\)/);
-assert.equal(crossRow.candidate_item_count,"12");assert.equal(split(crossRow.candidate_source_item_ids).length,12);
+assert.equal(crossRow.candidate_item_count,"13");assert.equal(split(crossRow.candidate_source_item_ids).length,13);
 assert.equal(split(crossRow.candidate_source_item_ids).filter(x=>x===ID).length,1);
-assert.equal(gap.candidate_reference_count,"12");assert.equal(split(gap.candidate_source_item_ids).length,12);
+assert.equal(gap.candidate_reference_count,"13");assert.equal(split(gap.candidate_source_item_ids).length,13);
 assert.equal(split(gap.candidate_source_item_ids).filter(x=>x===ID).length,1);
-assert.equal(task.sourceItemIds.length,12);assert.equal(task.sourceItemIds.filter(x=>x===ID).length,1);
-assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:5,possibleRoleOrVariantCandidates:7,noVerifiedCatalogueEquivalentCandidates:0,requirementGapRecords:2});
+assert.equal(task.sourceItemIds.length,13);assert.equal(task.sourceItemIds.filter(x=>x===ID).length,1);
+assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:5,possibleRoleOrVariantCandidates:8,noVerifiedCatalogueEquivalentCandidates:0,requirementGapRecords:2});
 for(const [label,values] of [["primary",primaryRow.candidate_ncert_biology_source_item_ids],["mirror",mirrorRow.candidate_ncert_biology_source_item_ids],["six-pack",sixRow.candidate_source_item_ids]]){
  assert.equal(split(values).filter(x=>x===ID).length,1,label+" must include SPEC-149 once");
- assert.equal(split(values).length,13,label+" legacy list should retain SPEC-077 plus SPEC-149");
+ assert.equal(split(values).filter(x=>x===ROOT_APEX).length,1,label+" must retain SPEC-150 once");
+ assert.equal(split(values).length,14,label+" legacy list should retain SPEC-077, SPEC-149 and SPEC-150");
  assert.ok(split(values).includes("NCERT-BIO-WM-SPEC-077"),label+" SPEC-077 comparator was removed");
 }
 assert.equal(registerRow.catalogue_item_ids,"");assert.equal(registerRow.mapping_status,"PENDING_ITEM_LEVEL_JOIN");
@@ -78,7 +79,7 @@ assert.equal(ledger[0].operational_task_link_changed,"FALSE");assert.equal(ledge
 assert.equal(ledger[0].promotion_status,"NOT_PROMOTED");assert.equal(ledger[0].source_detail_page_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.match(ledger[0].excluded_scope,/SP-05/);assert.match(ledger[0].excluded_scope,/SP-07/);
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_SHOOT_APEX_2026_12_25.md");
-assert.match(report,/Exercise 4, independently lists permanent vertical sections \(V\.S\.\) of shoot apex and root apex among the required slides \(Section A\)/);assert.match(report,/for meristem/);assert.match(report,/queue order \*\*125\*\*.*SPEC-150/);
+assert.match(report,/Exercise 4, independently lists permanent vertical sections \(V\.S\.\) of shoot apex and root apex among the required slides \(Section A\)/);assert.match(report,/for meristem/);assert.match(report,/queue order \*\*126\*\*.*SPEC-151/);
 assert.match(report,/detail page 171 remains NOT_VISUALLY_CHECKED_THIS_PASS/);assert.match(report,/not SP-05/);assert.match(report,/not SP-07/);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
@@ -86,5 +87,5 @@ assert.equal(workflow.split("Validate Phase 4.1 Biology SPEC-149 shoot apex meri
 assert.equal(workflow.split("Test Phase 4.1 Biology SPEC-149 shoot apex meristem role audit").length-1,1);
 console.log("LabVerse Phase 4.1 Biology SPEC-149 shoot-apex meristem role audit: PASS");
 console.log("Queue 124 / pages 166 and 171; index label is verified, individual detail page remains uninspected.");
-console.log("SP-04 candidate count 12; SPEC-149 occurs once in canonical and each legacy view; SPEC-077 preserved.");
+console.log("SP-04 candidate count 13; SPEC-149 occurs once in canonical and each legacy view; SPEC-077 preserved.");
 console.log("Possible role only; no exact item, physical stock, procurement, promotion or asset approval claimed.");

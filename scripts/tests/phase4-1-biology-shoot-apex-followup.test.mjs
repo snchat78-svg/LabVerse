@@ -19,7 +19,7 @@ test("shoot-apex candidate remains meristem-role-only and unpromoted",async()=>{
 });
 test("canonical candidate count and source-view preservation are exact",()=>{
  const r=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-shoot-apex-followup.mjs"],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
- assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/SP-04 candidate count 12/);
+ assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/SP-04 candidate count 13/);
  assert.match(r.stdout,/SPEC-077 preserved/);
 });
 

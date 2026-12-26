@@ -54,10 +54,10 @@ test("RBSE SP-04 includes muscle fibres and mammalian blood smear in temporary/p
  assert.equal(row.rbse_source_official_byte_identity_status,"NOT_VERIFIED");
 });
 test("Existing SP-04 crosswalk and runtime IDs remain unchanged; trace-only SPEC-077 stays separate",async()=>{
- const crossIds=["NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-147","NCERT-BIO-WM-SPEC-148","NCERT-BIO-WM-SPEC-151","NCERT-BIO-WM-SPEC-152","NCERT-BIO-WM-SPEC-153","NCERT-BIO-WM-SPEC-154","NCERT-BIO-WM-SPEC-155","NCERT-BIO-WM-SPEC-126","NCERT-BIO-WM-SPEC-127","NCERT-BIO-WM-SPEC-176","NCERT-BIO-WM-SPEC-149"];
- const traceIds=[...crossIds.slice(0,11),"NCERT-BIO-WM-SPEC-077","NCERT-BIO-WM-SPEC-149"];
+ const crossIds=["NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-147","NCERT-BIO-WM-SPEC-148","NCERT-BIO-WM-SPEC-151","NCERT-BIO-WM-SPEC-152","NCERT-BIO-WM-SPEC-153","NCERT-BIO-WM-SPEC-154","NCERT-BIO-WM-SPEC-155","NCERT-BIO-WM-SPEC-126","NCERT-BIO-WM-SPEC-127","NCERT-BIO-WM-SPEC-176","NCERT-BIO-WM-SPEC-149","NCERT-BIO-WM-SPEC-150"];
+ const traceIds=[...crossIds.slice(0,11),"NCERT-BIO-WM-SPEC-077","NCERT-BIO-WM-SPEC-149","NCERT-BIO-WM-SPEC-150"];
  const cross=parseCsv(await read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv")).find(x=>x.canonical_task_id==="RBSE-XI-BIO-SP-04");
- assert.equal(cross.candidate_item_count,"12");assert.deepEqual(cross.candidate_source_item_ids.split(";"),crossIds);
+ assert.equal(cross.candidate_item_count,"13");assert.deepEqual(cross.candidate_source_item_ids.split(";"),crossIds);
  const trace=parseCsv(await read("data/catalogues/rbse_xi_biology_traceability.csv")).find(x=>x.rbse_task_id==="RBSE-XI-BIO-SP-04");
  assert.deepEqual(trace.candidate_ncert_biology_source_item_ids.split(";"),traceIds);
  const inventory=JSON.parse(await read("dashboard/data/inventory.json"));

@@ -72,9 +72,9 @@ for(const [id,order,printed,pdf] of [
  assert.equal(row.indexed_detail_pdf_page,pdf);assert.equal(row.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 }
 const cross=parseCsv(await read("data/catalogues/rbse_biology_practical_register_task_crosswalk_2026_11_30.csv"),"canonical crosswalk").find(x=>x.canonical_task_id===TASK);
-const expectedCross=["NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-147","NCERT-BIO-WM-SPEC-148","NCERT-BIO-WM-SPEC-151","NCERT-BIO-WM-SPEC-152","NCERT-BIO-WM-SPEC-153","NCERT-BIO-WM-SPEC-154","NCERT-BIO-WM-SPEC-155","NCERT-BIO-WM-SPEC-126","NCERT-BIO-WM-SPEC-127","NCERT-BIO-WM-SPEC-176","NCERT-BIO-WM-SPEC-149"];
-const expectedTrace=[...expectedCross.slice(0,11),"NCERT-BIO-WM-SPEC-077","NCERT-BIO-WM-SPEC-149"];
-assert.ok(cross);assert.equal(cross.candidate_item_count,"12");assert.deepEqual(cross.candidate_source_item_ids.split(";"),expectedCross);
+const expectedCross=["NCERT-BIO-WM-SPEC-073","NCERT-BIO-WM-SPEC-147","NCERT-BIO-WM-SPEC-148","NCERT-BIO-WM-SPEC-151","NCERT-BIO-WM-SPEC-152","NCERT-BIO-WM-SPEC-153","NCERT-BIO-WM-SPEC-154","NCERT-BIO-WM-SPEC-155","NCERT-BIO-WM-SPEC-126","NCERT-BIO-WM-SPEC-127","NCERT-BIO-WM-SPEC-176","NCERT-BIO-WM-SPEC-149","NCERT-BIO-WM-SPEC-150"];
+const expectedTrace=[...expectedCross.slice(0,11),"NCERT-BIO-WM-SPEC-077","NCERT-BIO-WM-SPEC-149","NCERT-BIO-WM-SPEC-150"];
+assert.ok(cross);assert.equal(cross.candidate_item_count,"13");assert.deepEqual(cross.candidate_source_item_ids.split(";"),expectedCross);
 assert.equal(cross.canonical_task_title,"Identify plant and animal cell/tissue slides: palisade cells, guard cells, parenchyma, collenchyma, sclerenchyma, xylem, phloem, squamous epithelium, muscle fibres and mammalian blood smear");
 const trace=parseCsv(await read("data/catalogues/rbse_xi_biology_traceability.csv"),"XI traceability").find(x=>x.rbse_task_id===TASK);
 assert.ok(trace);assert.deepEqual(trace.candidate_ncert_biology_source_item_ids.split(";"),expectedTrace);

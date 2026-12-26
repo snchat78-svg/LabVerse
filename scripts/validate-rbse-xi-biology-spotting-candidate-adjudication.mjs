@@ -42,7 +42,7 @@ const expected = {
   "RBSE-XI-BIO-SP-01": { direct:1, possible:3, no:0, gaps:1 },
   "RBSE-XI-BIO-SP-02": { direct:15, possible:1, no:0, gaps:2 },
   "RBSE-XI-BIO-SP-03": { direct:14, possible:4, no:0, gaps:1 },
-  "RBSE-XI-BIO-SP-04": { direct:5, possible:7, no:0, gaps:2 },
+  "RBSE-XI-BIO-SP-04": { direct:5, possible:8, no:0, gaps:2 },
   "RBSE-XI-BIO-SP-05": { direct:4, possible:2, no:0, gaps:1 },
   "RBSE-XI-BIO-SP-06": { direct:8, possible:1, no:6, gaps:2 },
   "RBSE-XI-BIO-SP-07": { direct:0, possible:8, no:2, gaps:4 },
@@ -51,14 +51,14 @@ const expected = {
 };
 assert.equal(spec.length,177,"Biology-with-microscope source catalogue row count changed");
 assert.equal(audit.length,177,"Biology index-audit row count changed");
-assert.equal(decisions.length,101);
+assert.equal(decisions.length,102);
 const candidateRows = decisions.filter(row => row.record_type === "CANDIDATE_DECISION");
 const gapRows = decisions.filter(row => row.record_type === "REQUIREMENT_GAP");
-assert.equal(candidateRows.length,84);
+assert.equal(candidateRows.length,85);
 assert.equal(gapRows.length,17);
 assert.equal(new Set(decisions.map(row => row.record_id)).size,decisions.length);
 assert.deepEqual([...new Set(decisions.map(row=>row.rbse_task_id))].sort(),taskIds.slice().sort());
-assert.equal(new Set(candidateRows.map(row=>row.catalogue_candidate_item_id)).size,72);
+assert.equal(new Set(candidateRows.map(row=>row.catalogue_candidate_item_id)).size,73);
 const sourceRowsByTask = id => practicalCross.filter(row=>row.canonical_task_id===id);
 for(const taskId of taskIds){
   const task=tasks.get(taskId), taskGap=gapMap.get(taskId);
@@ -123,8 +123,8 @@ const total={
  possible:candidateRows.filter(row=>row.decision_class==="POSSIBLE_ROLE_OR_VARIANT").length,
  no:candidateRows.filter(row=>row.decision_class==="NO_VERIFIED_CATALOGUE_EQUIVALENT").length
 };
-assert.deepEqual(total,{direct:49,possible:27,no:8});
+assert.deepEqual(total,{direct:49,possible:28,no:8});
 console.log("LabVerse Class XI Biology spotting catalogue-candidate adjudication: PASS");
-console.log("84/84 candidate relationships reconciled against the 177-row catalogue and 177-row index audit; 72 unique source IDs retained.");
-console.log("49 direct-label candidates; 27 possible role/variant candidates; 8 non-matching candidate decisions; 17 explicit requirement gaps.");
+console.log("85/85 candidate relationships reconciled against the 177-row catalogue and 177-row index audit; 73 unique source IDs retained.");
+console.log("49 direct-label candidates; 28 possible role/variant candidates; 8 non-matching candidate decisions; 17 explicit requirement gaps.");
 console.log("SP-06 retains its three RBSE source rows; all candidates remain unpromoted and review-gated.");

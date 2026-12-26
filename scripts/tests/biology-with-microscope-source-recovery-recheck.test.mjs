@@ -6,7 +6,7 @@ function parseCsv(s){const lines=s.replace(/\r/g,"").trimEnd().split("\n");const
 const path="data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv";
 const load=()=>parseCsv(fs.readFileSync(path,"utf8"));
 const clone=r=>r.map(x=>({...x}));
-test("ten recovery routes retain order and source-boundary rules",()=>assert.deepEqual(validateRows(load()),[]));
+test("eleven recovery routes retain order and source-boundary rules",()=>assert.deepEqual(validateRows(load()),[]));
 test("validator treats capitalization-only changes in third-party metadata as equivalent",()=>{const r=clone(load());r[3].evidence_boundary=r[3].evidence_boundary.replace("Secondary index metadata only","SECONDARY INDEX METADATA ONLY");assert.deepEqual(validateRows(r),[]);});
 test("validator rejects promoting tender-index metadata into downloaded bytes",()=>{const r=clone(load());r[3].observed_byte_count="17112760";assert.ok(validateRows(r).some(x=>/tender listing has no acquired or measured bytes/i.test(x)));});
 test("validator rejects treating tender lead as NCERT-authenticated",()=>{const r=clone(load());r[3].outcome="OFFICIAL_NCERT_PDF_AUTHENTICATED";assert.ok(validateRows(r).some(x=>/tender lead retained/i.test(x)));});
@@ -23,3 +23,6 @@ test("validator records GitHub runner connection refusal without claiming a GeM 
 test("validator rejects treating a runner connection refusal as a GeM no-results response",()=>{const r=clone(load());r[9].outcome="NO_EXACT_OFFICIAL_BID_RESPONSE";assert.ok(validateRows(r).some(x=>/GitHub Actions route is recorded as a connection refusal/i.test(x)));});
 test("validator rejects claiming attachment bytes after the runner refused the session",()=>{const r=clone(load());r[9].observed_byte_count="17112760";assert.ok(validateRows(r).some(x=>/runner refusal records no acquired bytes or files/i.test(x)));});
 test("validator rejects losing the no-POST and network-boundary evidence",()=>{const r=clone(load());r[9].evidence_boundary="An exact bid response was received and its PDF was downloaded.";assert.ok(validateRows(r).some(x=>/runner failure, no-POST boundary/i.test(x)));});
+
+test("validator records the 26-Dec Library review and rejects a false source-file recovery",()=>{const r=clone(load());const last=r.at(-1);assert.equal(last.route_check_id,"SSBK-2026-12-26-01");assert.equal(last.outcome,"REGISTERED_BIOLOGY_SOURCE_BYTES_NOT_RETRIEVED_IN_THIS_PASS");assert.deepEqual(validateRows(r),[]);last.observed_byte_count="19798501";assert.ok(validateRows(r).some(x=>/Library recheck records only 11 listed files/i.test(x)));});
+test("validator rejects treating MSCL_copy or the RBSE Hindi syllabi as the Biology kit",()=>{const r=clone(load());r.at(-1).evidence_boundary="MSCL_copy.pdf is the registered NCERT Biology kit.";assert.ok(validateRows(r).some(x=>/MSCL and RBSE Hindi syllabi are rejected/i.test(x)));});

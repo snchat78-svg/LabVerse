@@ -20,6 +20,6 @@ test("Lotus aerenchyma is a possible ground-tissue role candidate only, not prom
 });
 test("existing SP-04 links and SPEC-077 legacy comparator are preserved",()=>{
  const r=spawnSync(process.execPath,["scripts/validate-phase4-1-biology-lotus-petiole-followup.mjs"],{cwd:new URL("../../",import.meta.url),encoding:"utf8"});
- assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/canonical candidate count remains 12/);
+ assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/canonical candidate count remains 13/);
  assert.match(r.stdout,/legacy SPEC-077 comparator remains separate/);
 });

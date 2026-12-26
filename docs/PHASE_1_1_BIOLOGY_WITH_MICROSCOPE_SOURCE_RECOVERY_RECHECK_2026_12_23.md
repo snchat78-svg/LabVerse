@@ -87,3 +87,10 @@ A materially new route shape was identified without repeating the prior bid-spec
 - React app checks [#51311261442](https://github.com/snchat78-svg/LabVerse/actions/runs/51311261442) were still **IN_PROGRESS** at last check on `de9dd2b`. Do not report that run as passed until its completed conclusion is visible.
 - CI proves the route-ledger/code consistency only. It does not authenticate an NCERT PDF, approve a practical method, validate safety/stock/rights, or close BN-01.
 
+
+
+## 2026-12-26 — Library PDF inventory and wrong-document rejection
+
+- Rechecked the recursive Library PDF inventory (11 file entries) and materialized `MSCL_copy.pdf` only to identify its source. Its cover/title and 65-page metadata identify it as a Micro Scale Chemistry Laboratory Kit specification, not the Biology kit. The first pages of `11_2027_copy.pdf` and `12_2027_copy.pdf` identify RBSE Hindi syllabi; they are not the SSBK item schedule.
+- Neither historic SSBK filename appeared in this listing. This is a filename/listing boundary only: the remaining opaque files were not all content-authenticated, and no claim is made that every file was inspected or that the old uploads were deleted. No exact new Biology file bytes, byte count, page count or SHA-256 were recovered. Both historical hashes remain distinct and untouched.
+- Added route `SSBK-2026-12-26-01` to the source-recovery ledger. **Next:** continue only with authorized official-source recovery when a materially new route is available; never substitute the Chemistry specification or syllabus.
