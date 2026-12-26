@@ -22,3 +22,16 @@ test("canonical candidate count and source-view preservation are exact",()=>{
  assert.equal(r.status,0,r.stderr||r.stdout);assert.match(r.stdout,/SP-04 candidate count 12/);
  assert.match(r.stdout,/SPEC-077 preserved/);
 });
+
+test("SPEC-149 decision preserves candidate-only semantics and open approval gates",async()=>{
+ const source=await readFile(new URL("data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv",root),"utf8");
+ const rows=source.split(/\r?\n/).filter(line=>line.includes('"NCERT-BIO-WM-SPEC-149"'));
+ assert.equal(rows.length,1,"SPEC-149 must have one SP-04 decision row");
+ const row=rows[0];
+ assert.match(row,/"POSSIBLE_ROLE_OR_VARIANT"/);
+ assert.match(row,/"NOT_APPROVED","NOT_PROMOTED"/);
+ assert.match(row,/"NOT_VERIFIED","NOT_VERIFIED"/);
+ assert.match(row,/not explicitly name meristem or shoot apex/i);
+ assert.match(row,/not mapped to SP-05 .* or SP-07/);
+ assert.match(row,/Detail page 171 remains uninspected/);
+});
