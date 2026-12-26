@@ -65,7 +65,7 @@ assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:5
 for(const [label,values] of [["primary",primaryRow.candidate_ncert_biology_source_item_ids],["mirror",mirrorRow.candidate_ncert_biology_source_item_ids],["six-pack",sixRow.candidate_source_item_ids]]){
  assert.equal(split(values).filter(x=>x===ID).length,1,label+" must include SPEC-150 once");
  assert.equal(split(values).filter(x=>x===PREVIOUS).length,1,label+" must preserve SPEC-149 once");
- assert.equal(split(values).length,14,label+" legacy list should retain SPEC-077 plus SPEC-149");
+ assert.equal(split(values).length,14,label+" legacy list should retain SPEC-077, SPEC-149 and SPEC-150");
  assert.ok(split(values).includes("NCERT-BIO-WM-SPEC-077"),label+" SPEC-077 comparator was removed");
 }
 assert.equal(registerRow.catalogue_item_ids,"");assert.equal(registerRow.mapping_status,"PENDING_ITEM_LEVEL_JOIN");
@@ -80,7 +80,7 @@ assert.equal(ledger[0].promotion_status,"NOT_PROMOTED");assert.equal(ledger[0].s
 assert.match(ledger[0].excluded_scope,/SP-05/);assert.match(ledger[0].excluded_scope,/SP-07/);
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_ROOT_APEX_2026_12_26.md");
 assert.match(report,/Exercise 4, Section A/i);assert.match(report,/root apex/i);assert.match(report,/for meristem/i);assert.match(report,/queue order \*\*126\*\*.*SPEC-151/);
-assert.match(report,/detail page \*\*172 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);assert.match(report,/not SP-05/);assert.match(report,/not SP-07/);
+assert.match(report,/detail page \*\*172 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);assert.match(report,/RBSE-XI-BIO-SP-05 onion-root-tip/i);assert.match(report,/RBSE-XI-BIO-SP-07 apical-bud-removal/i);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
 assert.equal(workflow.split("Validate Phase 4.1 Biology SPEC-150 root apex meristem role audit").length-1,1);
