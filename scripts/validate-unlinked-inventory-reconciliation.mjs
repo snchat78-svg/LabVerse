@@ -94,10 +94,10 @@ for (const row of rows) {
 }
 assert.equal(rows.filter(row => row.subject === "physics").length, 10);
 assert.equal(rows.filter(row => row.subject === "chemistry").length, 8);
-assert.equal(rows.filter(row => row.subject === "biology").length, 23);
+assert.equal(rows.filter(row => row.subject === "biology").length, 22);
 assert.equal(rows.filter(row => row.reconciliation_status === "NO_TASK_CANDIDATE_FOUND_WITHIN_REVIEWED_SCOPE").length, 35);
 assert.equal(rows.filter(row => row.catalogue_mutated !== "FALSE" || row.task_link_added !== "FALSE").length, 0);
 
 console.log("LabVerse unlinked inventory reconciliation: PASS");
-console.log("40/40 current unlinked inventory IDs reconciled; SPEC-051 remains support-only under ZM-04; SPEC-146 is candidate-linked to SP-03; SPEC-149 is candidate-linked to SP-04 and is no longer unlinked; 5 existing Physics candidates remain NOT_PROMOTED; 35 remain unresolved in reviewed scope.");
+console.log("40/40 current unlinked inventory IDs reconciled; SPEC-051 remains support-only under ZM-04; SPEC-146 is candidate-linked to SP-03; SPEC-149 and SPEC-150 are candidate-linked to SP-04 and are no longer unlinked; 5 existing Physics candidates remain NOT_PROMOTED; 35 remain unresolved in reviewed scope.");
 console.log("Physics 10, Chemistry 8, Biology 22; no catalogue item was created or mutated by this reconciliation.");
