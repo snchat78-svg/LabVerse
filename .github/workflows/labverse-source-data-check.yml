@@ -201,7 +201,9 @@ on:
       - "data/catalogues/phase4_1_unlinked_item_followup_biology_root_apex_2026_12_26.csv"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_ROOT_APEX_2026_12_26.md"
       - "scripts/validate-phase4-1-biology-root-apex-followup.mjs"
+      - "scripts/validate-phase4-1-biology-bougainvillea-followup.mjs"
       - "scripts/tests/phase4-1-biology-root-apex-followup.test.mjs"
+      - "scripts/tests/phase4-1-biology-bougainvillea-followup.test.mjs"
       - "data/catalogues/biology_zn01_source_recovery_followup_2026_12_05.csv"
       - "scripts/validate-biology-zn01-source-recovery-followup.mjs"
       - "scripts/tests/biology-zn01-source-recovery-followup.test.mjs"
@@ -466,7 +468,9 @@ on:
       - "data/catalogues/phase4_1_unlinked_item_followup_biology_root_apex_2026_12_26.csv"
       - "docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_ROOT_APEX_2026_12_26.md"
       - "scripts/validate-phase4-1-biology-root-apex-followup.mjs"
+      - "scripts/validate-phase4-1-biology-bougainvillea-followup.mjs"
       - "scripts/tests/phase4-1-biology-root-apex-followup.test.mjs"
+      - "scripts/tests/phase4-1-biology-bougainvillea-followup.test.mjs"
       - "data/catalogues/rbse_xi_biology_spotting_candidate_adjudication_2026_11_30.csv"
       - "scripts/validate-rbse-xi-biology-spotting-candidate-adjudication.mjs"
       - "data/catalogues/rbse_xi_biology_botany_major_candidate_adjudication_2026_12_01.csv"
@@ -1000,5 +1004,9 @@ jobs:
         run: node scripts/validate-phase4-1-biology-root-apex-followup.mjs
       - name: Test Phase 4.1 Biology SPEC-150 root apex meristem role audit
         run: node --test scripts/tests/phase4-1-biology-root-apex-followup.test.mjs
+      - name: Validate Phase 4.1 Biology SPEC-151 Bougainvillea xylem/phloem source audit
+        run: node scripts/validate-phase4-1-biology-bougainvillea-followup.mjs
+      - name: Test Phase 4.1 Biology SPEC-151 Bougainvillea xylem/phloem source audit
+        run: node --test scripts/tests/phase4-1-biology-bougainvillea-followup.test.mjs
       - name: Validate reagent-reference task-evidence audit
         run: node scripts/validate-stockroom-reagent-reference-task-evidence-audit.mjs
