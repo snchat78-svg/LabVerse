@@ -104,7 +104,7 @@ assert.equal(split(gapRow.candidate_source_item_ids).filter(value => value === i
 assert.equal(task.sourceItemIds.length, 13);
 assert.equal(task.sourceItemIds.filter(value => value === id).length, 1);
 assert.match(task.evidence, /Category F/i);
-assert.match(inventoryItem.evidence, /Exercise 4/i);
+assert.equal(inventoryItem.evidence, "INDEX_ONLY; individual slide page not inspected");
 assert.equal(await read(paths[6]), await read(paths[7]), "primary and consolidated traceability must remain byte-identical");
 assert.match(primaryRow.source_evidence_status, /Category F/i);
 assert.match(primaryRow.unresolved_gaps, /detail PDF page 173/i);

@@ -7500,7 +7500,7 @@
           "detail": "NOT_VERIFIED · NOT_VERIFIED",
           "quantity": "1 per indexed slide",
           "source": "User-uploaded Biology kit with-microscope specification candidate",
-          "evidence": "INDEX_ONLY; individual slide page not inspected; Official NCERT Manual of Secondary Stage Biology Laboratory Kit (Grades XI–XII), Category F — List of Permanent Slides (printed p. xxiii) lists “T.S. of Bougainvillea showing Xylem and Phloem”, quantity 1 pc. Exercise 4, “To study the tissues and diversity in shapes and sizes of plant cells” (printed p. 3), includes this T.S. Bougainvillea slide among the provided permanent slides. This independently corroborates the public catalogue label and plant vascular-tissue study role. RBSE-XI-BIO-SP-04 expressly lists xylem and phloem, but does not name Bougainvillea or this exact permanent slide. It remains a direct source-label candidate, not an authenticated exact RBSE item or physical specimen. The user-uploaded index row 151 is visually confirmed; its individual detail PDF page 173 remains uninspected. The public manual’s 1 pc is a kit schedule quantity, not proof of school physical stock. Source bytes for the uploaded Biology kit, material, stain, dimensions, exact physical identity, rights, safety, expert review and approvals remain unverified.",
+          "evidence": "INDEX_ONLY; individual slide page not inspected",
           "status": "USER_UPLOADED_CANDIDATE / NOT_BYTE_AUTHENTICATED",
           "safety": "Slide identity/stain/visible structures require subject review; do not copy source slide photograph.",
           "type": "slide"
