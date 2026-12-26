@@ -68,7 +68,7 @@ check(search.next_action.includes("Do not infer the internal ID")&&search.next_a
  const recheckEvidence=String(libraryRecheck.evidence_boundary??"").toLowerCase();
  check(libraryRecheck.route_check_id==="SSBK-2026-12-26-01"&&libraryRecheck.route==="CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"&&libraryRecheck.outcome==="REGISTERED_BIOLOGY_SOURCE_BYTES_NOT_RETRIEVED_IN_THIS_PASS","26-Dec Library recheck is recorded as a failed source retrieval, not Biology source authentication");
  check(libraryRecheck.checked_at==="2026-12-26"&&libraryRecheck.observed_file_count==="11"&&blank(libraryRecheck.expected_byte_count)&&blank(libraryRecheck.observed_byte_count),"Library recheck records only 11 listed files, not a measured Biology PDF payload");
- check(recheckEvidence.includes("mscl_copy.pdf")&&recheckEvidence.includes("micro scale chemistry laboratory kit")&&recheckEvidence.includes("several other unnamed/opaque pdfs were not content-authenticated")&&recheckEvidence.includes("no exact new biology file bytes"),"MSCL and RBSE Hindi syllabi are rejected without claiming every opaque PDF was inspected");
+ check(recheckEvidence.includes("mscl_copy.pdf")&&recheckEvidence.includes("micro scale chemistry laboratory kit")&&recheckEvidence.includes("several other unnamed/opaque pdfs were not content-authenticated")&&recheckEvidence.includes("no complete biology ssbk bytes"),"MSCL and RBSE Hindi syllabi are rejected without claiming every opaque PDF was inspected");
  check(libraryRecheck.next_action.includes("Do not substitute MSCL or a syllabus")&&libraryRecheck.next_action.includes("materially different authorized route"),"Library recheck retains official-source-only next action");
  return errors;
 }
