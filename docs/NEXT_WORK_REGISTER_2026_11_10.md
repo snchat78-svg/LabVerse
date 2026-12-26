@@ -1,3 +1,36 @@
+## 2026-12-26 — Queue 125 / SPEC-150 verified; exact source-data CI green
+
+**Verified code/data main at this checkpoint:** 5aa0803ed5f31233db544a1946c1197210d7c6dd.  
+**Core implementation:** [b52e4ac](https://github.com/snchat78-svg/LabVerse/commit/b52e4ac40401b9a88fbcf05f4f3e85d592068778). Follow-up commits: [d285ec4](https://github.com/snchat78-svg/LabVerse/commit/d285ec43036f1513c76cefb4a2101f4b3186ea02), [0d4a66d](https://github.com/snchat78-svg/LabVerse/commit/0d4a66dbe7af52a96e908a34e86decf292dfafa1), [2d2902c](https://github.com/snchat78-svg/LabVerse/commit/2d2902c34c38a6af152c4a2f52991ba858760043), [b26ec06](https://github.com/snchat78-svg/LabVerse/commit/b26ec06b275d774c788725ea366651939a005060), [017cb44](https://github.com/snchat78-svg/LabVerse/commit/017cb4467c82c650305cb8249e2e1b18d98e6b35), [5641986](https://github.com/snchat78-svg/LabVerse/commit/5641986f1e9993f5c4cb1ccb8b05d1b75d5475ea), [6f2b087](https://github.com/snchat78-svg/LabVerse/commit/6f2b08711873df73121a9680b59df44e9dbb92ee), [215c6dc](https://github.com/snchat78-svg/LabVerse/commit/215c6dc66c7dcf9983421a47fcda95cb2ae2a8b8), and [5aa0803](https://github.com/snchat78-svg/LabVerse/commit/5aa0803ed5f31233db544a1946c1197210d7c6dd).
+
+### Completed Queue 125 work
+- Audited `NCERT-BIO-WM-SPEC-150`, “Permanent Slide - V.S. of Root Apex of a Dicot” (index row 150, printed p.167, detail PDF p.172, index PDF p.4).
+- Added exactly one `POSSIBLE_ROLE_OR_VARIANT` candidate reference to `RBSE-XI-BIO-SP-04` for a possible meristematic-tissue microscopy sub-role only. RBSE SP-04 does not explicitly name root apex/meristem. Official NCERT Biology Class XI Laboratory Manual Exercise 4 is an independent role comparator, not authentication of the uploaded slide as the exact NCERT item or RBSE requirement.
+- Explicitly excluded SP-05 onion-root-tip/grasshopper mitosis evidence and SP-07 apical-bud-removal experimental setup.
+- Candidate adjudication, canonical crosswalk/gap register, dashboard source references, XI traceability mirrors, six-pack legacy view, stockroom audit, metadata snapshot, both unlinked-item ledgers, source-recovery ledger/report, follow-up reports, validators/tests and CI path/steps have been updated.
+- Canonical SP-04 now has **13** candidate references (**5 direct**, **8 possible-role/variant**, **0 no verified equivalent**) and **2** requirement-gap records. Legacy views have **14** references, with SPEC-077, SPEC-149 and SPEC-150 each once. Exact catalogue item IDs remain blank; crosswalk status remains `PENDING_ITEM_LEVEL_JOIN`.
+- Stockroom metadata: **515** unique inventory/reagent records, **1,300** task-reference occurrences, **293** unique linked IDs, **0** dangling references. Current unlinked inventory: **40** rows (Physics 10 / Chemistry 8 / Biology 22); 35 are still without a candidate relationship in the reviewed scope. Removing SPEC-150 from those unlinked rows reflects a candidate relationship only, not physical school stock.
+- Source recovery: recursive Library review surfaced 11 PDFs. `MSCL_copy.pdf` is Chemistry, two numbered PDFs are RBSE Hindi syllabi, and remaining opaque PDFs were not all content-authenticated. No full Biology SSBK specification bytes, new exact byte count, page count, ETag or SHA-256 were recovered.
+
+### Verified workflows
+- **Exact current code/data head 5aa0803ed5f31233db544a1946c1197210d7c6dd:** source-data integrity run [#51927606679](https://github.com/snchat78-svg/LabVerse/actions/runs/51927606679) — **SUCCESS, 147 steps, zero failed steps**. It includes source-recovery validator and 18 focused tests, stockroom metadata coverage, unlinked reconciliation, SPEC-147/148 validators+tests, SPEC-149 validator+test, SPEC-150 root-apex validator+test, and final reagent-reference task-evidence audit.
+- React app checks [#51927082314](https://github.com/snchat78-svg/LabVerse/actions/runs/51927082314) — **SUCCESS, 32 steps** on 5641986. App code/inventory JSON was not changed after that run; later commits changed audit validators/docs only. Checks included typecheck, production build/budget, offline manifest/app shell, mobile cold start/offline resume, catalogue interactions, React Profiler diagnostics, service-worker recovery, browser smoke, static-dashboard/React parity and stockroom coverage.
+- PWA/deploy run [#51927603677](https://github.com/snchat78-svg/LabVerse/actions/runs/51927603677) — **SUCCESS, 18 steps** on 215c6dc. It checked English manifest, offline learner workflows, `/dashboard/`, built/uploaded the PWA and deployed to GitHub Pages. The subsequent 5aa0803 commit changes validator regex only; no app bundle/data behavior changed after this deployment.
+- The report guard fixes are limited to accepting the source's explicit SP-05/SP-07 task labels and consistent whitespace punctuation; they do not alter candidate mapping or science conclusions.
+
+### Open source / approval gates
+- Uploaded item detail page **172** remains `NOT_VISUALLY_CHECKED_THIS_PASS`; stain, material, visible tissue, dimensions and exact specimen identity are not established.
+- Full registered Biology kit source bytes and official byte identity remain unavailable; historical upload fingerprints remain distinct and unchanged.
+- Physical school stock, procurement, handling permission, Biology subject-expert review, lab-safety review and NCERT reuse rights remain unverified/pending.
+- No exact RBSE catalogue join, operational practical link, 3D model, simulator, microscope interaction, scientific result or Phase 2 method approval is claimed.
+
+### Exact next work
+Continue Phase 4.1 queue order **126** — `NCERT-BIO-WM-SPEC-151`, “Permanent Slide - T.S. of Bougainvillea showing Xylem and Phloem” (printed p.168; indexed detail PDF p.173). Audit that item's own index/detail/source evidence independently; preserve exact IDs and possible-vs-exact match boundaries. Do not infer it from SPEC-150.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-26 — Queue 125 SPEC-150 audit committed; exact-head verification continues
 
 **Current main at note preparation:** 017cb4467c82c650305cb8249e2e1b18d98e6b35.  
