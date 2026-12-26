@@ -1,3 +1,38 @@
+## 2026-12-26 — Queue 125 SPEC-150 audit committed; exact-head verification continues
+
+**Current main at note preparation:** 017cb4467c82c650305cb8249e2e1b18d98e6b35.  
+**Queue 125 implementation:** [b52e4ac](https://github.com/snchat78-svg/LabVerse/commit/b52e4ac40401b9a88fbcf05f4f3e85d592068778) — 35 tracked files. Follow-up commits: [d285ec4](https://github.com/snchat78-svg/LabVerse/commit/d285ec43036f1513c76cefb4a2101f4b3186ea02), [0d4a66d](https://github.com/snchat78-svg/LabVerse/commit/0d4a66dbe7af52a96e908a34e86decf292dfafa1), [2d2902c](https://github.com/snchat78-svg/LabVerse/commit/2d2902c34c38a6af152c4a2f52991ba858760043), [b26ec06](https://github.com/snchat78-svg/LabVerse/commit/b26ec06b275d774c788725ea366651939a005060), [017cb44](https://github.com/snchat78-svg/LabVerse/commit/017cb4467c82c650305cb8249e2e1b18d98e6b35).
+
+### Completed
+- Audited queue 125 / NCERT-BIO-WM-SPEC-150, “Permanent Slide - V.S. of Root Apex of a Dicot” (printed p.167; indexed detail p.172; index p.4).
+- Added exactly one POSSIBLE_ROLE_OR_VARIANT candidate for a possible meristematic-tissue microscopy subcomponent of RBSE-XI-BIO-SP-04. RBSE SP-04 does not explicitly name root apex/meristem. Official NCERT Biology Class XI Laboratory Manual Exercise 4 is only a role comparator: Section A lists root-apex V.S.; Section B directs meristem observation. It does not prove the uploaded item is the exact NCERT specimen or an exact RBSE match.
+- Explicitly excluded SP-05 onion-root-tip/grasshopper mitosis evidence and SP-07 apical-bud-removal experimental setup.
+- Updated candidate adjudication, task crosswalk/gap register, dashboard source references, both XI traceability mirrors, six-pack legacy view, stockroom audit, metadata coverage, unlinked reconciliations, source-recovery recheck, dependent validators/tests and CI workflow.
+- SP-04 canonical reference count 13 = 5 direct, 8 possible-role/variant, 0 no-verified-equivalent, plus 2 requirement-gap rows. Legacy views retain 14 references including SPEC-077, SPEC-149 and SPEC-150 once each. Canonical crosswalk exact item IDs remain blank and PENDING_ITEM_LEVEL_JOIN.
+- Stockroom snapshot: 515 unique inventory/reagent records; 1,300 task-reference occurrences; 293 unique linked IDs; 0 dangling references. Inventory without task links: 40 rows (Physics 10 / Chemistry 8 / Biology 22); 35 remain without a candidate reference in reviewed scope. Removing SPEC-150 from unlinked lists reflects a candidate reference only, not school physical stock.
+- Library source recheck: 11 PDFs listed. MSCL_copy.pdf is Chemistry, 11_2027_copy.pdf and 12_2027_copy.pdf are RBSE Hindi syllabi. Remaining opaque PDFs were not all authenticated. Full Biology SSBK specification bytes, exact size/page count/ETag/new SHA remain unavailable.
+
+### Verification and current blocker
+- Exact-head source-data run [#51926661216](https://github.com/snchat78-svg/LabVerse/actions/runs/51926661216), on 017cb44, completed with 141 successful steps and failed at the SPEC-149 follow-up validator because that prior report still said canonical count 12 / possible count 7 / next queue 125. Nerium validator/test and Lotus validator/test passed; SPEC-150 validator/test were skipped after the SPEC-149 failure.
+- The SPEC-149 report is now being synchronized to actual current state: canonical count 13, possible-role count 8, legacy count 14, next Queue126 / SPEC-151. Its validator already expects Queue126 and its own test preserves the role-only boundary.
+- Earlier exact runs: #51926384492 b26 failed at Nerium old counts (then fixed in 017cb); #51926276006 2d290 failed at Toothpicks expected legacy list (fixed in b26); #51926099745 0d4a66 failed at stale Biology unlinked count 23 (fixed in 2d290); earlier source-recovery wording failures were fixed in d285ec4/0d4a66d.
+- PWA deployment [#51926320479](https://github.com/snchat78-svg/LabVerse/actions/runs/51926320479) succeeded on 2d290. Dashboard checks and Chromium smoke succeeded on b52e4ac. These predate latest commits and are not exact-head acceptance. React app checks on b52e4ac were pending at last confirmed read.
+- No claim that SPEC-150-specific CI has passed yet. Require a fully successful source-data run matching the latest main SHA.
+
+### Gates still open
+- Uploaded detail page 172 is not visually inspected. Material, stain, dimensions, visible tissue, exact specimen and full-source-byte identity remain unverified.
+- Physical school stock, procurement, safe handling permission, Biology expert review and lab-safety approval remain unverified; NCERT content reuse rights remain pending.
+- No exact item join, operational experiment link, 3D asset, simulator, microscope interaction, scientific result or Phase 2 method approval was created.
+
+### Exact next actions
+1. Complete source-data workflow after SPEC-149 report synchronization; inspect any new failure at its exact step/log and fix only the reproduced stale guard.
+2. Require SPEC-150 validator and focused test to pass on the same exact main head.
+3. Then continue Phase 4.1 queue order 126 — NCERT-BIO-WM-SPEC-151, “Permanent Slide - T.S. of Bougainvillea showing Xylem and Phloem” (printed p.168; detail PDF p.173). Audit its own source evidence independently.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-26 — SPEC-149 regression test strengthened; exact-head Actions trigger remains unavailable
 
 **Source/test commit:** [6d554300](https://github.com/snchat78-svg/LabVerse/commit/6d5543005de73479850da614e5faead4d5bf5a63); current main before this documentation checkpoint: `6d5543005de73479850da614e5faead4d5bf5a63`.

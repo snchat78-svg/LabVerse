@@ -29,7 +29,7 @@ It is **not** mapped to:
 - RBSE-XI-BIO-SP-05: onion root-tip or grasshopper somatic-cell mitosis slides. A shoot-apex meristem slide is not evidence for those mitotic-stage slides.
 - RBSE-XI-BIO-SP-07: apical-bud-removal experimental setup. A permanent V.S. slide is not the setup used to observe apical-bud removal.
 
-The canonical SP-04 practical crosswalk, gap register and dashboard now contain 12 candidate references. The possible-role/variant count is 7; direct source-label candidates remain 5; no verified catalogue equivalent remains 0; explicit requirement gaps remain 2. The older XI traceability and six-pack views each retain their separate SPEC-077 cheek-cell comparator; SPEC-149 is added once to each of those existing lists (13 entries in those legacy views). SPEC-077 is not promoted into the canonical dashboard list.
+The canonical SP-04 practical crosswalk, gap register and dashboard now contain 13 candidate references. The possible-role/variant count is 8; direct source-label candidates remain 5; no verified catalogue equivalent remains 0; explicit requirement gaps remain 2. The older XI traceability and six-pack views each retain their separate SPEC-077 cheek-cell comparator; SPEC-149 and the subsequently adjudicated SPEC-150 root-apex role variant are each retained once in those existing lists (14 entries in those legacy views). SPEC-077 is not promoted into the canonical dashboard list.
 
 The RBSE practical-register row's catalogue_item_ids remains blank and mapping_status remains PENDING_ITEM_LEVEL_JOIN. Candidate status remains NOT_PROMOTED.
 
@@ -47,6 +47,6 @@ The existing stockroom metadata row is associated with SP-04 for candidate trace
 
 ## 6. Exact next work
 
-Continue Phase 4.1 queue order **125** — NCERT-BIO-WM-SPEC-150, Permanent Slide - V.S. of Root Apex of a Dicot. Inspect its own uploaded index/detail evidence and independent comparator, preserve each existing source reference exactly once, and keep physical identity, stock, safety, rights and expert-review gates open.
+Queue 125 (SPEC-150 root apex) has now been completed as a candidate-only audit and committed in docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_ROOT_APEX_2026_12_26.md. Continue Phase 4.1 queue order **126** — NCERT-BIO-WM-SPEC-151, Permanent Slide - T.S. of Bougainvillea showing Xylem and Phloem (printed page 168; indexed detail PDF page 173). Audit this item independently; preserve each source reference exactly once and keep physical identity, stock, safety, rights and expert-review gates open.
 
 **Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
