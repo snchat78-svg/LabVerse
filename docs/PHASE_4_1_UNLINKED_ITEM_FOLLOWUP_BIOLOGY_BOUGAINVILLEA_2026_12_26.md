@@ -11,7 +11,7 @@ The uploaded detail-audit queue records SPEC-151 as index row 151, printed manua
 
 The current adjudication already had SPEC-151 once as `DIRECT_SOURCE_LABEL_CANDIDATE` for SP-04. The label explicitly contains “Xylem and Phloem”, which are listed in the RBSE SP-04 task. Therefore this pass did **not** append a second ID or change candidate counts. The task still has 13 canonical candidate IDs and 14 references in the older XI/6-pack traceability views.
 
-The index record is not the individual slide specification page. Page **173 remains `NOT_VISUALLY_CHECKED_THIS_PASS`**. Uploaded material and technical details remain `NOT_VERIFIED`; exact image, specimen morphology, stain, dimensions and physical identity are not inferred.
+The index record is not the individual slide specification page. The individual detail PDF page **173 remains `NOT_VISUALLY_CHECKED_THIS_PASS`**. Uploaded material and technical details remain `NOT_VERIFIED`; exact image, specimen morphology, stain, dimensions and physical identity are not inferred.
 
 ## 2. Independent official NCERT kit-manual comparator
 
