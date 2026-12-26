@@ -1,4 +1,15 @@
-## 2026-12-25 — Authoritative next task after verified SPEC-148 Lotus petiole audit
+## 2026-12-26 — SPEC-149 candidate-boundary regression coverage added; exact-head CI gate remains open
+
+**Implementation commit:** [a0e7f4ec] (https://github.com/snchat78-svg/LabVerse/commit/a0e7f4ec64f12dd3e6168b944308fcba570cfbe2) on `main`; predecessor HEAD `b39eabf898a4458999bf32d3e8f42d31b72e08f3`.
+
+- Added one focused regression test in `scripts/tests/phase4-1-biology-shoot-apex-followup.test.mjs` that independently guards the single SPEC-149 SP-04 adjudication row, `POSSIBLE_ROLE_OR_VARIANT` classification, `NOT_APPROVED / NOT_PROMOTED` state, unverified material/dimensions, SP-05/SP-07 exclusions and uninspected detail page 171.
+- This supplements (does not replace) the comprehensive validator. It does not create an exact item match, operational task link, stock, asset or approval.
+- The test path is included in `.github/workflows/labverse-source-data-check.yml`; the named SPEC-149 validator and focused-test steps remain required.
+- **Verification boundary:** no full Node test or exact-head Actions run is claimed yet. Latest previously observed source-data run [#51752233474](https://github.com/snchat78-svg/LabVerse/actions/runs/51752233474) failed on predecessor `f91dd58`, not this commit. The current-main Actions list had no run associated with the prior API-authored HEAD. Recheck exact `head_sha` and inspect failure logs before closing queue 124.
+- **Next precise task:** obtain and verify `LabVerse scientific source-data integrity` on the current main HEAD; require the SPEC-149 validator, focused regression suite and final reagent-reference audit to pass. Only then begin queue 125, SPEC-150, with its own source evidence.
+
+**Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Keep source identity, detail-page inspection, physical stock, rights, Biology expert and lab-safety gates open.
+\n---\n\n## 2026-12-25 — Authoritative next task after verified SPEC-148 Lotus petiole audit
 
 **Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.
 **SPEC-148 Lotus petiole audit commits:** [SP-04 candidate evidence updates](https://github.com/snchat78-svg/LabVerse/commit/df2fac1ead9cd4ecba1a62d72c80f3dc3a1a9879), [audit ledger](https://github.com/snchat78-svg/LabVerse/commit/970d6070ed854f49ad16a7e71f154e79926fbb31), [report](https://github.com/snchat78-svg/LabVerse/commit/f17bbcfd84837b88da73abaf3109d203ffdca8d5), [validator](https://github.com/snchat78-svg/LabVerse/commit/68858d56e400c50bd36b5ff62640a51bd5464c8f), [focused tests](https://github.com/snchat78-svg/LabVerse/commit/195b5dfec0fa9b50f456d76c3e50746a80e5b3ad), [workflow integration](https://github.com/snchat78-svg/LabVerse/commit/9d4e6fdceb830fd4044d20bd7c41f04082a708e5). The validator/test received source-wording corrections through the verified head.
