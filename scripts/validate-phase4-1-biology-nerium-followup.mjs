@@ -64,8 +64,8 @@ assert.equal(ix.specification_pdf_page,"169");assert.equal(ix.detail_visual_audi
 assert.equal(item.pdf_page,"169");assert.equal(item.source_material,"NOT_VERIFIED");assert.equal(item.source_dimensions_technical_details,"NOT_VERIFIED");
 assert.equal(item.detail_visual_audit_status,"NOT_VISUALLY_CHECKED_THIS_PASS");
 assert.equal(crossRow.candidate_item_count,"13");assert.equal(gap.candidate_reference_count,"13");
-assert.equal(split(crossRow.candidate_source_item_ids).length,12);assert.equal(split(gap.candidate_source_item_ids).length,12);
-assert.equal(task.sourceItemIds.length,12);assert.equal(task.sourceItemIds.filter(x=>x===ID).length,1);
+assert.equal(split(crossRow.candidate_source_item_ids).length,13);assert.equal(split(gap.candidate_source_item_ids).length,13);
+assert.equal(task.sourceItemIds.length,13);assert.equal(task.sourceItemIds.filter(x=>x===ID).length,1);
 for(const [label,ids] of [
  ["practical crosswalk",crossRow.candidate_source_item_ids],["task-level gap register",gap.candidate_source_item_ids],
  ["dashboard task",task.sourceItemIds.join(";")],["primary traceability",primaryRow.candidate_ncert_biology_source_item_ids],
@@ -73,12 +73,12 @@ for(const [label,ids] of [
 ])assert.equal(split(ids).filter(x=>x===ID).length,1,label+" must retain SPEC-147 exactly once");
 for(const [label,ids] of [["practical crosswalk",crossRow.candidate_source_item_ids],["task-level gap register",gap.candidate_source_item_ids],["dashboard task",task.sourceItemIds.join(";")],["primary traceability",primaryRow.candidate_ncert_biology_source_item_ids],["consolidated traceability",mirrorRow.candidate_ncert_biology_source_item_ids],["six-pack",sixRow.candidate_source_item_ids]]){assert.equal(split(ids).filter(x=>x===SHOOT_APEX).length,1,label+" must retain SPEC-149 exactly once");assert.equal(split(ids).filter(x=>x===ROOT_APEX).length,1,label+" must retain SPEC-150 exactly once");}
 for(const ids of [primaryRow.candidate_ncert_biology_source_item_ids,mirrorRow.candidate_ncert_biology_source_item_ids,sixRow.candidate_source_item_ids]){
- assert.equal(split(ids).length,13);assert.ok(split(ids).includes("NCERT-BIO-WM-SPEC-077"));assert.equal(split(ids).filter(x=>x===SHOOT_APEX).length,1);
+ assert.equal(split(ids).length,14);assert.ok(split(ids).includes("NCERT-BIO-WM-SPEC-077"));assert.equal(split(ids).filter(x=>x===SHOOT_APEX).length,1);
 }
 assert.equal(crossRow.candidate_item_link_status,"CANDIDATE_ONLY_NOT_EXACT_ITEM_MATCH_NOT_PHYSICAL_STOCK");
 assert.equal(crossRow.exact_catalogue_item_ids,"");assert.equal(crossRow.exact_item_link_status,"NOT_ESTABLISHED_AUTHENTICATION_AND_ITEM_MATCH_REVIEW_OPEN");
 assert.deepEqual(task.candidateAdjudicationCounts,{directSourceLabelCandidates:5,possibleRoleOrVariantCandidates:8,noVerifiedCatalogueEquivalentCandidates:0,requirementGapRecords:2});
-assert.equal(decisionRows.length,14);assert.equal(gapRows.length,2);
+assert.equal(decisionRows.length,15);assert.equal(gapRows.length,2);
 assert.match(gap.unresolved_gap_text,/SPEC-147.*spongy and palisade tissue/i);
 assert.match(gap.unresolved_gap_text,/does not name Nerium/i);
 assert.match(gap.unresolved_gap_text,/guard cells are not specifically established/i);
