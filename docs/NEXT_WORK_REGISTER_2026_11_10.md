@@ -1,3 +1,17 @@
+## 2026-12-26 — SPEC-149 regression test strengthened; exact-head Actions trigger remains unavailable
+
+**Source/test commit:** [6d554300](https://github.com/snchat78-svg/LabVerse/commit/6d5543005de73479850da614e5faead4d5bf5a63); current main before this documentation checkpoint: `6d5543005de73479850da614e5faead4d5bf5a63`.
+
+- Added a focused regression guard for SPEC-149's unique SP-04 decision row, possible-role-only classification, unapproved/unpromoted state, blank exact catalogue item ID, unverified material/dimensions, SP-05/SP-07 exclusions and uninspected detail page 171.
+- The test is included in the existing source-data workflow path filter and named test step. The final test source was checked after correcting a literal line-break escape introduced during the first edit.
+- **CI limitation:** GitHub Actions API reads show no workflow run for the source/test commit `6d554300`; the immediately preceding failing source-data run [#51752233474](https://github.com/snchat78-svg/LabVerse/actions/runs/51752233474) belongs to `f91dd58` and fails at the SPEC-149 validator before the focused test and reagent audit. No exact-head green claim is made. Connector-authored Git-data/contents commits have not produced a visible run in this session; workflow dispatch is not available through the connected GitHub actions.
+- **Next precise task:** run `LabVerse scientific source-data integrity` on the current source/test head from GitHub Actions (or a normal authenticated push that triggers the existing main path filter). Inspect the SPEC-149 validator, focused test and final reagent-reference audit; fix only reproduced failures. Do not start queue 125 until exact-head green.
+- No source evidence, item relationship, physical stock, rights, Biology expert approval, safety approval, simulator, 3D asset or runtime feature was added or promoted.
+
+**Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Keep detail-page/source identity, physical stock, rights, Biology expert and lab-safety gates open.
+
+---
+
 ## 2026-12-26 — SPEC-149 candidate-boundary regression coverage added; exact-head CI gate remains open
 
 **Implementation commit:** [a0e7f4ec] (https://github.com/snchat78-svg/LabVerse/commit/a0e7f4ec64f12dd3e6168b944308fcba570cfbe2) on `main`; predecessor HEAD `b39eabf898a4458999bf32d3e8f42d31b72e08f3`.
@@ -9,7 +23,10 @@
 - **Next precise task:** obtain and verify `LabVerse scientific source-data integrity` on the current main HEAD; require the SPEC-149 validator, focused regression suite and final reagent-reference audit to pass. Only then begin queue 125, SPEC-150, with its own source evidence.
 
 **Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Keep source identity, detail-page inspection, physical stock, rights, Biology expert and lab-safety gates open.
-\n---\n\n## 2026-12-25 — Authoritative next task after verified SPEC-148 Lotus petiole audit
+
+---
+
+## 2026-12-25 — Authoritative next task after verified SPEC-148 Lotus petiole audit
 
 **Verified implementation/data HEAD:** `b4208d16f1ef48563cd10f41a0367710fb333cc6`.
 **SPEC-148 Lotus petiole audit commits:** [SP-04 candidate evidence updates](https://github.com/snchat78-svg/LabVerse/commit/df2fac1ead9cd4ecba1a62d72c80f3dc3a1a9879), [audit ledger](https://github.com/snchat78-svg/LabVerse/commit/970d6070ed854f49ad16a7e71f154e79926fbb31), [report](https://github.com/snchat78-svg/LabVerse/commit/f17bbcfd84837b88da73abaf3109d203ffdca8d5), [validator](https://github.com/snchat78-svg/LabVerse/commit/68858d56e400c50bd36b5ff62640a51bd5464c8f), [focused tests](https://github.com/snchat78-svg/LabVerse/commit/195b5dfec0fa9b50f456d76c3e50746a80e5b3ad), [workflow integration](https://github.com/snchat78-svg/LabVerse/commit/9d4e6fdceb830fd4044d20bd7c41f04082a708e5). The validator/test received source-wording corrections through the verified head.
