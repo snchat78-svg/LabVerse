@@ -80,7 +80,7 @@ assert.equal(ledger[0].promotion_status,"NOT_PROMOTED");assert.equal(ledger[0].s
 assert.match(ledger[0].excluded_scope,/SP-05/);assert.match(ledger[0].excluded_scope,/SP-07/);
 const report=await read("docs/PHASE_4_1_UNLINKED_ITEM_FOLLOWUP_BIOLOGY_ROOT_APEX_2026_12_26.md");
 assert.match(report,/Exercise 4, Section A/i);assert.match(report,/root apex/i);assert.match(report,/for meristem/i);assert.match(report,/queue order \*\*126\*\*.*SPEC-151/);
-assert.match(report,/detail page \*\*172 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);assert.match(report,/RBSE-XI-BIO-SP-05 onion-root-tip/i);assert.match(report,/RBSE-XI-BIO-SP-07 apical-bud-removal/i);
+assert.match(report,/detail page \*\*172 remains `NOT_VISUALLY_CHECKED_THIS_PASS`/);assert.match(report,/RBSE-XI-BIO-SP-05:?\\s+onion[- ]root-tip/i);assert.match(report,/RBSE-XI-BIO-SP-07:?\\s+apical-bud-removal/i);
 assert.ok(report.includes("https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/kelm304.pdf"));
 const workflow=await read(".github/workflows/labverse-source-data-check.yml");
 assert.equal(workflow.split("Validate Phase 4.1 Biology SPEC-150 root apex meristem role audit").length-1,1);
