@@ -1,3 +1,16 @@
+## 2026-12-27 — Exact-head source-data and React app CI closeout; DEK request approval gate
+
+**Verified main before this documentation-only update:** `5c2fa8e1c8174b7725e3bb3c44da2517ff11cd2e`.
+- Source-data Actions [run #817 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52071827353), exact `head_sha=5c2fa8e1c8174b7725e3bb3c44da2517ff11cd2e`: **149/149 steps successful, zero failures**. The Biology-with-microscope source-recovery validator passed 29 checks; focused regression tests passed 22/22; SPEC-151 validator/tests and final reagent-reference audit passed.
+- React app Actions [run #862 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52071827375), exact `head_sha=5c2fa8e1c8174b7725e3bb3c44da2517ff11cd2e`: **32/32 steps successful, zero failures**. Verified TypeScript, canonical subject data, Research Studio quality/export tests, source-backed expected-range audits, production build and bundle budget, source-mapped profiling diagnostics, offline app shell, Pages contract, synthetic mobile startup/offline resume, React Profiler, service-worker recovery, browser smoke, static dashboard parity and item-level stockroom coverage.
+- No app runtime/UI, scientific catalogue, source identity, methods, 3D assets or physical-stock records changed in these CI runs. These are exact-head verification results, not a new deployment or a new simulator feature.
+- A fresh 27-Dec search still finds separate official Grade 11–12 NCERT entries for Biology Kit **with** and **without** microscope. The index search result does not expose the with-microscope item-specification attachment; opening the official index remains inaccessible through the current page reader. No full PDF, URL/version, byte count, page count or SHA-256 was obtained.
+- Official DEK contact remains `dek2022@ncert.nic.in` / `011-26966257`. Contact route `SSBK-2026-12-27-02` is lead-only: **no email or phone request sent, no reply/attachment received, zero acquired files**. Do not represent this as source recovery.
+- Queue126 / SPEC-151 remains active: 13 canonical candidates; one `DIRECT_SOURCE_LABEL_CANDIDATE`; `NOT_PROMOTED`, `NOT_APPROVED`; physical stock `NOT_ESTABLISHED`; uploaded detail PDF page 173 remains `NOT_VISUALLY_CHECKED_THIS_PASS`. Keep both historic PDF fingerprints distinct. Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+- **Next exact action:** obtain the user's explicit approval before sending an outbound request to NCERT DEK for the exact *Secondary Stage Biology Kit with Microscope (Grade 11 & 12)* item-specification PDF or its official attachment URL/version. After a complete reply payload is received, record exact filename/byte count/SHA-256 as a separate variant, reconcile its identity, then visually inspect SPEC-151 detail PDF page 173. No repeat-upload request, source substitution or Queue127.
+
+---
+
 ## 2026-12-27 — Official DEK contact route registered; 13-route source recovery CI verified
 
 **Exact verified main:** `771c865827ae5f9f7841e4ae2a009e9bb459fb31`.  
