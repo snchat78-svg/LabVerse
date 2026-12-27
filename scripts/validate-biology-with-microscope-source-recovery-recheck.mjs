@@ -82,7 +82,7 @@ check(search.next_action.includes("Do not infer the internal ID")&&search.next_a
  check(contact.reference.includes("https://www.ncert.nic.in/division/dek/contact-us.php")&&contact.reference.includes("https://www.ncert.nic.in/public-information-officers.php?ln=hi")&&contactEvidence.includes("dek2022@ncert.nic.in")&&contactEvidence.includes("011-26966257"),"official DEK contact page and independently listed public contact are traceable");
  check(contactEvidence.includes("dr. sunita farkya")&&contactEvidence.includes("no request was sent")&&contactEvidence.includes("no reply or attachment was received")&&contactEvidence.includes("contact information is not the source document"),"contact record does not claim an email response or PDF acquisition");
  check(blank(contact.expected_byte_count)&&blank(contact.observed_byte_count)&&contact.observed_file_count==="0","official DEK contact route records no source payload");
- check(contact.next_action.includes("Ask the NCERT Department of Educational Kits directly")&&contact.next_action.includes("exact byte count and SHA-256")&&contact.next_action.includes("Do not request another upload from")&&contact.next_action.includes("from the user"),"official DEK request is the next exact step without a repeat-upload request");
+ check(contact.next_action.includes("Ask the NCERT Department of Educational Kits directly")&&contact.next_action.includes("exact byte count and SHA-256")&&String(contact.next_action??"").toLowerCase().includes("do not request another upload from the user"),"official DEK request is the next exact step without a repeat-upload request");
  return errors;
 }
 
