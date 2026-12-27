@@ -1,3 +1,24 @@
+## 2026-12-27 — Official DEK contact route and validator fixed; exact-head CI PASS
+
+**Verified main:** `771c865827ae5f9f7841e4ae2a009e9bb459fb31`.  
+**Verification:** [Source-data run #816 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52071603274), 149/149 successful steps, zero failures.
+
+### Completed work
+- Added the official NCERT DEK contact route `SSBK-2026-12-27-02` to the source ledger. DEK and PIO pages publish `dek2022@ncert.nic.in` and `011-26966257`; the DEK contact listing names Dr. Sunita Farkya. The record is strictly contact-only: no request sent, no reply, zero acquired files and blank byte counts.
+- Added validator and regression protection for contact-route provenance and no-payload boundaries. The route ledger has 13 records; all 12 previous routes, candidate classifications and both distinct historical hashes are preserved.
+- First CI attempt #814 showed the validator looked for contact email/phone in the URL-reference field instead of evidence-boundary field. Retry #815 showed a case-sensitive assertion mismatch on the lowercase phrase after a semicolon. Both were fixed. The final code/test HEAD passed exact-head CI #816.
+- Exact focused evidence: validator **29 checks PASS**; Node regression tests **22/22 PASS**; SPEC-151 validator/test steps 144–145 PASS; reagent-reference audit step 146 PASS.
+- App runtime/UI was not changed. Prior React app checks #859 passed 32/32 on predecessor app-code head `c0b3487c`.
+
+### Current gate / next exact task
+- The official contact route has not been used to send a request; no source attachment or reply has been received.
+- Queue126 / SPEC-151 page 173 remains uninspected. SPEC-151 stays one DIRECT_SOURCE_LABEL_CANDIDATE; 13 canonical candidates; NOT_PROMOTED / NOT_APPROVED; physical stock NOT_ESTABLISHED. No source bytes, material, stain, dimensions, rights, safety or expert approval is promoted.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** request the exact official Biology Kit with Microscope Grade 11–12 item-specification PDF or NCERT-hosted attachment URL/version from `dek2022@ncert.nic.in` / `011-26966257`. On receipt, hash the complete bytes as a separate source variant, then inspect SPEC-151 p.173. No user repeat-upload request, source substitution or Queue127.
+
+---
+
 ## 2026-12-27 — New authorized NCERT DEK contact route registered (no request sent)
 
 **Main before update:** `e96b1678c92f80eb8a9188a03dda7f1885f933ae`.

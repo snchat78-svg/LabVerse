@@ -128,3 +128,12 @@ A current official NCERT Department of Educational Kits contact page lists **Dr.
 This is a materially different **authorized contact channel**, not a retrieved source document. No email or telephone request was sent in this session; no response, official specification attachment URL, file, byte count, page count, ETag or SHA-256 was received. The contact entry is logged as `SSBK-2026-12-27-02` with zero acquired files and blank byte counts. Do not describe the Biology PDF as recovered.
 
 **Next exact route:** request the exact official *Secondary Stage Biology Kit with Microscope (Grade 11 & 12)* item-specification PDF or its NCERT-hosted attachment URL/version from DEK. If a full payload is supplied, preserve it as a distinct source variant and measure its full filename, byte count and SHA-256 before checking cover/index and inspecting SPEC-151 detail PDF page 173. Do not use the separate kit-without-microscope item, the laboratory manual, tender mirrors or ask the user for another upload.
+
+
+## 2026-12-27 — Contact-route validator and regression-test verification
+
+The official DEK contact route `SSBK-2026-12-27-02` is now protected by the source-recovery validator and focused regression tests. The contact page and PIO listing are source references only; the public email and phone are held in the evidence-boundary field, and the route still records zero acquired files, blank byte counts, no request sent and no attachment received.
+
+Two CI retries identified validator-only mismatches: (1) email/phone details were asserted against the URL-reference column rather than the evidence-boundary column; (2) the no-repeat-upload phrase was checked case-sensitively even though the CSV sentence follows a semicolon and begins lowercase. The assertions and focused test were corrected. No CSV evidence, source identity, historic SHA-256, specimen classification or app/runtime code changed as part of those fixes.
+
+**Exact verification:** [Source-data Actions run #816](https://github.com/snchat78-svg/LabVerse/actions/runs/52071603274), HEAD `771c865827ae5f9f7841e4ae2a009e9bb459fb31`, SUCCESS; 149/149 workflow steps, zero failed. The source validator passed 29 checks and the focused suite passed 22/22 tests. SPEC-151 validator/test and final reagent-reference audit also passed. No Biology specification PDF bytes were retrieved by the contact lookup; the DEK request has not been sent and Queue126 remains active.

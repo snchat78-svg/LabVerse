@@ -1,3 +1,19 @@
+## 2026-12-27 — Official DEK contact route registered; 13-route source recovery CI verified
+
+**Exact verified main:** `771c865827ae5f9f7841e4ae2a009e9bb459fb31`.  
+**Source-data Actions [run #816 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52071603274):** exact `head_sha=771c865827ae5f9f7841e4ae2a009e9bb459fb31`, **149/149 steps successful, zero failures**.
+
+- Added route `SSBK-2026-12-27-02` (`OFFICIAL_NCERT_DEK_CONTACT_CHANNEL_IDENTIFIED`) to the Biology-with-microscope source-recovery ledger. Official NCERT DEK and PIO pages list `dek2022@ncert.nic.in` and `011-26966257`; the DEK page names Dr. Sunita Farkya as Head of DEK. The route explicitly records `OFFICIAL_NCERT_DEK_CONTACT_FOUND_NO_SOURCE_REQUEST_SENT`, zero acquired files and blank byte counts. No request was sent and no source PDF or response was received.
+- Extended the source-recovery contract and regression tests: route count is **13**, stable IDs/dates/order are asserted, contact details must remain in the evidence boundary, contact details cannot be promoted to received PDF bytes, and the no-repeat-upload wording is checked case-insensitively.
+- Run #816 source-recovery validator passed **29 checks**; its focused Node test suite passed **22/22, 0 failures**. Critical steps 51–52 passed; SPEC-151 validator/test steps 144–145 and final reagent audit step 146 also passed. The whole source-data job completed 149/149 with zero failures.
+- Two earlier attempts are retained transparently: run #814 exposed assertions looking for contact details in the wrong CSV field and an incorrect phrase check; run #815 exposed a case-sensitive no-repeat-upload assertion. The validator/test assertions were corrected without changing the contact record, historical source hashes or any scientific classification; exact-head run #816 verifies the final correction.
+- Prior React app run [#859 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52057140931) passed 32/32 steps on predecessor app-code head `c0b3487c`. This session changed no app runtime/UI code, 3D assets or model logic; #816 is the current source-data acceptance for the latest main.
+- Queue126 / SPEC-151 remains active. Uploaded detail PDF page 173 is still `NOT_VISUALLY_CHECKED_THIS_PASS`. SPEC-151 remains one `DIRECT_SOURCE_LABEL_CANDIDATE`, 13 canonical candidates, `NOT_PROMOTED`, `NOT_APPROVED`; physical stock is `NOT_ESTABLISHED`. The registered Biology-with-microscope specification bytes and official byte identity remain unavailable.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No simulator, microscope interaction, physical-stock claim or scientific method approval is created.
+- **Next exact task:** request the official *Secondary Stage Biology Kit with Microscope (Grade 11 & 12)* item-specification PDF or exact NCERT-hosted attachment URL/version directly from DEK at `dek2022@ncert.nic.in` / `011-26966257`. No request was sent in this session. When the complete payload is received, record filename, exact byte count and SHA-256 as a separate source variant, then inspect SPEC-151 detail PDF p.173. Do not use the kit-without-microscope variant, the laboratory manual or tender mirrors as substitutes; do not request another upload from the user or start Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 official DEK contact channel identified; no source request sent
 
 **Verified prior exact main:** `e96b1678c92f80eb8a9188a03dda7f1885f933ae`.  
