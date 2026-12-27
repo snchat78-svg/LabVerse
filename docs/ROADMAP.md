@@ -1,3 +1,18 @@
+## 2026-12-27 — Queue126 test-index regression repaired; source gate unchanged
+
+**Verified main before documentation update:** `e500e3023c5418c84cd992e82fdc5651af7a0280`.
+
+- Inspected exact-head source-data Actions run [#806](https://github.com/snchat78-svg/LabVerse/actions/runs/52055320694), head `6f654a5c9129c17b3fe41556f01cf0595c740fe3`: the source-recovery validator passed 29 checks; its focused test step failed 2 of 20 tests because the 26-Dec tests used `.at(-1)` after the 27-Dec ledger route had been appended. The React app checks [#856](https://github.com/snchat78-svg/LabVerse/actions/runs/52055320720) succeeded on that same predecessor head.
+- Corrected the test and then made route lookup stable by unique `route_check_id`, rather than row position or last-row assumptions. Implementation commits: [d2d3c10](https://github.com/snchat78-svg/LabVerse/commit/d2d3c102f0f6d92f6e2adb91f8c4482c2e3ad484) and [e500e30](https://github.com/snchat78-svg/LabVerse/commit/e500e3023c5418c84cd992e82fdc5651af7a0280). Changed file: `scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs`.
+- Final test helper resolves `SSBK-2026-12-26-01` and `SSBK-2026-12-27-01` explicitly; it preserves the 12 ordered route records and the distinction between the prior Library review and the three Physics scan triage.
+- Verification limitation: no Actions run was returned for corrected HEAD `e500e3023c5418c84cd992e82fdc5651af7a0280`; combined commit statuses were empty. A local Git clone was also blocked by container DNS (`Could not resolve host: github.com`). Therefore no corrected-head test or CI PASS is claimed. The passing React run is on predecessor `6f654a5`, not the corrected head.
+- This was test-only maintenance. No source ledger rows, scientific data, catalogue candidate IDs, exact/possible classifications, crosswalk links, physical stock, methods, quantities, hazards, rights, approvals, 3D assets or runtime features changed or were promoted.
+- Queue126 remains active: the registered Biology-with-microscope original is still not recovered/authenticated; SPEC-151 detail PDF p.173 remains uninspected. Both historical 59,620,970-byte uploads and their distinct SHA-256 fingerprints remain separate and unchanged. Do not substitute the Physics scans, Chemistry MSCL, syllabus or related manual; do not request another upload or advance to Queue127.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Source identity, method provenance, reuse rights, hazard review, qualified subject review and physical-stock/procurement gates remain open.
+- **Next exact action:** only when a materially new authorized route yields the complete registered `BIO-KIT-WITH-MICROSCOPE` original, record exact filename, full byte count and SHA-256 as a separate source variant, then visually inspect SPEC-151 detail PDF p.173. Keep both historic hashes distinct; no source substitution or repeat-upload request.
+
+---
+
 ## 2026-12-27 — Queue126 source-recovery triage; SPEC-151 detail gate remains blocked
 
 **Evidence/work commit:** [313e09a](https://github.com/snchat78-svg/LabVerse/commit/313e09a41742d9e017d9e2c32ef5fd1372f7e8a2) on `main`.

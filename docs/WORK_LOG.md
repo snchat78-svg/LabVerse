@@ -1,3 +1,25 @@
+## 2026-12-27 — Queue126 source-recovery regression-test repair (verification pending)
+
+**Main before documentation update:** `e500e3023c5418c84cd992e82fdc5651af7a0280`.  
+**Commits:** [d2d3c10](https://github.com/snchat78-svg/LabVerse/commit/d2d3c102f0f6d92f6e2adb91f8c4482c2e3ad484) · [e500e30](https://github.com/snchat78-svg/LabVerse/commit/e500e3023c5418c84cd992e82fdc5651af7a0280).
+
+### Actual code/test work
+- Inspected source-data Actions run #806 on exact predecessor head `6f654a5c9129c17b3fe41556f01cf0595c740fe3`. Source validator step 51 passed 29 checks. Focused test step 52 had 18 passing / 2 failing tests out of 20.
+- Both failures were stale array-position assumptions: tests for the 26-Dec Library record expected it to be `r.at(-1)`, but the final row is now the 27-Dec triage record. No source-ledger or scientific-content defect was found in those failures.
+- First fixed the record position and corrected the test count label in [d2d3c10](https://github.com/snchat78-svg/LabVerse/commit/d2d3c102f0f6d92f6e2adb91f8c4482c2e3ad484). Then strengthened the tests in [e500e30](https://github.com/snchat78-svg/LabVerse/commit/e500e3023c5418c84cd992e82fdc5651af7a0280) with a reusable `routeById(rows,id)` helper and explicit lookups for `SSBK-2026-12-26-01` and `SSBK-2026-12-27-01`. Only `scripts/tests/biology-with-microscope-source-recovery-recheck.test.mjs` changed.
+- Existing source-data validator on predecessor head passed 29 checks. The failed run's two failing tests were identified precisely; no green test claim is made for corrected code.
+- React checks #856 succeeded on predecessor `6f654a5`; it is not a verification of the corrected test-only HEAD.
+- Corrected HEAD `e500e3023c5418c84cd992e82fdc5651af7a0280` returned no GitHub Actions runs and no combined statuses. Local clone attempt failed at DNS resolution (`Could not resolve host: github.com`). Exact-head CI and local Node test execution therefore remain unverified.
+
+### Scope and gates
+- No CSV rows, source metadata, catalogue content, IDs, task mapping, candidate classification, exact/possible relationship, physical stock, quantity, method, hazard, licence, expert approval, 3D asset or scientific/runtime result changed.
+- Queue126 / SPEC-151 remains blocked on complete authorized original source recovery and detail page 173 inspection. Historical upload fingerprints remain separate. Phase 2 remains BLOCKED.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** retrieve the complete registered `BIO-KIT-WITH-MICROSCOPE` original only through a materially new authorized route; verify full filename/byte count/SHA-256 as a distinct source variant; then inspect SPEC-151 detail PDF page 173. No repeat-upload request, source substitution or Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 source-recovery triage; SPEC-151 detail gate remains blocked
 
 **Evidence/work commit:** [313e09a](https://github.com/snchat78-svg/LabVerse/commit/313e09a41742d9e017d9e2c32ef5fd1372f7e8a2) on `main`.
