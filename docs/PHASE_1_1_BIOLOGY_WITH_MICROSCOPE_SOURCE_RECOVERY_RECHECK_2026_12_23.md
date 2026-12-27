@@ -137,3 +137,18 @@ The official DEK contact route `SSBK-2026-12-27-02` is now protected by the sour
 Two CI retries identified validator-only mismatches: (1) email/phone details were asserted against the URL-reference column rather than the evidence-boundary column; (2) the no-repeat-upload phrase was checked case-sensitively even though the CSV sentence follows a semicolon and begins lowercase. The assertions and focused test were corrected. No CSV evidence, source identity, historic SHA-256, specimen classification or app/runtime code changed as part of those fixes.
 
 **Exact verification:** [Source-data Actions run #816](https://github.com/snchat78-svg/LabVerse/actions/runs/52071603274), HEAD `771c865827ae5f9f7841e4ae2a009e9bb459fb31`, SUCCESS; 149/149 workflow steps, zero failed. The source validator passed 29 checks and the focused suite passed 22/22 tests. SPEC-151 validator/test and final reagent-reference audit also passed. No Biology specification PDF bytes were retrieved by the contact lookup; the DEK request has not been sent and Queue126 remains active.
+
+
+## 2026-12-27 — Tender attachment metadata cross-check (third-party only; no PDF acquired)
+
+A fresh public-reader pass opened the TenderKart record for [GeM bid GEM/2026/B/8080797](https://tenderkart.in/tender/25ef55a0-0150-4d00-b98b-9844498f6e6d). The record labels the item “Secondary Stage Biology Laboratory Kit (With Microscope)” and lists 592 sets. Its technical-specification section says each kit/set contains 176 items “as listed / indicated in the attached list”. Its documents section lists:
+- `ssbk_with_microscope_2025-08-05-14-25-51_86314dd2325c4ac232b0ee8c2b920d97.pdf` — displayed as 16.32 MB;
+- `NCRTBIOKIT_c8c68a41-536e-4413-b0471790257749416_spossa3.pdf` — displayed as 8.20 MB;
+- `gtc.pdf` — displayed as 0.71 MB.
+
+A separate third-party [TenderShark entry for GEM/2026/B/8080797](https://www.tendershark.com/details/chhattisgarh-tender/school-education-department/c74a5370-fbce-4fb2-bb27-644ed451ab2d) also lists the same `ssbk_with_microscope_2025-08-05-14-25-51_86314dd2325c4ac232b0ee8c2b920d97.pdf` filename. The previously identified U.P. tender GEM/2026/B/7876775 also lists that filename in its document set. These pages are secondary tender indexes, not NCERT-hosted files. TenderKart's page explicitly says it is best-effort and the official record prevails.
+
+**Evidence boundary:** the public reader exposed attachment names and rounded display sizes only; it did not expose a usable PDF download target. No complete bytes, exact byte count, PDF page count, PDF metadata, ETag, SHA-256, file-version identity, or cover/index was obtained. The 176-item number is a tender-page statement, not a verified NCERT source schedule and not a count to import into the catalogue. The 16.32 MB and 8.20 MB labels are not exact byte counts. No item or source was authenticated or promoted. Existing route `SSBK-2026-12-23-04` remains a lead only; this is a recheck of that lead, not a new route row.
+
+**Next exact step:** use an authorized official attachment route or, with the user's explicit approval, ask NCERT DEK for the exact official with-microscope item-specification PDF / NCERT-hosted attachment URL and version. Any complete received file must be logged as a separate source variant with exact byte count and SHA-256 before visual inspection of Queue126 / SPEC-151 page 173. No tender mirror substitution, no repeat-upload request, and no Queue127.
+
