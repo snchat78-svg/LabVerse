@@ -24,14 +24,15 @@ export function validateRows(rows){
   ["SSBK-2026-12-23-08","OFFICIAL_GEM_BID_SPECIFIC_PUBLIC_READER_LOOKUP"],
   ["SSBK-2026-12-23-09","COMMUNITY_DOCUMENTED_GEM_PUBLIC_SEARCH_ENDPOINT_DISCOVERY"],
   ["SSBK-2026-12-23-10","OFFICIAL_GEM_REQUEST_CAPABLE_GITHUB_ACTIONS_PROBE"],
-  ["SSBK-2026-12-26-01","CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"]
+  ["SSBK-2026-12-26-01","CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"],
+  ["SSBK-2026-12-27-01","CURRENT_LIBRARY_SCAN_TRIAGE_FOR_DUPLICATE_20261207_PDFS"]
  ];
- check(Array.isArray(rows)&&rows.length===11,"eleven ordered route records exist");
- if(!Array.isArray(rows)||rows.length!==11)return errors;
- check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at===(i===10?"2026-12-26":"2026-12-23")),"route IDs/order/names/dates stable");
+ check(Array.isArray(rows)&&rows.length===12,"twelve ordered route records exist");
+ if(!Array.isArray(rows)||rows.length!==12)return errors;
+ check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at===(i===10?"2026-12-26":i===11?"2026-12-27":"2026-12-23")),"route IDs/order/names/dates stable");
  check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
  check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
- const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck]=rows;
+ const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck,scanTriage]=rows;
  check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
  check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
  check(lib.expected_byte_count===""&&lib.observed_byte_count==="","Library listing does not claim PDF bytes");
@@ -70,18 +71,23 @@ check(search.next_action.includes("Do not infer the internal ID")&&search.next_a
  check(libraryRecheck.checked_at==="2026-12-26"&&libraryRecheck.observed_file_count==="11"&&blank(libraryRecheck.expected_byte_count)&&blank(libraryRecheck.observed_byte_count),"Library recheck records only 11 listed files, not a measured Biology PDF payload");
  check(recheckEvidence.includes("mscl_copy.pdf")&&recheckEvidence.includes("micro scale chemistry laboratory kit")&&recheckEvidence.includes("several other unnamed/opaque pdfs were not content-authenticated")&&recheckEvidence.includes("no complete biology ssbk bytes"),"MSCL and RBSE Hindi syllabi are rejected without claiming every opaque PDF was inspected");
  check(libraryRecheck.next_action.includes("Do not substitute MSCL or a syllabus")&&libraryRecheck.next_action.includes("materially different authorized route"),"Library recheck retains official-source-only next action");
+ const scanEvidence=String(scanTriage.evidence_boundary??"").toLowerCase();
+ check(scanTriage.route_check_id==="SSBK-2026-12-27-01"&&scanTriage.route==="CURRENT_LIBRARY_SCAN_TRIAGE_FOR_DUPLICATE_20261207_PDFS"&&scanTriage.outcome==="THREE_OPAQUE_SCAN_COPIES_VISUALLY_IDENTIFIED_AS_PHYSICS_EXAM_PAGE","27-Dec visual triage identifies the three scanned PDFs as Physics exam pages only");
+ check(scanTriage.checked_at==="2026-12-27"&&scanTriage.observed_file_count==="3"&&blank(scanTriage.expected_byte_count)&&blank(scanTriage.observed_byte_count),"visual triage does not claim Biology source bytes or measured new payload");
+ check(scanEvidence.includes("class 11th half yearly examination 2026-27")&&scanEvidence.includes("physics")&&scanEvidence.includes("paper code [1125]")&&scanEvidence.includes("do not prove full-file byte identity")&&scanEvidence.includes("only one page per file"),"visual triage records exact visible page evidence and its limits");
+ check(scanTriage.next_action.includes("Queue126")&&scanTriage.next_action.includes("page 173")&&scanTriage.next_action.includes("Do not request a repeat upload"),"Queue126 page-173 gate and no-repeat-upload rule remain authoritative");
  return errors;
 }
 
 let pass=0,fail=0;const check=(ok,m)=>{if(ok){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
 const blank=v=>v===undefined||v===null||v==="";
 const rows=csv(read("data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"));
-const expectedRouteId=i=>i===10?"SSBK-2026-12-26-01":`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`;
+const expectedRouteId=i=>i===10?"SSBK-2026-12-26-01":i===11?"SSBK-2026-12-27-01":`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`;
 const contractErrors=validateRows(rows);
 check(contractErrors.length===0,"reusable source-recovery route-ledger contract");
 for(const message of contractErrors)console.error("CONTRACT: "+message);
-check(rows.length===11,"eleven ordered route records exist");
-check(rows.every((r,i)=>r.checked_at===(i===10?"2026-12-26":"2026-12-23")&&r.route_check_id===expectedRouteId(i)),"route IDs/order/names/dates stable");
+check(rows.length===12,"twelve ordered route records exist");
+check(rows.every((r,i)=>r.checked_at===(i===10?"2026-12-26":i===11?"2026-12-27":"2026-12-23")&&r.route_check_id===expectedRouteId(i)),"route IDs/order/names/dates stable");
 check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
 check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
 const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck]=rows;

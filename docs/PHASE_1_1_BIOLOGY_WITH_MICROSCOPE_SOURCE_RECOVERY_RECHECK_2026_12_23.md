@@ -94,3 +94,17 @@ A materially new route shape was identified without repeating the prior bid-spec
 - Rechecked the recursive Library PDF inventory (11 file entries) and materialized `MSCL_copy.pdf` only to identify its source. Its cover/title and 65-page metadata identify it as a Micro Scale Chemistry Laboratory Kit specification, not the Biology kit. The first pages of `11_2027_copy.pdf` and `12_2027_copy.pdf` identify RBSE Hindi syllabi; they are not the SSBK item schedule.
 - Neither historic SSBK filename appeared in this listing. This is a filename/listing boundary only: the remaining opaque files were not all content-authenticated, and no claim is made that every file was inspected or that the old uploads were deleted. No exact new Biology file bytes, byte count, page count or SHA-256 were recovered. Both historical hashes remain distinct and untouched.
 - Added route `SSBK-2026-12-26-01` to the source-recovery ledger. **Next:** continue only with authorized official-source recovery when a materially new route is available; never substitute the Chemistry specification or syllabus.
+
+
+## 2026-12-27 — Current Library scan triage (Queue126 source gate remains open)
+
+A fresh recursive Library PDF listing still contains no registered 59,620,970-byte Biology-with-microscope original. To resolve three previously opaque entries, the rendered image of PDF page 4/4 was inspected in each of:
+- `20261207_174905.pdf`
+- `20261207_174905(1).pdf`
+- `20261207_174905(2).pdf`
+
+Each file is 416,020 bytes and reports four pages. The inspected image in all three shows the same visible first printed page headed **Class 11th Half Yearly Examination 2026–27 — Physics**, paper code **[1125]**, printed Page 1 of 4. These are not the Biology-with-microscope kit source. Matching file sizes and one matching page image do not prove full-file byte identity; no SHA-256 was computed, and only one page per file was inspected.
+
+The machine-readable ledger now records route `SSBK-2026-12-27-01`. This narrows the accessible Library candidates but does not recover the registered Biology binary. Both historical 59,620,970-byte / 199-page fingerprints remain unchanged and distinct. **Queue126 / SPEC-151 detail PDF page 173 remains NOT_VISUALLY_CHECKED_THIS_PASS.** Do not use these Physics scans, the RBSE syllabus, or the Chemistry MSCL PDF as substitutes; do not request a repeat upload.
+
+**Next exact action:** recover the already-registered Biology-with-microscope source bytes through an authorized existing route; verify exact size and SHA-256 as a separate identity check; then visually inspect page 173 and update only visible/source-backed fields. Queue127 must not start before Queue126's required detail review.
