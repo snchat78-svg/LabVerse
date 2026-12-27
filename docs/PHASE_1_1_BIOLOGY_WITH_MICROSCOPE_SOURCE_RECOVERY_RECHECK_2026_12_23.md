@@ -108,3 +108,14 @@ Each file is 416,020 bytes and reports four pages. The inspected image in all th
 The machine-readable ledger now records route `SSBK-2026-12-27-01`. This narrows the accessible Library candidates but does not recover the registered Biology binary. Both historical 59,620,970-byte / 199-page fingerprints remain unchanged and distinct. **Queue126 / SPEC-151 detail PDF page 173 remains NOT_VISUALLY_CHECKED_THIS_PASS.** Do not use these Physics scans, the RBSE syllabus, or the Chemistry MSCL PDF as substitutes; do not request a repeat upload.
 
 **Next exact action:** recover the already-registered Biology-with-microscope source bytes through an authorized existing route; verify exact size and SHA-256 as a separate identity check; then visually inspect page 173 and update only visible/source-backed fields. Queue127 must not start before Queue126's required detail review.
+
+
+## 2026-12-27 — Official NCERT DEK specification-index recheck
+
+The current NCERT Department of Educational Kits specification-index page was re-searched on 27-Dec-2026. Its indexed content still lists **Secondary Stage Biology Kit with Microscope (Grade 11 & 12)** and **Secondary Stage Biology Kit without Microscope (Grade 11 & 12)** as separate entries ([official NCERT DEK specification list](https://www.ncert.nic.in/division/dek/specification_documents.php?ln=en)). This confirms the correct product-family index entry and preserves the with/without-microscope distinction.
+
+The public search-index result did not expose the Biology-with-microscope specification's direct PDF attachment URL. Opening the specification-index page through the available public reader returned an access error. A separately indexed official **Manual of Secondary Stage Biology Laboratory Kit** is available at [NCERT's manual PDF](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Biology_Laboratory_Kit-11%2612_EN.pdf), but it is a manual, not the registered item-specification PDF; it must not be substituted for the source binary or used to visually verify SPEC-151 detail page 173. Search-result/index evidence only.
+
+**Acquisition outcome:** no direct specification attachment target, complete PDF bytes, exact byte count, page count, ETag or SHA-256 was obtained. No existing source fingerprint was changed. This is a recheck of the already-known official index, not a new authenticated payload route and not evidence that the registered PDF is absent.
+
+**Next:** retain Queue126 / SPEC-151 as active. Continue only when the actual official Biology-with-microscope specification attachment is exposed through an authorized route; verify its complete bytes and separate SHA-256 before inspecting PDF p.173. Do not substitute the official manual, the separate kit-without-microscope variant, tender-index files, Chemistry specifications, Physics scans or syllabi. Do not ask for another upload or start Queue127.

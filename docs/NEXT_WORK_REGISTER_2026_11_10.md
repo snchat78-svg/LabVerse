@@ -1,3 +1,18 @@
+## 2026-12-27 — Queue126 exact-head CI and app checks passed; official specification attachment still not exposed
+
+**Verified main HEAD:** `c0b3487caaa2c902edbd90693dac657c8f3bd39b`.
+
+- Source-data Actions [run #812](https://github.com/snchat78-svg/LabVerse/actions/runs/52057141004): exact `head_sha=c0b3487caaa2c902edbd90693dac657c8f3bd39b`, **SUCCESS, 149/149 successful steps, zero failures**.
+- React app Actions [run #859](https://github.com/snchat78-svg/LabVerse/actions/runs/52057140931): exact `head_sha=c0b3487caaa2c902edbd90693dac657c8f3bd39b`, **SUCCESS, 32/32 successful steps, zero failures**. It included TypeScript typecheck, canonical inventory check, Research Studio paired-dataset tests and Markdown export, source-backed expected-range audits, production build and bundle-budget check, production preview, CPU profiling diagnostics, install manifest/offline shell, Pages deployment contract, synthetic mobile startup/offline and catalogue/analysis interactions, React Profiler, service-worker recovery, browser smoke, static-dashboard parity and full item-level stockroom coverage.
+- Official NCERT DEK specification index was freshly re-searched on 27-Dec-2026. It still lists Biology Kit with Microscope and Biology Kit without Microscope as separate Grade 11–12 entries. The direct page was not accessible through the public reader and its search result did not expose the specification PDF attachment URL. The indexed official Biology kit **manual** is a different document and is not substituted for the item specification. Detailed evidence is appended to `docs/PHASE_1_1_BIOLOGY_WITH_MICROSCOPE_SOURCE_RECOVERY_RECHECK_2026_12_23.md`.
+- No new complete source payload, byte count, page count, ETag or SHA-256 was obtained. No source ledger route or historical fingerprint is falsely promoted. Queue126 / SPEC-151 page 173 remains NOT_VISUALLY_CHECKED_THIS_PASS.
+- SPEC-151 remains once as `DIRECT_SOURCE_LABEL_CANDIDATE` in SP-04: 13 canonical candidates, `NOT_PROMOTED`, `NOT_APPROVED`, physical stock `NOT_ESTABLISHED`. Both XI traceability mirrors remain byte-identical.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. No new runtime feature, 3D asset, simulation or scientific method approval is claimed.
+
+**Next exact task:** obtain the complete registered Biology-with-microscope original through an authorized official NCERT/GeM payload route, preserve it as a separate byte-count/SHA-256 variant, and only then visually inspect SPEC-151 detail PDF page 173. Do not use the related manual, tender mirrors, kit-without-microscope PDF, unrelated scans/syllabi; do not request a repeat upload or start Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 SPEC-151 traceability repair verified by exact-head source-data CI
 
 **Exact verified main HEAD:** `3c18fefff1cc3a747f6302ff446ec3b3ee6cd3ff`.

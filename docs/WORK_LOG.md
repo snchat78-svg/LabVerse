@@ -1,3 +1,27 @@
+## 2026-12-27 — Exact main CI passes; official NCERT attachment recheck recorded
+
+**Verified main:** `c0b3487caaa2c902edbd90693dac657c8f3bd39b`.  
+**Source-data CI:** [#812 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52057141004), 149/149 steps, exact main SHA.  
+**React app CI:** [#859 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52057140931), 32/32 steps, exact main SHA.
+
+### App verification
+Passed TypeScript typecheck, canonical inventory consistency, Research Studio dataset quality/export tests, source-backed expected-range audits, production build/bundle budget, offline manifest/app shell, GitHub Pages deployment contract, synthetic mobile cold-start/offline resume, mobile catalogue/analysis interaction measurements, React Profiler diagnostics, service-worker update/recovery, browser smoke, static-dashboard parity and full stockroom coverage. No failed steps. This verifies the existing PWA/app at this exact HEAD; it is not a new feature implementation or a claim of a new deployment.
+
+### Official source recheck
+- Re-searched the current official NCERT DEK specification index. Its indexed listing still separately names the Grade 11–12 Biology Kit with Microscope and Biology Kit without Microscope.
+- The public search result did not expose a direct specification PDF attachment URL; opening the index page through the public reader was inaccessible.
+- A separately indexed NCERT Biology kit manual exists, but it is not the registered item-specification PDF and was not substituted.
+- No full original bytes, byte count, page count, ETag or SHA-256 were acquired; no historical fingerprint or queue status was altered. Details appended to the source-recovery recheck report.
+
+### Queue126 / project gates
+- SPEC-151 remains one direct source-label candidate in SP-04, 13 canonical candidate IDs, NOT_PROMOTED / NOT_APPROVED; physical stock not established.
+- Uploaded detail PDF p.173 remains uninspected. Official-byte identity, material, stain, dimensions, rights, safe handling, expert review and procurement remain open.
+- Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** continue Queue126 only when the complete already-registered Biology-with-microscope original is exposed through an authorized official NCERT/GeM payload route; record the separate full-byte count/SHA-256; then inspect SPEC-151 detail PDF p.173. No substitute source, repeat upload or Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 SPEC-151 traceability repair: exact-head Source-data CI PASS
 
 **Verified code/data SHA:** [5358aeb](https://github.com/snchat78-svg/LabVerse/commit/5358aebc5b5f103ee162e2a1b8557899fa2565c1).  
