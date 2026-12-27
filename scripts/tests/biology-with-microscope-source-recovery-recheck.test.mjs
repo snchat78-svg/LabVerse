@@ -7,7 +7,7 @@ const path="data/catalogues/biology_with_microscope_source_recovery_recheck_2026
 const load=()=>parseCsv(fs.readFileSync(path,"utf8"));
 const clone=r=>r.map(x=>({...x}));
 const routeById=(rows,id)=>{const route=rows.find(x=>x.route_check_id===id);assert.ok(route,`missing route ${id}`);return route;};
-test("twelve recovery routes retain order and source-boundary rules",()=>assert.deepEqual(validateRows(load()),[]));
+test("thirteen recovery routes retain order and source-boundary rules",()=>assert.deepEqual(validateRows(load()),[]));
 test("validator treats capitalization-only changes in third-party metadata as equivalent",()=>{const r=clone(load());r[3].evidence_boundary=r[3].evidence_boundary.replace("Secondary index metadata only","SECONDARY INDEX METADATA ONLY");assert.deepEqual(validateRows(r),[]);});
 test("validator rejects promoting tender-index metadata into downloaded bytes",()=>{const r=clone(load());r[3].observed_byte_count="17112760";assert.ok(validateRows(r).some(x=>/tender listing has no acquired or measured bytes/i.test(x)));});
 test("validator rejects treating tender lead as NCERT-authenticated",()=>{const r=clone(load());r[3].outcome="OFFICIAL_NCERT_PDF_AUTHENTICATED";assert.ok(validateRows(r).some(x=>/tender lead retained/i.test(x)));});
@@ -30,3 +30,6 @@ test("validator rejects treating MSCL_copy or the RBSE Hindi syllabi as the Biol
 
 test("27-Dec Library page-image triage excludes the three 20261207 scans as Biology kit sources",()=>{const r=load();const s=routeById(r,"SSBK-2026-12-27-01");assert.equal(s.route_check_id,"SSBK-2026-12-27-01");assert.equal(s.observed_file_count,"3");assert.equal(s.observed_byte_count,"");assert.match(s.evidence_boundary,/Class 11th Half Yearly Examination 2026-27, Physics/);assert.match(s.evidence_boundary,/do not prove full-file byte identity/);assert.deepEqual(validateRows(r),[]);});
 test("validator rejects promoting a scanned Physics paper to the registered Biology source",()=>{const r=clone(load());routeById(r,"SSBK-2026-12-27-01").outcome="REGISTERED_BIOLOGY_SOURCE_BYTES_RECOVERED";assert.ok(validateRows(r).some(x=>/27-Dec visual triage identifies the three scanned PDFs as Physics exam pages only/i.test(x)));});
+
+test("27-Dec official DEK contact is recorded as a contact lead, not a received source",()=>{const r=load();const c=routeById(r,"SSBK-2026-12-27-02");assert.equal(c.outcome,"OFFICIAL_NCERT_DEK_CONTACT_FOUND_NO_SOURCE_REQUEST_SENT");assert.equal(c.observed_file_count,"0");assert.equal(c.observed_byte_count,"");assert.match(c.reference,/dek2022@ncert\.nic\.in/);assert.match(c.reference,/011-26966257/);assert.match(c.evidence_boundary,/no request was sent/);assert.match(c.evidence_boundary,/no reply or attachment was received/);assert.deepEqual(validateRows(r),[]);});
+test("validator rejects treating official DEK contact details as a received PDF",()=>{const r=clone(load());const c=routeById(r,"SSBK-2026-12-27-02");c.observed_file_count="1";c.observed_byte_count="17112760";assert.ok(validateRows(r).some(x=>/official DEK contact route records no source payload/i.test(x)));});

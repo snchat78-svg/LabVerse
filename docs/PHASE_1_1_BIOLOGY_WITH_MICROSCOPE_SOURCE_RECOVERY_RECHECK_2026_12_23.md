@@ -119,3 +119,12 @@ The public search-index result did not expose the Biology-with-microscope specif
 **Acquisition outcome:** no direct specification attachment target, complete PDF bytes, exact byte count, page count, ETag or SHA-256 was obtained. No existing source fingerprint was changed. This is a recheck of the already-known official index, not a new authenticated payload route and not evidence that the registered PDF is absent.
 
 **Next:** retain Queue126 / SPEC-151 as active. Continue only when the actual official Biology-with-microscope specification attachment is exposed through an authorized route; verify its complete bytes and separate SHA-256 before inspecting PDF p.173. Do not substitute the official manual, the separate kit-without-microscope variant, tender-index files, Chemistry specifications, Physics scans or syllabi. Do not ask for another upload or start Queue127.
+
+
+## 2026-12-27 — Official NCERT DEK contact route identified (no request sent)
+
+A current official NCERT Department of Educational Kits contact page lists **Dr. Sunita Farkya**, Head of DEK, and publishes **dek2022@ncert.nic.in** and **011-26966257** ([NCERT DEK contact page](https://www.ncert.nic.in/division/dek/contact-us.php)). NCERT's separate Public Information Officers listing also identifies DEK and repeats the same email and telephone ([NCERT Public Information Officers](https://www.ncert.nic.in/public-information-officers.php?ln=hi)). The second listing independently corroborates the contact details.
+
+This is a materially different **authorized contact channel**, not a retrieved source document. No email or telephone request was sent in this session; no response, official specification attachment URL, file, byte count, page count, ETag or SHA-256 was received. The contact entry is logged as `SSBK-2026-12-27-02` with zero acquired files and blank byte counts. Do not describe the Biology PDF as recovered.
+
+**Next exact route:** request the exact official *Secondary Stage Biology Kit with Microscope (Grade 11 & 12)* item-specification PDF or its NCERT-hosted attachment URL/version from DEK. If a full payload is supplied, preserve it as a distinct source variant and measure its full filename, byte count and SHA-256 before checking cover/index and inspecting SPEC-151 detail PDF page 173. Do not use the separate kit-without-microscope item, the laboratory manual, tender mirrors or ask the user for another upload.

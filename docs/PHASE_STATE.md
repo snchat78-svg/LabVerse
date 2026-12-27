@@ -1,3 +1,20 @@
+## 2026-12-27 — Queue126 official DEK contact channel identified; no source request sent
+
+**Verified prior exact main:** `e96b1678c92f80eb8a9188a03dda7f1885f933ae`.  
+**Prior source-data CI:** [#812 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52057141004), 149/149 steps.  
+**Prior React app CI:** [#859 SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52057140931), 32/32 steps.
+
+- Rechecked the official NCERT DEK contact page and the separate NCERT Public Information Officers listing. Both list the Department of Educational Kits with email `dek2022@ncert.nic.in` and telephone `011-26966257`; the DEK contact page names Dr. Sunita Farkya as Head of DEK. This is an official contact channel, not a PDF source.
+- Added ledger route `SSBK-2026-12-27-02` (`OFFICIAL_NCERT_DEK_CONTACT_CHANNEL_IDENTIFIED`) with **0 acquired files**, blank byte counts and outcome `OFFICIAL_NCERT_DEK_CONTACT_FOUND_NO_SOURCE_REQUEST_SENT`. No request was sent and no NCERT response or source attachment was received.
+- Extended the source-recovery validator and focused regression tests to ensure an official contact listing cannot be misrepresented as a downloaded PDF. The existing 12 source routes and both historic fingerprints remain unchanged; the ledger now has 13 ordered routes.
+- The official Grade 11–12 with-microscope and without-microscope kit listing distinction is preserved. The Biology laboratory manual is not substituted for the actual item-specification document.
+- Queue126 / SPEC-151 remains active. Uploaded detail PDF p.173 remains NOT_VISUALLY_CHECKED_THIS_PASS; SPEC-151 remains once as `DIRECT_SOURCE_LABEL_CANDIDATE`, 13 canonical candidate references, `NOT_PROMOTED` / `NOT_APPROVED`; physical stock is not established.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** request the exact official *Secondary Stage Biology Kit with Microscope (Grade 11 & 12)* item-specification PDF or its NCERT attachment URL and version from DEK at `dek2022@ncert.nic.in` / `011-26966257`. On receipt, record full filename, byte count and SHA-256 as a separate source variant, then visually inspect SPEC-151 page 173. No repeat upload request to the user, source substitution or Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 exact-head CI and app checks passed; official specification attachment still not exposed
 
 **Verified main HEAD:** `c0b3487caaa2c902edbd90693dac657c8f3bd39b`.

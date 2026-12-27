@@ -25,14 +25,15 @@ export function validateRows(rows){
   ["SSBK-2026-12-23-09","COMMUNITY_DOCUMENTED_GEM_PUBLIC_SEARCH_ENDPOINT_DISCOVERY"],
   ["SSBK-2026-12-23-10","OFFICIAL_GEM_REQUEST_CAPABLE_GITHUB_ACTIONS_PROBE"],
   ["SSBK-2026-12-26-01","CHATGPT_LIBRARY_PDF_RECHECK_AND_MATERIALIZED_MSCL_CLASSIFICATION"],
-  ["SSBK-2026-12-27-01","CURRENT_LIBRARY_SCAN_TRIAGE_FOR_DUPLICATE_20261207_PDFS"]
+  ["SSBK-2026-12-27-01","CURRENT_LIBRARY_SCAN_TRIAGE_FOR_DUPLICATE_20261207_PDFS"],
+  ["SSBK-2026-12-27-02","OFFICIAL_NCERT_DEK_CONTACT_CHANNEL_IDENTIFIED"]
  ];
- check(Array.isArray(rows)&&rows.length===12,"twelve ordered route records exist");
- if(!Array.isArray(rows)||rows.length!==12)return errors;
- check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at===(i===10?"2026-12-26":i===11?"2026-12-27":"2026-12-23")),"route IDs/order/names/dates stable");
+ check(Array.isArray(rows)&&rows.length===13,"thirteen ordered route records exist");
+ if(!Array.isArray(rows)||rows.length!==13)return errors;
+ check(rows.every((r,i)=>r.route_check_id===expected[i][0]&&r.route===expected[i][1]&&r.checked_at===(i===10?"2026-12-26":i>=11?"2026-12-27":"2026-12-23")),"route IDs/order/names/dates stable");
  check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
  check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
- const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck,scanTriage]=rows;
+ const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck,scanTriage,contact]=rows;
  check(lib.observed_file_count==="11"&&lib.outcome==="REGISTERED_CANDIDATE_NOT_PRESENT_IN_CURRENT_ACCESSIBLE_LIBRARY_PDF_LIST","eleven-file Library inventory did not surface SSBK");
  check(lib.evidence_boundary.includes("MSCL_copy.pdf")&&lib.evidence_boundary.includes("20261207_174905.pdf")&&lib.evidence_boundary.includes("Neither historical SSBK filename"),"unrelated files distinguished from SSBK");
  check(lib.expected_byte_count===""&&lib.observed_byte_count==="","Library listing does not claim PDF bytes");
@@ -76,18 +77,24 @@ check(search.next_action.includes("Do not infer the internal ID")&&search.next_a
  check(scanTriage.checked_at==="2026-12-27"&&scanTriage.observed_file_count==="3"&&blank(scanTriage.expected_byte_count)&&blank(scanTriage.observed_byte_count),"visual triage does not claim Biology source bytes or measured new payload");
  check(scanEvidence.includes("class 11th half yearly examination 2026-27")&&scanEvidence.includes("physics")&&scanEvidence.includes("paper code [1125]")&&scanEvidence.includes("do not prove full-file byte identity")&&scanEvidence.includes("only one page per file"),"visual triage records exact visible page evidence and its limits");
  check(scanTriage.next_action.includes("Queue126")&&scanTriage.next_action.includes("page 173")&&scanTriage.next_action.includes("Do not request a repeat upload"),"Queue126 page-173 gate and no-repeat-upload rule remain authoritative");
+ const contactEvidence=String(contact.evidence_boundary??"").toLowerCase();
+ check(contact.route_check_id==="SSBK-2026-12-27-02"&&contact.route==="OFFICIAL_NCERT_DEK_CONTACT_CHANNEL_IDENTIFIED"&&contact.outcome==="OFFICIAL_NCERT_DEK_CONTACT_FOUND_NO_SOURCE_REQUEST_SENT","official DEK contact is recorded as a contact lead only");
+ check(contact.reference.includes("https://www.ncert.nic.in/division/dek/contact-us.php")&&contact.reference.includes("dek2022@ncert.nic.in")&&contact.reference.includes("011-26966257")&&contact.reference.includes("public-information-officers.php"),"official DEK contact page and independently listed public contact are traceable");
+ check(contactEvidence.includes("dr. sunita farkya")&&contactEvidence.includes("no request was sent")&&contactEvidence.includes("no reply or attachment was received")&&contactEvidence.includes("contact information is not the source document"),"contact record does not claim an email response or PDF acquisition");
+ check(blank(contact.expected_byte_count)&&blank(contact.observed_byte_count)&&contact.observed_file_count==="0","official DEK contact route records no source payload");
+ check(contact.next_action.includes("Ask the NCERT Department of Educational Kits directly")&&contact.next_action.includes("exact byte count and SHA-256")&&contact.next_action.includes("Do not request another upload from the user"),"official DEK request is the next exact step without a repeat-upload request");
  return errors;
 }
 
 let pass=0,fail=0;const check=(ok,m)=>{if(ok){console.log("PASS: "+m);pass++;}else{console.error("FAIL: "+m);fail++;}};
 const blank=v=>v===undefined||v===null||v==="";
 const rows=csv(read("data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv"));
-const expectedRouteId=i=>i===10?"SSBK-2026-12-26-01":i===11?"SSBK-2026-12-27-01":`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`;
+const expectedRouteId=i=>i===10?"SSBK-2026-12-26-01":i===11?"SSBK-2026-12-27-01":i===12?"SSBK-2026-12-27-02":`SSBK-2026-12-23-${String(i+1).padStart(2,"0")}`;
 const contractErrors=validateRows(rows);
 check(contractErrors.length===0,"reusable source-recovery route-ledger contract");
 for(const message of contractErrors)console.error("CONTRACT: "+message);
-check(rows.length===12,"twelve ordered route records exist");
-check(rows.every((r,i)=>r.checked_at===(i===10?"2026-12-26":i===11?"2026-12-27":"2026-12-23")&&r.route_check_id===expectedRouteId(i)),"route IDs/order/names/dates stable");
+check(rows.length===13,"thirteen ordered route records exist");
+check(rows.every((r,i)=>r.checked_at===(i===10?"2026-12-26":i>=11?"2026-12-27":"2026-12-23")&&r.route_check_id===expectedRouteId(i)),"route IDs/order/names/dates stable");
 check(new Set(rows.map(r=>r.route_check_id)).size===rows.length,"route IDs unique");
 check(rows.every(r=>["BIO-KIT-WITH-MICROSCOPE","RBSE-XII-BIO-BN-01"].includes(r.source_id)),"records reference only registered source and BN-01 task");
 const [lib,mounted,index,tender,fetch,queue,hist,official,search,requestProbe,libraryRecheck]=rows;

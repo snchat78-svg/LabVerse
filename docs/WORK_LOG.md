@@ -1,3 +1,18 @@
+## 2026-12-27 — New authorized NCERT DEK contact route registered (no request sent)
+
+**Main before update:** `e96b1678c92f80eb8a9188a03dda7f1885f933ae`.
+
+- Added `SSBK-2026-12-27-02` to `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`: official NCERT DEK contact page and independent PIO listing identify `dek2022@ncert.nic.in` and `011-26966257`; DEK page lists Dr. Sunita Farkya as Head. Status is `OFFICIAL_NCERT_DEK_CONTACT_FOUND_NO_SOURCE_REQUEST_SENT`, zero acquired files and blank byte counts. No email/phone request was sent; no PDF or response received.
+- Added validator contract coverage and two focused tests: the contact must remain a lead only, and setting acquired file/byte counts must fail the guard. Ledger count is now 13 ordered routes; existing 12 entries and both historical 59,620,970-byte hashes are preserved.
+- App CI at exact predecessor main `c0b3487c`: React run #859 SUCCESS, 32/32 steps, including TypeScript, production build/budget, offline/PWA, browser smoke, profiler diagnostics, stockroom coverage and dashboard parity.
+- Source-data CI at the same exact predecessor main: run #812 SUCCESS, 149/149 steps. New validator/test work on this next HEAD requires a fresh run before it can be called verified.
+
+**Queue126 stays active:** SPEC-151 page 173 is still not visually checked; the Biology kit full original bytes and official file identity are still unavailable; no candidate promotion, physical stock, rights/safety or method approval is added.
+
+**Next exact action:** request the full registered Biology kit with microscope item-specification PDF / official attachment URL from NCERT DEK. On receipt, make a separate full-byte SHA-256 record, inspect SPEC-151 p.173, then update only visible, source-backed fields. No repeat upload to user or Queue127.
+
+---
+
 ## 2026-12-27 — Exact main CI passes; official NCERT attachment recheck recorded
 
 **Verified main:** `c0b3487caaa2c902edbd90693dac657c8f3bd39b`.  
