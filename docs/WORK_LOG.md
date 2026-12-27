@@ -1,3 +1,29 @@
+## 2026-12-27 — Queue126 SPEC-151 traceability repair: exact-head Source-data CI PASS
+
+**Verified code/data SHA:** [5358aeb](https://github.com/snchat78-svg/LabVerse/commit/5358aebc5b5f103ee162e2a1b8557899fa2565c1).  
+**Exact-head verification:** [Source-data run #811 — SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52056948657), `head_sha=3c18fefff1cc3a747f6302ff446ec3b3ee6cd3ff`.
+
+### Verification evidence
+- Run #811 is the documentation-follow-up head `3c18fefff1cc3a747f6302ff446ec3b3ee6cd3ff`; source-data job completed **149/149 successful steps, zero failed steps**.
+- Step 51 Biology-with-microscope source-recovery validator: PASS. Step 52 its regression suite: PASS.
+- Steps 142–143 SPEC-150 validator/test: PASS. Steps 144–145 SPEC-151 Bougainvillea validator/test: PASS. Step 146 reagent-reference task-evidence audit: PASS.
+- Run #810 [SUCCESS](https://github.com/snchat78-svg/LabVerse/actions/runs/52056902921) independently verified the direct correction SHA `5358aebc5b5f103ee162e2a1b8557899fa2565c1`; #811 verifies the subsequent progress-doc head exactly. No artifacts were emitted by run #811.
+- App run #858 was still in progress at its production CPU-profile diagnostic when this note was written; app build/browser smoke/deployment are not claimed from it.
+
+### Completed bounded work
+- Corrected Queue126 recovery test lookups to stable unique route IDs (commits d2d3c10 and e500e30).
+- Corrected SPEC-151 unresolved-gap wording in both byte-identical XI traceability mirrors to say “uploaded detail PDF page 173” (commit 5358aeb). No source ID, candidate count, exact/possible classification, task link, physical stock, method or approval was changed.
+- SPEC-151 remains one DIRECT_SOURCE_LABEL_CANDIDATE in SP-04; 13 canonical candidates; NOT_PROMOTED; NOT_APPROVED; physical stock NOT_ESTABLISHED. Individual uploaded detail PDF page 173 remains NOT_VISUALLY_CHECKED_THIS_PASS.
+
+### Gates and next exact action
+- Complete registered Biology-with-microscope bytes/official identity have not been recovered. Preserve the two separate 59,620,970-byte historical hashes.
+- Method/source provenance, content reuse rights, hazard/supervision review, qualified Biology review and physical school stock/procurement remain unverified. Phase 2 remains BLOCKED. No 3D or live scientific runtime feature is claimed.
+- **Next:** only through a materially new authorized route, retrieve complete registered Biology-with-microscope bytes; record exact filename/byte count/SHA-256 as a separate variant; visually inspect SPEC-151 PDF page 173; update only evidence actually visible/source-backed. No repeat upload, substitute source or Queue127.
+
+**Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-27 — Queue126 SPEC-151 traceability wording repair (exact-head verification pending)
 
 **Main before documentation update:** `5358aebc5b5f103ee162e2a1b8557899fa2565c1`.  

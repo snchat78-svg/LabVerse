@@ -1,3 +1,19 @@
+## 2026-12-27 — Queue126 SPEC-151 traceability repair verified by exact-head source-data CI
+
+**Exact verified main HEAD:** `3c18fefff1cc3a747f6302ff446ec3b3ee6cd3ff`.
+
+- Source-data integrity run [#811](https://github.com/snchat78-svg/LabVerse/actions/runs/52056948657) completed **SUCCESS** with exact `head_sha=3c18fefff1cc3a747f6302ff446ec3b3ee6cd3ff`: **149 successful steps, zero failed steps**. No workflow artifact was produced.
+- Critical exact-head steps: 51 Biology-with-microscope source-recovery validator PASS; 52 its focused regression tests PASS; 142–143 SPEC-150 validator/test PASS; 144–145 SPEC-151 Bougainvillea validator/test PASS; 146 final reagent-reference task-evidence audit PASS.
+- Run #810 [also succeeded](https://github.com/snchat78-svg/LabVerse/actions/runs/52056902921) on the direct implementation commit `5358aebc5b5f103ee162e2a1b8557899fa2565c1`. Run #811 verifies the following progress-documentation commit `3c18feff` as the exact head.
+- The fix remains narrow: Queue126 regression tests locate source-recovery records by stable `route_check_id`; SP-04 traceability now explicitly calls the uninspected item location “detail PDF page 173” in both byte-identical XI Biology mirrors. No new item ID or candidate link was added.
+- SPEC-151 remains a single `DIRECT_SOURCE_LABEL_CANDIDATE`, not an exact authenticated uploaded specimen; candidate count stays 13, promotion remains `NOT_PROMOTED`, approval remains `NOT_APPROVED`, physical stock is `NOT_ESTABLISHED`. The uploaded detail PDF page 173 remains uninspected.
+- React app checks [#858](https://github.com/snchat78-svg/LabVerse/actions/runs/52056948658) were still in progress at the last check; no app-build, browser-smoke or deployment success is claimed from that run.
+- Queue126 remains active: no complete registered Biology-with-microscope original was recovered, and both historical 59,620,970-byte fingerprints remain distinct and unchanged. Do not substitute the Physics scans, Chemistry MSCL, syllabus or related manual; do not request repeat upload or begin Queue127.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Source identity, method provenance, reuse rights, hazard review, qualified Biology review and physical-stock/procurement gates remain open. No real 3D, simulator, microscope interaction or Phase 2 method approval is claimed.
+- **Next exact action:** retrieve the complete already-registered `BIO-KIT-WITH-MICROSCOPE` original only through a materially new authorized route; record full filename, byte count and SHA-256 as a separate variant; then visually inspect SPEC-151 detail PDF page 173. Preserve both existing historic fingerprints. No source substitution, repeat-upload request or Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 SPEC-151 validator wording repaired; uploaded detail gate remains open
 
 **Verified main before documentation update:** `5358aebc5b5f103ee162e2a1b8557899fa2565c1`.
