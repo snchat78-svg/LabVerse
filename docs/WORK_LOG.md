@@ -1,3 +1,26 @@
+## 2026-12-27 — Queue126 SPEC-151 traceability wording repair (exact-head verification pending)
+
+**Main before documentation update:** `5358aebc5b5f103ee162e2a1b8557899fa2565c1`.  
+**Implementation:** [5358aeb](https://github.com/snchat78-svg/LabVerse/commit/5358aebc5b5f103ee162e2a1b8557899fa2565c1).
+
+### Exact failure and bounded correction
+- Inspected exact-head source-data Actions run #809 on `6b62293e5defc2c450c08b5ae2bc13fe616394c1`. Queue126 recovery validator and its corrected route-ID tests passed. SPEC-147, SPEC-148, SPEC-149 and SPEC-150 validators/tests passed.
+- SPEC-151 validator step 144 failed at an assertion that `primaryRow.unresolved_gaps` contain `detail PDF page 173`; the current text said `uploaded detail page 173`. It did not claim the detail page had been inspected—the status remained NOT_VISUALLY_CHECKED_THIS_PASS.
+- Updated only the missing word in the SPEC-151 unresolved-gap sentence, in the XI traceability source and its consolidated mirror. Both files were confirmed byte-identical before the edit and updated from the same Git blob: [5358aeb](https://github.com/snchat78-svg/LabVerse/commit/5358aebc5b5f103ee162e2a1b8557899fa2565c1).
+- No candidate IDs/count, direct-source-label classification, exact/possible decision, stock status, source identity, material, method, quantity, hazard, rights, approval or dashboard link changed.
+- New exact-head source-data run has not yet been read; CI after this correction is pending. The earlier run #809 is a failure on predecessor SHA `6b62293e`, not on the new correction.
+
+### Current Queue126 gates
+- SPEC-151 remains one `DIRECT_SOURCE_LABEL_CANDIDATE` under SP-04, with 13 candidate IDs and no promotion/approval. The uploaded detail PDF page 173 is still not visually inspected.
+- Complete registered Biology-with-microscope original bytes and official identity/hash are still unavailable. Preserve the two historic 59,620,970-byte fingerprints separately.
+- Method provenance, rights, hazard/supervision, qualified Biology review and school physical stock/procurement remain unverified. Phase 2 remains BLOCKED; no real 3D/runtime claim is made.
+
+**Phase states:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+**Next exact action:** verify the full source-data workflow on the corrected main SHA; then continue Queue126 only through a materially new authorized route yielding complete original bytes, record its separate byte count/SHA-256, and inspect detail PDF page 173. No substitute source, repeat upload or Queue127.
+
+---
+
 ## 2026-12-27 — Queue126 source-recovery regression-test repair (verification pending)
 
 **Main before documentation update:** `e500e3023c5418c84cd992e82fdc5651af7a0280`.  

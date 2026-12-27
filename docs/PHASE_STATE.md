@@ -1,3 +1,17 @@
+## 2026-12-27 — Queue126 SPEC-151 validator wording repaired; uploaded detail gate remains open
+
+**Verified main before documentation update:** `5358aebc5b5f103ee162e2a1b8557899fa2565c1`.
+
+- Exact-head source-data Actions run [#809](https://github.com/snchat78-svg/LabVerse/actions/runs/52056701835) on `6b62293e5defc2c450c08b5ae2bc13fe616394c1`: the previously repaired Biology source-recovery validator and focused test both passed; SPEC-147, SPEC-148, SPEC-149 and SPEC-150 validators/focused tests passed. Step 144, the SPEC-151 Bougainvillea validator, failed on a wording assertion requiring the phrase `detail PDF page 173` in SP-04's unresolved-gap field. The underlying row already preserved SPEC-151 once, 13 candidate IDs, direct-source-label candidate status, and NOT_PROMOTED / NOT_APPROVED; this was a traceability wording mismatch, not a source or scientific finding.
+- Corrected only the phrase in both byte-identical XI Biology traceability files from `uploaded detail page 173` to `uploaded detail PDF page 173`. Files: `data/catalogues/rbse_xi_biology_traceability.csv` and `data/catalogues/rbse_xi_biology_traceability_consolidated.csv`. Commit: [5358aeb](https://github.com/snchat78-svg/LabVerse/commit/5358aebc5b5f103ee162e2a1b8557899fa2565c1).
+- The two files were byte-identical before the edit and are updated from one shared blob, preserving mirror equality. Candidate count (13), item ID occurrence (one), direct-source-label classification, source-item mappings, exact-match boundary, inventory status, stock status and approval gates were not changed.
+- The SPEC-151 detail PDF page 173 remains NOT_VISUALLY_CHECKED_THIS_PASS. The official manual corroborates the public slide label and plant-tissue role only; it does not authenticate the uploaded specimen or school stock. The original Biology-with-microscope binary and its official byte identity remain unavailable.
+- Exact-head CI after the wording correction is pending on this new commit; no passing result is claimed until the run's `head_sha` matches the resulting `main`. App checks run #857 on predecessor `6b62293e` were still in progress at the last check; they are not reported as complete here.
+- Phase states unchanged: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Source identity, method provenance, NCERT reuse rights, hazard review, qualified Biology review and physical stock/procurement gates remain open. No 3D asset, simulator, runtime operation or scientific result is claimed.
+- **Next exact action:** run and inspect the full source-data integrity workflow on the corrected main HEAD. If its SPEC-151 validator/test pass, Queue126 still requires complete authorized original-byte recovery, exact byte count/SHA-256 as a separate variant, and visual inspection of the individual detail PDF page 173. Do not start Queue127, substitute unrelated PDFs/manuals/syllabi or request a repeat upload.
+
+---
+
 ## 2026-12-27 — Queue126 test-index regression repaired; source gate unchanged
 
 **Verified main before documentation update:** `e500e3023c5418c84cd992e82fdc5651af7a0280`.
