@@ -1,3 +1,18 @@
+## 2026-12-27 — Queue126 source-recovery triage; SPEC-151 detail gate remains blocked
+
+**Evidence/work commit:** [313e09a](https://github.com/snchat78-svg/LabVerse/commit/313e09a41742d9e017d9e2c32ef5fd1372f7e8a2) on `main`.
+
+- Rechecked the live ChatGPT Library PDF inventory and visually inspected the rendered page 4/4 in all three 416,020-byte, four-page scans named `20261207_174905.pdf`, `20261207_174905(1).pdf` and `20261207_174905(2).pdf`.
+- Each inspected page shows the same visible first printed page: **Class 11th Half Yearly Examination 2026–27 — Physics**, paper code **[1125]**, printed Page 1 of 4. This excludes these inspected scans as Biology-with-microscope source candidates. Equal sizes and one matching page do not establish full-file identity; no SHA-256 was computed and only one page per file was inspected.
+- Added route `SSBK-2026-12-27-01` to `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`; updated the source-recovery report, validator and focused regression tests. Existing historical SSBK fingerprints remain separate and unchanged.
+- This work does **not** recover the registered Biology PDF or inspect SPEC-151 detail page 173. The exact next task remains Queue126: retrieve/authenticate the already-registered Biology-with-microscope bytes through an authorized existing route, verify size/SHA-256, then visually inspect page 173. Do not start Queue127 or ask for a repeat upload.
+
+**Verification:** source-data focused validator/test changes are committed; exact-head GitHub Actions status must be checked against the resulting main SHA before claiming CI acceptance. No simulator, physical stock, specimen identity, method, material, hazard, rights or expert approval is promoted.
+
+**Phase states unchanged:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-26 — Queue 125 / SPEC-150 verified; exact source-data CI green
 
 **Verified code/data main at this checkpoint:** 5aa0803ed5f31233db544a1946c1197210d7c6dd.  
