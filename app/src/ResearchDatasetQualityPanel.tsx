@@ -84,9 +84,9 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
             checked={hasCandidateGroups && dataset.repeatabilityConditionsConfirmed === true}
             disabled={!hasCandidateGroups}
             onChange={event => onRepeatabilityConfirmationChange(event.target.checked)} />
-          Confirm same-X groups are independent repeats under the same method and conditions.
+          Confirm same-X independent repeats under one method and conditions.
         </label>
-        <p>This is your assertion, not verification. Editing readings, variables, instruments or method clears it.</p>
+        <p>Unverified user assertion; data/protocol edits reset it.</p>
       </div>
       <Suspense fallback={<p role="status">Loading instrument precision summary…</p>}>
         <ResearchMeasurementSummaryPanel dataset={dataset}/>
