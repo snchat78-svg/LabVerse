@@ -6,7 +6,10 @@ function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
 
-export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: ResearchDatasetQualityInput}) {
+export default function ResearchMeasurementSummaryPanel({dataset, onRepeatabilityConfirmationChange}: {
+  dataset: ResearchDatasetQualityInput;
+  onRepeatabilityConfirmationChange: (confirmed: boolean) => void;
+}) {
   const summary = useMemo(() => summarizeResearchMeasurement(dataset), [dataset]);
   const renderInstrument = (label: string, item: ResearchMeasurementSummary["xInstrument"]) => (
     <div className="protocol-readiness">
@@ -22,6 +25,9 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
     </div>
   );
   const repeatability = summary.repeatability;
+  const hasCandidateGroups = repeatability.groups.length > 0 &&
+    repeatability.status !== "BLOCKED_INCOMPLETE_METADATA" &&
+    repeatability.status !== "NO_REPEATED_X_GROUPS";
   return (
     <section className="research-protocol-section" aria-labelledby="research-repeatability-heading">
       <div className="research-protocol-heading">
@@ -30,9 +36,22 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
       <p>Only user-entered instrument uncertainty is displayed. It is not inferred from scale divisions, converted, verified or combined with this scatter.</p>
       {renderInstrument("X instrument", summary.xInstrument)}
       {renderInstrument("Y instrument", summary.yInstrument)}
+      <div className="protocol-readiness">
+        <label htmlFor="research-repeatability-confirmation">
+          <input
+            id="research-repeatability-confirmation"
+            type="checkbox"
+            checked={hasCandidateGroups && dataset.repeatabilityConditionsConfirmed === true}
+            disabled={!hasCandidateGroups}
+            onChange={event => onRepeatabilityConfirmationChange(event.target.checked)}
+          />
+          I confirm all currently displayed same-X groups are independent repeat readings taken using the same method and conditions.
+        </label>
+        <p>Confirmation is your assertion only, not independent verification. Any edit to readings, variables, units, instrument declarations, method reference or relevant protocol conditions clears it.</p>
+      </div>
       <div className="protocol-readiness" role="status">
-        <strong>Repeatability summary — {repeatability.status.replaceAll("_", " ")}</strong>
-        {repeatability.status === "DESCRIPTIVE_REPEATED_READINGS" ? (
+        <strong>Same-X grouping — {repeatability.status.replaceAll("_", " ")}</strong>
+        {hasCandidateGroups ? (
           <>
             {repeatability.groups.map((group, index) => (
               <p key={index}>
@@ -41,6 +60,7 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
                 observed range={formatNumber(group.range)} {summary.yInstrument.unit}.
               </p>
             ))}
+            <ul>{repeatability.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
           </>
         ) : (
           <ul>
@@ -48,8 +68,6 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
             {repeatability.notes.map((note, index) => <li key={index}>{note}</li>)}
           </ul>
         )}
-        {repeatability.status === "DESCRIPTIVE_REPEATED_READINGS" &&
-          <ul>{repeatability.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>}
       </div>
     </section>
   );

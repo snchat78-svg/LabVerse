@@ -232,7 +232,14 @@ assert.equal(measurementSummary.yInstrument.status,"RECORDED_NOT_VERIFIED");
 assert.equal(measurementSummary.xInstrument.uncertainty,0.2,
   "reported uncertainty must be kept exactly as entered, not halved as an assumed least count");
 assert.equal(measurementSummary.yInstrument.uncertainty,0.01);
-assert.equal(measurementSummary.repeatability.status,"DESCRIPTIVE_REPEATED_READINGS");
+assert.equal(measurementSummary.repeatability.status,"CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED");
+assert.match(measurementSummary.repeatability.notes.join(" "),/not confirmed independent repeats/);
+const userConfirmedMeasurementSummary = summarizeResearchMeasurement({
+  ...measurementDataset, repeatabilityConditionsConfirmed:true
+});
+assert.equal(userConfirmedMeasurementSummary.repeatability.status,"USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED");
+assert.match(userConfirmedMeasurementSummary.repeatability.notes.join(" "),/not independently verified/);
+assert.deepEqual(userConfirmedMeasurementSummary.repeatability.groups,measurementSummary.repeatability.groups);
 assert.equal(measurementSummary.repeatability.groups.length,2);
 assert.deepEqual(measurementSummary.repeatability.groups[0],{
   x:20,rows:[1,2],count:2,meanY:3,sampleStandardDeviation:Math.sqrt(2),range:2

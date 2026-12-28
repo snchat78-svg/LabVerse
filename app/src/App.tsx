@@ -179,6 +179,7 @@ type ResearchDataset = {
   yInstrumentName: string;
   yInstrumentUncertainty: string;
   yInstrumentReference: string;
+  repeatabilityConditionsConfirmed: boolean;
   pairs: ResearchDataPair[];
 };
 type ResearchDatasetTextField = "xVariableName" | "xVariableDefinition" | "xUnit" |
@@ -197,9 +198,9 @@ type ResearchDraftLoad = {
   status: "empty" | "saved" | "migrated" | "invalid" | "unavailable";
 };
 type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
-type ResearchDraftEnvelope = { schemaVersion: 5; savedAt: string; draft: ResearchDraft };
+type ResearchDraftEnvelope = { schemaVersion: 6; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
-const RESEARCH_DRAFT_SCHEMA_VERSION = 5;
+const RESEARCH_DRAFT_SCHEMA_VERSION = 6;
 const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
@@ -221,6 +222,7 @@ const EMPTY_RESEARCH_DATASET: ResearchDataset = {
   provenanceStatus: "NOT_PROVIDED",
   xInstrumentName: "", xInstrumentUncertainty: "", xInstrumentReference: "",
   yInstrumentName: "", yInstrumentUncertainty: "", yInstrumentReference: "",
+  repeatabilityConditionsConfirmed: false,
   pairs: []
 };
 const EMPTY_RESEARCH_DRAFT: ResearchDraft = {
@@ -247,12 +249,13 @@ function isFiniteNumericObservation(value: string): boolean {
   return /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/.test(trimmed) &&
     Number.isFinite(Number(trimmed));
 }
-function parseResearchDataset(value: unknown, legacySchemaV3 = false, legacyPrecisionFields = false): ResearchDataset | null {
+function parseResearchDataset(value: unknown, legacySchemaV3 = false, legacyPrecisionFields = false, legacyRepeatabilityConfirmation = false): ResearchDataset | null {
   if (!isRecord(value)) return null;
   const boundedText = (key: string, limit: number) =>
     typeof value[key] === "string" && (value[key] as string).length <= limit;
   const legacyDefinitionsMissing = legacySchemaV3 &&
     value.xVariableDefinition === undefined && value.yVariableDefinition === undefined;
+  if (!legacyRepeatabilityConfirmation && typeof value.repeatabilityConditionsConfirmed !== "boolean") return null;
   if (!boundedText("xVariableName", 200) ||
       (!legacyDefinitionsMissing && (!boundedText("xVariableDefinition", RESEARCH_DATASET_MAX_DEFINITION_LENGTH) ||
        !boundedText("yVariableDefinition", RESEARCH_DATASET_MAX_DEFINITION_LENGTH))) ||
@@ -309,6 +312,8 @@ function parseResearchDataset(value: unknown, legacySchemaV3 = false, legacyPrec
     yInstrumentName: legacyPrecisionFields ? "" : value.yInstrumentName as string,
     yInstrumentUncertainty: legacyPrecisionFields ? "" : value.yInstrumentUncertainty as string,
     yInstrumentReference: legacyPrecisionFields ? "" : value.yInstrumentReference as string,
+    repeatabilityConditionsConfirmed: legacyRepeatabilityConfirmation
+      ? false : value.repeatabilityConditionsConfirmed as boolean,
     pairs
   };
 }
@@ -322,7 +327,7 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
     dataset.yVariableName, dataset.yVariableDefinition, dataset.yUnit, dataset.sourceMethodReference,
     dataset.xInstrumentName, dataset.xInstrumentUncertainty, dataset.xInstrumentReference,
     dataset.yInstrumentName, dataset.yInstrumentUncertainty, dataset.yInstrumentReference
-  ].some(value => value.trim().length > 0);
+  ].some(value => value.trim().length > 0) || dataset.repeatabilityConditionsConfirmed;
   const datasetPairs = dataset.pairs.some(pair =>
     pair.x.trim().length > 0 || pair.y.trim().length > 0
   );
@@ -330,7 +335,7 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
 }
 function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
   if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2 &&
-      value.schemaVersion !== 3 && value.schemaVersion !== 4 &&
+      value.schemaVersion !== 3 && value.schemaVersion !== 4 && value.schemaVersion !== 5 &&
       value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
       typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
       !isRecord(value.draft)) return null;
@@ -349,12 +354,13 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
         status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
     if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
   }
-  if (value.schemaVersion === 3 || value.schemaVersion === 4 ||
+  if (value.schemaVersion === 3 || value.schemaVersion === 4 || value.schemaVersion === 5 ||
       value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
     const dataset = parseResearchDataset(
       draftRecord.dataset,
       value.schemaVersion === 3,
-      value.schemaVersion === 3 || value.schemaVersion === 4
+      value.schemaVersion === 3 || value.schemaVersion === 4,
+      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION
     );
     if (!dataset) return null;
     draft.dataset = dataset;
@@ -875,7 +881,13 @@ export default function App() {
   };
 
   const updateResearchDraft = (field: keyof Omit<ResearchDraft, "dataset">, value: string) => {
-    setResearchDraft((current) => ({...current, [field]: value}));
+    const repeatabilitySensitive = ["methodProvenance", "materialsEquipmentReferences", "samplePlan", "plannedRepeats", "measurementPlan", "environmentConditions"];
+    setResearchDraft((current) => ({
+      ...current, [field]: value,
+      dataset: repeatabilitySensitive.includes(field) && current[field] !== value
+        ? {...current.dataset, repeatabilityConditionsConfirmed: false}
+        : current.dataset
+    }));
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
@@ -884,6 +896,7 @@ export default function App() {
       ...current,
       dataset: {
         ...current.dataset, [field]: value,
+        repeatabilityConditionsConfirmed: false,
         provenanceStatus: field === "sourceMethodReference"
           ? (value.trim() ? "REFERENCE_RECORDED_NOT_VERIFIED" : "NOT_PROVIDED")
           : current.dataset.provenanceStatus
@@ -893,14 +906,19 @@ export default function App() {
     setResearchDraftReady(false);
   };
   const updateResearchDatasetOrigin = (origin: ResearchDatasetOrigin) => {
-    setResearchDraft(current => ({...current, dataset: {...current.dataset, origin}}));
+    setResearchDraft(current => ({...current, dataset: {...current.dataset, origin, repeatabilityConditionsConfirmed: false}}));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateResearchDatasetRepeatabilityConfirmation = (confirmed: boolean) => {
+    setResearchDraft(current => ({...current, dataset: {...current.dataset, repeatabilityConditionsConfirmed: confirmed}}));
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
   const updateResearchDataPair = (index: number, field: "x" | "y", value: string) => {
     setResearchDraft(current => ({
       ...current,
-      dataset: {...current.dataset, pairs: current.dataset.pairs.map((pair, i) =>
+      dataset: {...current.dataset, repeatabilityConditionsConfirmed: false, pairs: current.dataset.pairs.map((pair, i) =>
         i === index ? {...pair, [field]: value} : pair
       )}
     }));
@@ -913,14 +931,14 @@ export default function App() {
       return;
     }
     setResearchDraft(current => ({
-      ...current, dataset: {...current.dataset, pairs: [...current.dataset.pairs, {x: "", y: ""}]}
+      ...current, dataset: {...current.dataset, repeatabilityConditionsConfirmed: false, pairs: [...current.dataset.pairs, {x: "", y: ""}]}
     }));
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
   const removeResearchDataPair = (index: number) => {
     setResearchDraft(current => ({
-      ...current, dataset: {...current.dataset, pairs: current.dataset.pairs.filter((_, i) => i !== index)}
+      ...current, dataset: {...current.dataset, repeatabilityConditionsConfirmed: false, pairs: current.dataset.pairs.filter((_, i) => i !== index)}
     }));
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
@@ -1969,6 +1987,7 @@ export default function App() {
                     <ResearchDatasetQualityPanel
                       dataset={researchDraft.dataset}
                       onInstrumentChange={updateResearchDatasetText}
+                      onRepeatabilityConfirmationChange={updateResearchDatasetRepeatabilityConfirmation}
                       maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
                     />
                   </Suspense>

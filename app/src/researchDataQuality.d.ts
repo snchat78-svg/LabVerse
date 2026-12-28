@@ -15,6 +15,7 @@ export type ResearchDatasetQualityInput = {
   yInstrumentName?: string;
   yInstrumentUncertainty?: string;
   yInstrumentReference?: string;
+  repeatabilityConditionsConfirmed?: boolean;
   pairs: Array<{x: string; y: string}>;
 };
 export type ResearchDatasetQualityStatus =
@@ -112,7 +113,7 @@ export type ResearchMeasurementSummary = {
   xInstrument: ResearchInstrumentDeclaration;
   yInstrument: ResearchInstrumentDeclaration;
   repeatability: {
-    status: "NO_REPEATED_X_GROUPS" | "BLOCKED_INCOMPLETE_METADATA" | "DESCRIPTIVE_REPEATED_READINGS";
+    status: "NO_REPEATED_X_GROUPS" | "BLOCKED_INCOMPLETE_METADATA" | "CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED" | "USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED";
     groups: ResearchRepeatabilityGroup[];
     blockers: string[];
     notes: string[];

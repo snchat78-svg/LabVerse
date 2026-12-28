@@ -16,6 +16,7 @@ type Props = {
     yInstrumentName: string; yInstrumentUncertainty: string; yInstrumentReference: string;
   };
   onInstrumentChange: (field: InstrumentMetadataField, value: string) => void;
+  onRepeatabilityConfirmationChange: (confirmed: boolean) => void;
   maxReferenceLength: number;
 };
 const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
@@ -36,7 +37,7 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, maxReferenceLength}: Props) {
+export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength}: Props) {
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
   const trend = useMemo(() => fitExploratoryLinearTrend(dataset), [dataset]);
   return (
@@ -75,7 +76,7 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
         />
       </Suspense>
       <Suspense fallback={<p role="status">Loading instrument precision summary…</p>}>
-        <ResearchMeasurementSummaryPanel dataset={dataset}/>
+        <ResearchMeasurementSummaryPanel dataset={dataset} onRepeatabilityConfirmationChange={onRepeatabilityConfirmationChange}/>
       </Suspense>
       <section aria-labelledby="research-expected-range-heading">
         <h4 id="research-expected-range-heading">Expected ranges</h4>

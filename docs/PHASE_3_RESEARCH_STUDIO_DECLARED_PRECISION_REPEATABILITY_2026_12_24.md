@@ -44,3 +44,9 @@ The direct PDF could not be retrieved in this session: the browser reader return
 - `9df41c69800ae3e8da8cac3fae265b8a6c4a4035e4deec16325c32b225309dcb`
 
 BN-01 remains open. SPEC-007 (PDF p.16) and SPEC-009 (PDF p.18) remain visually uninspected. Do not repeat the same refused GeM runner path, use tender mirrors, merge the historical hashes, or promote the pollen practical. Keep the 10 mg vs 10 g boric-acid discrepancy blocked pending authoritative source/corrigendum and qualified Botany review.
+
+## 2026-12-28 follow-up — explicit repeated-reading confirmation gate
+
+The schema-v5 implementation previously grouped same-X readings and displayed descriptive mean/sample-SD/range values with a note asking the learner to confirm independent repeats under the same method and conditions. The UI did not capture that confirmation. This follow-up adds an explicit opt-in, persisted in Research Studio schema v6, and distinguishes `CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED` from `USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED`. It still labels the confirmation as a user assertion, not independent evidence. Edits to observations, axis definitions/units, instrument declarations, source/method reference or relevant protocol conditions clear the confirmation. Schema-v1–v5 migrations default it to false; raw rows and existing metadata remain unchanged.
+
+No uncertainty propagation, automatic repeat inference, expected range, scientific-method approval, sensor connection or experimental result is added.

@@ -1,3 +1,13 @@
+## 2026-12-28 — Research Studio repeatability confirmation gate
+
+- Same-X grouping statistics remain descriptive candidates until the learner explicitly confirms that every displayed group contains independent repeat readings collected under the same method and conditions.
+- The confirmation is stored in Research Studio schema v6 and appears as `USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED`; it is a user assertion, not an independent method or data audit.
+- Any edit to measurement pairs, variable/unit labels, instrument declarations, source/method reference, or relevant protocol conditions resets the confirmation. Schema-v1 through v5 drafts migrate with confirmation `false`; raw observations and existing instrument metadata are preserved.
+- Instrument-declared uncertainty remains separate from observed sample scatter. No least-count assumption, uncertainty propagation, source authentication, physical result, method approval or scientific validation is introduced.
+- Exact-head React app and source-data CI results are recorded in the active handoff after the workflow completes.
+
+---
+
 ## 2026-12-24 — Research Studio exploratory linear-fit analysis VERIFIED
 
 - Added `fitExploratoryLinearTrend()` to the paired-dataset analysis path. Research Studio now displays OLS slope/intercept, Pearson r, R², RMSE, an observed-pairs scatter plot with a fit line limited to the observed X interval, and an expandable residual table.

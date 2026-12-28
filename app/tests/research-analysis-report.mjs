@@ -30,6 +30,15 @@ test("missing source/instrument metadata withholds repeatability",()=>{
  const r=buildResearchAnalysisReport(d);assert.match(r,/BLOCKED_INCOMPLETE_METADATA/);assert.match(r,/method\/source reference/);
  assert.match(r,/instrument name\/model is missing/);
 });
+test("same-X groups remain candidates until the user confirms independent repeats and shared conditions",()=>{
+ const candidate=buildResearchAnalysisReport(dataset);
+ assert.match(candidate,/CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED/);
+ assert.match(candidate,/NOT_CONFIRMED/);
+ const confirmed=buildResearchAnalysisReport({...dataset,repeatabilityConditionsConfirmed:true});
+ assert.match(confirmed,/USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED/);
+ assert.match(confirmed,/CONFIRMED_BY_USER_NOT_VERIFIED/);
+ assert.match(confirmed,/not independently verified/i);
+});
 test("empty dataset produces a review-only report with no fit",()=>{
  const r=buildResearchAnalysisReport({...dataset,pairs:[]});assert.match(r,/No fit was produced/);
  assert.match(r,/Complete pairs: 0 \/ 0/);assert.match(r,/Raw paired observations/);

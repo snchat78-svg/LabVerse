@@ -120,7 +120,8 @@ export function buildResearchAnalysisReport(dataset, generatedAt = new Date().to
     "",
     "## Repeated-reading summary",
     "",
-    "- Status: " + measurement.repeatability.status
+    "- Status: " + measurement.repeatability.status,
+    "- Same-X independence/conditions confirmation: " + (measurement.repeatability.status === "USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED" ? "CONFIRMED_BY_USER_NOT_VERIFIED" : "NOT_CONFIRMED_OR_NOT_APPLICABLE")
   );
   if (measurement.repeatability.groups?.length) {
     measurement.repeatability.groups.forEach(group => lines.push("- X=" + numberText(group.x) + ": rows " + group.rows.join(", ") + "; n=" + group.count + "; mean Y=" + numberText(group.meanY) + "; sample SD=" + numberText(group.sampleStandardDeviation) + "; observed range=" + numberText(group.range) + " " + (input.yUnit || "")));

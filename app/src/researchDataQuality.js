@@ -103,6 +103,8 @@ export function summarizeResearchMeasurement(dataset) {
       };
     });
 
+  const userConfirmedRepeatability = dataset?.repeatabilityConditionsConfirmed === true;
+
   if (!repeatabilityBlockers.length && repeatedGroups.length === 0) {
     return {
       xInstrument, yInstrument,
@@ -128,11 +130,15 @@ export function summarizeResearchMeasurement(dataset) {
   return {
     xInstrument, yInstrument,
     repeatability: {
-      status: "DESCRIPTIVE_REPEATED_READINGS",
+      status: userConfirmedRepeatability
+        ? "USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED"
+        : "CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED",
       groups: repeatedGroups,
       blockers: [],
       notes: [
-        "Same-X readings are only candidate repeats; confirm they were independent measurements made under the same method and conditions.",
+        userConfirmedRepeatability
+          ? "The user confirms all currently displayed same-X groups are independent repeat readings made under the same method and conditions. This assertion is not independently verified."
+          : "Same-X groups are candidates only, not confirmed independent repeats. Confirm all currently displayed groups before treating them as repeated readings under the same method and conditions.",
         "Sample standard deviation and observed range describe the entered Y readings only. Instrument-declared uncertainty is shown separately and is not combined with this scatter.",
         "Instrument declarations and method references are user-entered, recorded but not independently authenticated."
       ]
