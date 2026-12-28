@@ -39,6 +39,7 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
 }
 
 export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength}: Props) {
+  // Learner assertion only; the dataset owner clears it when protocol/data change.
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
   const trend = useMemo(() => fitExploratoryLinearTrend(dataset), [dataset]);
   const repeatability = useMemo(() => summarizeResearchMeasurement(dataset).repeatability, [dataset]);
