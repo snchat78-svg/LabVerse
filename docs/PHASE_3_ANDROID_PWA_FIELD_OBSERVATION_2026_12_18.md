@@ -45,3 +45,12 @@ Continue the existing [Android PWA field checklist](ANDROID_PWA_FIELD_ACCEPTANCE
 - Collect the five required samples for cold, warm and offline startup, Physics catalogue and Scientific Analysis. Do not substitute synthetic Chromium timings.
 
 **Phase 3 status: PARTIAL.** This report does not certify Android acceptance, a native APK, cloud sync, real 3D apparatus or scientific runtime.
+
+
+## 2026-12-28 addendum — target handset profile; field test still pending
+
+The owner specified the target handset for the next field pass as **Samsung Galaxy M31 (SM-M315F), Android 12**. This is device-profile information only. It does not prove that the 18-Dec-2026 screenshots, the installed PWA or any offline scenario were performed on this exact handset.
+
+Still not recorded: Android build number, Chrome/browser version, display size, free storage, and the exact installed PWA deployment observed on the handset. The 18-Dec screenshots remain a partial dashboard/launcher observation. Installation and basic offline use remain user-reported with unspecified scenario coverage. A2–A12 and all five manual timing samples remain NOT RUN / NOT EVIDENCED. Keep the Phase 3 gate PARTIAL until those real-device observations are supplied.
+
+**Current test target deployment:** `3d67dbb67d45a7aaa921313366a11e7d7a86fc43` — React app checks, source-data integrity and PWA deployment all passed on this same application SHA. These automated results are not handset field-test evidence.
