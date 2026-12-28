@@ -6,6 +6,7 @@ function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
 
+// Keep this learner-only confirmation beside the lazily loaded repeatability summary.
 export default function ResearchMeasurementSummaryPanel({dataset, onRepeatabilityConfirmationChange}: {
   dataset: ResearchDatasetQualityInput;
   onRepeatabilityConfirmationChange: (confirmed: boolean) => void;
