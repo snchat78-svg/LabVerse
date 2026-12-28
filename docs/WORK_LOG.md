@@ -20,12 +20,12 @@
 Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. CI/deployment success does not establish device-specific performance, real physical stock, scientific approval, rights, safety clearance or calibration.
 
 ### Android field-test readiness (28-Dec-2026)
-- Target handset specified by the owner: Samsung Galaxy M31 (SM-M315F), Android 12. This is a target-device profile only; it does not establish that the 18-Dec-2026 screenshots or the installed PWA were captured/tested on this exact handset.
-- Android build number, Chrome/browser version, display size and free storage remain NOT RECORDED. Existing dashboard/launcher screenshots support only a PARTIAL A1 observation; installation and basic offline use remain USER-REPORTED with unspecified test scope. A2–A12 and all five timing samples remain NOT RUN / NOT EVIDENCED.
+- No LabVerse Android handset has been identified or confirmed for the next field-test pass. Do not infer a test device from unrelated Android troubleshooting conversations.
+- Android build number, browser version, display size and free storage remain NOT RECORDED. Existing dashboard/launcher screenshots support only a PARTIAL A1 observation; installation and basic offline use remain USER-REPORTED with unspecified test scope. A2–A12 and all five timing samples remain NOT RUN / NOT EVIDENCED.
 - Keep Phase 3 PARTIAL. Do not infer device acceptance from CI, deployment, the launcher icon or a general offline-use report.
 
 ### Exact next work
-1. Run the real-phone procedure in [`docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md`](docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) on the installed home-screen PWA using deployed SHA `3d67dbb67d45a7aaa921313366a11e7d7a86fc43`. Record device/Android/browser details, A1–A12 results and all five timing samples. The target handset profile is documented above; do not mark any test PASS without an actual observation. Do not clear site data or uninstall; leave unobserved rows NOT RUN. Keep Phase 3 PARTIAL until actual device evidence is recorded.
+1. Run the real-phone procedure in [`docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md`](docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) on the installed home-screen PWA using deployed SHA `3d67dbb67d45a7aaa921313366a11e7d7a86fc43`. Record device/Android/browser details, A1–A12 results and all five timing samples. The LabVerse field-test handset remains unidentified; do not mark any test PASS without an actual observation. Do not clear site data or uninstall; leave unobserved rows NOT RUN. Keep Phase 3 PARTIAL until actual device evidence is recorded.
 2. Queue126 / `NCERT-BIO-WM-SPEC-151` remains a separate source gate. Obtain explicit user approval before sending any request to NCERT DEK for the original official item-specification PDF or its official attachment URL/version. No request or source file has been received; do not substitute tender mirrors/manuals or start Queue127.
 
 ---
