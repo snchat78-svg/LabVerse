@@ -1,3 +1,29 @@
+## 2026-12-28 — Phase 3 Research Studio repeatability gate; app CI and PWA deployment verified
+
+**Exact verified and deployed main SHA:** `ef90d313543c41fe84b8dd316334a6f8fc7b4d48`.
+
+### Completed
+- Research Studio draft schema is now v6. New same-X groups are shown as repeatability *candidates* until the learner explicitly confirms that readings are independent repeats under the same method and conditions.
+- The confirmation is a learner assertion only, not independent verification or scientific approval. It is cleared when readings, variables/units, instrument details, source/method reference or protocol conditions change.
+- Existing schema v1–v5 drafts migrate with confirmation false; existing readings and metadata are preserved. Status and Markdown report wording distinguish unconfirmed candidate groups from user-confirmed-but-unverified groups.
+- Kept the checkbox with the lazy-loaded measurement summary, removed duplicate parent UI and shortened disclosure copy to remain within the existing bundle budget. The budget threshold was not raised.
+- No uncertainty propagation, calibration, sensor functionality, method approval, 3D model, physical apparatus claim or experimental result was added.
+
+### Exact-head verification and deployment
+- React app checks [run #52233386836](https://github.com/snchat78-svg/LabVerse/actions/runs/52233386836): **SUCCESS, 32/32 steps**, exact head `ef90d313543c41fe84b8dd316334a6f8fc7b4d48`. TypeScript, canonical inventory, Research Studio paired-data and Markdown-export tests, source-backed range tests, production build and bundle budget, profiling diagnostics, manifest/offline shell, service-worker recovery, synthetic mobile baselines, React/browser smoke, static-dashboard parity and item-level stockroom checks passed.
+- PWA deployment [run #52233992392](https://github.com/snchat78-svg/LabVerse/actions/runs/52233992392): **SUCCESS, 18/18 steps**, same exact head. The deployment published `https://snchat78-svg.github.io/LabVerse/`; the static dashboard route `/dashboard/` was preserved. Workflow logs confirm Pages build version equals this SHA.
+- The offline smoke test initially exposed an old schema-v5 assertion; it was updated to expect schema v6 and rerun. The final exact-head React CI passed.
+- Chromium synthetic tests are not a physical Android test. **The Android handset field-acceptance gate remains open.** No APK was built in this work unit.
+
+### Phase state
+Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. CI/deployment success does not establish device-specific performance, real physical stock, scientific approval, rights, safety clearance or calibration.
+
+### Exact next work
+1. Run the real-phone procedure in [`docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md`](docs/ANDROID_PWA_FIELD_ACCEPTANCE_CHECKLIST_HI_2026_12_16.md) on the installed home-screen PWA using deployed SHA `ef90d313543c41fe84b8dd316334a6f8fc7b4d48`. Record device/Android/browser details, A1–A12 results and all five timing samples. Do not clear site data or uninstall; leave unobserved rows NOT RUN. Keep Phase 3 PARTIAL until actual device evidence is recorded.
+2. Queue126 / `NCERT-BIO-WM-SPEC-151` remains a separate source gate. Obtain explicit user approval before sending any request to NCERT DEK for the original official item-specification PDF or its official attachment URL/version. No request or source file has been received; do not substitute tender mirrors/manuals or start Queue127.
+
+---
+
 ## 2026-12-26 — Queue 125 / SPEC-150 verified; exact source-data CI green
 
 **Verified code/data main at this checkpoint:** 5aa0803ed5f31233db544a1946c1197210d7c6dd.  
@@ -806,8 +832,8 @@ Read the existing ZM-05 candidate ledger, gap register and source report before 
 ## New-session resume protocol
 
 1. Inspect live main SHA and exact-head Actions runs.
-2. Read this file, PHASE_STATE.md, ROADMAP.md, NEXT_WORK_REGISTER_2026_11_10.md, WORK_LOG.md and PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md.
-3. Resume at ZM-05; inspect its existing candidate ledger, source and gap register before changes.
+2. Read this file, PHASE_STATE.md, ROADMAP.md, NEXT_WORK_REGISTER_2026_11_10.md, WORK_LOG.md, the Android PWA field-acceptance checklist and PRODUCT_VISION_STOCKROOM_AND_3D_WORKBENCH.md.
+3. Resume with the real-phone A1–A12 PWA field-acceptance checklist and five timing samples. Keep this gate open until actual Android observations are recorded; then follow the separately gated Queue126 / SPEC-151 source-recovery step.
 4. Preserve candidate-only status until source/method fit, identity, rights, physical stock, expert and safety gates are supported.
 5. Update roadmap, phase state, work log, next-work register and this handoff after each real work unit.
 
