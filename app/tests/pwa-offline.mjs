@@ -137,7 +137,7 @@ async function main() {
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
 
-    // Research Studio's schema-v5 planning draft must remain usable
+    // Research Studio's schema-v6 planning draft must remain usable
     // and recoverable offline, including blank instrument declarations.
     await page.locator(".workspace-tabs button", {hasText:"Research Studio"}).click();
     await page.locator(".research-workspace").waitFor();
@@ -149,7 +149,7 @@ async function main() {
     const savedResearchDraft = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null")
     );
-    assert.equal(savedResearchDraft?.schemaVersion, 5);
+    assert.equal(savedResearchDraft?.schemaVersion, 6);
     for (const field of [
       "xInstrumentName", "xInstrumentUncertainty", "xInstrumentReference",
       "yInstrumentName", "yInstrumentUncertainty", "yInstrumentReference"
