@@ -6,7 +6,10 @@ function formatNumber(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
 
-export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: ResearchDatasetQualityInput}) {
+export default function ResearchMeasurementSummaryPanel({dataset, onRepeatabilityConfirmationChange}: {
+  dataset: ResearchDatasetQualityInput;
+  onRepeatabilityConfirmationChange: (confirmed: boolean) => void;
+}) {
   const summary = useMemo(() => summarizeResearchMeasurement(dataset), [dataset]);
   const renderInstrument = (label: string, item: ResearchMeasurementSummary["xInstrument"]) => (
     <div className="protocol-readiness">
@@ -32,6 +35,14 @@ export default function ResearchMeasurementSummaryPanel({dataset}: {dataset: Res
       {renderInstrument("X instrument", summary.xInstrument)}
       {renderInstrument("Y instrument", summary.yInstrument)}
       <div className="protocol-readiness" role="status">
+        <label>
+          <input id="research-repeatability-confirmation" type="checkbox"
+            checked={hasGroups && dataset.repeatabilityConditionsConfirmed === true}
+            disabled={!hasGroups}
+            onChange={event => onRepeatabilityConfirmationChange(event.target.checked)} />
+          Confirm same-X independent repeats under one method and conditions.
+        </label>
+        <p>Unverified user assertion; data/protocol edits reset it.</p>
         <strong>Same-X grouping — {repeatability.status.replaceAll("_", " ")}</strong>
         {hasGroups ? (
           <>
