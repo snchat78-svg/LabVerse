@@ -73,16 +73,6 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
           maxReferenceLength={maxReferenceLength}
         />
       </Suspense>
-      <div className="protocol-readiness">
-        <label>
-          <input id="research-repeatability-confirmation" type="checkbox"
-            checked={hasCandidateGroups && dataset.repeatabilityConditionsConfirmed === true}
-            disabled={!hasCandidateGroups}
-            onChange={event => onRepeatabilityConfirmationChange(event.target.checked)} />
-          Confirm same-X independent repeats under one method and conditions.
-        </label>
-        <p>Unverified user assertion; data/protocol edits reset it.</p>
-      </div>
       <Suspense fallback={<p role="status">Loading instrument precision summary…</p>}>
         <ResearchMeasurementSummaryPanel dataset={dataset} onRepeatabilityConfirmationChange={onRepeatabilityConfirmationChange}/>
       </Suspense>
