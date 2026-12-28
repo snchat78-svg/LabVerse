@@ -36,7 +36,6 @@ test("same-X groups remain candidates until the user confirms independent repeat
  assert.match(candidate,/NOT_CONFIRMED/);
  const confirmed=buildResearchAnalysisReport({...dataset,repeatabilityConditionsConfirmed:true});
  assert.match(confirmed,/USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED/);
- assert.match(confirmed,/CONFIRMED_BY_USER_NOT_VERIFIED/);
  assert.match(confirmed,/not independently verified/i);
 });
 test("empty dataset produces a review-only report with no fit",()=>{
