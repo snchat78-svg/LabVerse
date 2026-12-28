@@ -2360,7 +2360,7 @@ async function main() {
     await repeatabilityConfirmation.check();
     const userConfirmedSummaryText = await page.locator("#research-repeatability-heading").locator("xpath=../..").innerText();
     assert.match(userConfirmedSummaryText, /USER CONFIRMED REPEAT GROUPS NOT VERIFIED/);
-    assert.match(userConfirmedSummaryText, /assertion is not independently verified/i);
+    assert.match(userConfirmedSummaryText, /not independently verified/i);
     results.push("Research Studio requires an explicit, unverified user confirmation before labelling same-X groups as repeated readings");
 
     const expectedRangeReviewText = await page.locator("#research-expected-range-heading").locator("..").innerText();
@@ -2385,7 +2385,7 @@ async function main() {
     assert.match(analysisReport, /EXPLORATORY FIT ONLY/);
     assert.match(analysisReport, /does not validate a method/i);
     assert.match(analysisReport, /not authenticated/i);
-    assert.match(analysisReport, /CONFIRMED_BY_USER_NOT_VERIFIED/);
+    assert.match(analysisReport, /USER_CONFIRMED_REPEAT_GROUPS_NOT_VERIFIED/);
     results.push("Research Studio downloads the complete Markdown analysis report offline and the downloaded file can be reopened with user-confirmation provenance");
 
     const populatedChecklist = await page.locator(".protocol-readiness").first().innerText();

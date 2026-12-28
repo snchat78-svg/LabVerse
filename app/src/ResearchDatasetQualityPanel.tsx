@@ -2,6 +2,7 @@ import {lazy, Suspense, useMemo} from "react";
 import {
   fitExploratoryLinearTrend,
   reviewResearchDataset,
+  summarizeResearchMeasurement,
 } from "./researchDataQuality.js";
 import type {
   ResearchDatasetQualityInput,
@@ -40,6 +41,8 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
 export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength}: Props) {
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
   const trend = useMemo(() => fitExploratoryLinearTrend(dataset), [dataset]);
+  const repeatability = useMemo(() => summarizeResearchMeasurement(dataset).repeatability, [dataset]);
+  const hasCandidateGroups = repeatability.groups.length > 0;
   return (
     <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
       <div className="research-protocol-heading">
@@ -75,8 +78,18 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
           maxReferenceLength={maxReferenceLength}
         />
       </Suspense>
+      <div className="protocol-readiness">
+        <label>
+          <input id="research-repeatability-confirmation" type="checkbox"
+            checked={hasCandidateGroups && dataset.repeatabilityConditionsConfirmed === true}
+            disabled={!hasCandidateGroups}
+            onChange={event => onRepeatabilityConfirmationChange(event.target.checked)} />
+          Confirm same-X groups are independent repeats under the same method and conditions.
+        </label>
+        <p>This is your assertion, not verification. Editing readings, variables, instruments or method clears it.</p>
+      </div>
       <Suspense fallback={<p role="status">Loading instrument precision summary…</p>}>
-        <ResearchMeasurementSummaryPanel dataset={dataset} onRepeatabilityConfirmationChange={onRepeatabilityConfirmationChange}/>
+        <ResearchMeasurementSummaryPanel dataset={dataset}/>
       </Suspense>
       <section aria-labelledby="research-expected-range-heading">
         <h4 id="research-expected-range-heading">Expected ranges</h4>

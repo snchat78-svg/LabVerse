@@ -233,7 +233,7 @@ assert.equal(measurementSummary.xInstrument.uncertainty,0.2,
   "reported uncertainty must be kept exactly as entered, not halved as an assumed least count");
 assert.equal(measurementSummary.yInstrument.uncertainty,0.01);
 assert.equal(measurementSummary.repeatability.status,"CANDIDATE_REPEAT_GROUPS_NOT_CONFIRMED");
-assert.match(measurementSummary.repeatability.notes.join(" "),/not confirmed independent repeats/);
+assert.match(measurementSummary.repeatability.notes.join(" "),/candidates only/);
 const userConfirmedMeasurementSummary = summarizeResearchMeasurement({
   ...measurementDataset, repeatabilityConditionsConfirmed:true
 });
