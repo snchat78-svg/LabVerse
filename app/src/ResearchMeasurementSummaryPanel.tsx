@@ -29,8 +29,8 @@ export default function ResearchMeasurementSummaryPanel({dataset, onRepeatabilit
   const hasGroups = repeatability.groups.length > 0;
   return (
     <section className="research-protocol-section" aria-labelledby="research-repeatability-heading">
-      <h3 id="research-repeatability-heading">Measurement summary</h3>
-      <p>Uncertainty is user-entered; not inferred from scale divisions, converted, verified or combined with reading scatter.</p>
+      <h3 id="research-repeatability-heading">Measurements</h3>
+      <p>User-entered uncertainty only; no scale inference, conversion, verification or scatter combination.</p>
       {renderInstrument("X instrument", summary.xInstrument)}
       {renderInstrument("Y instrument", summary.yInstrument)}
       <div className="protocol-readiness" role="status">
@@ -39,7 +39,7 @@ export default function ResearchMeasurementSummaryPanel({dataset, onRepeatabilit
             checked={hasGroups && dataset.repeatabilityConditionsConfirmed === true}
             disabled={!hasGroups}
             onChange={event => onRepeatabilityConfirmationChange(event.target.checked)} />
-          Confirm independent same-X repeats under one method/conditions (self-reported; unverified; resets on edits).
+          Confirm independent same-X repeats under same method/conditions (self-reported; unverified; resets on edits).
         </label>
         <strong>Same-X grouping — {repeatability.status.replaceAll("_", " ")}</strong>
         {hasGroups ? (
