@@ -1,3 +1,15 @@
+## 2026-12-29 — APK artifact publication made independent of emulator boot
+
+- Rechecked Android APK Actions run [#8](https://github.com/snchat78-svg/LabVerse/actions/runs/52464173961), exact head `b6afa9b38a75504ba6106ab0c1a577dff19487bc`. TypeScript, production web build, Android/PWA preflight, Capacitor sync, Gradle `assembleDebug`, APK package identity, ZIP integrity and SHA-256 verification all **PASSED** (steps 1–14).
+- The TCG environment variable fixed the prior emulator-launch rejection: emulator v37 started under QEMU TCG. The emulator nevertheless remained ADB `offline` during startup and never reported `sys.boot_completed=1` within the configured 600-second boot window. The emulator step failed; artifact upload was skipped because it originally came afterwards.
+- Same exact-head React checks [#894](https://github.com/snchat78-svg/LabVerse/actions/runs/52464174830) **PASSED**. This confirms the React app checks, not Android emulator or physical-phone acceptance.
+- Pipeline correction: upload the verified debug APK, package metadata and SHA-256 immediately after APK verification and **before** starting the emulator. Upload emulator screenshot/UI/crash/log evidence in a separate `if: always()` step with missing evidence treated as a warning. This keeps a reproducibly built APK available even when the emulator host is too slow to boot.
+- Added regression assertions for upload order, required APK/hash files and unconditional diagnostic upload. No learner app runtime, experiment catalogue, PWA offline behavior, scientific model, physical apparatus claim or signing key was changed.
+- Keep Phase 3 **PARTIAL**. Emulator smoke has not passed; real-phone A1–A12 and the five manual timing samples remain unrecorded. Do not infer a LabVerse test handset from unrelated Android support work.
+- **Next exact work:** verify the new exact-head APK run produces the downloadable `LabVerse-Android-debug` artifact before emulator boot; then diagnose/adjust the API 36 TCG emulator profile separately and require install, foreground process, screenshot and crash-buffer evidence before marking emulator smoke PASS. Physical-phone acceptance remains a separate user-device gate.
+
+---
+
 ## 2026-12-29 — First LabVerse Android debug APK built, verified and uploaded
 
 **Android APK Actions run #4: SUCCESS (19/19 steps), exact application SHA:** `fa12415bbab5251334f2cdb5adf39043fdcbf6d3`.

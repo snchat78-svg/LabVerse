@@ -89,6 +89,17 @@ jobs:
           sha256sum artifacts/LabVerse-debug.apk | tee artifacts/SHA256SUMS.txt
           stat -c "APK_BYTES=%s" artifacts/LabVerse-debug.apk
 
+      - name: Upload installable debug APK before emulator smoke test
+        uses: actions/upload-artifact@v4
+        with:
+          name: LabVerse-Android-debug-${{ github.run_number }}
+          path: |
+            app/artifacts/LabVerse-debug.apk
+            app/artifacts/SHA256SUMS.txt
+            app/artifacts/apk-metadata.txt
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Boot Android API 36 emulator and smoke-test APK
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -102,19 +113,18 @@ jobs:
           disable-animations: true
           script: bash app/scripts/android-emulator-smoke.sh
 
-      - name: Upload installable debug APK and verification metadata
+      - name: Upload emulator smoke evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: LabVerse-Android-debug-${{ github.run_number }}
+          name: LabVerse-Android-emulator-smoke-${{ github.run_number }}
           path: |
-            app/artifacts/LabVerse-debug.apk
-            app/artifacts/SHA256SUMS.txt
-            app/artifacts/apk-metadata.txt
             app/artifacts/android-emulator-foreground-activity.txt
             app/artifacts/android-emulator-process-id.txt
             app/artifacts/android-emulator-package-path.txt
             app/artifacts/android-emulator-smoke.png
             app/artifacts/android-emulator-window.xml
             app/artifacts/android-emulator-crash-buffer.txt
-          if-no-files-found: error
+            app/artifacts/android-emulator-logcat.txt
+          if-no-files-found: warn
           retention-days: 30

@@ -32,6 +32,23 @@ const emulatorStep = androidWorkflow.slice(emulatorStepStart, nextStepStart < 0 
 assert.ok(emulatorStep.includes('ANDROID_I_WANT_MY_TCG: "yes"'),
   "GitHub Linux runners need explicit QEMU TCG software emulation when hardware acceleration is disabled");
 
+const apkUploadStart = androidWorkflow.indexOf("- name: Upload installable debug APK before emulator smoke test");
+const evidenceUploadStart = androidWorkflow.indexOf("- name: Upload emulator smoke evidence");
+assert.ok(apkUploadStart !== -1 && apkUploadStart < emulatorStepStart,
+  "The verified APK and SHA metadata must be uploaded before emulator boot can fail");
+assert.ok(evidenceUploadStart > nextStepStart,
+  "Emulator evidence upload must run after the smoke-test step");
+const apkUploadBlock = androidWorkflow.slice(apkUploadStart, emulatorStepStart);
+assert.ok(apkUploadBlock.includes("app/artifacts/LabVerse-debug.apk")
+  && apkUploadBlock.includes("app/artifacts/SHA256SUMS.txt")
+  && apkUploadBlock.includes("if-no-files-found: error"),
+  "The pre-emulator artifact must require the APK and SHA-256 metadata");
+const evidenceUploadBlock = androidWorkflow.slice(evidenceUploadStart);
+assert.ok(evidenceUploadBlock.includes("if: always()")
+  && evidenceUploadBlock.includes("if-no-files-found: warn"),
+  "Emulator diagnostics must be attempted even after a boot/smoke failure");
+
+
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
 assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");
 const source = readFileSync(resolve(appRoot, "src/main.tsx"), "utf8");
