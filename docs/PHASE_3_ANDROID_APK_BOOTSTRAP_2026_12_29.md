@@ -1,3 +1,18 @@
+## 2026-12-29 — Android emulator APK install/launch smoke test added; exact-head CI running
+
+**Implementation commit:** [c777e9f](https://github.com/snchat78-svg/LabVerse/commit/c777e9f740947157e344d5026dd3f187e07519e8) (parent: `abda609b1e38b505e2eb3662bb8f1dbd0e2bbb93`).
+
+- Added `app/scripts/android-emulator-smoke.sh` and extended `.github/workflows/labverse-android-apk.yml`.
+- The APK workflow now boots an Android API 36 Google APIs emulator, installs `com.labverse.app`, launches the launcher activity, checks that the app remains foregrounded with a live process, captures a screenshot and UI hierarchy, collects the crash buffer, and uploads these verification files alongside the APK and SHA-256 metadata.
+- Exact-head APK run [#6](https://github.com/snchat78-svg/LabVerse/actions/runs/52460489732) uses commit `c777e9f740947157e344d5026dd3f187e07519e8`. The following steps are SUCCESS: SDK setup, locked dependency install, TypeScript, Vite production build, Android/PWA preflight, Capacitor Android project generation/sync, Gradle `assembleDebug`, APK package identity, ZIP integrity and SHA-256 verification. The emulator install/launch smoke step is still IN_PROGRESS at this checkpoint; artifact upload has not yet completed.
+- Exact-head React app checks [#891](https://github.com/snchat78-svg/LabVerse/actions/runs/52460489735) are also IN_PROGRESS, with no failures reported at this checkpoint.
+- **Phase 3 remains PARTIAL.** Emulator CI is not a physical handset test. Do not mark real-device A1–A12 or the five manual timing samples PASS without actual observations. The LabVerse test handset remains unspecified; do not infer one from unrelated device support.
+- No PWA application runtime, scientific catalogue, source evidence, physical stock, 3D model or simulation method was changed by this smoke-test work.
+
+**Next exact work:** verify the final result of APK run #6 and React run #891; fix any reproducible emulator/CI issue; record the uploaded artifact and emulator evidence after success. Then perform the existing Hindi Android field checklist on an explicitly selected LabVerse test phone, without clearing local site data or claiming cloud sync.
+
+---
+
 ## First debug APK — completed build record (29-Dec-2026)
 
 **Result: SUCCESS.** GitHub Actions run #4, https://github.com/snchat78-svg/LabVerse/actions/runs/52449839231, exact app commit `fa12415bbab5251334f2cdb5adf39043fdcbf6d3`; all 19/19 build steps completed.
