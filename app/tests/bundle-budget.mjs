@@ -14,9 +14,12 @@ const limits = {
   calculatorGzip: 8 * KiB,
   notebookGzip: 12 * KiB,
   sharedGzip: 4 * KiB,
-  // Research Studio is lazy-loaded separately from the normal learning/task path;
-  // its measured fit plot and residual diagnostics use a dedicated 8 KiB cap.
+  // Research Studio core remains within the established 120 KiB route budget.
   researchGzip: 8 * KiB,
+  // Optional reporting and candidate discovery are separate, user-triggered extensions.
+  researchExtensionChunkGzip: 4 * KiB,
+  researchExtensionsTotalGzip: 8 * KiB,
+  researchExtendedPathGzip: 128 * KiB,
   worstCaseTaskPathGzip: 120 * KiB,
   totalCssGzip: 11 * KiB
 };
@@ -44,10 +47,11 @@ async function main() {
   // than the smaller shared-library cap.
   const calculators = javascript.filter(item => /(?:Calculator|Activity)-[^.]+\.js$/.test(item.name));
   const notebooks = javascript.filter(item => /^ObservationNotebook-[^.]+\.js$/.test(item.name));
-  // Research Studio is a separate workspace. Its quality-review panel is lazy
-  // and is not downloaded for the ordinary one-subject/one-task learning path.
-  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchExploratoryFitPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality|researchAnalysisReport)-[^.]+\.js$/.test(item.name));
-  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item));
+  // Research Studio core is lazy-loaded. Optional report/model-discovery chunks
+  // are excluded from the core route and are loaded only after an explicit action.
+  const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchExploratoryFitPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality)-[^.]+\.js$/.test(item.name));
+  const researchExtensions = javascript.filter(item => /^(?:researchAnalysisReport|ResearchModelDiscoveryPanel|researchModelDiscovery)-[^.]+\.js$/.test(item.name));
+  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
   const largestSubject = largest(subjects);
@@ -55,6 +59,7 @@ async function main() {
   const largestNotebook = largest(notebooks);
   const largestResearch = largest(research);
   const largestShared = largest(shared);
+  const researchExtensionsGzip = researchExtensions.reduce((total, item) => total + item.gzip, 0);
   const failures = [];
 
   if (entry.length !== 1) failures.push("expected exactly one initial index entry chunk, found " + entry.length);
@@ -66,6 +71,8 @@ async function main() {
   for (const item of calculators) if (item.gzip > limits.calculatorGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds calculator cap " + limits.calculatorGzip);
   for (const item of notebooks) if (item.gzip > limits.notebookGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds Observation Notebook cap " + limits.notebookGzip);
   for (const item of research) if (item.gzip > limits.researchGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds lazy Research Studio cap " + limits.researchGzip);
+  for (const item of researchExtensions) if (item.gzip > limits.researchExtensionChunkGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds on-demand research extension cap " + limits.researchExtensionChunkGzip);
+  if (researchExtensionsGzip > limits.researchExtensionsTotalGzip) failures.push("on-demand Research Studio extensions gzip " + researchExtensionsGzip + " exceeds " + limits.researchExtensionsTotalGzip);
   for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
 
   // The task worksheet and the Observation Notebook live in separate
@@ -81,10 +88,17 @@ async function main() {
     failures.push("analysis + Observation Notebook path gzip " + analysisNotebookPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
   if (research.filter(item => /^ResearchDatasetQualityPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one lazy Research Studio quality panel chunk");
+  if (researchExtensions.filter(item => /^researchAnalysisReport-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand Research Studio report chunk");
+  if (researchExtensions.filter(item => /^ResearchModelDiscoveryPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand candidate model panel chunk");
+  if (researchExtensions.filter(item => /^researchModelDiscovery-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand candidate model engine chunk");
   const researchStudioPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
     research.reduce((total, item) => total + item.gzip, 0) + (largestShared?.gzip ?? 0);
   if (researchStudioPath > limits.worstCaseTaskPathGzip) {
-    failures.push("Research Studio path gzip " + researchStudioPath + " exceeds " + limits.worstCaseTaskPathGzip);
+    failures.push("Research Studio core path gzip " + researchStudioPath + " exceeds " + limits.worstCaseTaskPathGzip);
+  }
+  const researchExtendedPath = researchStudioPath + researchExtensionsGzip;
+  if (researchExtendedPath > limits.researchExtendedPathGzip) {
+    failures.push("Research Studio with on-demand extensions gzip " + researchExtendedPath + " exceeds " + limits.researchExtendedPathGzip);
   }
   if (totalCssGzip > limits.totalCssGzip) failures.push("total CSS gzip " + totalCssGzip + " exceeds " + limits.totalCssGzip);
 
@@ -97,7 +111,9 @@ async function main() {
   console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Analysis + Observation Notebook path: " + analysisNotebookPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
-  console.log("Research Studio path: " + researchStudioPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
+  console.log("Research Studio core path: " + researchStudioPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
+  console.log("On-demand research extensions: " + researchExtensionsGzip + " / " + limits.researchExtensionsTotalGzip + " gzip bytes.");
+  console.log("Research Studio extended path: " + researchExtendedPath + " / " + limits.researchExtendedPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");
   for (const item of javascript) console.log("JS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
   for (const item of stylesheets) console.log("CSS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");

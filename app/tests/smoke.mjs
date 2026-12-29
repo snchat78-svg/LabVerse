@@ -2345,6 +2345,9 @@ async function main() {
     assert.match(await page.locator("#research-linear-fit details").innerText(), /Residual/);
     results.push("Research Studio runs an exploratory least-squares fit with observed-range graph and residuals while retaining all complete raw pairs and clearly withholding law/causal claims");
 
+    assert.equal(await page.locator("#research-model-discovery").count(), 0,
+      "candidate discovery must stay unloaded until the learner opens it");
+    await page.locator("#research-model-discovery-toggle").click();
     const candidateDiscoveryText = await page.locator("#research-model-discovery").innerText();
     assert.match(candidateDiscoveryText, /Candidate rule discovery/);
     assert.match(candidateDiscoveryText, /leave-one-out/i);

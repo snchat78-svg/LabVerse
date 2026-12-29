@@ -1,4 +1,4 @@
-import {lazy, Suspense, useMemo} from "react";
+import {lazy, Suspense, useMemo, useState} from "react";
 import {fitExploratoryLinearTrend, reviewResearchDataset} from "./researchDataQuality.js";
 import type {
   ResearchDatasetQualityInput,
@@ -36,6 +36,7 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
 }
 
 export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength}: Props) {
+  const [showModelDiscovery, setShowModelDiscovery] = useState(false);
   // Repeatability confirmation stays in the lazy measurement summary.
   // The dataset owner clears the learner assertion on protocol/data edits.
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
@@ -68,9 +69,16 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
       <Suspense fallback={<p role="status">Loading exploratory fit…</p>}>
         <ResearchExploratoryFitPanel dataset={dataset} trend={trend}/>
       </Suspense>
-      <Suspense fallback={<p role="status">Loading candidate model comparison…</p>}>
-        <ResearchModelDiscoveryPanel dataset={dataset}/>
-      </Suspense>
+      <button id="research-model-discovery-toggle" type="button" className="export-draft-button"
+        aria-expanded={showModelDiscovery}
+        onClick={() => setShowModelDiscovery(value => !value)}>
+        {showModelDiscovery ? "Hide candidate rule discovery" : "Open candidate rule discovery"}
+      </button>
+      {showModelDiscovery && (
+        <Suspense fallback={<p role="status">Loading candidate model comparison…</p>}>
+          <ResearchModelDiscoveryPanel dataset={dataset}/>
+        </Suspense>
+      )}
       <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
         <ResearchInstrumentMetadataFields
           dataset={dataset}
