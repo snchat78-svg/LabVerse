@@ -1,3 +1,7 @@
+## First CI attempt — SDK package-selection failure and correction (29-Dec-2026)
+
+The first run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/52449194114) on `b5eba5b` stopped before the app build. The setup-android action's default package list requested obsolete SDK package `tools`; the current SDK repository returned “Failed to find package 'tools'”. The workflow was corrected to request `platform-tools` explicitly, then install Android platform 37 and build-tools 37.0.0. The action already accepts SDK licences, so the redundant piped licence command was removed. No app, data, manifest or lockfile change was needed. A successful retry and uploaded APK are still required before claiming build completion.
+
 # LabVerse — Android debug APK bootstrap (2026-12-29)
 
 ## Purpose

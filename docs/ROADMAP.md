@@ -1,3 +1,14 @@
+## 2026-12-29 — APK SDK setup failure isolated and corrected; exact-head retry pending
+
+- First Android workflow run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/52449194114) on `b5eba5b36641bf2fdf6e6406fd0d0ba39c990132` failed at `android-actions/setup-android@v3`, before app install/build. The action's default package list included legacy SDK package `tools`; the runner's current SDK repository returned **“Failed to find package 'tools'”** and exited 1.
+- Corrected the workflow to request only `platform-tools` from setup-android and then explicitly install `platforms;android-37` and `build-tools;37.0.0`. Removed the duplicate piped licence-accept command because setup-android already accepts SDK licences.
+- This is a reproduced CI environment/package-selection issue; no app source, scientific data, PWA manifest or lockfile was altered.
+- React app run #52449194096: TypeScript, subject-data, Research Studio and expected-range checks passed; production build and bundle-budget checks also passed. Remaining React/PWA browser/profile steps were still running at last check. Source-data run #52449194119 was still running.
+- **APK still not available:** retry must complete Gradle `assembleDebug`, package-ID/archive/hash verification and artifact upload on its exact main SHA before claiming an APK.
+- Next: verify the corrected APK workflow on its exact commit, inspect any new build failure, and keep physical-device A1–A12 / five timing samples open.
+
+---
+
 ## 2026-12-29 — Phase 3 Android debug APK pipeline bootstrap
 
 - Prioritized a first installable Android package alongside the existing PWA work. Added a Capacitor 9.2.1 local-assets wrapper, stable app ID `com.labverse.app`, and a focused pre-build check for the PWA manifest and offline shell.
