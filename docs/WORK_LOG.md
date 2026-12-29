@@ -1,3 +1,36 @@
+## 2026-12-29 — Candidate model discovery added; APK #13 artifact built; exact-head verification underway
+
+**Latest application/code commit:** [3f61460](https://github.com/snchat78-svg/LabVerse/commit/3f614600f164275c119a9a0318a114e2db78cb8a)  
+**Latest main documentation commit before this checkpoint:** `3407d19df897071398e9edf811a2832af9306e5d`  
+**This checkpoint records verified events only; in-progress workflows are not marked PASS.**
+
+### Implemented
+- Fixed Android emulator screenshot capture: stream PNG bytes through `adb exec-out screencap -p` to the CI workspace and write UI hierarchy to `/data/local/tmp`. Added exact-string regression checks. This replaces the prior shared `/sdcard` screenshot target that produced Permission denied.
+- Added Research Studio's optional **Candidate rule discovery** extension. It compares constant, linear and quadratic empirical descriptions using leave-one-out RMSE; requires at least 6 complete pairs and 4 distinct X values; uses centred/scaled X; and shows a candidate only after the internal 10% relative-improvement screen. It preserves raw readings and reports incomplete/invalid rows separately.
+- Added unit tests, report tests and browser smoke coverage for linear/quadratic selection, minimum-data gates, no-pattern cases, immutability and evidence-language boundaries.
+- Kept candidate discovery and report/model extension chunks on-demand. Preserved the existing Research Studio/core route limit of 120 KiB gzip rather than raising it. Optional extensions have separate per-chunk/combined limits.
+- Documented the candidate-model scope, limitations and the future independent-validation gates in `docs/RESEARCH_STUDIO.md` and `docs/PHASE_3_RESEARCH_STUDIO_CANDIDATE_MODEL_DISCOVERY_2026_12_29.md`.
+
+### Exact application commit verification — still running at checkpoint
+- React app checks [run #901](https://github.com/snchat78-svg/LabVerse/actions/runs/52539109130), code SHA `3f614600f164275c119a9a0318a114e2db78cb8a`: production build and bundle-budget check **PASSED**; the full job is still IN PROGRESS (no failures reported at last inspection).
+- Android APK [run #13](https://github.com/snchat78-svg/LabVerse/actions/runs/52539108964), same code SHA: APK built and verified; artifact `LabVerse-Android-debug-13`, ID `18151358336`, size 4,113,471 bytes, available in the run's Artifacts section. Emulator smoke is still IN PROGRESS; do not mark device smoke PASS until screenshot, UI hierarchy and crash evidence complete.
+- PWA deployment [run #163](https://github.com/snchat78-svg/LabVerse/actions/runs/52539163704), same code SHA: **SUCCESS**. Published GitHub Pages site: https://snchat78-svg.github.io/LabVerse/.
+- The earlier 0682 React failure was a genuine bundle-budget overrun by always-loading model discovery. Corrected by making discovery explicitly user-opened and splitting optional chunks; the exact 3f614 React run's bundle-budget step then passed without widening the existing core limit.
+
+### Scientific boundary
+The algorithm identifies only a **candidate empirical relationship**. Leave-one-out validation reuses the same dataset and is not an independent experiment. It cannot prove causation, novelty or a scientific law. Independent observations, controls, uncertainty/provenance, prior-art review and qualified domain review are required before any promotion. Simulation data remain distinct from physical measurements.
+
+### Phase status — do not overstate
+Keep the roadmap's existing coarse status: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Android physical-handset A1–A12 and five timing samples remain unrecorded. 3D bench/runtime and validated domain simulation are not delivered by this feature. No weighted completion percentage is defined.
+
+### Exact next work
+1. Finish and inspect React run #901; if browser smoke fails, fix the reproduced issue without removing existing tests.
+2. Finish APK run #13. Require emulator boot, APK install, foreground activity/PID, PNG screenshot, UI hierarchy and crash-buffer check. If screenshot/temp-path permissions still fail, inspect the exact failing command and change only that defect.
+3. Keep physical-device field acceptance separate and record it only from an explicitly selected LabVerse handset.
+4. Resume the next roadmap-authorised source/biology work only within existing evidence/approval gates; Phase 2 remains blocked until Phase 1.1 exit criteria are met.
+
+---
+
 ## 2026-12-29 — APK #9 artifact confirmed; emulator smoke narrowed to screenshot permission issue
 
 **Exact main SHA:** `e1d99b4345fe6b87ccd951160092be98456cc42e`.
