@@ -1,3 +1,7 @@
+## Vite output-path correction (29-Dec-2026)
+
+The API 36 run successfully installed Capacitor, passed TypeScript and generated the Vite PWA output. Android preflight reproduced a path mismatch: existing Vite config writes to repository-root dist/ from app/, not app/dist/. Capacitor webDir is being set to ../dist and the preflight resolves that configured path. The established PWA output/deployment location remains unchanged. Capacitor sync and Gradle are not yet verified.
+
 ## Toolchain correction — stable API 36 baseline (29-Dec-2026)
 
 Two CI runs isolated SDK package feed issues before the application build:

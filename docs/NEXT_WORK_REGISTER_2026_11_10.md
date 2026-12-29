@@ -1,3 +1,12 @@
+## 2026-12-29 — Capacitor web asset output path aligned with existing Vite build
+
+- The API 36-compatible run #3 (https://github.com/snchat78-svg/LabVerse/actions/runs/52449570119) successfully installed the SDK, installed Capacitor 8.7.2, passed TypeScript and built the production web app. It then failed the Android preflight because the test assumed app/dist.
+- Existing Vite config intentionally emits the deployable PWA to repository-root dist/ from app/, and the PWA precache script also reads that root output. The native wrapper is therefore being corrected to use webDir ../dist, and its preflight resolves and verifies the same location. The PWA output and deploy path remain unchanged.
+- No React runtime, canonical data, PWA routing or production output path was changed; this correction points Capacitor at the existing generated output.
+- Next exact run must prove preflight, Capacitor sync, Gradle build, APK identity, SHA and artifact upload. APK remains pending until then.
+
+---
+
 ## 2026-12-29 — Stable Android SDK / Capacitor toolchain selected for the first APK
 
 - The retry #2 (https://github.com/snchat78-svg/LabVerse/actions/runs/52449387974) on ad18e91f24546d03f30f3d344c98b90c6256e7cf got past SDK setup but failed when the stable SDK package feed could not resolve platforms;android-37. No React build or Gradle build was reached.
