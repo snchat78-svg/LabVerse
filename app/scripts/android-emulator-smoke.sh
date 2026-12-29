@@ -59,10 +59,10 @@ printf '%s\n' "$resumed" > "$artifacts/android-emulator-foreground-activity.txt"
 printf '%s\n' "$pid" > "$artifacts/android-emulator-process-id.txt"
 
 # Keep a visual and accessibility-tree snapshot with the build artifact for review.
-adb shell screencap -p /sdcard/labverse-emulator-smoke.png
-adb pull /sdcard/labverse-emulator-smoke.png "$artifacts/android-emulator-smoke.png"
-adb shell uiautomator dump /sdcard/labverse-emulator-window.xml >/dev/null
-adb pull /sdcard/labverse-emulator-window.xml "$artifacts/android-emulator-window.xml"
+adb exec-out screencap -p > "$artifacts/android-emulator-smoke.png"
+test -s "$artifacts/android-emulator-smoke.png"
+adb shell uiautomator dump /data/local/tmp/labverse-emulator-window.xml >/dev/null
+adb pull /data/local/tmp/labverse-emulator-window.xml "$artifacts/android-emulator-window.xml"
 
 # WebView accessibility exposure differs by emulator image; retain the tree either way.
 if grep -qiE 'Physics|Chemistry|Biology|Explore' "$artifacts/android-emulator-window.xml"; then

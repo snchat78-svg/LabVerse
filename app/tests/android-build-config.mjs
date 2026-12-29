@@ -49,6 +49,14 @@ assert.ok(evidenceUploadBlock.includes("if: always()")
   "Emulator diagnostics must be attempted even after a boot/smoke failure");
 
 
+const smokeScript = readFileSync(resolve(appRoot, "scripts/android-emulator-smoke.sh"), "utf8");
+assert.match(smokeScript, /adb exec-out screencap -p > "\\$artifacts\\/android-emulator-smoke\\.png"/,
+  "Emulator screenshots must stream to the runner workspace instead of shared storage");
+assert.match(smokeScript, /uiautomator dump \\/data\\/local\\/tmp\\/labverse-emulator-window\\.xml/,
+  "UI hierarchy must use an emulator-writable temporary path");
+assert.doesNotMatch(smokeScript, /screencap -p \\/sdcard\\//,
+  "Do not regress to the permission-restricted shared-storage screenshot target");
+
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
 assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");
 const source = readFileSync(resolve(appRoot, "src/main.tsx"), "utf8");
