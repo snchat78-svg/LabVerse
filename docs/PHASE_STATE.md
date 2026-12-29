@@ -1,3 +1,34 @@
+## 2026-12-29 — Phase 3 Android debug APK build pipeline bootstrap
+
+**Parent main before this work:** `84dbfc337130cd1f00f0ee157b20bdd342d87e6e`.  
+**Priority:** start the installable Android package path without changing the existing real-device acceptance status.
+
+### Implemented in this checkpoint
+- Added `app/capacitor.config.json` for the LabVerse Android container (application ID `com.labverse.app`, display name `LabVerse`, built web assets from `dist`, HTTPS local origin).
+- Added a focused pre-build configuration check for the Capacitor identity, PWA manifest, generated offline shell and required output files.
+- Added `.github/workflows/labverse-android-apk.yml`. It installs the pinned Capacitor 9.2.1 toolchain for the build only, uses Node 24 / Java 21 / Android SDK 37, builds the existing React production bundle, generates the Android wrapper and creates a debug APK.
+- The workflow verifies the APK package ID, ZIP integrity and SHA-256, then publishes the APK plus metadata as a GitHub Actions artifact.
+- Capacitor packages are installed with `--no-save --no-package-lock`; the app's existing dependency manifest and lockfile are intentionally unchanged.
+
+### Scope / safeguards
+- This is an **internal debug APK**, not a Play Store release. No production signing key or signing secret is added.
+- The APK packages the current React/PWA experience. It does not add the still-unbuilt 3D workbench, validated experiment solvers, physical apparatus, sensors or scientific approval.
+- Capacitor's current Android support floor is API 26 / Android 8; this is a build compatibility floor, not evidence that a particular handset has been field-tested.
+- The wrapper build pipeline is independent of the physical-device A1–A12 field-acceptance gate. Keep Phase 3 **PARTIAL** until real-device results and all five timing samples are recorded.
+- The generated Android project is created in the CI workspace for this first APK bootstrap; it is not yet a committed Android Studio project. Native customization / production release packaging remains future work.
+
+### Verification state at checkpoint creation
+- Existing main-head React checks, source-data checks and PWA deployment were green on `84dbfc337130cd1f00f0ee157b20bdd342d87e6e` (React run #884, source-data run #826, PWA deployment run #147).
+- New APK workflow result and artifact must be checked against the new commit SHA before claiming that an APK is available. A workflow file or queued run alone is not a successful APK build.
+
+### Next exact actions
+1. Inspect the new Android APK Actions run on the exact resulting main SHA; fix only errors reproduced in its logs.
+2. Once the artifact exists, provide the debug APK artifact and record its SHA-256; test install/launch on a LabVerse-designated real Android phone without inferring the device from unrelated troubleshooting.
+3. Complete the existing Hindi A1–A12 PWA checklist and five manual timing samples. Keep all unobserved results NOT RUN.
+4. Continue Phase 1.1 source-recovery queue only when a materially new authorized source payload is available; do not substitute metadata or skip its evidence gates.
+
+---
+
 ## 2026-12-28 — Phase 3 Research Studio repeatability gate; app CI and PWA deployment verified
 
 **Exact verified and deployed application SHA:** `3d67dbb67d45a7aaa921313366a11e7d7a86fc43`.

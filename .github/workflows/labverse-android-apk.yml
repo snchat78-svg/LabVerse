@@ -1,0 +1,97 @@
+name: Build LabVerse Android debug APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/labverse-android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labverse-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-debug-apk:
+    name: Build and verify installable debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Check out exact source commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 37 packages and accept licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Install locked React app dependencies
+        run: npm ci
+
+      - name: Install pinned Capacitor packages for this CI build only
+        run: npm install --no-save --no-package-lock @capacitor/core@9.2.1 @capacitor/cli@9.2.1 @capacitor/android@9.2.1
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Build offline-capable production web assets
+        run: npm run build
+
+      - name: Verify Android wrapper and PWA assets
+        run: node tests/android-build-config.mjs
+
+      - name: Generate Capacitor Android project and sync local web assets
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Assemble debug APK
+        run: |
+          cd android
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Verify APK identity, archive and SHA-256
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          mkdir -p artifacts
+          cp "$APK" artifacts/LabVerse-debug.apk
+          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging artifacts/LabVerse-debug.apk | tee artifacts/apk-metadata.txt
+          grep -F "package: name='com.labverse.app'" artifacts/apk-metadata.txt
+          unzip -t artifacts/LabVerse-debug.apk
+          sha256sum artifacts/LabVerse-debug.apk | tee artifacts/SHA256SUMS.txt
+          stat -c "APK_BYTES=%s" artifacts/LabVerse-debug.apk
+
+      - name: Upload installable debug APK and verification metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: LabVerse-Android-debug-${{ github.run_number }}
+          path: |
+            app/artifacts/LabVerse-debug.apk
+            app/artifacts/SHA256SUMS.txt
+            app/artifacts/apk-metadata.txt
+          if-no-files-found: error
+          retention-days: 30

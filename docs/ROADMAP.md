@@ -1,3 +1,16 @@
+## 2026-12-29 — Phase 3 Android debug APK pipeline bootstrap
+
+- Prioritized a first installable Android package alongside the existing PWA work. Added a Capacitor 9.2.1 local-assets wrapper, stable app ID `com.labverse.app`, and a focused pre-build check for the PWA manifest and offline shell.
+- Added GitHub Actions workflow `.github/workflows/labverse-android-apk.yml`: Node 24 / Java 21 / Android SDK 37, pinned Capacitor packages, production web build, generated Android project, `assembleDebug`, APK identity/archive/SHA-256 checks and 30-day artifact upload.
+- Capacitor dependencies are installed only inside CI with `--no-save --no-package-lock`; current React package manifest and lockfile remain unchanged.
+- **Build result pending:** the workflow commit/queued run alone is not an APK. Verify the exact-main run before recording an artifact, file size or hash.
+- This initial output is a debug APK, not Play Store signed. It packages the current PWA; it does not implement 3D, validated simulation engines, physical apparatus or scientific approvals. The generated native project is not yet committed.
+- Existing PWA + real-handset gates are preserved: Phase 3 remains PARTIAL until actual A1–A12 results and five timing samples exist. The LabVerse phone remains unidentified; do not borrow a device identity from unrelated conversations.
+- Report: [PHASE_3_ANDROID_APK_BOOTSTRAP_2026_12_29.md](PHASE_3_ANDROID_APK_BOOTSTRAP_2026_12_29.md).
+- Next: inspect the exact-head Android Actions run; fix reproducible build failures; after a successful artifact, test on a deliberately selected LabVerse handset and complete the existing Hindi field checklist.
+
+---
+
 ## 2026-12-28 — Phase 3 Research Studio repeatability gate; app CI and PWA deployment verified
 
 **Exact verified and deployed application SHA:** `3d67dbb67d45a7aaa921313366a11e7d7a86fc43`.

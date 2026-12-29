@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {existsSync, readFileSync, statSync} from "node:fs";
+import {resolve, dirname} from "node:path";
+import {fileURLToPath} from "node:url";
+
+const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const config = JSON.parse(readFileSync(resolve(appRoot, "capacitor.config.json"), "utf8"));
+
+assert.equal(config.appId, "com.labverse.app", "Capacitor application ID must remain stable");
+assert.equal(config.appName, "LabVerse", "Android launcher display name must remain LabVerse");
+assert.equal(config.webDir, "dist", "Capacitor must package the production Vite output");
+assert.equal(config.server?.androidScheme, "https", "Android local origin must use HTTPS");
+assert.match(config.appId, /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/, "Application ID must be a valid reverse-domain identifier");
+
+const dist = resolve(appRoot, config.webDir);
+for (const name of ["index.html", "manifest.webmanifest", "sw.js", "icon.svg"]) {
+  const path = resolve(dist, name);
+  assert.ok(existsSync(path), `Production Android web asset is missing: ${name}`);
+  assert.ok(statSync(path).size > 0, `Production Android web asset is empty: ${name}`);
+}
+
+const manifest = JSON.parse(readFileSync(resolve(dist, "manifest.webmanifest"), "utf8"));
+assert.equal(manifest.display, "standalone", "Packaged PWA manifest must remain standalone");
+assert.equal(manifest.scope, "./", "Packaged PWA scope must remain relative to the local origin");
+assert.equal(manifest.lang, "en", "Existing learner-facing app language must be preserved");
+
+const html = readFileSync(resolve(dist, "index.html"), "utf8");
+assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");
+const source = readFileSync(resolve(appRoot, "src/main.tsx"), "utf8");
+assert.match(source, /serviceWorker\.register\("\.\/sw\.js"\)/, "App must retain local service-worker registration");
+
+console.log("Android packaging preflight passed: stable app ID, HTTPS local origin, PWA shell and offline assets are present.");
