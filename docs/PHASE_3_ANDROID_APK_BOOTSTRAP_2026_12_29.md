@@ -1,3 +1,11 @@
+## Toolchain correction — stable API 36 baseline (29-Dec-2026)
+
+Two CI runs isolated SDK package feed issues before the application build:
+- Run #1 requested the obsolete SDK package 'tools' through setup-android's default list.
+- Run #2 fixed that default but the stable SDK feed could not resolve 'platforms;android-37'.
+
+For a reproducible first debug APK, the workflow is now pinned to Capacitor 8.7.2, Android SDK Platform 36, and Build Tools 36.0.0. Capacitor's official target matrix maps 8.x to API 36 and 9.x to API 37. This intentionally avoids relying on the Android 17/API 37 preview channel. Sources: https://capacitorjs.com/docs/v8/android/setting-target-sdk ; https://developer.android.com/tools/sdkmanager ; https://capacitorjs.com/docs/android . A new successful build and artifact are still required before an APK can be shared.
+
 ## First CI attempt — SDK package-selection failure and correction (29-Dec-2026)
 
 The first run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/52449194114) on `b5eba5b` stopped before the app build. The setup-android action's default package list requested obsolete SDK package `tools`; the current SDK repository returned “Failed to find package 'tools'”. The workflow was corrected to request `platform-tools` explicitly, then install Android platform 37 and build-tools 37.0.0. The action already accepts SDK licences, so the redundant piped licence command was removed. No app, data, manifest or lockfile change was needed. A successful retry and uploaded APK are still required before claiming build completion.

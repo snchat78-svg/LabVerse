@@ -1,3 +1,13 @@
+## 2026-12-29 — Stable Android SDK / Capacitor toolchain selected for the first APK
+
+- The retry #2 (https://github.com/snchat78-svg/LabVerse/actions/runs/52449387974) on ad18e91f24546d03f30f3d344c98b90c6256e7cf got past SDK setup but failed when the stable SDK package feed could not resolve platforms;android-37. No React build or Gradle build was reached.
+- To avoid coupling the first test APK to the Android 17 preview package/channel, the CI toolchain is now pinned to Capacitor 8.7.2 + Android API 36 / Build Tools 36.0.0. Capacitor's target-SDK matrix maps its 8.x line to API 36; API 37 is the 9.x target. This is a deliberately stable debug-build baseline, not a Play release claim.
+- Updated install-only Capacitor pins and SDK/aapt package paths. React app sources, npm manifest/lockfile, PWA payload and scientific data remain unchanged.
+- APK still pending: the new exact-head run must complete assembleDebug, verify com.labverse.app, check ZIP integrity, compute SHA-256 and upload the artifact.
+- Keep real-device A1–A12 and five manual timing samples open.
+
+---
+
 ## 2026-12-29 — APK SDK setup failure isolated and corrected; exact-head retry pending
 
 - First Android workflow run [#1](https://github.com/snchat78-svg/LabVerse/actions/runs/52449194114) on `b5eba5b36641bf2fdf6e6406fd0d0ba39c990132` failed at `android-actions/setup-android@v3`, before app install/build. The action's default package list included legacy SDK package `tools`; the runner's current SDK repository returned **“Failed to find package 'tools'”** and exited 1.

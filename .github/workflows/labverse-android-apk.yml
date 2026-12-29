@@ -50,13 +50,13 @@ jobs:
 
       - name: Install Android SDK 37 packages and accept licenses
         run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install locked React app dependencies
         run: npm ci
 
       - name: Install pinned Capacitor packages for this CI build only
-        run: npm install --no-save --no-package-lock @capacitor/core@9.2.1 @capacitor/cli@9.2.1 @capacitor/android@9.2.1
+        run: npm install --no-save --no-package-lock @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/android@8.7.2
 
       - name: TypeScript check
         run: npm run typecheck
@@ -83,7 +83,7 @@ jobs:
           test -s "$APK"
           mkdir -p artifacts
           cp "$APK" artifacts/LabVerse-debug.apk
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging artifacts/LabVerse-debug.apk | tee artifacts/apk-metadata.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging artifacts/LabVerse-debug.apk | tee artifacts/apk-metadata.txt
           grep -F "package: name='com.labverse.app'" artifacts/apk-metadata.txt
           unzip -t artifacts/LabVerse-debug.apk
           sha256sum artifacts/LabVerse-debug.apk | tee artifacts/SHA256SUMS.txt
