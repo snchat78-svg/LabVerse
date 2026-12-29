@@ -1,3 +1,17 @@
+## 2026-12-29 — Android emulator boot failure diagnosed; TCG software-emulation fix added
+
+**Failed exact-head run:** [APK Actions #6](https://github.com/snchat78-svg/LabVerse/actions/runs/52460489732), app commit `c777e9f740947157e344d5026dd3f187e07519e8`.
+
+- APK creation itself succeeded: Gradle `assembleDebug`, package ID `com.labverse.app`, ZIP integrity and SHA-256 verification all passed.
+- The emulator action deliberately disabled Linux hardware acceleration and launched emulator v37 with `-accel off`. Its own log reported: `Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).`
+- The emulator process therefore exited before registering `emulator-5554`; every subsequent ADB poll returned `device 'emulator-5554' not found`. This is a CI emulator-host configuration failure, not an APK/Capacitor build failure, and the app was not installed/launched in that run.
+- Remediation: set `ANDROID_I_WANT_MY_TCG: "yes"` on the emulator-runner step so the Linux runner explicitly permits QEMU TCG software emulation. Extended `app/tests/android-build-config.mjs` to assert that the emulator step exists and retains this required setting.
+- Exact source/data integrity, React app and PWA deployment checks on parent documentation SHA `27eb2c45505a0bf93f5c6327a619437db123b29e` passed (149/149 data steps; 32/32 React steps; PWA deploy successful). Those results do not validate the emulator correction.
+
+**Next exact work:** run the new exact-main APK pipeline. Require emulator boot, install, foreground activity, live process, screenshot/crash-buffer capture and artifact upload all to pass before recording emulator smoke success. Real-phone A1–A12 acceptance and five manual timing samples remain separate and open.
+
+---
+
 ## 2026-12-29 — Android emulator APK install/launch smoke test added; exact-head CI running
 
 **Implementation commit:** [c777e9f](https://github.com/snchat78-svg/LabVerse/commit/c777e9f740947157e344d5026dd3f187e07519e8) (parent: `abda609b1e38b505e2eb3662bb8f1dbd0e2bbb93`).

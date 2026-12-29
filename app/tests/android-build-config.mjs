@@ -24,6 +24,12 @@ assert.equal(manifest.display, "standalone", "Packaged PWA manifest must remain 
 assert.equal(manifest.scope, "./", "Packaged PWA scope must remain relative to the local origin");
 assert.equal(manifest.lang, "en", "Existing learner-facing app language must be preserved");
 
+const androidWorkflow = readFileSync(resolve(appRoot, "../.github/workflows/labverse-android-apk.yml"), "utf8");
+const emulatorStep = androidWorkflow.match(/- name: Boot Android API 36 emulator and smoke-test APK([\\s\\S]*?)(?=\\n      - name:|$)/)?.[1];
+assert.ok(emulatorStep, "Android APK CI must keep its emulator install/launch smoke-test step");
+assert.match(emulatorStep, /ANDROID_I_WANT_MY_TCG:\\s*["']?yes["']?/,
+  "GitHub Linux runners need explicit QEMU TCG software emulation when hardware acceleration is disabled");
+
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
 assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");
 const source = readFileSync(resolve(appRoot, "src/main.tsx"), "utf8");
