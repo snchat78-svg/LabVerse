@@ -1,3 +1,17 @@
+## 2026-12-29 — QEMU TCG emulator fix committed; exact-head APK run #7 in progress
+
+**Android build configuration + regression-test commit:** [b6afa9b](https://github.com/snchat78-svg/LabVerse/commit/b6afa9b38a75504ba6106ab0c1a577dff19487bc).
+**APK workflow:** [run #7](https://github.com/snchat78-svg/LabVerse/actions/runs/52464173961), exact head `b6afa9b38a75504ba6106ab0c1a577dff19487bc`.
+
+- Added `ANDROID_I_WANT_MY_TCG: "yes"` to the Android API 36 emulator step. The prior run #6 log proved that GitHub's Linux runner disables hardware acceleration and Android Emulator 37 rejects `-accel off` unless TCG software emulation is explicitly enabled.
+- Hardened `app/tests/android-build-config.mjs` to check for the actual emulator workflow step and assert that the required TCG flag remains present. The exact-head run #7 has passed TypeScript, production web build, Android/PWA preflight and Capacitor project sync; Gradle `assembleDebug` is still IN_PROGRESS at this checkpoint. APK identity/hash verification, emulator install/launch, screenshot/crash evidence and artifact upload are still pending.
+- Exact-head React app checks [run #7 / check run](https://github.com/snchat78-svg/LabVerse/actions/runs/52464174830), same SHA, are still IN_PROGRESS with no failed steps reported so far.
+- Keep Phase 3 PARTIAL. No actual emulator pass or physical-phone A1–A12 pass is claimed. The real LabVerse test handset and all five manual timing samples remain unrecorded.
+
+**Next exact work:** recheck APK run #7 after Gradle completes; if it reaches the emulator step, confirm the TCG flag prevents the earlier boot failure, then verify install/foreground activity/process/screenshot/crash buffer and artifact upload. Fix only a newly reproduced failure. Keep real-phone field acceptance separate.
+
+---
+
 ## 2026-12-29 — Android emulator boot failure diagnosed; TCG software-emulation fix added
 
 **Failed exact-head run:** [APK Actions #6](https://github.com/snchat78-svg/LabVerse/actions/runs/52460489732), app commit `c777e9f740947157e344d5026dd3f187e07519e8`.
