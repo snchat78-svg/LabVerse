@@ -1,7 +1,7 @@
 {
   "appId": "com.labverse.app",
   "appName": "LabVerse",
-  "webDir": "dist",
+  "webDir": "../dist",
   "server": {
     "androidScheme": "https"
   },

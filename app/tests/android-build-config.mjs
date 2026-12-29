@@ -8,7 +8,7 @@ const config = JSON.parse(readFileSync(resolve(appRoot, "capacitor.config.json")
 
 assert.equal(config.appId, "com.labverse.app", "Capacitor application ID must remain stable");
 assert.equal(config.appName, "LabVerse", "Android launcher display name must remain LabVerse");
-assert.equal(config.webDir, "dist", "Capacitor must package the production Vite output");
+assert.equal(config.webDir, "../dist", "Capacitor must follow the repository-root production Vite output");
 assert.equal(config.server?.androidScheme, "https", "Android local origin must use HTTPS");
 assert.match(config.appId, /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/, "Application ID must be a valid reverse-domain identifier");
 
