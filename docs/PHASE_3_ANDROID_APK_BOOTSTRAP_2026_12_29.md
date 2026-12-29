@@ -1,3 +1,30 @@
+## First debug APK — completed build record (29-Dec-2026)
+
+**Result: SUCCESS.** GitHub Actions run #4, https://github.com/snchat78-svg/LabVerse/actions/runs/52449839231, exact app commit `fa12415bbab5251334f2cdb5adf39043fdcbf6d3`; all 19/19 build steps completed.
+
+| Field | Verified value |
+|---|---|
+| Download artifact | `LabVerse-Android-debug-4` (Artifact ID `18113719304`) |
+| Artifact page | https://github.com/snchat78-svg/LabVerse/actions/runs/52449839231 |
+| APK file | `LabVerse-debug.apk` |
+| APK file size | 4,471,145 bytes |
+| Package / version | `com.labverse.app` / `1.0` (version code 1) |
+| Android min SDK | 24 |
+| Compile / target SDK | 36 / 36 |
+| APK SHA-256 | `7778d378eaa2784a40f8318d53167baea8962045571a9f5b1a2925041d254ad7` |
+| Artifact ZIP size | 4,109,188 bytes |
+| Artifact ZIP SHA-256 | `62405813fb3737121cb5c9c8313fd23d75e10f118cd097590dd72d0c435ee817` |
+| Expiry | 28-Jan-2027 (30-day Actions retention) |
+
+Verification included Gradle `BUILD SUCCESSFUL`, `aapt` package identity, `unzip -t` with no archive errors, SHA-256 generation, and completed artifact upload. The ZIP was downloaded and extracted in the working environment; the extracted APK SHA-256 independently matched the CI checksum.
+
+### Release and field-test boundaries
+
+- This is a debug/test-signed APK, not a production/Play Store release. Production signing is not configured; the debug key cannot be assumed compatible with a future production-signed update.
+- No physical handset has yet been tested for this APK. Do not infer device compatibility from the min SDK alone. The handset remains to be nominated and its exact model/build, WebView version and storage recorded.
+- Phase 3 remains PARTIAL. APK existence is not real-device acceptance and does not replace the PWA A1–A12 checklist or its five manual timing samples.
+- Next: install on the nominated test phone, verify first launch and online/offline basics, record screenshots / defects and device details, then complete PWA A1–A12 and timings without clearing saved PWA data.
+
 ## Vite output-path correction (29-Dec-2026)
 
 The API 36 run successfully installed Capacitor, passed TypeScript and generated the Vite PWA output. Android preflight reproduced a path mismatch: existing Vite config writes to repository-root dist/ from app/, not app/dist/. Capacitor webDir is being set to ../dist and the preflight resolves that configured path. The established PWA output/deployment location remains unchanged. Capacitor sync and Gradle are not yet verified.

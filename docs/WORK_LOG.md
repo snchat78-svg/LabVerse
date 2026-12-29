@@ -1,3 +1,18 @@
+## 2026-12-29 — First LabVerse Android debug APK built, verified and uploaded
+
+**Android APK Actions run #4: SUCCESS (19/19 steps), exact application SHA:** `fa12415bbab5251334f2cdb5adf39043fdcbf6d3`.
+- APK artifact: `LabVerse-Android-debug-4`, artifact ID `18113719304`, archive size 4,109,188 bytes; expires 28-Jan-2027. Download from https://github.com/snchat78-svg/LabVerse/actions/runs/52449839231 (Artifacts section).
+- APK name: `LabVerse-debug.apk`; size **4,471,145 bytes**; package `com.labverse.app`; version `1.0` / code `1`; min SDK 24; target/compile SDK 36. APK ZIP integrity passed and package identity was checked with Android build tools.
+- APK SHA-256: `7778d378eaa2784a40f8318d53167baea8962045571a9f5b1a2925041d254ad7`.
+- Uploaded artifact ZIP SHA-256: `62405813fb3737121cb5c9c8313fd23d75e10f118cd097590dd72d0c435ee817`.
+- Android job passed SDK installation, locked web dependencies, pinned Capacitor 8.7.2, TypeScript, Vite production build, Android/PWA preflight, Capacitor Android project generation/sync, Gradle `assembleDebug`, package/ZIP/hash verification and artifact upload.
+- Existing React/PWA source and offline service worker are packaged locally inside the APK. This is a **debug/test-signed build**, not a Play Store release; it has no production signing key. Do not assume a future release APK will install as an in-place update of this debug build.
+- This APK build does **not** close real-phone validation: test handset/build/browser, first launch, offline use, local draft restore, lifecycle and five timing samples remain to be observed. Keep Phase 3 PARTIAL; do not mark A1–A12 PASS from CI or APK artifact existence.
+- Exact next work: install this APK on an explicitly chosen LabVerse test phone; record actual phone model, Android version/build, browser/WebView version, free storage, install/launch behavior, screenshots of repeatable issues, and run the dedicated APK smoke test. Separately complete the existing Hindi PWA A1–A12 checklist with its five manual timings. Do not clear PWA site data or claim cloud sync.
+- APK build report: `docs/PHASE_3_ANDROID_APK_BOOTSTRAP_2026_12_29.md`.
+
+---
+
 ## 2026-12-29 — Capacitor web asset output path aligned with existing Vite build
 
 - The API 36-compatible run #3 (https://github.com/snchat78-svg/LabVerse/actions/runs/52449570119) successfully installed the SDK, installed Capacitor 8.7.2, passed TypeScript and built the production web app. It then failed the Android preflight because the test assumed app/dist.
