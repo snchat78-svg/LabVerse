@@ -3,6 +3,7 @@ import {
   reviewResearchDataset,
   summarizeResearchMeasurement
 } from "./researchDataQuality.js";
+import {discoverCandidateEmpiricalModel} from "./researchModelDiscovery.js";
 
 function safeText(value) {
   return typeof value === "string" && value.trim() ? value.trim() : "Not recorded";
@@ -38,6 +39,7 @@ export function buildResearchAnalysisReport(dataset, generatedAt = new Date().to
   const quality = reviewResearchDataset(input);
   const trend = fitExploratoryLinearTrend(input);
   const measurement = summarizeResearchMeasurement(input);
+  const modelDiscovery = discoverCandidateEmpiricalModel(input);
   const pairs = Array.isArray(input.pairs) ? input.pairs : [];
   const lines = [
     "# LabVerse Research Studio — analysis report",
@@ -110,9 +112,22 @@ export function buildResearchAnalysisReport(dataset, generatedAt = new Date().to
   } else {
     lines.push("- Status: " + trend.status, "- No fit was produced.", ...(trend.notes || []).map(note => "- " + note));
   }
-  lines.push(
-    "",
-    "## Declared instrument metadata",
+  lines.push("", "## Candidate empirical pattern discovery", "");
+  lines.push("- Status: " + modelDiscovery.status);
+  lines.push("- Complete pairs: " + modelDiscovery.sampleCount + "; distinct X values: " + modelDiscovery.uniqueXCount);
+  if (modelDiscovery.candidate) {
+    lines.push(
+      "- Candidate: " + modelDiscovery.candidate.label + " — independent confirmation required.",
+      "- Candidate equation: " + modelDiscovery.candidate.equation,
+      "- Observed X domain: " + numberText(modelDiscovery.candidate.minimumX) + " to " + numberText(modelDiscovery.candidate.maximumX),
+      "- Leave-one-out RMSE: " + numberText(modelDiscovery.candidate.cvRmse),
+      "- No extrapolation, causal claim or law verification."
+    );
+  }
+  for (const model of modelDiscovery.comparisons || []) lines.push("- " + model.label + " — leave-one-out RMSE: " + numberText(model.cvRmse));
+  if (modelDiscovery.excludedRows?.length) lines.push("- Invalid/incomplete rows excluded from model calculations only: " + listOrNone(modelDiscovery.excludedRows));
+  for (const note of modelDiscovery.notes || []) lines.push("- " + note);
+  lines.push("", "## Declared instrument metadata",
     "",
     instrumentSection("X instrument", measurement.xInstrument, input.xInstrumentUncertainty),
     "",

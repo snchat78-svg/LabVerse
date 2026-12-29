@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {reviewResearchDataset, matchExpectedRanges, fitExploratoryLinearTrend, summarizeResearchMeasurement} from "../src/researchDataQuality.js";
 import {SOURCE_BACKED_EXPECTED_RANGES} from "../src/expectedRangeRegistry.js";
+import {discoverCandidateEmpiricalModel} from "../src/researchModelDiscovery.js";
 
 const empty = reviewResearchDataset({pairs:[]});
 assert.equal(empty.status,"NO_DATA");
@@ -279,3 +280,41 @@ assert.equal(noRepeatedX.repeatability.status,"NO_REPEATED_X_GROUPS");
 assert.deepEqual(noRepeatedX.repeatability.groups,[]);
 
 console.log("Declared instrument precision and repeatability tests: explicit positive uncertainty retained as entered, missing/invalid precision or method provenance blocks summaries, same-X sample SD/range computed separately, no input mutation PASS.");
+
+
+const linearDiscoveryInput = {pairs:[
+  {x:"1",y:"3"},{x:"2",y:"5"},{x:"3",y:"7"},
+  {x:"4",y:"9"},{x:"5",y:"11"},{x:"6",y:"13"}
+]};
+const linearDiscoveryBefore = structuredClone(linearDiscoveryInput);
+const linearDiscovery = discoverCandidateEmpiricalModel(linearDiscoveryInput);
+assert.equal(linearDiscovery.status,"CANDIDATE_NEEDS_CONFIRMATION");
+assert.equal(linearDiscovery.candidate.id,"linear");
+assert.equal(linearDiscovery.comparisons.length,3);
+assert.ok(linearDiscovery.candidate.cvRmse < linearDiscovery.comparisons[0].cvRmse);
+assert.match(linearDiscovery.notes.join(" "),/not a scientific law/);
+assert.deepEqual(linearDiscoveryInput,linearDiscoveryBefore,"model discovery must not mutate raw readings");
+
+const quadraticDiscovery = discoverCandidateEmpiricalModel({pairs:[
+  {x:"0",y:"1"},{x:"1",y:"4"},{x:"2",y:"9"},{x:"3",y:"16"},
+  {x:"4",y:"25"},{x:"5",y:"36"},{x:"6",y:"49"},{x:"7",y:"64"}
+]});
+assert.equal(quadraticDiscovery.status,"CANDIDATE_NEEDS_CONFIRMATION");
+assert.equal(quadraticDiscovery.candidate.id,"quadratic");
+assert.ok(quadraticDiscovery.candidate.cvRmse < quadraticDiscovery.comparisons[1].cvRmse * 0.9);
+
+const tooFewForDiscovery = discoverCandidateEmpiricalModel({pairs:[
+  {x:"1",y:"2"},{x:"2",y:"4"},{x:"3",y:"6"},{x:"4",y:"8"},{x:"5",y:"10"}
+]});
+assert.equal(tooFewForDiscovery.status,"NEEDS_MORE_DATA");
+assert.equal(tooFewForDiscovery.candidate,null);
+const tooFewUniqueX = discoverCandidateEmpiricalModel({pairs:[
+  {x:"1",y:"2"},{x:"1",y:"3"},{x:"1",y:"4"},{x:"2",y:"5"},{x:"2",y:"6"},{x:"2",y:"7"}
+]});
+assert.equal(tooFewUniqueX.status,"NEEDS_MORE_DATA");
+const constantDiscovery = discoverCandidateEmpiricalModel({pairs:[
+  {x:"1",y:"7"},{x:"2",y:"7"},{x:"3",y:"7"},{x:"4",y:"7"},{x:"5",y:"7"},{x:"6",y:"7"}
+]});
+assert.equal(constantDiscovery.status,"NO_CLEAR_PATTERN");
+assert.equal(constantDiscovery.candidate,null);
+console.log("Research model discovery tests: linear/quadratic candidate detection, leave-one-out comparison, minimum data gates, constant-baseline rejection and raw-data immutability PASS.");

@@ -19,6 +19,7 @@ type Props = {
 const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 const ResearchMeasurementSummaryPanel = lazy(() => import("./ResearchMeasurementSummaryPanel"));
 const ResearchExploratoryFitPanel = lazy(() => import("./ResearchExploratoryFitPanel"));
+const ResearchModelDiscoveryPanel = lazy(() => import("./ResearchModelDiscoveryPanel"));
 
 async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
   const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
@@ -66,6 +67,9 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
       </div>
       <Suspense fallback={<p role="status">Loading exploratory fit…</p>}>
         <ResearchExploratoryFitPanel dataset={dataset} trend={trend}/>
+      </Suspense>
+      <Suspense fallback={<p role="status">Loading candidate model comparison…</p>}>
+        <ResearchModelDiscoveryPanel dataset={dataset}/>
       </Suspense>
       <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
         <ResearchInstrumentMetadataFields

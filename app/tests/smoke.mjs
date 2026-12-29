@@ -2345,6 +2345,13 @@ async function main() {
     assert.match(await page.locator("#research-linear-fit details").innerText(), /Residual/);
     results.push("Research Studio runs an exploratory least-squares fit with observed-range graph and residuals while retaining all complete raw pairs and clearly withholding law/causal claims");
 
+    const candidateDiscoveryText = await page.locator("#research-model-discovery").innerText();
+    assert.match(candidateDiscoveryText, /Candidate rule discovery/);
+    assert.match(candidateDiscoveryText, /leave-one-out/i);
+    assert.match(candidateDiscoveryText, /not a scientific law/i);
+    assert.match(candidateDiscoveryText, /NEEDS MORE DATA|NO CLEAR PATTERN|CANDIDATE NEEDS CONFIRMATION/);
+    results.push("Research Studio compares candidate empirical relationships using leave-one-out validation and withholds law claims");
+
     const repeatabilityConfirmation = page.locator("#research-repeatability-confirmation");
     assert.equal(await repeatabilityConfirmation.isChecked(), false,
       "same-X group statistics must not imply independent repeated readings by default");

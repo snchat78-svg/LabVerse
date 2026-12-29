@@ -42,3 +42,15 @@ test("empty dataset produces a review-only report with no fit",()=>{
  const r=buildResearchAnalysisReport({...dataset,pairs:[]});assert.match(r,/No fit was produced/);
  assert.match(r,/Complete pairs: 0 \/ 0/);assert.match(r,/Raw paired observations/);
 });
+
+test("report includes cross-validated candidate-pattern comparison without claiming a law",()=>{
+ const r=buildResearchAnalysisReport({...dataset,pairs:[
+  {x:"1",y:"3"},{x:"2",y:"5"},{x:"3",y:"7"},
+  {x:"4",y:"9"},{x:"5",y:"11"},{x:"6",y:"13"}
+ ]});
+ assert.match(r,/Candidate empirical pattern discovery/);
+ assert.match(r,/CANDIDATE_NEEDS_CONFIRMATION/);
+ assert.match(r,/independent confirmation required/i);
+ assert.match(r,/leave-one-out RMSE/i);
+ assert.match(r,/not a scientific law/i);
+});
