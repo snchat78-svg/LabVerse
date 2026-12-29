@@ -89,6 +89,17 @@ jobs:
           sha256sum artifacts/LabVerse-debug.apk | tee artifacts/SHA256SUMS.txt
           stat -c "APK_BYTES=%s" artifacts/LabVerse-debug.apk
 
+      - name: Boot Android API 36 emulator and smoke-test APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -gpu swiftshader_indirect
+          disable-animations: true
+          script: bash app/scripts/android-emulator-smoke.sh
+
       - name: Upload installable debug APK and verification metadata
         uses: actions/upload-artifact@v4
         with:
@@ -97,5 +108,11 @@ jobs:
             app/artifacts/LabVerse-debug.apk
             app/artifacts/SHA256SUMS.txt
             app/artifacts/apk-metadata.txt
+            app/artifacts/android-emulator-foreground-activity.txt
+            app/artifacts/android-emulator-process-id.txt
+            app/artifacts/android-emulator-package-path.txt
+            app/artifacts/android-emulator-smoke.png
+            app/artifacts/android-emulator-window.xml
+            app/artifacts/android-emulator-crash-buffer.txt
           if-no-files-found: error
           retention-days: 30
