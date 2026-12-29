@@ -50,11 +50,11 @@ assert.ok(evidenceUploadBlock.includes("if: always()")
 
 
 const smokeScript = readFileSync(resolve(appRoot, "scripts/android-emulator-smoke.sh"), "utf8");
-assert.match(smokeScript, /adb exec-out screencap -p > "\\$artifacts\\/android-emulator-smoke\\.png"/,
+assert.ok(smokeScript.includes('adb exec-out screencap -p > "$artifacts/android-emulator-smoke.png"'),
   "Emulator screenshots must stream to the runner workspace instead of shared storage");
-assert.match(smokeScript, /uiautomator dump \\/data\\/local\\/tmp\\/labverse-emulator-window\\.xml/,
+assert.ok(smokeScript.includes("uiautomator dump /data/local/tmp/labverse-emulator-window.xml"),
   "UI hierarchy must use an emulator-writable temporary path");
-assert.doesNotMatch(smokeScript, /screencap -p \\/sdcard\\//,
+assert.ok(!smokeScript.includes("screencap -p /sdcard/"),
   "Do not regress to the permission-restricted shared-storage screenshot target");
 
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
