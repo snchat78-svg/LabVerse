@@ -25,9 +25,11 @@ assert.equal(manifest.scope, "./", "Packaged PWA scope must remain relative to t
 assert.equal(manifest.lang, "en", "Existing learner-facing app language must be preserved");
 
 const androidWorkflow = readFileSync(resolve(appRoot, "../.github/workflows/labverse-android-apk.yml"), "utf8");
-const emulatorStep = androidWorkflow.match(/- name: Boot Android API 36 emulator and smoke-test APK([\\s\\S]*?)(?=\\n      - name:|$)/)?.[1];
-assert.ok(emulatorStep, "Android APK CI must keep its emulator install/launch smoke-test step");
-assert.match(emulatorStep, /ANDROID_I_WANT_MY_TCG:\\s*["']?yes["']?/,
+const emulatorStepStart = androidWorkflow.indexOf("- name: Boot Android API 36 emulator and smoke-test APK");
+assert.notEqual(emulatorStepStart, -1, "Android APK CI must keep its emulator install/launch smoke-test step");
+const nextStepStart = androidWorkflow.indexOf("\n      - name:", emulatorStepStart + 1);
+const emulatorStep = androidWorkflow.slice(emulatorStepStart, nextStepStart < 0 ? undefined : nextStepStart);
+assert.ok(emulatorStep.includes('ANDROID_I_WANT_MY_TCG: "yes"'),
   "GitHub Linux runners need explicit QEMU TCG software emulation when hardware acceleration is disabled");
 
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
