@@ -1,3 +1,18 @@
+## 2026-12-29 — APK #9 artifact confirmed; emulator smoke narrowed to screenshot permission issue
+
+**Exact main SHA:** `e1d99b4345fe6b87ccd951160092be98456cc42e`.
+
+- Android APK workflow [run #9](https://github.com/snchat78-svg/LabVerse/actions/runs/52514556611): APK build, TypeScript, Vite production build, Android/PWA preflight, Capacitor sync, Gradle `assembleDebug`, package identity, ZIP integrity, SHA-256 verification and APK artifact upload all **PASSED** (steps 1–15).
+- Downloadable artifact is `LabVerse-Android-debug-9`, artifact ID `18140648777`, 4,109,188-byte ZIP, expires 28-Jan-2027. The separate emulator evidence artifact is `LabVerse-Android-emulator-smoke-9`, ID `18143167399`.
+- Emulator boot now succeeds (boot completed after about 772 seconds), `com.labverse.app` installs successfully, launcher intent is sent, and the smoke script reaches the screenshot stage. The job then fails because `adb shell screencap -p /sdcard/labverse-emulator-smoke.png` returns `Permission denied`. This is a screenshot-path permission issue, not an APK/Gradle/package-install failure. Foreground/process files were generated; only three evidence files were uploaded because screenshot capture stopped the script. Do not mark emulator smoke PASS yet.
+- Exact-head React checks [run #896](https://github.com/snchat78-svg/LabVerse/actions/runs/52514556573): **SUCCESS, 32/32 steps**. Scientific source-data integrity [run #835](https://github.com/snchat78-svg/LabVerse/actions/runs/52514556606): **SUCCESS, 149/149 steps**.
+- PWA deployment [run #159](https://github.com/snchat78-svg/LabVerse/actions/runs/52515337131): typecheck, data, production build, browser acceptance, Pages artifact upload all passed; deploy-pages then failed to find the uploaded `github-pages` artifact metadata (`Found 0 artifact(s)`). Treat this as a deployment/artifact lookup failure, not an app-build failure; latest deployment on exact SHA `e1d99b4` is not confirmed.
+- Current coarse phase state from the roadmap remains: Phase 1.1 **IN PROGRESS**; Phase 2 **BLOCKED**; Phase 3 **PARTIAL**; Phase 4 **DONE**; Phase 4.1 **IN PROGRESS**; Phases 5–6 **NOT STARTED**. The roadmap does not define a weighted project-completion percentage; do not invent one.
+- No learner-facing app runtime, experiment content, scientific source evidence, or simulation behavior changed in this CI-only checkpoint. The Android output remains a debug/test-signed package, not a Play Store release.
+- **Next exact work:** change screenshot capture to stream directly from `adb exec-out screencap -p` into the workspace artifact (avoid writing to shared `/sdcard`), add a regression assertion, rerun exact-main APK smoke and require foreground activity + live PID + screenshot + UI hierarchy + crash-buffer result. Separately retry Pages deployment or diagnose artifact metadata lookup. Then perform real handset acceptance and the Hindi PWA A1–A12/five timing samples on an explicitly selected LabVerse test phone; keep Phase 3 PARTIAL until observed.
+
+---
+
 ## 2026-12-29 — APK artifact publication made independent of emulator boot
 
 - Rechecked Android APK Actions run [#8](https://github.com/snchat78-svg/LabVerse/actions/runs/52464173961), exact head `b6afa9b38a75504ba6106ab0c1a577dff19487bc`. TypeScript, production web build, Android/PWA preflight, Capacitor sync, Gradle `assembleDebug`, APK package identity, ZIP integrity and SHA-256 verification all **PASSED** (steps 1–14).
