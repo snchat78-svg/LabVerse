@@ -3,6 +3,8 @@ import {fitExploratoryLinearTrend, reviewResearchDataset} from "./researchDataQu
 import type {
   ResearchDatasetQualityInput,
 } from "./researchDataQuality.js";
+import type {FrozenResearchCandidate} from "./researchModelValidation.js";
+import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
 
 type InstrumentMetadataField =
   | "xInstrumentName" | "xInstrumentUncertainty" | "xInstrumentReference"
@@ -17,6 +19,24 @@ type Props = {
   maxReferenceLength: number;
   frozenCandidate: FrozenResearchCandidate | null;
   onFreezeCandidate: (candidate: CandidateEmpiricalModel) => void;
+  validationDataset: ResearchDatasetQualityInput & {
+    xVariableName:string; xVariableDefinition:string; xUnit:string;
+    yVariableName:string; yVariableDefinition:string; yUnit:string;
+    sourceMethodReference:string; provenanceStatus:"NOT_PROVIDED"|"REFERENCE_RECORDED_NOT_VERIFIED";
+    xInstrumentName:string; xInstrumentUncertainty:string; xInstrumentReference:string;
+    yInstrumentName:string; yInstrumentUncertainty:string; yInstrumentReference:string;
+    origin:"LEARNER_ENTERED"|"IMPORTED"; repeatabilityConditionsConfirmed:boolean;
+  };
+  validationDatasetId:string;
+  validationIndependenceConfirmed:boolean;
+  onValidationDatasetIdChange:(value:string)=>void;
+  onValidationIndependenceChange:(value:boolean)=>void;
+  onValidationTextChange:(field:ResearchDatasetTextField,value:string)=>void;
+  onValidationOriginChange:(value:"LEARNER_ENTERED"|"IMPORTED")=>void;
+  onValidationPairChange:(index:number,field:"x"|"y",value:string)=>void;
+  onAddValidationPair:()=>void;
+  onRemoveValidationPair:(index:number)=>void;
+  onCopyValidationIdentity:()=>void;
 };
 const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 const ResearchMeasurementSummaryPanel = lazy(() => import("./ResearchMeasurementSummaryPanel"));
@@ -40,6 +60,7 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
 
 export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength, frozenCandidate, onFreezeCandidate}: Props) {
   const [showModelDiscovery, setShowModelDiscovery] = useState(false);
+  const [showIndependentValidation, setShowIndependentValidation] = useState(false);
   // Repeatability confirmation stays in the lazy measurement summary.
   // The dataset owner clears the learner assertion on protocol/data edits.
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
@@ -80,6 +101,29 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
       {showModelDiscovery && (
         <Suspense fallback={<p role="status">Loading candidate model comparison…</p>}>
           <ResearchModelDiscoveryPanel dataset={dataset} frozenCandidate={frozenCandidate} onFreeze={onFreezeCandidate}/>
+        </Suspense>
+      )}
+      <button id="research-independent-validation-toggle" type="button" className="export-draft-button"
+        aria-expanded={showIndependentValidation}
+        onClick={() => setShowIndependentValidation(value => !value)}>
+        {showIndependentValidation ? "Hide independent validation" : "Open independent validation"}
+      </button>
+      {showIndependentValidation && (
+        <Suspense fallback={<p role="status">Loading independent validation tools…</p>}>
+          <ResearchIndependentValidationPanel
+            dataset={validationDataset}
+            datasetId={validationDatasetId}
+            independenceConfirmed={validationIndependenceConfirmed}
+            frozenCandidate={frozenCandidate}
+            onDatasetIdChange={onValidationDatasetIdChange}
+            onIndependenceChange={onValidationIndependenceChange}
+            onTextChange={onValidationTextChange}
+            onOriginChange={onValidationOriginChange}
+            onPairChange={onValidationPairChange}
+            onAddPair={onAddValidationPair}
+            onRemovePair={onRemoveValidationPair}
+            onCopyVariableIdentity={onCopyValidationIdentity}
+          />
         </Suspense>
       )}
       <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>

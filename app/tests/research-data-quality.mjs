@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {reviewResearchDataset, matchExpectedRanges, fitExploratoryLinearTrend, summarizeResearchMeasurement} from "../src/researchDataQuality.js";
 import {SOURCE_BACKED_EXPECTED_RANGES} from "../src/expectedRangeRegistry.js";
 import {discoverCandidateEmpiricalModel} from "../src/researchModelDiscovery.js";
+import {evaluateFrozenCandidate} from "../src/researchModelValidation.js";
 
 const empty = reviewResearchDataset({pairs:[]});
 assert.equal(empty.status,"NO_DATA");
@@ -318,3 +319,63 @@ const constantDiscovery = discoverCandidateEmpiricalModel({pairs:[
 assert.equal(constantDiscovery.status,"NO_CLEAR_PATTERN");
 assert.equal(constantDiscovery.candidate,null);
 console.log("Research model discovery tests: linear/quadratic candidate detection, leave-one-out comparison, minimum data gates, constant-baseline rejection and raw-data immutability PASS.");
+
+const discoveryValidationTraining = {
+  xVariableName:"Input setting",
+  xVariableDefinition:"Controlled input reading recorded at the marked position.",
+  xUnit:"unit",
+  yVariableName:"Measured response",
+  yVariableDefinition:"Instrument response at the fixed sampling time.",
+  yUnit:"response-unit",
+  origin:"LEARNER_ENTERED",
+  sourceMethodReference:"Discovery test protocol reference; not authenticated.",
+  provenanceStatus:"REFERENCE_RECORDED_NOT_VERIFIED",
+  xInstrumentName:"Synthetic input instrument",
+  xInstrumentUncertainty:"0.1",
+  xInstrumentReference:"Synthetic test reference",
+  yInstrumentName:"Synthetic response instrument",
+  yInstrumentUncertainty:"0.1",
+  yInstrumentReference:"Synthetic test reference",
+  repeatabilityConditionsConfirmed:false,
+  pairs:[{x:"1",y:"3"},{x:"2",y:"5"},{x:"3",y:"7"},{x:"4",y:"9"},{x:"5",y:"11"},{x:"6",y:"13"}]
+};
+const independentDiscovery = discoverCandidateEmpiricalModel(discoveryValidationTraining);
+assert.equal(independentDiscovery.status,"CANDIDATE_NEEDS_CONFIRMATION");
+const frozenForValidation = {
+  frozenAt:"2026-12-30T00:00:00.000Z",
+  discoveryDataset:structuredClone(discoveryValidationTraining),
+  candidate:structuredClone(independentDiscovery.candidate)
+};
+const validationDataset = {
+  ...discoveryValidationTraining,
+  sourceMethodReference:"Separately acquired validation protocol, record V-01; not authenticated.",
+  pairs:[{x:"1.5",y:"4"},{x:"2.5",y:"6"},{x:"4.5",y:"10"},{x:"5.5",y:"12"}]
+};
+const validationBefore=structuredClone(validationDataset);
+const validated = evaluateFrozenCandidate(frozenForValidation,validationDataset,"VALIDATION-SET-01",true);
+assert.equal(validated.status,"EVALUATED_NOT_VERIFIED");
+assert.equal(validated.sampleCount,4);
+assert.ok(validated.metrics.rmse<1e-10,"the frozen linear candidate should exactly predict the clean held-out synthetic readings");
+assert.deepEqual(validationDataset,validationBefore,"validation must not mutate independent raw rows");
+assert.deepEqual(frozenForValidation.discoveryDataset,discoveryValidationTraining,"frozen discovery snapshot must remain separate");
+assert.match(validated.notes.join(" "),/never used to refit/);
+
+const blockedIndependence=evaluateFrozenCandidate(frozenForValidation,validationDataset,"",false);
+assert.equal(blockedIndependence.status,"BLOCKED_INDEPENDENCE_NOT_DECLARED");
+const blockedSource=evaluateFrozenCandidate(frozenForValidation,
+ {...validationDataset,sourceMethodReference:"",provenanceStatus:"NOT_PROVIDED"},"VALIDATION-SET-02",true);
+assert.equal(blockedSource.status,"BLOCKED_VALIDATION_PROVENANCE");
+const mismatchedUnits=evaluateFrozenCandidate(frozenForValidation,
+ {...validationDataset,xUnit:"cm"},"VALIDATION-SET-03",true);
+assert.equal(mismatchedUnits.status,"BLOCKED_VARIABLE_IDENTITY_MISMATCH");
+const duplicatedDiscovery=evaluateFrozenCandidate(frozenForValidation,
+ {...validationDataset,pairs:structuredClone(discoveryValidationTraining.pairs)},"VALIDATION-SET-04",true);
+assert.equal(duplicatedDiscovery.status,"REVIEW_IDENTICAL_RAW_ROWS");
+const outOfDomain=evaluateFrozenCandidate(frozenForValidation,
+ {...validationDataset,pairs:[{x:"7",y:"15"}]},"VALIDATION-SET-05",true);
+assert.equal(outOfDomain.status,"NO_IN_DOMAIN_READINGS");
+assert.deepEqual(outOfDomain.outOfDomainRows,[1]);
+const malformedValidation=evaluateFrozenCandidate(frozenForValidation,
+ {...validationDataset,pairs:[{x:"not numeric",y:"5"}]},"VALIDATION-SET-06",true);
+assert.equal(malformedValidation.status,"BLOCKED_INVALID_VALIDATION_ROWS");
+console.log("Independent frozen-candidate validation tests: distinct dataset, no refit, raw data immutability, provenance/identity gates, duplicate data review and no-extrapolation boundaries PASS.");

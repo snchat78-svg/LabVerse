@@ -8,6 +8,7 @@ type Dataset = ResearchDatasetQualityInput & {
   yVariableName:string; yVariableDefinition:string; yUnit:string;
   origin:"LEARNER_ENTERED"|"IMPORTED";
   sourceMethodReference:string;
+  provenanceStatus:"NOT_PROVIDED"|"REFERENCE_RECORDED_NOT_VERIFIED";
   xInstrumentName:string; xInstrumentUncertainty:string; xInstrumentReference:string;
   yInstrumentName:string; yInstrumentUncertainty:string; yInstrumentReference:string;
   repeatabilityConditionsConfirmed:boolean;

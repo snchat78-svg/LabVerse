@@ -2348,6 +2348,14 @@ async function main() {
     assert.equal(await page.locator("#research-model-discovery").count(), 0,
       "candidate discovery must stay unloaded until the learner opens it");
     await page.locator("#research-model-discovery-toggle").click();
+    assert.equal(await page.locator("#research-independent-validation").count(),0,
+      "independent validation tools must remain on-demand until explicitly opened");
+    await page.locator("#research-independent-validation-toggle").click();
+    const blockedValidationText = await page.locator("#research-validation-results").innerText();
+    assert.match(blockedValidationText, /NO FROZEN CANDIDATE/);
+    assert.match(blockedValidationText, /Freeze a candidate model/);
+    results.push("Independent validation stays lazy, keeps the discovery dataset distinct and blocks until a frozen candidate exists");
+
     const candidateDiscoveryText = await page.locator("#research-model-discovery").innerText();
     assert.match(candidateDiscoveryText, /Candidate rule discovery/);
     assert.match(candidateDiscoveryText, /leave-one-out/i);

@@ -55,6 +55,8 @@ function measureDerived<T>(id: string, calculate: () => T): T {
 const ObservationNotebook = lazy(() => import("./ObservationNotebook"));
 const ResearchDatasetQualityPanel = lazy(() => import("./ResearchDatasetQualityPanel"));
 import type { InstrumentTransfer } from "./instrumentTransfer";
+import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
+import type {FrozenResearchCandidate} from "./researchModelValidation.js";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
 const SpherometerCalculator = lazy(() => import("./SpherometerCalculator"));
@@ -191,16 +193,21 @@ type ResearchDraft = {
   dependentVariable: string; controls: string; protocolObjective: string; methodProvenance: string;
   materialsEquipmentReferences: string; samplePlan: string; plannedRepeats: string;
   measurementPlan: string; environmentConditions: string; analysisPlan: string; stoppingRule: string;
-  safetyReviewStatus: SafetyReviewStatus; safetyReviewReference: string; dataset: ResearchDataset;
+  safetyReviewStatus: SafetyReviewStatus; safetyReviewReference: string;
+  dataset: ResearchDataset;
+  frozenCandidate: FrozenResearchCandidate | null;
+  validationDataset: ResearchDataset;
+  validationDatasetId: string;
+  validationDatasetIndependenceConfirmed: boolean;
 };
 type ResearchDraftLoad = {
   draft: ResearchDraft;
   status: "empty" | "saved" | "migrated" | "invalid" | "unavailable";
 };
-type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid";
-type ResearchDraftEnvelope = { schemaVersion: 6; savedAt: string; draft: ResearchDraft };
+type ResearchDraftStatus = ResearchDraftLoad["status"] | "exported" | "import-error" | "protocol-invalid" | "dataset-invalid" | "validation-invalid";
+type ResearchDraftEnvelope = { schemaVersion: 7; savedAt: string; draft: ResearchDraft };
 const RESEARCH_DRAFT_STORAGE_KEY = "labverse.research-studio.draft.v1";
-const RESEARCH_DRAFT_SCHEMA_VERSION = 6;
+const RESEARCH_DRAFT_SCHEMA_VERSION = 7;
 const RESEARCH_DATASET_MAX_DEFINITION_LENGTH = 1000;
 const RESEARCH_DRAFT_MAX_FIELD_LENGTH = 5000;
 const RESEARCH_DRAFT_MAX_IMPORT_BYTES = 1024 * 1024;
@@ -209,12 +216,13 @@ const RESEARCH_DATASET_MAX_VALUE_LENGTH = 64;
 const LEGACY_RESEARCH_DRAFT_FIELDS = [
   "question", "hypothesis", "alternative", "independentVariable", "dependentVariable", "controls"
 ] as const;
-const RESEARCH_DRAFT_FIELDS: (keyof Omit<ResearchDraft, "dataset">)[] = [
+const RESEARCH_DRAFT_FIELDS: (keyof Omit<ResearchDraft, "dataset" | "frozenCandidate" | "validationDataset" | "validationDatasetId" | "validationDatasetIndependenceConfirmed">)[] = [
   "question", "hypothesis", "alternative", "independentVariable", "dependentVariable", "controls",
   "protocolObjective", "methodProvenance", "materialsEquipmentReferences", "samplePlan",
   "plannedRepeats", "measurementPlan", "environmentConditions", "analysisPlan", "stoppingRule",
   "safetyReviewStatus", "safetyReviewReference"
 ];
+const RESEARCH_DRAFT_FIELDS_V7 = [...RESEARCH_DRAFT_FIELDS, "validationDatasetId"] as const;
 const EMPTY_RESEARCH_DATASET: ResearchDataset = {
   xVariableName: "", xVariableDefinition: "", xUnit: "",
   yVariableName: "", yVariableDefinition: "", yUnit: "",
@@ -230,10 +238,16 @@ const EMPTY_RESEARCH_DRAFT: ResearchDraft = {
   dependentVariable: "", controls: "", protocolObjective: "", methodProvenance: "",
   materialsEquipmentReferences: "", samplePlan: "", plannedRepeats: "",
   measurementPlan: "", environmentConditions: "", analysisPlan: "", stoppingRule: "",
-  safetyReviewStatus: "NOT_REVIEWED", safetyReviewReference: "", dataset: EMPTY_RESEARCH_DATASET
+  safetyReviewStatus: "NOT_REVIEWED", safetyReviewReference: "", dataset: EMPTY_RESEARCH_DATASET,
+  frozenCandidate: null, validationDataset: EMPTY_RESEARCH_DATASET, validationDatasetId: "",
+  validationDatasetIndependenceConfirmed: false
 };
 function createEmptyResearchDraft(): ResearchDraft {
-  return {...EMPTY_RESEARCH_DRAFT, dataset: {...EMPTY_RESEARCH_DATASET, pairs: []}};
+  return {
+    ...EMPTY_RESEARCH_DRAFT,
+    dataset: {...EMPTY_RESEARCH_DATASET, pairs: []},
+    validationDataset: {...EMPTY_RESEARCH_DATASET, pairs: []}
+  };
 }
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -317,6 +331,38 @@ function parseResearchDataset(value: unknown, legacySchemaV3 = false, legacyPrec
     pairs
   };
 }
+function parseFrozenResearchCandidate(value: unknown): FrozenResearchCandidate | null {
+  if (!isRecord(value) || typeof value.frozenAt !== "string" ||
+      !Number.isFinite(Date.parse(value.frozenAt)) || !isRecord(value.candidate)) return null;
+  const discoveryDataset = parseResearchDataset(value.discoveryDataset);
+  if (!discoveryDataset) return null;
+  const candidate = value.candidate;
+  const expectedTerms = candidate.id === "linear" ? 2 : candidate.id === "quadratic" ? 3 : 0;
+  if (!expectedTerms || !Array.isArray(candidate.coefficients) ||
+      candidate.coefficients.length !== expectedTerms ||
+      !candidate.coefficients.every(Number.isFinite) ||
+      !Number.isFinite(candidate.xCenter) || !Number.isFinite(candidate.xScale) || candidate.xScale <= 0 ||
+      !Number.isFinite(candidate.minimumX) || !Number.isFinite(candidate.maximumX) ||
+      candidate.minimumX > candidate.maximumX ||
+      typeof candidate.label !== "string" || !candidate.label.trim() ||
+      typeof candidate.equation !== "string" || !candidate.equation.trim() ||
+      !Number.isFinite(candidate.cvRmse)) return null;
+  return {
+    frozenAt: value.frozenAt,
+    discoveryDataset,
+    candidate: {
+      id: candidate.id,
+      label: candidate.label,
+      coefficients: [...candidate.coefficients],
+      xCenter: candidate.xCenter,
+      xScale: candidate.xScale,
+      minimumX: candidate.minimumX,
+      maximumX: candidate.maximumX,
+      equation: candidate.equation,
+      cvRmse: candidate.cvRmse
+    }
+  };
+}
 function hasResearchDraftContent(draft: ResearchDraft): boolean {
   const protocolText = RESEARCH_DRAFT_FIELDS.some(field =>
     field !== "safetyReviewStatus" && draft[field].trim().length > 0
@@ -331,16 +377,27 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
   const datasetPairs = dataset.pairs.some(pair =>
     pair.x.trim().length > 0 || pair.y.trim().length > 0
   );
-  return protocolText || datasetMetadata || datasetPairs || dataset.origin !== "LEARNER_ENTERED";
+  const validation = draft.validationDataset;
+  const validationMetadata = [
+    validation.xVariableName, validation.xVariableDefinition, validation.xUnit,
+    validation.yVariableName, validation.yVariableDefinition, validation.yUnit,
+    validation.sourceMethodReference, validation.xInstrumentName, validation.xInstrumentUncertainty,
+    validation.xInstrumentReference, validation.yInstrumentName, validation.yInstrumentUncertainty,
+    validation.yInstrumentReference
+  ].some(value => value.trim().length > 0) || validation.repeatabilityConditionsConfirmed;
+  const validationPairs = validation.pairs.some(pair => pair.x.trim().length > 0 || pair.y.trim().length > 0);
+  return protocolText || datasetMetadata || datasetPairs || dataset.origin !== "LEARNER_ENTERED" ||
+    validationMetadata || validationPairs || validation.origin !== "LEARNER_ENTERED" ||
+    draft.validationDatasetId.trim().length > 0 || draft.validationDatasetIndependenceConfirmed ||
+    draft.frozenCandidate !== null;
 }
 function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
-  if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2 &&
-      value.schemaVersion !== 3 && value.schemaVersion !== 4 && value.schemaVersion !== 5 &&
-      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) ||
+  if (!isRecord(value) || ![1, 2, 3, 4, 5, 6, 7].includes(Number(value.schemaVersion)) ||
       typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
       !isRecord(value.draft)) return null;
   const draftRecord = value.draft;
-  const fields = value.schemaVersion === 1 ? LEGACY_RESEARCH_DRAFT_FIELDS : RESEARCH_DRAFT_FIELDS;
+  const fields = value.schemaVersion === 1 ? LEGACY_RESEARCH_DRAFT_FIELDS
+    : value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION ? RESEARCH_DRAFT_FIELDS_V7 : RESEARCH_DRAFT_FIELDS;
   if (!fields.every(field => typeof draftRecord[field] === "string" &&
       (draftRecord[field] as string).length <= RESEARCH_DRAFT_MAX_FIELD_LENGTH)) return null;
 
@@ -354,16 +411,29 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
         status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
     if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
   }
-  if (value.schemaVersion === 3 || value.schemaVersion === 4 || value.schemaVersion === 5 ||
-      value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION) {
+  if ([3, 4, 5, 6, 7].includes(Number(value.schemaVersion))) {
     const dataset = parseResearchDataset(
       draftRecord.dataset,
       value.schemaVersion === 3,
       value.schemaVersion === 3 || value.schemaVersion === 4,
-      value.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION
+      value.schemaVersion !== 6 && value.schemaVersion !== 7
     );
     if (!dataset) return null;
     draft.dataset = dataset;
+  }
+  if (value.schemaVersion === 7) {
+    if (typeof draftRecord.validationDatasetId !== "string" ||
+        draftRecord.validationDatasetId.length > 200 ||
+        typeof draftRecord.validationDatasetIndependenceConfirmed !== "boolean") return null;
+    const validationDataset = parseResearchDataset(draftRecord.validationDataset);
+    if (!validationDataset) return null;
+    const frozenCandidate = draftRecord.frozenCandidate === null
+      ? null : parseFrozenResearchCandidate(draftRecord.frozenCandidate);
+    if (draftRecord.frozenCandidate !== null && !frozenCandidate) return null;
+    draft.validationDataset = validationDataset;
+    draft.validationDatasetId = draftRecord.validationDatasetId;
+    draft.validationDatasetIndependenceConfirmed = draftRecord.validationDatasetIndependenceConfirmed;
+    draft.frozenCandidate = frozenCandidate;
   }
   return draft;
 }
@@ -670,6 +740,10 @@ export default function App() {
       setResearchDraftStatus("dataset-invalid");
       return;
     }
+    if (!parseResearchDataset(researchDraft.validationDataset)) {
+      setResearchDraftStatus("validation-invalid");
+      return;
+    }
     const hasContent = hasResearchDraftContent(researchDraft);
     try {
       if (!hasContent) {
@@ -910,6 +984,108 @@ export default function App() {
     setResearchDraftDirty(true);
     setResearchDraftReady(false);
   };
+  const updateResearchValidationDatasetText = (field: ResearchDatasetTextField, value: string) => {
+    setResearchDraft(current => ({
+      ...current,
+      validationDataset: {
+        ...current.validationDataset,
+        [field]: value,
+        repeatabilityConditionsConfirmed: false,
+        provenanceStatus: field === "sourceMethodReference"
+          ? (value.trim() ? "REFERENCE_RECORDED_NOT_VERIFIED" : "NOT_PROVIDED")
+          : current.validationDataset.provenanceStatus
+      }
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateResearchValidationDatasetOrigin = (origin: ResearchDatasetOrigin) => {
+    setResearchDraft(current => ({
+      ...current, validationDataset: {...current.validationDataset, origin, repeatabilityConditionsConfirmed:false}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateResearchValidationDataPair = (index: number, field: "x" | "y", value: string) => {
+    setResearchDraft(current => ({
+      ...current,
+      validationDataset: {
+        ...current.validationDataset,
+        repeatabilityConditionsConfirmed: false,
+        pairs: current.validationDataset.pairs.map((pair, rowIndex) =>
+          rowIndex === index ? {...pair, [field]:value} : pair
+        )
+      }
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const addResearchValidationDataPair = () => {
+    if (researchDraft.validationDataset.pairs.length >= RESEARCH_DATASET_MAX_PAIRS) {
+      setResearchDraftStatus("validation-invalid");
+      return;
+    }
+    setResearchDraft(current => ({
+      ...current,
+      validationDataset: {...current.validationDataset, repeatabilityConditionsConfirmed:false,
+        pairs:[...current.validationDataset.pairs, {x:"",y:""}]}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const removeResearchValidationDataPair = (index: number) => {
+    setResearchDraft(current => ({
+      ...current,
+      validationDataset: {...current.validationDataset, repeatabilityConditionsConfirmed:false,
+        pairs:current.validationDataset.pairs.filter((_,rowIndex)=>rowIndex!==index)}
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const copyResearchVariableIdentityToValidation = () => {
+    setResearchDraft(current => ({
+      ...current,
+      validationDataset: {
+        ...current.validationDataset,
+        xVariableName:current.dataset.xVariableName,
+        xVariableDefinition:current.dataset.xVariableDefinition,
+        xUnit:current.dataset.xUnit,
+        yVariableName:current.dataset.yVariableName,
+        yVariableDefinition:current.dataset.yVariableDefinition,
+        yUnit:current.dataset.yUnit
+      }
+    }));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateValidationDatasetId = (value: string) => {
+    setResearchDraft(current => ({...current, validationDatasetId:value}));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const updateValidationIndependenceConfirmation = (confirmed: boolean) => {
+    setResearchDraft(current => ({...current, validationDatasetIndependenceConfirmed:confirmed}));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
+  const freezeResearchCandidate = (candidate: CandidateEmpiricalModel) => {
+    const discoveryDataset = parseResearchDataset({
+      ...researchDraft.dataset,
+      pairs:researchDraft.dataset.pairs.map(pair=>({...pair}))
+    });
+    if (!discoveryDataset) {
+      setResearchDraftStatus("dataset-invalid");
+      return;
+    }
+    const frozenCandidate: FrozenResearchCandidate = {
+      frozenAt:new Date().toISOString(),
+      discoveryDataset,
+      candidate:{...candidate, coefficients:[...candidate.coefficients]}
+    };
+    setResearchDraft(current => ({...current, frozenCandidate}));
+    setResearchDraftDirty(true);
+    setResearchDraftReady(false);
+  };
   const updateResearchDatasetRepeatabilityConfirmation = (confirmed: boolean) => {
     setResearchDraft(current => ({...current, dataset: {...current.dataset, repeatabilityConditionsConfirmed: confirmed}}));
     setResearchDraftDirty(true);
@@ -956,6 +1132,10 @@ export default function App() {
     }
     if (!parseResearchDataset(researchDraft.dataset)) {
       setResearchDraftStatus("dataset-invalid");
+      return;
+    }
+    if (!parseResearchDataset(researchDraft.validationDataset)) {
+      setResearchDraftStatus("validation-invalid");
       return;
     }
     if (!hasResearchDraftContent(researchDraft)) return;
@@ -1989,6 +2169,19 @@ export default function App() {
                       onInstrumentChange={updateResearchDatasetText}
                       onRepeatabilityConfirmationChange={updateResearchDatasetRepeatabilityConfirmation}
                       maxReferenceLength={RESEARCH_DRAFT_MAX_FIELD_LENGTH}
+                      frozenCandidate={researchDraft.frozenCandidate}
+                      onFreezeCandidate={freezeResearchCandidate}
+                      validationDataset={researchDraft.validationDataset}
+                      validationDatasetId={researchDraft.validationDatasetId}
+                      validationIndependenceConfirmed={researchDraft.validationDatasetIndependenceConfirmed}
+                      onValidationDatasetIdChange={updateValidationDatasetId}
+                      onValidationIndependenceChange={updateValidationIndependenceConfirmation}
+                      onValidationTextChange={updateResearchValidationDatasetText}
+                      onValidationOriginChange={updateResearchValidationDatasetOrigin}
+                      onValidationPairChange={updateResearchValidationDataPair}
+                      onAddValidationPair={addResearchValidationDataPair}
+                      onRemoveValidationPair={removeResearchValidationDataPair}
+                      onCopyValidationIdentity={copyResearchVariableIdentityToValidation}
                     />
                   </Suspense>
                   <div className="research-draft-actions">
@@ -2009,12 +2202,13 @@ export default function App() {
                   {researchDraftStatus === "saved" && "Draft saved locally on this device. It is not uploaded or synced."}
                   {researchDraftStatus === "migrated" && "Older Research Studio draft restored. New protocol fields are blank; the updated version will be saved locally when you edit or export."}
                   {researchDraftStatus === "protocol-invalid" && "Planned repeats must be a whole number from 1 to 100, or left blank. The last valid local draft is unchanged."}
-                  {researchDraftStatus === "dataset-invalid" && "Dataset not saved: use complete X–Y pairs of finite numeric values, keep variable names and exact units for populated pairs, and stay within 500 pairs. The last valid local draft is unchanged."}
+                  {researchDraftStatus === "dataset-invalid" && "Discovery dataset not saved: use complete X–Y pairs of finite numeric values, keep variable names and exact units for populated pairs, and stay within 500 pairs. The last valid local draft is unchanged."}
+                  {researchDraftStatus === "validation-invalid" && "Validation dataset not saved: use complete X–Y pairs of finite numeric values and stay within 500 pairs. The last valid local draft is unchanged."}
                   {researchDraftStatus === "empty" && "No local draft saved yet."}
                   {researchDraftStatus === "invalid" && "An unsupported or invalid local draft was found. It was not loaded; clear it or enter a new draft to replace it."}
                   {researchDraftStatus === "unavailable" && "Browser storage is unavailable. This draft may be lost when the page closes."}
                   {researchDraftStatus === "exported" && "Draft JSON exported. You can keep the file as a backup or move it to another device."}
-                  {researchDraftStatus === "import-error" && "Import rejected. Choose a valid LabVerse Research Studio JSON export (schema version 1, 2 or 3; each protocol field up to 5,000 characters). Your current draft was not changed."}
+                  {researchDraftStatus === "import-error" && "Import rejected. Choose a valid LabVerse Research Studio JSON export (schema versions 1–7; each protocol field up to 5,000 characters). Your current draft was not changed."}
                 </p>
                 {researchDraftReady && (
                   <div className="analysis-state">
