@@ -1,10 +1,17 @@
 import {useMemo} from "react";
 import {discoverCandidateEmpiricalModel} from "./researchModelDiscovery.js";
 import type {ResearchDatasetQualityInput} from "./researchDataQuality.js";
+import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
+import type {FrozenResearchCandidate} from "./researchModelValidation.js";
 function numberText(value: number): string {
   return Number.isFinite(value) ? Number(value.toPrecision(5)).toString() : "not available";
 }
-export default function ResearchModelDiscoveryPanel({dataset}: {dataset: ResearchDatasetQualityInput}) {
+type Props = {
+  dataset: ResearchDatasetQualityInput;
+  frozenCandidate: FrozenResearchCandidate | null;
+  onFreeze: (candidate: CandidateEmpiricalModel) => void;
+};
+export default function ResearchModelDiscoveryPanel({dataset, frozenCandidate, onFreeze}: Props) {
   const result = useMemo(() => discoverCandidateEmpiricalModel(dataset), [dataset]);
   return (
     <section id="research-model-discovery" className="research-protocol-section" aria-labelledby="research-model-discovery-heading">
@@ -21,8 +28,16 @@ export default function ResearchModelDiscoveryPanel({dataset}: {dataset: Researc
             <p><b>Candidate equation:</b> {result.candidate.equation}</p>
             <p><b>Observed X domain:</b> {numberText(result.candidate.minimumX)} to {numberText(result.candidate.maximumX)}. Do not extrapolate.</p>
             <p><b>Candidate cross-validated RMSE:</b> {numberText(result.candidate.cvRmse)}</p>
+            <button type="button" className="setup-button" onClick={() => onFreeze(result.candidate!)}>
+              Freeze this candidate for independent validation
+            </button>
           </>
         ) : <p>No new relationship is proposed from this dataset at present. Add enough real, correctly labelled readings or review the data quality flags.</p>}
+        {frozenCandidate && (
+          <p id="research-frozen-candidate-status">
+            Frozen candidate recorded on {frozenCandidate.frozenAt}. Validation will use its stored coefficients and discovery-data snapshot; later edits to the live discovery dataset will not refit this frozen model.
+          </p>
+        )}
         {result.comparisons.length > 0 && (
           <div className="research-model-comparisons" aria-label="Candidate model comparison">
             {result.comparisons.map(model => (

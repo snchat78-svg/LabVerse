@@ -15,11 +15,14 @@ type Props = {
   onInstrumentChange: (field: InstrumentMetadataField, value: string) => void;
   onRepeatabilityConfirmationChange: (confirmed: boolean) => void;
   maxReferenceLength: number;
+  frozenCandidate: FrozenResearchCandidate | null;
+  onFreezeCandidate: (candidate: CandidateEmpiricalModel) => void;
 };
 const ResearchInstrumentMetadataFields = lazy(() => import("./ResearchInstrumentMetadataFields"));
 const ResearchMeasurementSummaryPanel = lazy(() => import("./ResearchMeasurementSummaryPanel"));
 const ResearchExploratoryFitPanel = lazy(() => import("./ResearchExploratoryFitPanel"));
 const ResearchModelDiscoveryPanel = lazy(() => import("./ResearchModelDiscoveryPanel"));
+const ResearchIndependentValidationPanel = lazy(() => import("./ResearchIndependentValidationPanel"));
 
 async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
   const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
@@ -35,7 +38,7 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength}: Props) {
+export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength, frozenCandidate, onFreezeCandidate}: Props) {
   const [showModelDiscovery, setShowModelDiscovery] = useState(false);
   // Repeatability confirmation stays in the lazy measurement summary.
   // The dataset owner clears the learner assertion on protocol/data edits.
@@ -76,7 +79,7 @@ export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange
       </button>
       {showModelDiscovery && (
         <Suspense fallback={<p role="status">Loading candidate model comparison…</p>}>
-          <ResearchModelDiscoveryPanel dataset={dataset}/>
+          <ResearchModelDiscoveryPanel dataset={dataset} frozenCandidate={frozenCandidate} onFreeze={onFreezeCandidate}/>
         </Suspense>
       )}
       <Suspense fallback={<p role="status">Loading instrument precision fields…</p>}>
