@@ -337,29 +337,40 @@ function parseFrozenResearchCandidate(value: unknown): FrozenResearchCandidate |
   const discoveryDataset = parseResearchDataset(value.discoveryDataset);
   if (!discoveryDataset) return null;
   const candidate = value.candidate;
-  const expectedTerms = candidate.id === "linear" ? 2 : candidate.id === "quadratic" ? 3 : 0;
-  if (!expectedTerms || !Array.isArray(candidate.coefficients) ||
-      candidate.coefficients.length !== expectedTerms ||
-      !candidate.coefficients.every(Number.isFinite) ||
-      !Number.isFinite(candidate.xCenter) || !Number.isFinite(candidate.xScale) || candidate.xScale <= 0 ||
-      !Number.isFinite(candidate.minimumX) || !Number.isFinite(candidate.maximumX) ||
-      candidate.minimumX > candidate.maximumX ||
-      typeof candidate.label !== "string" || !candidate.label.trim() ||
-      typeof candidate.equation !== "string" || !candidate.equation.trim() ||
-      !Number.isFinite(candidate.cvRmse)) return null;
+  const candidateId = candidate.id;
+  const coefficients = candidate.coefficients;
+  const xCenter = candidate.xCenter;
+  const xScale = candidate.xScale;
+  const minimumX = candidate.minimumX;
+  const maximumX = candidate.maximumX;
+  const label = candidate.label;
+  const equation = candidate.equation;
+  const cvRmse = candidate.cvRmse;
+  const expectedTerms = candidateId === "linear" ? 2 : candidateId === "quadratic" ? 3 : 0;
+  if (!expectedTerms || !Array.isArray(coefficients) ||
+      coefficients.length !== expectedTerms ||
+      !coefficients.every((entry): entry is number => typeof entry === "number" && Number.isFinite(entry)) ||
+      typeof xCenter !== "number" || !Number.isFinite(xCenter) ||
+      typeof xScale !== "number" || !Number.isFinite(xScale) || xScale <= 0 ||
+      typeof minimumX !== "number" || !Number.isFinite(minimumX) ||
+      typeof maximumX !== "number" || !Number.isFinite(maximumX) ||
+      minimumX > maximumX ||
+      typeof label !== "string" || !label.trim() ||
+      typeof equation !== "string" || !equation.trim() ||
+      typeof cvRmse !== "number" || !Number.isFinite(cvRmse)) return null;
   return {
     frozenAt: value.frozenAt,
     discoveryDataset,
     candidate: {
-      id: candidate.id,
-      label: candidate.label,
-      coefficients: [...candidate.coefficients],
-      xCenter: candidate.xCenter,
-      xScale: candidate.xScale,
-      minimumX: candidate.minimumX,
-      maximumX: candidate.maximumX,
-      equation: candidate.equation,
-      cvRmse: candidate.cvRmse
+      id: candidateId,
+      label,
+      coefficients: [...coefficients],
+      xCenter,
+      xScale,
+      minimumX,
+      maximumX,
+      equation,
+      cvRmse
     }
   };
 }

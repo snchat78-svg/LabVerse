@@ -9,6 +9,12 @@ import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
 type InstrumentMetadataField =
   | "xInstrumentName" | "xInstrumentUncertainty" | "xInstrumentReference"
   | "yInstrumentName" | "yInstrumentUncertainty" | "yInstrumentReference";
+type ValidationDatasetTextField =
+  | "xVariableName" | "xVariableDefinition" | "xUnit"
+  | "yVariableName" | "yVariableDefinition" | "yUnit"
+  | "sourceMethodReference"
+  | "xInstrumentName" | "xInstrumentUncertainty" | "xInstrumentReference"
+  | "yInstrumentName" | "yInstrumentUncertainty" | "yInstrumentReference";
 type Props = {
   dataset: ResearchDatasetQualityInput & {
     xInstrumentName: string; xInstrumentUncertainty: string; xInstrumentReference: string;
@@ -31,7 +37,7 @@ type Props = {
   validationIndependenceConfirmed:boolean;
   onValidationDatasetIdChange:(value:string)=>void;
   onValidationIndependenceChange:(value:boolean)=>void;
-  onValidationTextChange:(field:ResearchDatasetTextField,value:string)=>void;
+  onValidationTextChange:(field:ValidationDatasetTextField,value:string)=>void;
   onValidationOriginChange:(value:"LEARNER_ENTERED"|"IMPORTED")=>void;
   onValidationPairChange:(index:number,field:"x"|"y",value:string)=>void;
   onAddValidationPair:()=>void;
@@ -58,8 +64,15 @@ async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInp
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function ResearchDatasetQualityPanel({dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength, frozenCandidate, onFreezeCandidate}: Props) {
+export default function ResearchDatasetQualityPanel({
+  dataset, onInstrumentChange, onRepeatabilityConfirmationChange, maxReferenceLength,
+  frozenCandidate, onFreezeCandidate, validationDataset, validationDatasetId,
+  validationIndependenceConfirmed, onValidationDatasetIdChange, onValidationIndependenceChange,
+  onValidationTextChange, onValidationOriginChange, onValidationPairChange,
+  onAddValidationPair, onRemoveValidationPair, onCopyValidationIdentity
+}: Props) {
   const [showModelDiscovery, setShowModelDiscovery] = useState(false);
+  const [showIndependentValidation, setShowIndependentValidation] = useState(false);
   const [showIndependentValidation, setShowIndependentValidation] = useState(false);
   // Repeatability confirmation stays in the lazy measurement summary.
   // The dataset owner clears the learner assertion on protocol/data edits.
