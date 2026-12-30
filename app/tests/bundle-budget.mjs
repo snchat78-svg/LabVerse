@@ -16,12 +16,14 @@ const limits = {
   sharedGzip: 4 * KiB,
   // Research Studio core remains within the established 120 KiB route budget.
   researchGzip: 8 * KiB,
-  // Optional reporting and candidate discovery are separate, user-triggered extensions.
+  // Optional report and candidate-discovery chunks are user-triggered extensions.
   researchExtensionChunkGzip: 4 * KiB,
-  // Includes report/model discovery plus the separately opened validation panel and its evaluator.
-  researchExtensionsTotalGzip: 11 * KiB,
-  // The optional validation feature is budgeted separately; core remains capped at 120 KiB.
-  researchExtendedPathGzip: 130 * KiB,
+  researchExtensionsTotalGzip: 8 * KiB,
+  researchExtendedPathGzip: 128 * KiB,
+  // Independent validation has a separate second-step lazy-loading allowance.
+  validationExtensionChunkGzip: 4 * KiB,
+  validationExtensionsTotalGzip: 5 * KiB,
+  researchValidationPathGzip: 136 * KiB,
   worstCaseTaskPathGzip: 120 * KiB,
   totalCssGzip: 11 * KiB
 };
@@ -52,8 +54,9 @@ async function main() {
   // Research Studio core is lazy-loaded. Optional report/model-discovery chunks
   // are excluded from the core route and are loaded only after an explicit action.
   const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchExploratoryFitPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality)-[^.]+\.js$/.test(item.name));
-  const researchExtensions = javascript.filter(item => /^(?:researchAnalysisReport|ResearchModelDiscoveryPanel|ResearchIndependentValidationPanel|researchModelDiscovery|researchModelValidation)-[^.]+\.js$/.test(item.name));
-  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item));
+  const researchExtensions = javascript.filter(item => /^(?:researchAnalysisReport|ResearchModelDiscoveryPanel|researchModelDiscovery)-[^.]+\.js$/.test(item.name));
+  const validationExtensions = javascript.filter(item => /^(?:ResearchIndependentValidationPanel|researchModelValidation)-[^.]+\.js$/.test(item.name));
+  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item) && !validationExtensions.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
   const largestSubject = largest(subjects);
@@ -62,6 +65,7 @@ async function main() {
   const largestResearch = largest(research);
   const largestShared = largest(shared);
   const researchExtensionsGzip = researchExtensions.reduce((total, item) => total + item.gzip, 0);
+  const validationExtensionsGzip = validationExtensions.reduce((total, item) => total + item.gzip, 0);
   const failures = [];
 
   if (entry.length !== 1) failures.push("expected exactly one initial index entry chunk, found " + entry.length);
@@ -92,8 +96,10 @@ async function main() {
   if (research.filter(item => /^ResearchDatasetQualityPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one lazy Research Studio quality panel chunk");
   if (researchExtensions.filter(item => /^researchAnalysisReport-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand Research Studio report chunk");
   if (researchExtensions.filter(item => /^ResearchModelDiscoveryPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand candidate model panel chunk");
-  if (researchExtensions.filter(item => /^ResearchIndependentValidationPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand independent validation panel chunk");
-  if (researchExtensions.filter(item => /^researchModelValidation-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand independent validation evaluator chunk");
+  if (validationExtensions.filter(item => /^ResearchIndependentValidationPanel-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one separately on-demand independent validation panel chunk");
+  if (validationExtensions.filter(item => /^researchModelValidation-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one separately on-demand frozen-candidate evaluator chunk");
+  for (const item of validationExtensions) if (item.gzip > limits.validationExtensionChunkGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds independent validation chunk cap " + limits.validationExtensionChunkGzip);
+  if (validationExtensionsGzip > limits.validationExtensionsTotalGzip) failures.push("independent validation extensions gzip " + validationExtensionsGzip + " exceeds " + limits.validationExtensionsTotalGzip);
   if (researchExtensions.filter(item => /^researchModelDiscovery-[^.]+\.js$/.test(item.name)).length !== 1) failures.push("expected exactly one on-demand candidate model engine chunk");
   const researchStudioPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
     research.reduce((total, item) => total + item.gzip, 0) + (largestShared?.gzip ?? 0);
@@ -102,7 +108,11 @@ async function main() {
   }
   const researchExtendedPath = researchStudioPath + researchExtensionsGzip;
   if (researchExtendedPath > limits.researchExtendedPathGzip) {
-    failures.push("Research Studio with on-demand extensions gzip " + researchExtendedPath + " exceeds " + limits.researchExtendedPathGzip);
+    failures.push("Research Studio with discovery/report extensions gzip " + researchExtendedPath + " exceeds " + limits.researchExtendedPathGzip);
+  }
+  const researchValidationPath = researchExtendedPath + validationExtensionsGzip;
+  if (researchValidationPath > limits.researchValidationPathGzip) {
+    failures.push("Research Studio with separately opened validation tools gzip " + researchValidationPath + " exceeds " + limits.researchValidationPathGzip);
   }
   if (totalCssGzip > limits.totalCssGzip) failures.push("total CSS gzip " + totalCssGzip + " exceeds " + limits.totalCssGzip);
 
@@ -116,8 +126,10 @@ async function main() {
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Analysis + Observation Notebook path: " + analysisNotebookPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Research Studio core path: " + researchStudioPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
-  console.log("On-demand research extensions: " + researchExtensionsGzip + " / " + limits.researchExtensionsTotalGzip + " gzip bytes.");
-  console.log("Research Studio extended path: " + researchExtendedPath + " / " + limits.researchExtendedPathGzip + " gzip bytes.");
+  console.log("On-demand discovery/report extensions: " + researchExtensionsGzip + " / " + limits.researchExtensionsTotalGzip + " gzip bytes.");
+  console.log("Research Studio with discovery/report extensions: " + researchExtendedPath + " / " + limits.researchExtendedPathGzip + " gzip bytes.");
+  console.log("On-demand independent validation extensions: " + validationExtensionsGzip + " / " + limits.validationExtensionsTotalGzip + " gzip bytes.");
+  console.log("Research Studio with validation tools opened: " + researchValidationPath + " / " + limits.researchValidationPathGzip + " gzip bytes.");
   console.log("CSS chunks: " + stylesheets.length + "; gzip " + totalCssGzip + " bytes.");
   for (const item of javascript) console.log("JS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
   for (const item of stylesheets) console.log("CSS " + item.name + ": " + item.raw + " raw / " + item.gzip + " gzip bytes.");
