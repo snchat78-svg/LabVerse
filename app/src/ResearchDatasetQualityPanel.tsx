@@ -50,9 +50,14 @@ const ResearchExploratoryFitPanel = lazy(() => import("./ResearchExploratoryFitP
 const ResearchModelDiscoveryPanel = lazy(() => import("./ResearchModelDiscoveryPanel"));
 const ResearchIndependentValidationPanel = lazy(() => import("./ResearchIndependentValidationPanel"));
 
-async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput): Promise<void> {
+async function downloadResearchAnalysisReport(dataset: ResearchDatasetQualityInput, validationContext: {
+  frozenCandidate: FrozenResearchCandidate | null;
+  validationDataset: Props["validationDataset"];
+  validationDatasetId: string;
+  validationIndependenceConfirmed: boolean;
+}): Promise<void> {
   const {buildResearchAnalysisReport} = await import("./researchAnalysisReport.js");
-  const report = buildResearchAnalysisReport(dataset);
+  const report = buildResearchAnalysisReport(dataset, undefined, validationContext);
   const blob = new Blob([report], {type:"text/markdown;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -82,7 +87,7 @@ export default function ResearchDatasetQualityPanel({
     <section className="research-protocol-section" aria-labelledby="research-dataset-quality-heading">
       <div className="research-protocol-heading">
         <h3 id="research-dataset-quality-heading">Data quality review</h3>
-        <button type="button" className="export-draft-button" onClick={() => { void downloadResearchAnalysisReport(dataset); }} aria-label="Download analysis report (.md)"
+        <button type="button" className="export-draft-button" onClick={() => { void downloadResearchAnalysisReport(dataset, {frozenCandidate, validationDataset, validationDatasetId, validationIndependenceConfirmed}); }} aria-label="Download analysis report (.md)"
           title="Export raw observations and clearly labelled exploratory analysis">
           Download analysis report (.md)
         </button>

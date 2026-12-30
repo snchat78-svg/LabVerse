@@ -4,6 +4,7 @@ import {
   summarizeResearchMeasurement
 } from "./researchDataQuality.js";
 import {discoverCandidateEmpiricalModel} from "./researchModelDiscovery.js";
+import {evaluateFrozenCandidate} from "./researchModelValidation.js";
 
 function safeText(value) {
   return typeof value === "string" && value.trim() ? value.trim() : "Not recorded";
@@ -34,12 +35,19 @@ function instrumentSection(label, item, enteredUncertainty) {
  * Raw strings are retained; calculations are labelled exploratory and never
  * presented as validation, prediction or law testing.
  */
-export function buildResearchAnalysisReport(dataset, generatedAt = new Date().toISOString()) {
+export function buildResearchAnalysisReport(dataset, generatedAt = new Date().toISOString(), validationContext = null) {
   const input = dataset && typeof dataset === "object" ? dataset : {};
   const quality = reviewResearchDataset(input);
   const trend = fitExploratoryLinearTrend(input);
   const measurement = summarizeResearchMeasurement(input);
   const modelDiscovery = discoverCandidateEmpiricalModel(input);
+  const independentValidation = validationContext && typeof validationContext === "object"
+    ? evaluateFrozenCandidate(
+      validationContext.frozenCandidate ?? null,
+      validationContext.validationDataset,
+      validationContext.validationDatasetId,
+      validationContext.validationIndependenceConfirmed === true
+    ) : null;
   const pairs = Array.isArray(input.pairs) ? input.pairs : [];
   const lines = [
     "# LabVerse Research Studio — analysis report",
@@ -127,6 +135,32 @@ export function buildResearchAnalysisReport(dataset, generatedAt = new Date().to
   for (const model of modelDiscovery.comparisons || []) lines.push("- " + model.label + " — leave-one-out RMSE: " + numberText(model.cvRmse));
   if (modelDiscovery.excludedRows?.length) lines.push("- Invalid/incomplete rows excluded from model calculations only: " + listOrNone(modelDiscovery.excludedRows));
   for (const note of modelDiscovery.notes || []) lines.push("- " + note);
+  if (independentValidation) {
+    lines.push("", "## Independent frozen-candidate validation", "");
+    lines.push("- Validation dataset ID: " + safeText(validationContext.validationDatasetId));
+    lines.push("- Status: " + independentValidation.status);
+    lines.push("- In-domain readings evaluated: " + independentValidation.inDomainCount);
+    if (independentValidation.blockers?.length) {
+      lines.push(...independentValidation.blockers.map(item => "- Blocker: " + item));
+    }
+    if (independentValidation.metrics) {
+      lines.push(
+        "- Validation RMSE: " + numberText(independentValidation.metrics.rmse),
+        "- Mean absolute error: " + numberText(independentValidation.metrics.meanAbsoluteError),
+        "- Mean residual (observed − predicted): " + numberText(independentValidation.metrics.meanResidual),
+        "- Maximum absolute residual: " + numberText(independentValidation.metrics.maximumAbsoluteResidual),
+        "",
+        "| Row | X | Observed Y | Frozen prediction | Residual |",
+        "|---:|---:|---:|---:|---:|",
+        ...independentValidation.rows.map(row => "| " + row.row + " | " + numberText(row.x) + " | " + numberText(row.observedY) + " | " + numberText(row.predictedY) + " | " + numberText(row.residual) + " |")
+      );
+    }
+    if (independentValidation.outOfDomainRows?.length) {
+      lines.push("- Rows outside frozen X domain; not evaluated: " + listOrNone(independentValidation.outOfDomainRows));
+    }
+    for (const note of independentValidation.notes || []) lines.push("- " + note);
+    lines.push("- Dataset independence is a learner declaration, not external authentication; no universal pass/fail threshold is applied.");
+  }
   lines.push("", "## Declared instrument metadata",
     "",
     instrumentSection("X instrument", measurement.xInstrument, input.xInstrumentUncertainty),

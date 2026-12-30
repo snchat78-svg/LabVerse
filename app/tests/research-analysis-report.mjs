@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildResearchAnalysisReport} from "../src/researchAnalysisReport.js";
+import {discoverCandidateEmpiricalModel} from "../src/researchModelDiscovery.js";
 const dataset={
  origin:"LEARNER_ENTERED",xVariableName:"Light intensity",
  xVariableDefinition:"Illuminance incident on the declared sample plane.",xUnit:"lux",
@@ -53,4 +54,26 @@ test("report includes cross-validated candidate-pattern comparison without claim
  assert.match(r,/independent confirmation required/i);
  assert.match(r,/leave-one-out RMSE/i);
  assert.match(r,/not a scientific law/i);
+});
+
+test("report includes frozen independent validation without changing the discovery fit",()=>{
+ const training={...dataset,pairs:[
+  {x:"1",y:"3"},{x:"2",y:"5"},{x:"3",y:"7"},
+  {x:"4",y:"9"},{x:"5",y:"11"},{x:"6",y:"13"}
+ ]};
+ const result=discoverCandidateEmpiricalModel(training);
+ const validation={...training,sourceMethodReference:"Separate validation record V-01; not authenticated.",
+  pairs:[{x:"1.5",y:"4"},{x:"2.5",y:"6"}]};
+ const context={
+  frozenCandidate:{frozenAt:"2026-12-30T00:00:00.000Z",discoveryDataset:training,candidate:result.candidate},
+  validationDataset:validation,
+  validationDatasetId:"REPORT-VALIDATION-01",
+  validationIndependenceConfirmed:true
+ };
+ const r=buildResearchAnalysisReport(training,"2026-12-30T00:00:00.000Z",context);
+ assert.match(r,/Independent frozen-candidate validation/);
+ assert.match(r,/REPORT-VALIDATION-01/);
+ assert.match(r,/EVALUATED_NOT_VERIFIED/);
+ assert.match(r,/Validation RMSE/);
+ assert.match(r,/external authentication/i);
 });

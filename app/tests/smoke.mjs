@@ -2418,7 +2418,7 @@ async function main() {
     assert.match(await page.locator(".research-workspace").innerText(), /Research draft preview ready/);
     await page.getByText(/Draft saved locally on this device/i).waitFor();
     const storedDraft = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(storedDraft.schemaVersion, 6);
+    assert.equal(storedDraft.schemaVersion, 7);
     assert.equal(Number.isFinite(Date.parse(storedDraft.savedAt)), true);
     assert.equal(storedDraft.draft.question, "Does light intensity change the rate of photosynthesis?");
     assert.equal(storedDraft.draft.protocolObjective, "Record the research objective before any procedure is considered.");
@@ -2439,6 +2439,11 @@ async function main() {
     assert.equal(storedDraft.draft.dataset.yInstrumentUncertainty, "0.01");
     assert.equal(storedDraft.draft.dataset.yInstrumentReference, "Synthetic fixture calibration note, entry 4.");
     assert.equal(storedDraft.draft.dataset.repeatabilityConditionsConfirmed, true);
+    assert.equal(storedDraft.draft.validationDatasetId, "");
+    assert.equal(storedDraft.draft.validationDatasetIndependenceConfirmed, false);
+    assert.equal(storedDraft.draft.frozenCandidate, null);
+    assert.deepEqual(storedDraft.draft.validationDataset.pairs, []);
+    assert.equal(storedDraft.draft.validationDataset.provenanceStatus, "NOT_PROVIDED");
     assert.deepEqual(storedDraft.draft.dataset.pairs, [
       {x:"120.0",y:"3.50"},{x:"240.0",y:"4.00"},{x:"360.0",y:"4.20"},
       {x:"480.0",y:"4.80"},{x:"600.0",y:"30.0"},{x:"240.00",y:"4.000"},{x:"240",y:"4.1"}
@@ -2459,9 +2464,12 @@ async function main() {
     const exportedPath = await exportedFile.path();
     assert.ok(exportedPath, "JSON export must produce a downloadable file");
     const exportedEnvelope = JSON.parse(await readFile(exportedPath, "utf8"));
-    assert.equal(exportedEnvelope.schemaVersion, 6);
+    assert.equal(exportedEnvelope.schemaVersion, 7);
     assert.equal(Number.isFinite(Date.parse(exportedEnvelope.savedAt)), true);
     assert.deepEqual(exportedEnvelope.draft, storedDraft.draft);
+    assert.deepEqual(exportedEnvelope.draft.validationDataset, storedDraft.draft.validationDataset);
+    assert.equal(exportedEnvelope.draft.frozenCandidate, null);
+    assert.equal(exportedEnvelope.draft.validationDatasetIndependenceConfirmed, false);
     results.push("Research Studio JSON export contains versioned complete draft");
 
     await page.getByRole("button", {name:"Clear local draft"}).click();
@@ -2574,12 +2582,12 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 6 && stored?.draft?.question === "Legacy research question";
+      return stored?.schemaVersion === 7 && stored?.draft?.question === "Legacy research question";
     });
     assert.equal(await page.locator(".research-workspace textarea").nth(0).inputValue(), "Legacy research question");
     assert.equal(await page.locator("#protocol-objective").inputValue(), "");
     const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(migrated.schemaVersion, 6);
+    assert.equal(migrated.schemaVersion, 7);
     assert.equal(migrated.draft.safetyReviewStatus, "NOT_REVIEWED");
     assert.deepEqual(migrated.draft.dataset, {
       xVariableName:"", xVariableDefinition:"", xUnit:"",
@@ -2592,7 +2600,7 @@ async function main() {
       repeatabilityConditionsConfirmed:false,
       pairs:[]
     });
-    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v4 without data loss");
+    results.push("Research Studio v1 import migrates legacy six-field drafts into schema v7 without data loss");
 
     const legacyV2Draft = {...exportedEnvelope.draft};
     delete legacyV2Draft.dataset;
@@ -2604,10 +2612,10 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 6 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 7 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
     });
     const migratedV2 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(migratedV2.schemaVersion, 6);
+    assert.equal(migratedV2.schemaVersion, 7);
     assert.equal(migratedV2.draft.question, exportedEnvelope.draft.question);
     assert.deepEqual(migratedV2.draft.dataset, {
       xVariableName:"", xVariableDefinition:"", xUnit:"",
@@ -2620,7 +2628,7 @@ async function main() {
       repeatabilityConditionsConfirmed:false,
       pairs:[]
     });
-    results.push("Research Studio v2 import migrates protocol fields into schema v4 with an empty paired dataset");
+    results.push("Research Studio v2 import migrates protocol fields into schema v7 with empty datasets");
     const legacyV3Draft = {...storedDraft.draft};
     delete legacyV3Draft.dataset.xVariableDefinition;
     delete legacyV3Draft.dataset.yVariableDefinition;
@@ -2632,14 +2640,14 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 6 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 7 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
     });
     const migratedV3 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.equal(migratedV3.draft.dataset.xVariableDefinition, "");
     assert.equal(migratedV3.draft.dataset.yVariableDefinition, "");
     assert.equal(migratedV3.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
     assert.deepEqual(migratedV3.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
-    results.push("Research Studio v3 import migrates to schema v5 with blank definitions while preserving raw paired data and provenance");
+    results.push("Research Studio v3 import migrates to schema v7 with blank definitions while preserving raw paired data and provenance");
 
     const legacyV4Draft = {...storedDraft.draft, dataset:{...storedDraft.draft.dataset}};
     delete legacyV4Draft.dataset.xInstrumentName;
@@ -2656,10 +2664,10 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 6 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 7 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
     });
     const migratedV4 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
-    assert.equal(migratedV4.schemaVersion, 6);
+    assert.equal(migratedV4.schemaVersion, 7);
     assert.equal(migratedV4.draft.dataset.xInstrumentName, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentUncertainty, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentReference, "");
@@ -2668,7 +2676,7 @@ async function main() {
     assert.equal(migratedV4.draft.dataset.yInstrumentReference, "");
     assert.equal(migratedV4.draft.dataset.repeatabilityConditionsConfirmed, false);
     assert.deepEqual(migratedV4.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
-    results.push("Research Studio schema-v4 import migrates to v6 with blank instrument declarations and preserves raw paired data");
+    results.push("Research Studio schema-v4 import migrates to v7 with blank instrument declarations and preserves raw paired data");
 
     const legacyV5Draft = {...storedDraft.draft, dataset:{...storedDraft.draft.dataset}};
     delete legacyV5Draft.dataset.repeatabilityConditionsConfirmed;
@@ -2678,11 +2686,31 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 6 && stored?.draft?.dataset?.repeatabilityConditionsConfirmed === false;
+      return stored?.schemaVersion === 7 && stored?.draft?.dataset?.repeatabilityConditionsConfirmed === false;
     });
     const migratedV5 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.deepEqual(migratedV5.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
     results.push("Research Studio schema-v5 import preserves raw readings but defaults repeatability confirmation to false");
+
+    // A schema-v6 discovery draft keeps its raw observations and initializes the v7 validation workspace.
+    const legacyV6Draft = {...exportedEnvelope.draft};
+    delete legacyV6Draft.validationDataset;
+    delete legacyV6Draft.validationDatasetId;
+    delete legacyV6Draft.validationDatasetIndependenceConfirmed;
+    delete legacyV6Draft.frozenCandidate;
+    await importInput.setInputFiles({
+      name:"legacy-v6.json", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify({schemaVersion:6,savedAt:new Date().toISOString(),draft:legacyV6Draft}))
+    });
+    await page.getByText(/Older research draft restored/i).waitFor();
+    const migratedV6 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV6.schemaVersion, 7);
+    assert.equal(migratedV6.draft.frozenCandidate, null);
+    assert.equal(migratedV6.draft.validationDatasetId, "");
+    assert.equal(migratedV6.draft.validationDatasetIndependenceConfirmed, false);
+    assert.deepEqual(migratedV6.draft.validationDataset.pairs, []);
+    assert.deepEqual(migratedV6.draft.dataset.pairs, exportedEnvelope.draft.dataset.pairs);
+    results.push("Research Studio schema-v6 migration preserves discovery readings and initializes a separate schema-v7 validation dataset");
 
     await page.locator("#protocol-repeats").fill("101");
     await page.getByText(/Planned repeats must be a whole number/i).waitFor();
