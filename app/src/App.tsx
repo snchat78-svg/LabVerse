@@ -362,7 +362,7 @@ function parseFrozenResearchCandidate(value: unknown): FrozenResearchCandidate |
     frozenAt: value.frozenAt,
     discoveryDataset,
     candidate: {
-      id: candidateId,
+      id: candidateId === "linear" ? "linear" : "quadratic",
       label,
       coefficients: [...coefficients],
       xCenter,

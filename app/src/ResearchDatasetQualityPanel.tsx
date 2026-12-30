@@ -78,7 +78,6 @@ export default function ResearchDatasetQualityPanel({
 }: Props) {
   const [showModelDiscovery, setShowModelDiscovery] = useState(false);
   const [showIndependentValidation, setShowIndependentValidation] = useState(false);
-  const [showIndependentValidation, setShowIndependentValidation] = useState(false);
   // Repeatability confirmation stays in the lazy measurement summary.
   // The dataset owner clears the learner assertion on protocol/data edits.
   const quality = useMemo(() => reviewResearchDataset(dataset), [dataset]);
