@@ -2351,6 +2351,9 @@ async function main() {
     assert.equal(await page.locator("#research-independent-validation").count(),0,
       "independent validation tools must remain on-demand until explicitly opened");
     await page.locator("#research-independent-validation-toggle").click();
+    // The lazily loaded validation panel is a native <details> section.
+    // Expand it before asserting text inside its intentionally collapsed body.
+    await page.locator("#research-independent-validation summary").click();
     const blockedValidationText = await page.locator("#research-validation-results").innerText();
     assert.match(blockedValidationText, /NO FROZEN CANDIDATE/);
     assert.match(blockedValidationText, /Freeze a candidate model/);
