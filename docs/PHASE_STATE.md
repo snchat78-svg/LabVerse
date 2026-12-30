@@ -1,3 +1,20 @@
+## 2026-12-30 — Offline PWA regression aligned with Research Studio draft schema v7; exact-head CI pending
+
+**Implementation/test commit:** [cd9b5b4](https://github.com/snchat78-svg/LabVerse/commit/cd9b5b4f56b83cb7d03b585d970bcc9ef3fc300a) (parent: `1be2b69c185c991c67a4eea95625924416632657`).
+
+- Rechecked the live `main` pointer and canonical product brief before this work. The authoritative prior next task was to close the React and Android verification gates before resuming Phase 1.1 source recovery.
+- Previous exact-main React run [#52678423045](https://github.com/snchat78-svg/LabVerse/actions/runs/52678423045), head `1be2b69c185c991c67a4eea95625924416632657`, failed at `app/tests/pwa-offline.mjs:152`: the test expected Research Studio draft `schemaVersion=6`, while the saved draft was version 7. TypeScript, 171-task/515-item subject-data integrity, Research Studio quality/report tests, expected-range audits, production build and bundle-budget checks passed before that failure. This was a stale regression assertion, not a precache-count or app runtime failure.
+- Read `app/src/App.tsx` at the same source head: `RESEARCH_DRAFT_SCHEMA_VERSION` is 7. Version 7 adds the saved validation-dataset identity/independence fields, validation dataset and frozen candidate boundary. Updated the offline PWA test's schema expectation/comment and added checks for the version-7 default state: empty validation dataset ID, independence confirmation false, frozen candidate null, learner-entered origin and no validation pairs. Existing offline persistence/reload/navigation checks remain intact.
+- No application runtime, canonical subject catalogue, source/task identity, experimental method, quantity, concentration, hazard, rights, approval, physical stock, 3D asset or scientific result was changed.
+- New exact-head React run [#52679424516](https://github.com/snchat78-svg/LabVerse/actions/runs/52679424516) and Android APK run [#52679424576](https://github.com/snchat78-svg/LabVerse/actions/runs/52679424576) were created for code/test SHA `cd9b5b4f56b83cb7d03b585d970bcc9ef3fc300a`; both were IN_PROGRESS at this documentation checkpoint. No PASS is claimed for either.
+- Prior Android run [#52678423171](https://github.com/snchat78-svg/LabVerse/actions/runs/52678423171), exact head `1be2b69`, was cancelled after the new push. Steps through Gradle build, APK identity/archive/SHA check and initial artifact upload passed; emulator smoke did not complete. Its artifact `LabVerse-Android-debug-23` (ID `18211430476`, archive digest `sha256:4e4d21305bafb40caef72530be2ea4a98e9c4227bf8858d2d671691b36b51ba6`) is not treated as final emulator evidence.
+ 
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Real-phone A1–A12 and five manual timing samples remain unrecorded. Actual 3D workbench and validated scientific runtime remain undelivered. Phase 2 remains blocked by source/method provenance, rights and hazard gates.
+
+**Next exact work:** verify React run #52679424516 and APK run #52679424576 against exact `head_sha=cd9b5b4f56b83cb7d03b585d970bcc9ef3fc300a`. For React, require the PWA schema-v7 offline test and all remaining browser/parity/stockroom checks to finish; inspect all failures. For Android, require APK identity/hash, emulator boot/install/foreground process, screenshot/UI hierarchy/crash evidence and uploaded artifact to complete; inspect the artifact before claiming an APK smoke pass. Only then resume the registered Biology-with-microscope source-recovery task if a materially new authorized official route yields the complete original bytes. Do not repeat the refused GeM route or substitute a manual/mirror.
+
+---
+
 ## 2026-12-30 — Research Studio optional validation bundle budget corrected; exact-head CI pending
 
 **Implementation commit:** [b0e6397](https://github.com/snchat78-svg/LabVerse/commit/b0e63979bef109db0eabfb6f622ba6ef13651aa3)  
