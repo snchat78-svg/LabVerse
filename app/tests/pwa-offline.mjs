@@ -137,8 +137,8 @@ async function main() {
     await page.locator(".subject-card.teal").click();
     await page.getByRole("heading",{name:"Biology Lab"}).waitFor();
 
-    // Research Studio's schema-v6 planning draft must remain usable
-    // and recoverable offline, including blank instrument declarations.
+    // Research Studio's schema-v7 planning draft must remain usable
+    // and recoverable offline, including blank instrument declarations and validation-dataset defaults.
     await page.locator(".workspace-tabs button", {hasText:"Research Studio"}).click();
     await page.locator(".research-workspace").waitFor();
     const offlineResearchQuestion = "Can a student-entered light-intensity observation be recorded offline?";
@@ -149,7 +149,12 @@ async function main() {
     const savedResearchDraft = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null")
     );
-    assert.equal(savedResearchDraft?.schemaVersion, 6);
+    assert.equal(savedResearchDraft?.schemaVersion, 7, "offline drafts must use the current Research Studio schema");
+    assert.equal(savedResearchDraft?.draft?.validationDatasetId, "");
+    assert.equal(savedResearchDraft?.draft?.validationDatasetIndependenceConfirmed, false);
+    assert.equal(savedResearchDraft?.draft?.frozenCandidate, null);
+    assert.equal(savedResearchDraft?.draft?.validationDataset?.origin, "LEARNER_ENTERED");
+    assert.deepEqual(savedResearchDraft?.draft?.validationDataset?.pairs, []);
     for (const field of [
       "xInstrumentName", "xInstrumentUncertainty", "xInstrumentReference",
       "yInstrumentName", "yInstrumentUncertainty", "yInstrumentReference"
