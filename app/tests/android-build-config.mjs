@@ -56,6 +56,16 @@ assert.ok(smokeScript.includes("uiautomator dump /data/local/tmp/labverse-emulat
   "UI hierarchy must use an emulator-writable temporary path");
 assert.ok(!smokeScript.includes("screencap -p /sdcard/"),
   "Do not regress to the permission-restricted shared-storage screenshot target");
+assert.ok(smokeScript.includes("sleep 30"),
+  "The emulator smoke test must allow the software-rendered WebView a post-launch render window");
+assert.ok(smokeScript.includes("android-emulator-webview-status.txt")
+  && smokeScript.includes("android-emulator-logcat.txt")
+  && smokeScript.includes("android-emulator-crash-buffer.txt"),
+  "WebView, logcat and crash diagnostics must be collected before UI automation can fail");
+assert.ok(smokeScript.includes("timeout 30s adb shell uiautomator dump"),
+  "UI hierarchy capture must have a bounded timeout and retained command diagnostics");
+assert.ok(smokeScript.includes("android-emulator-ui-status.txt"),
+  "The smoke artifact must explain whether the UI hierarchy was captured");
 
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
 assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");

@@ -6,6 +6,8 @@ app_dir="${workspace}/app"
 apk="${app_dir}/artifacts/LabVerse-debug.apk"
 artifacts="${app_dir}/artifacts"
 package_id="com.labverse.app"
+ui_dump_remote="/data/local/tmp/labverse-emulator-window.xml"
+ui_dump_local="${artifacts}/android-emulator-window.xml"
 
 mkdir -p "$artifacts"
 test -s "$apk"
@@ -52,31 +54,63 @@ done
 
 if [[ -z "$resumed" || -z "$pid" ]]; then
   echo "LabVerse did not remain in the foreground after launch." >&2
-  adb logcat -d -v brief > "$artifacts/android-emulator-logcat.txt" || true
+  adb logcat -d -v threadtime > "$artifacts/android-emulator-logcat.txt" || true
+  adb logcat -d -b crash -v threadtime > "$artifacts/android-emulator-crash-buffer.txt" || true
   exit 1
 fi
 printf '%s\n' "$resumed" > "$artifacts/android-emulator-foreground-activity.txt"
 printf '%s\n' "$pid" > "$artifacts/android-emulator-process-id.txt"
 
-# Keep a visual and accessibility-tree snapshot with the build artifact for review.
-adb exec-out screencap -p > "$artifacts/android-emulator-smoke.png"
-test -s "$artifacts/android-emulator-smoke.png"
-adb shell uiautomator dump /data/local/tmp/labverse-emulator-window.xml >/dev/null
-adb pull /data/local/tmp/labverse-emulator-window.xml "$artifacts/android-emulator-window.xml"
+# A foreground Activity/PID can appear before Capacitor's WebView has rendered.
+# Allow the software-rendered API 36 emulator a settling window before capture.
+echo "Waiting 30 seconds for the local WebView dashboard to render..."
+sleep 30
 
-# WebView accessibility exposure differs by emulator image; retain the tree either way.
-if grep -qiE 'Physics|Chemistry|Biology|Explore' "$artifacts/android-emulator-window.xml"; then
-  echo "LabVerse subject/dashboard text is exposed in the Android UI hierarchy."
-else
-  echo "Android UI hierarchy did not expose WebView text; screenshot retained for manual visual review."
+# Capture runtime diagnostics before UI automation so a failed dump cannot hide them.
+adb shell dumpsys webviewupdate > "$artifacts/android-emulator-webview-status.txt" 2>&1 || true
+adb shell dumpsys activity top > "$artifacts/android-emulator-activity-top.txt" 2>&1 || true
+adb logcat -d -v threadtime > "$artifacts/android-emulator-logcat.txt" || true
+adb logcat -d -b crash -v threadtime > "$artifacts/android-emulator-crash-buffer.txt" || true
+
+echo "Capturing Android screen..."
+if ! adb exec-out screencap -p > "$artifacts/android-emulator-smoke.png"; then
+  echo "Could not capture Android emulator screenshot." >&2
+  exit 1
+fi
+test -s "$artifacts/android-emulator-smoke.png"
+
+echo "Capturing Android accessibility hierarchy..."
+ui_dump_output=""
+if timeout 30s adb shell uiautomator dump "$ui_dump_remote" > "$artifacts/android-emulator-ui-dump-command.txt" 2>&1; then
+  if adb pull "$ui_dump_remote" "$ui_dump_local" >> "$artifacts/android-emulator-ui-dump-command.txt" 2>&1       && test -s "$ui_dump_local"; then
+    ui_dump_output="captured"
+  fi
 fi
 
-adb logcat -d -b crash -v brief > "$artifacts/android-emulator-crash-buffer.txt"
+# WebView accessibility exposure differs by emulator image; retain the tree when available.
+if [[ "$ui_dump_output" == "captured" ]]; then
+  if grep -qiE 'Physics|Chemistry|Biology|Explore|Scientific Workspace' "$ui_dump_local"; then
+    echo "LabVerse subject/dashboard text is exposed in the Android UI hierarchy."
+    printf '%s\n' "DASHBOARD_TEXT_EXPOSED" > "$artifacts/android-emulator-ui-status.txt"
+  else
+    echo "Android UI hierarchy did not expose WebView text; screenshot retained for visual review."
+    printf '%s\n' "TREE_CAPTURED_TEXT_NOT_EXPOSED" > "$artifacts/android-emulator-ui-status.txt"
+  fi
+else
+  echo "Android UI hierarchy capture failed; see command output, logcat and WebView diagnostics." >&2
+  printf '%s\n' "TREE_CAPTURE_FAILED" > "$artifacts/android-emulator-ui-status.txt"
+fi
+
 if grep -Fq "$package_id" "$artifacts/android-emulator-crash-buffer.txt"; then
   echo "LabVerse emitted a native crash record during launch." >&2
-  cat "$artifacts/android-emulator-crash-buffer.txt" >&2
+  grep -F "$package_id" "$artifacts/android-emulator-crash-buffer.txt" >&2 || true
+  exit 1
+fi
+
+if [[ "$ui_dump_output" != "captured" ]]; then
+  echo "Android emulator smoke incomplete: Activity is foregrounded, but the UI hierarchy could not be captured." >&2
   exit 1
 fi
 
 test -s "$artifacts/android-emulator-smoke.png"
-echo "Android emulator smoke passed: APK installed, launcher activity foregrounded, process alive, screenshot captured, no app crash record."
+echo "Android emulator smoke passed: APK installed, Activity foregrounded, process alive, screenshot and UI hierarchy captured, crash buffer checked."
