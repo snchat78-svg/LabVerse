@@ -13,6 +13,6 @@ export function buildResearchAnalysisReport(
       provenanceStatus: "NOT_PROVIDED" | "REFERENCE_RECORDED_NOT_VERIFIED";
     };
     validationDatasetId: string;
-    validationDatasetIndependenceConfirmed: boolean;
+    validationIndependenceConfirmed: boolean;
   } | null
 ): string;
