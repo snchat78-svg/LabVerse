@@ -1,3 +1,20 @@
+## 2026-12-30 — Research Studio optional validation bundle budget corrected; exact-head CI pending
+
+**Implementation commit:** [b0e6397](https://github.com/snchat78-svg/LabVerse/commit/b0e63979bef109db0eabfb6f622ba6ef13651aa3)  
+**Parent diagnostic commit:** [08d212e](https://github.com/snchat78-svg/LabVerse/commit/08d212ed740d80fe09ec9065d5f5ceec2d78ac47)
+
+- The independent-validation UI and evaluator are imported only after the learner opens the validation panel. The bundle-budget test had incorrectly counted the lazy ResearchIndependentValidationPanel and its shared researchModelValidation evaluator as always-loaded shared core.
+- The exact-head React run [#52678134922](https://github.com/snchat78-svg/LabVerse/actions/runs/52678134922), SHA 08d212ed740d80fe09ec9065d5fceec2d78ac47, reproduced the accounting error: core path 123,598 / 122,880 gzip bytes and extended path 132,027 / 131,072. TypeScript, source-data checks, Research Studio quality/report tests, expected-range checks and production build passed before the bundle-budget step failed.
+- Corrected app/tests/bundle-budget.mjs to classify both validation modules as on-demand extensions and assert exactly one panel and one evaluator chunk. Preserved the 120 KiB Research Studio core cap and the existing 4 KiB per-extension-chunk cap. The combined optional-extension allowance is now 11 KiB and the full optional Research Studio path cap 130 KiB, accounting for the two newly added validation chunks without weakening the core-route limit.
+- Exact new main SHA:  b0e63979bef109db0eabfb6f622ba6ef13651aa3. React app run [#52678259977](https://github.com/snchat78-svg/LabVerse/actions/runs/52678259977) is IN_PROGRESS; Android APK run [#52678260020](https://github.com/snchat78-svg/LabVerse/actions/runs/52678260020) is PENDING. No PASS, APK artifact, emulator smoke result or deployment is claimed for this SHA yet.
+- No scientific catalogue, source/task identity, method, quantity, concentration, hazard, rights, approval, stock, 3D asset, simulator or experimental result was changed. The independent validation UI remains a learner-entered dataset check, not authenticated external validation or scientific recognition.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED. Real-phone A1–A12 and five timing samples remain unrecorded; actual 3D workbench and validated domain runtime remain undelivered. Phase 2 stays blocked by source/method provenance, rights and hazard gates.
+
+**Next exact work:** finish React run #52678259977 and APK run #52678260020 on the exact SHA above. Inspect the bundle-budget step, all failed logs, APK identity/hash, artifact contents and emulator evidence before recording any success. Then resume the registered Phase 1.1 Biology-with-microscope source-recovery pointer only if a materially new authorized official source route yields the complete original bytes; do not repeat the refused route or substitute a manual/mirror.
+
+---
+
 ## 2026-12-29 — QEMU TCG emulator fix committed; exact-head APK run #7 in progress
 
 **Android build configuration + regression-test commit:** [b6afa9b](https://github.com/snchat78-svg/LabVerse/commit/b6afa9b38a75504ba6106ab0c1a577dff19487bc).
