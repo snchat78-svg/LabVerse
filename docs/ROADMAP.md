@@ -1,3 +1,20 @@
+## 2026-12-31 — Legacy Research Studio import waits and ZM-04 traceability links corrected
+
+**Baseline:** live `main` before this change was `7e2127a828e03446ac68371e388136e7b09e3578`.
+
+- Exact-head React run [#52901802380](https://github.com/snchat78-svg/LabVerse/actions/runs/52901802380) on `fdcaa0082849f969f408d8341bd35a7c1c694d9d` passed all React checks. On the next main checkpoint, [#52901851100](https://github.com/snchat78-svg/LabVerse/actions/runs/52901851100) failed at `app/tests/smoke.mjs:2651`: the schema-v3 import wait predicate accepted any schema-v7 draft with the same question. The preceding schema-v2 import had already stored that question as schema v7, so the wait could finish before the v3 import replaced it. The v3/v4/v5 waits now require distinct source-reference sentinels, and assertions explicitly verify imported references and unverified provenance. No application migration logic or scientific validation rule changed.
+- Exact-head source-data run [#52901851115](https://github.com/snchat78-svg/LabVerse/actions/runs/52901851115) failed only the ZM-04 predicate `Phase State and Roadmap link ledger and validator`; 140 other checks in that validator passed. Its predicate requires both `docs/PHASE_STATE.md` and `docs/ROADMAP.md` to name the canonical ledger and validator script. Those four references were absent. Both documents now link the ledger and documentary validator. No Biology candidate rows, item relationships, task mappings, methods, or approvals changed.
+- Android run [#52901802433](https://github.com/snchat78-svg/LabVerse/actions/runs/52901802433) on `fdcaa0082849f969f408d8341bd35a7c1c694d9d` built the debug APK and passed package/ZIP/SHA checks. The API 36 emulator eventually reported `sys.boot_completed=1`; the app was foregrounded and a screenshot was captured, but accessibility hierarchy capture failed. The log also records startup ANRs for the emulator input method and Google Play Services and meminfo dump timeouts. Emulator smoke remains PARTIAL; artifact presence is not a smoke PASS.
+- **ZM-04 traceability:** [candidate adjudication ledger](../data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv) and [documentary validator](../scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs).
+
+**ZM-04 traceability references:** [candidate adjudication ledger](../data/catalogues/rbse_xii_biology_zoology_major_zm04_candidate_adjudication_2026_12_03.csv) · [documentary validator](../scripts/validate-rbse-xii-biology-zoology-major4-candidate-adjudication.mjs).
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED by method/source provenance, rights and hazard gates; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; real Phase 5 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED. Real-phone A1–A12 and five manual timing samples remain unrecorded.
+
+**Next exact work:** verify React, source-data and Android workflows on the new exact `main` SHA. Require schema-v3/v4/v5 import assertions and downstream React parity/stockroom checks to pass; require the ZM-04 ledger/validator link predicate and all subsequent source-data validators to pass; inspect the new emulator artifact and preserve the hierarchy failure as open unless reproducible evidence supports a safe remedy. Do not start Phase 2 execution or declare Phase 5 3D complete by bypassing gates.
+
+---
+
 ## 2026-12-31 — Research Studio schema-v6 smoke assertion corrected; exact-head rerun pending
 
 **Implementation/test commit:** [fdcaa00](https://github.com/snchat78-svg/LabVerse/commit/fdcaa0082849f969f408d8341bd35a7c1c694d9d) (parent: `d850fa6b901464de089c806b4d9b292bf41f9a4c`).

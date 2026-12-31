@@ -2643,11 +2643,13 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 7 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 7 &&
+        stored?.draft?.dataset?.sourceMethodReference === "Synthetic browser fixture only; not physical experimental evidence. Reference not verified.";
     });
     const migratedV3 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.equal(migratedV3.draft.dataset.xVariableDefinition, "");
     assert.equal(migratedV3.draft.dataset.yVariableDefinition, "");
+    assert.equal(migratedV3.draft.dataset.sourceMethodReference, "Synthetic browser fixture only; not physical experimental evidence. Reference not verified.");
     assert.equal(migratedV3.draft.dataset.provenanceStatus, "REFERENCE_RECORDED_NOT_VERIFIED");
     assert.deepEqual(migratedV3.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
     results.push("Research Studio v3 import migrates to schema v7 with blank definitions while preserving raw paired data and provenance");
@@ -2659,6 +2661,8 @@ async function main() {
     delete legacyV4Draft.dataset.yInstrumentName;
     delete legacyV4Draft.dataset.yInstrumentUncertainty;
     delete legacyV4Draft.dataset.yInstrumentReference;
+    legacyV4Draft.dataset.sourceMethodReference = "Synthetic schema-v4 migration fixture reference; not verified.";
+    legacyV4Draft.dataset.provenanceStatus = "REFERENCE_RECORDED_NOT_VERIFIED";
     await importInput.setInputFiles({
       name:"legacy-v4.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({
@@ -2667,10 +2671,12 @@ async function main() {
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 7 && stored?.draft?.question === "Does light intensity change the rate of photosynthesis?";
+      return stored?.schemaVersion === 7 &&
+        stored?.draft?.dataset?.sourceMethodReference === "Synthetic schema-v4 migration fixture reference; not verified.";
     });
     const migratedV4 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.equal(migratedV4.schemaVersion, 7);
+    assert.equal(migratedV4.draft.dataset.sourceMethodReference, "Synthetic schema-v4 migration fixture reference; not verified.");
     assert.equal(migratedV4.draft.dataset.xInstrumentName, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentUncertainty, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentReference, "");
@@ -2683,15 +2689,20 @@ async function main() {
 
     const legacyV5Draft = {...storedDraft.draft, dataset:{...storedDraft.draft.dataset}};
     delete legacyV5Draft.dataset.repeatabilityConditionsConfirmed;
+    legacyV5Draft.dataset.sourceMethodReference = "Synthetic schema-v5 migration fixture reference; not verified.";
+    legacyV5Draft.dataset.provenanceStatus = "REFERENCE_RECORDED_NOT_VERIFIED";
     await importInput.setInputFiles({
       name:"legacy-v5.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({schemaVersion:5,savedAt:new Date().toISOString(),draft:legacyV5Draft}))
     });
     await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
-      return stored?.schemaVersion === 7 && stored?.draft?.dataset?.repeatabilityConditionsConfirmed === false;
+      return stored?.schemaVersion === 7 &&
+        stored?.draft?.dataset?.sourceMethodReference === "Synthetic schema-v5 migration fixture reference; not verified.";
     });
     const migratedV5 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    assert.equal(migratedV5.draft.dataset.sourceMethodReference, "Synthetic schema-v5 migration fixture reference; not verified.");
+    assert.equal(migratedV5.draft.dataset.repeatabilityConditionsConfirmed, false);
     assert.deepEqual(migratedV5.draft.dataset.pairs, storedDraft.draft.dataset.pairs);
     results.push("Research Studio schema-v5 import preserves raw readings but defaults repeatability confirmation to false");
 
