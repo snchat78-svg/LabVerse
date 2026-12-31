@@ -1,3 +1,13 @@
+## 2026-12-31 — Browser smoke separates mapped WebGL mount from drag/drop regression
+
+- Parent exact main SHA: `85e9512226811dc43eb5a33873fd96e796869860`.
+- React run [#52967003638](https://github.com/snchat78-svg/LabVerse/actions/runs/52967003638) passed unchanged bundle ceilings, PWA offline, service-worker lifecycle and synthetic mobile/profile diagnostics, then the browser smoke failed on the legacy stopwatch drag count at `app/tests/smoke.mjs:114` (actual 2, expected 3).
+- The task-mapped Physics workbench now automatically mounts the Vernier WebGL canvas. The existing drag test then targets the parent bench; WebGL canvas pointer capture can intercept the test's synthetic drag. The smoke sequence now first waits for the mapped Vernier renderer's explicit `ready` state, clears the bench (and asserts it is empty), then runs the original stopwatch drag/duplicate/copy/remove tests on an unoccupied bench. The separate standalone WebGL jaw/readout/Notebook transfer test remains intact later in the smoke suite.
+- No application runtime, pointer handler, drag/drop semantics, item records, formulas, source evidence or bundle ceilings changed.
+- **Next exact work:** rerun React browser smoke and verify the mapped-model render, standalone jaw movement, direct reading calculation and explicitly SIMULATED local notebook record. Then require static↔React parity and 515/515 item/cabinet checks; reverify source-data and Android separately.
+
+---
+
 ## 2026-12-31 — Browser drag regression targets the explicit bench drop strip
 
 - Parent exact main SHA: `3965f353b63f030459c87a869415359f41ef42db`.
