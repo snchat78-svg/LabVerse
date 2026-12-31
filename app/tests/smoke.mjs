@@ -2882,7 +2882,7 @@ async function main() {
       assert.equal(await touchPage.getByRole("button", {name:"Close analysis"}).getAttribute("aria-expanded"), "true",
         "selecting an inventory item must reveal its analysis details on mobile");
       const addButton = touchPage.locator(".detail-panel").getByRole("button", {
-        name:"Add selected item as candidate placeholder"
+        name:/Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/
       });
       await addButton.click();
       assert.equal(await touchPage.locator(".bench-item").count(), 1);
@@ -2987,7 +2987,7 @@ async function main() {
     assert.match(await keyboardPage.locator(".detail-panel").innerText(), /Vernier caliper/);
 
     await keyboardPage.keyboard.press("Tab");
-    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Add selected item as candidate placeholder/);
+    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/);
     assert.equal(await keyboardPage.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== "none"), true);
     await keyboardPage.keyboard.press("Enter");
     assert.equal(await keyboardPage.locator(".bench-item").count(), 1);

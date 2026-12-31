@@ -1,3 +1,13 @@
+## 2026-12-31 — Mobile touch and keyboard smoke recognize the Vernier 3D launch action
+
+- Parent exact main SHA: `4ea7f3edce5ae3b852a7e88dd087106ee6bbabf8`.
+- React run [#52970015604](https://github.com/snchat78-svg/LabVerse/actions/runs/52970015604) passed all pre-browser gates and advanced through mapped WebGL mount, workbench clear, stopwatch drag/copy/remove, saved-workbench persistence and the standalone simulated Vernier-to-Notebook path. It then timed out in the Android-sized touch test at `app/tests/smoke.mjs:2887`, because the touch selector and keyboard assertion still expected the old generic `Add selected item as candidate placeholder` label.
+- Updated both touch and keyboard smoke locators to accept the existing generic candidate action or the supported Vernier-specific `Add Vernier Caliper 3D model to workbench` action. The touch assertions remain: one selected source item, stable source ID, local save, mobile analysis sheet closes and add-copy generates unique instance IDs. Keyboard focus and Enter activation remain asserted.
+- No application behaviour, notebook persistence, formulas, source evidence or bundle budgets changed.
+- **Next exact work:** rerun the complete React browser smoke through touch and keyboard cases, then require dashboard parity and full stockroom tests. Verify the Android `swangle` / Vulkan-off run's actual app screenshot, subject-bearing UI hierarchy and crash buffer before Phase 3 changes.
+
+---
+
 ## 2026-12-31 — Browser smoke treats Clear workbench as optional when already empty
 
 - Parent exact main SHA: `fb9e79623f56fde4957d0ddfe817b32d305e031d`.
