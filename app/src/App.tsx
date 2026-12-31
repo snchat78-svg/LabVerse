@@ -402,15 +402,26 @@ function hasResearchDraftContent(draft: ResearchDraft): boolean {
     draft.validationDatasetId.trim().length > 0 || draft.validationDatasetIndependenceConfirmed ||
     draft.frozenCandidate !== null;
 }
-function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
+function parseResearchDraftEnvelope(
+  value: unknown,
+  onReject?: (reason: string) => void
+): ResearchDraft | null {
+  const reject = (reason: string): null => {
+    onReject?.(reason);
+    return null;
+  };
   if (!isRecord(value) || ![1, 2, 3, 4, 5, 6, 7].includes(Number(value.schemaVersion)) ||
       typeof value.savedAt !== "string" || !Number.isFinite(Date.parse(value.savedAt)) ||
-      !isRecord(value.draft)) return null;
+      !isRecord(value.draft)) {
+    return reject("The file is not a supported Research Studio export envelope.");
+  }
   const draftRecord = value.draft;
   const fields = value.schemaVersion === 1 ? LEGACY_RESEARCH_DRAFT_FIELDS
     : value.schemaVersion === RESEARCH_DRAFT_SCHEMA_VERSION ? RESEARCH_DRAFT_FIELDS_V7 : RESEARCH_DRAFT_FIELDS;
   if (!fields.every(field => typeof draftRecord[field] === "string" &&
-      (draftRecord[field] as string).length <= RESEARCH_DRAFT_MAX_FIELD_LENGTH)) return null;
+      (draftRecord[field] as string).length <= RESEARCH_DRAFT_MAX_FIELD_LENGTH)) {
+    return reject("A required protocol field is missing, is not text, or exceeds 5,000 characters.");
+  }
 
   let draft = {
     ...createEmptyResearchDraft(),
@@ -419,8 +430,12 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
   if (value.schemaVersion !== 1) {
     const status = draftRecord.safetyReviewStatus;
     if (status !== "NOT_REVIEWED" && status !== "REVIEW_REQUESTED" &&
-        status !== "REFERENCE_RECORDED_NOT_VERIFIED") return null;
-    if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) return null;
+        status !== "REFERENCE_RECORDED_NOT_VERIFIED") {
+      return reject("The protocol safety-review status is not recognised.");
+    }
+    if (!isValidPlannedRepeats(draftRecord.plannedRepeats as string)) {
+      return reject("Planned repeats must be a whole number from 1 to 100, or blank.");
+    }
   }
   if ([3, 4, 5, 6, 7].includes(Number(value.schemaVersion))) {
     const dataset = parseResearchDataset(
@@ -429,18 +444,26 @@ function parseResearchDraftEnvelope(value: unknown): ResearchDraft | null {
       value.schemaVersion === 3 || value.schemaVersion === 4,
       value.schemaVersion !== 6 && value.schemaVersion !== 7
     );
-    if (!dataset) return null;
+    if (!dataset) {
+      return reject(`The schema-v${String(value.schemaVersion)} discovery dataset has invalid fields, provenance, units, or X–Y pairs.`);
+    }
     draft.dataset = dataset;
   }
   if (value.schemaVersion === 7) {
     if (typeof draftRecord.validationDatasetId !== "string" ||
         draftRecord.validationDatasetId.length > 200 ||
-        typeof draftRecord.validationDatasetIndependenceConfirmed !== "boolean") return null;
+        typeof draftRecord.validationDatasetIndependenceConfirmed !== "boolean") {
+      return reject("The independent-validation dataset identity or confirmation field is invalid.");
+    }
     const validationDataset = parseResearchDataset(draftRecord.validationDataset);
-    if (!validationDataset) return null;
+    if (!validationDataset) {
+      return reject("The independent-validation dataset has invalid fields, provenance, units, or X–Y pairs.");
+    }
     const frozenCandidate = draftRecord.frozenCandidate === null
       ? null : parseFrozenResearchCandidate(draftRecord.frozenCandidate);
-    if (draftRecord.frozenCandidate !== null && !frozenCandidate) return null;
+    if (draftRecord.frozenCandidate !== null && !frozenCandidate) {
+      return reject("The frozen candidate-model record is invalid.");
+    }
     draft.validationDataset = validationDataset;
     draft.validationDatasetId = draftRecord.validationDatasetId;
     draft.validationDatasetIndependenceConfirmed = draftRecord.validationDatasetIndependenceConfirmed;
@@ -660,6 +683,7 @@ export default function App() {
   const [initialResearchDraft] = useState<ResearchDraftLoad>(loadResearchDraft);
   const [researchDraft, setResearchDraft] = useState<ResearchDraft>(initialResearchDraft.draft);
   const [researchDraftStatus, setResearchDraftStatus] = useState<ResearchDraftStatus>(initialResearchDraft.status);
+  const [researchDraftImportError, setResearchDraftImportError] = useState("");
   const [researchDraftDirty, setResearchDraftDirty] = useState(false);
   const [researchDraftReady, setResearchDraftReady] = useState(false);
   const [classFilter, setClassFilter] = useState<ClassFilter>("ALL");
@@ -1172,24 +1196,32 @@ export default function App() {
     const file = input.files?.[0];
     input.value = "";
     if (!file) return;
+    setResearchDraftImportError("");
 
     if (file.size > RESEARCH_DRAFT_MAX_IMPORT_BYTES) {
+      setResearchDraftImportError("The selected file exceeds the 1 MiB import limit.");
       setResearchDraftStatus("import-error");
       return;
     }
 
     try {
       const parsed: unknown = JSON.parse(await file.text());
-      const importedDraft = parseResearchDraftEnvelope(parsed);
+      let rejectionReason = "The file could not be validated.";
+      const importedDraft = parseResearchDraftEnvelope(parsed, reason => {
+        rejectionReason = reason;
+      });
       if (!importedDraft) {
+        setResearchDraftImportError(rejectionReason);
         setResearchDraftStatus("import-error");
         return;
       }
       setResearchDraft(importedDraft);
       setResearchDraftDirty(true);
       setResearchDraftReady(false);
+      setResearchDraftImportError("");
       if (isRecord(parsed) && parsed.schemaVersion !== RESEARCH_DRAFT_SCHEMA_VERSION) setResearchDraftStatus("migrated");
     } catch {
+      setResearchDraftImportError("The selected file is not valid JSON or could not be read.");
       setResearchDraftStatus("import-error");
     }
   };
@@ -2219,7 +2251,7 @@ export default function App() {
                   {researchDraftStatus === "invalid" && "An unsupported or invalid local draft was found. It was not loaded; clear it or enter a new draft to replace it."}
                   {researchDraftStatus === "unavailable" && "Browser storage is unavailable. This draft may be lost when the page closes."}
                   {researchDraftStatus === "exported" && "Draft JSON exported. You can keep the file as a backup or move it to another device."}
-                  {researchDraftStatus === "import-error" && "Import rejected. Choose a valid LabVerse Research Studio JSON export (schema versions 1–7; each protocol field up to 5,000 characters). Your current draft was not changed."}
+                  {researchDraftStatus === "import-error" && `Import rejected. Choose a valid LabVerse Research Studio JSON export (schema versions 1–7). Your current draft was not changed. ${researchDraftImportError}`}
                 </p>
                 {researchDraftReady && (
                   <div className="analysis-state">

@@ -1,3 +1,15 @@
+## 2026-12-31 — Research Studio schema-v4 import rejection now reports the failing validation stage
+
+- Baseline exact `main` SHA: `93c58af5069a8c144626ec2b08fddbde6aa93c88`.
+- Exact-head Source-data run [#52955171740](https://github.com/snchat78-svg/LabVerse/actions/runs/52955171740): **149/149 steps PASS**.
+- Exact-head React run [#52955171663](https://github.com/snchat78-svg/LabVerse/actions/runs/52955171663): typecheck, data integrity, Research Studio quality/report gates, production build/bundle budget, mobile diagnostics, service-worker lifecycle and earlier steps passed; browser smoke failed at `app/tests/smoke.mjs:2682`. The new UI diagnostic confirmed schema-v4 was actually rejected, not merely delayed in local persistence. Static-dashboard parity and full item-level stockroom checks were skipped downstream.
+- Exact-head Android run [#52955171695](https://github.com/snchat78-svg/LabVerse/actions/runs/52955171695): TypeScript, production web build, wrapper/PWA preflight, Capacitor sync, Gradle APK assembly, APK identity/archive/SHA checks and artifact upload passed. The API 36 emulator smoke gate failed because `sys.boot_completed` did not become `1` during the script's boot poll. No Android app-render or emulator-smoke PASS is claimed.
+- Updated `app/src/App.tsx`: envelope import validation now reports which validation stage rejects a file (envelope, required protocol fields, safety/repeats, discovery dataset, or independent-validation section); the import status displays that reason. This is diagnostic/error-feedback work only: schema rules, imported data, scientific catalogues, methods, hazard gates and 3D/runtime behavior are unchanged.
+- **Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 real 3D scene/assets NOT STARTED; Phase 6 scientific simulation runtime NOT STARTED. Preserve all source, rights, hazard and expert-review gates.
+- **Next exact work:** rerun React smoke on this checkpoint and read the schema-v4 validation reason. Fix only the demonstrated compatibility defect while keeping strict v4 migration assertions; then require browser smoke, static-dashboard parity and complete item-level stockroom coverage. Separately investigate the API 36 emulator boot failure from its uploaded evidence before advancing Phase 3. Reverify source-data on the new exact `main` SHA.
+
+---
+
 ## 2026-12-31 — Schema-v4 import smoke failure narrowed to UI restore vs local persistence
 
 - Source-data run [#52911123093](https://github.com/snchat78-svg/LabVerse/actions/runs/52911123093), exact `main` SHA `8fd3052c87349f81829def97ec5a8fec8d00c959`, completed SUCCESS; all **143 Validate/Test steps** passed.
