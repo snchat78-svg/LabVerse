@@ -201,7 +201,7 @@ const vertexShaderSource = [
   "  vNormal = normalize(mat3(uView) * aNormal);",
   "  vColour = aColour;",
   "}"
-].join("\\n");
+].join("\n");
 const fragmentShaderSource = [
   "precision mediump float;", "varying vec3 vNormal;", "varying vec3 vColour;",
   "void main() {",
@@ -210,7 +210,7 @@ const fragmentShaderSource = [
   "  float lighting = 0.34 + diffuse * 0.72;",
   "  gl_FragColor = vec4(vColour * lighting, 1.0);",
   "}"
-].join("\\n");
+].join("\n");
 
 function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): DrawScene {
   const vertexShader = compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource);

@@ -1,3 +1,12 @@
+## 2026-12-31 — WebGL shader source separators corrected before full smoke completion
+
+- Parent exact main SHA: `98ae11d417a0fc6b259d595acfa832098e08cc6f`; React run [#52964718124](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718124), Source-data run [#52964718058](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718058), and Android run [#52964718098](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718098) were triggered on that exact SHA.
+- During source read-back, the two procedural WebGL shader source arrays were found using a literal backslash-n separator. Corrected both to actual newline separators so GLSL receives normal line breaks. This is a renderer-compile fix; no apparatus geometry, reading formula, model scope or notebook evidence wording changed.
+- The React workflow was still in Chromium setup and had not reported a failure at the time this correction was made. The initial run is superseded by the new exact-head workflow after this small fix.
+- **Next exact work:** verify shader compilation and 3D renderer readiness in the browser smoke, then verify 3D jaw movement, direct-Vernier live reading and SIMULATED notebook transfer; inspect downstream parity, stockroom, bundle and source-data results. Android 3D/WebView smoke and device performance remain open.
+
+---
+
 ## 2026-12-31 — First real interactive 3D apparatus slice: Vernier caliper
 
 - Baseline exact main SHA: 38cb5777d6d5dcb40f190615456067b7f9bb6ef0.
