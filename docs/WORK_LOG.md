@@ -1,3 +1,17 @@
+## 2026-12-31 — BN-01 candidate adjudication traceability link added
+
+- The latest source-data run [#52910534661](https://github.com/snchat78-svg/LabVerse/actions/runs/52910534661), exact head `3aff05992e552e26d4cc200a940344a315215861`, passed the corrected ZM-04 links, the ZM-05 comparator gate, and the ZM-06 SPM documentary validation (**105 checks PASS**). It next failed only the BN-01 predicate requiring both PHASE_STATE and ROADMAP to name the existing BN-01 candidate ledger and validator. This checkpoint adds those exact evidence links; no candidate IDs, task relationships, source/method classifications, detail-audit states or approval fields are changed.
+- BN-01 source scope remains documentary only: ten existing candidate rows, two item detail pages still uninspected, source identity/rights not cleared, and subject-expert review still required. No pollen-germination procedure or result is implied.
+- React run [#52910534679](https://github.com/snchat78-svg/LabVerse/actions/runs/52910534679), exact head `3aff05992e552e26d4cc200a940344a315215861`, remained in progress at last inspection; browser smoke, parity and full stockroom coverage are not yet reported.
+- The earlier code/test-head React run [#52910303312](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303312) and Android APK run [#52910303276](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303276) target `abd69f0048e998540c5b5434ec5e2fce0adad4c7`; both remained in progress during the last inspection. The Android build had passed TypeScript, web build, wrapper/PWA checks, Capacitor sync, APK assembly, package/archive/SHA verification and artifact upload before emulator smoke. Do not treat this older SHA as current-main validation.
+- **BN-01 traceability:** [candidate adjudication ledger](../data/catalogues/rbse_xii_biology_botany_minor_bn01_candidate_adjudication_2026_12_03.csv) · [documentary validator](../scripts/validate-rbse-xii-biology-botany-minor-bn01-candidate-adjudication.mjs).
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED by unresolved source/method provenance, resource-specific rights and hazard/expert-review gates; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; actual Phase 5 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED. Real-phone A1–A12 and five manual timing samples remain open.
+
+**Next exact work:** verify source-data and React runs on the newest exact main SHA. Continue from the first remaining failed source-data validator step only; preserve the two uninspected BN-01 detail pages and all rights/expert-review blockers. React must finish the unique legacy import smoke tests, browser smoke, static-dashboard parity and item-level stockroom checks. Android remains PARTIAL until a real LabVerse screen renders, the foreground process remains stable and hierarchy/crash evidence is valid. Do not skip gates to begin Phase 2 or claim actual 3D runtime.
+
+---
+
 ## 2026-12-31 — ZM-04 traceability gate cleared; ZM-05 comparator link and new verification evidence
 
 - New exact-main checkpoint [`abd69f0`](https://github.com/snchat78-svg/LabVerse/commit/abd69f0048e998540c5b5434ec5e2fce0adad4c7) includes the corrected schema-v3/v4/v5 smoke-test import sentinels and ZM-04 ledger/validator references.
