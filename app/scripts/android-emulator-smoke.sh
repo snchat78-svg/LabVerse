@@ -93,8 +93,9 @@ if [[ "$ui_dump_output" == "captured" ]]; then
     echo "LabVerse subject/dashboard text is exposed in the Android UI hierarchy."
     printf '%s\n' "DASHBOARD_TEXT_EXPOSED" > "$artifacts/android-emulator-ui-status.txt"
   else
-    echo "Android UI hierarchy did not expose WebView text; screenshot retained for visual review."
+    echo "Android UI hierarchy did not expose LabVerse subject navigation; screenshot retained for visual review." >&2
     printf '%s\n' "TREE_CAPTURED_TEXT_NOT_EXPOSED" > "$artifacts/android-emulator-ui-status.txt"
+    exit 1
   fi
 else
   echo "Android UI hierarchy capture failed; see command output, logcat and WebView diagnostics." >&2

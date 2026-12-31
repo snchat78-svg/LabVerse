@@ -1,3 +1,16 @@
+## 2026-12-31 — Vernier browser fixture baseline corrected; Android WebView renderer investigated
+
+- Baseline exact `main` SHA: `d3e4d1943df14c20f50fedff33b9f5e4e89485eb`.
+- React browser smoke [#52967003638](https://github.com/snchat78-svg/LabVerse/actions/runs/52967003638) still failed the legacy stopwatch count after the new WebGL mapped model was added. The mapped workbench initially contains two task-linked records; the smoke now explicitly verifies the mapped Vernier WebGL renderer reaches `ready`, clears the bench, and then tests generic drag/drop from the **empty** bench. Expected item counts are now correctly `1 → 2 → 1 → 0`; duplicate prevention and unique instance IDs remain asserted. The saved-Vernier locator accepts the new supported 3D action label while retaining the same saved-draft assertions.
+- Android run [#52966091404](https://github.com/snchat78-svg/LabVerse/actions/runs/52966091404), APK artifact `LabVerse-Android-debug-36` (ID `18329924528`), built and uploaded the package, installed `com.labverse.app`, and foregrounded `MainActivity` with PID 2445. It did **not** render LabVerse. Screenshot shows Android splash only. Crash buffer and logcat identify native `SIGTRAP` in Google WebView's `AwContents.<init>` during `CapacitorWebView` construction; this occurs before the React/PWA application renders. It is not a source-data, Vernier formula or React browser failure.
+- Switched CI emulator graphics from deprecated `swiftshader_indirect` to currently supported `swangle` (SwiftShader + ANGLE) and added `-feature -Vulkan` for the Chromium/WebView smoke profile. The API 36 emulator remains on TCG with the 1200-second boot timeout. Updated the Android packaging regression test to retain these settings and to require WebView, Activity-top, UI status and UI-dump-command diagnostics in the uploaded artifact.
+- Strengthened `app/scripts/android-emulator-smoke.sh`: if a UI hierarchy is captured but does not expose LabVerse subject navigation, the run now fails instead of treating an unrelated/splash screen as a successful app render.
+- No app WebView code, Android manifest, scientific content or 3D logic changed in this checkpoint. This is an evidence-led CI graphics/verification adjustment; the new rendering backend must still prove successful launch.
+- **Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 STARTED (single Vernier procedural 3D instrument; general workbench acceptance NOT MET); Phase 6 NOT STARTED.
+- **Next exact work:** rerun React browser smoke on the corrected empty-bench baseline and prove WebGL readiness, jaw movement, calculated reading and SIMULATED Notebook transfer; complete parity and stockroom coverage. Rerun Android on the new GPU profile and require a real LabVerse subject screen, stable foreground process, screenshot, subject-bearing UI hierarchy and clean crash buffer. Keep physical-device acceptance separate.
+
+---
+
 ## 2026-12-31 — Browser smoke separates mapped WebGL mount from drag/drop regression
 
 - Parent exact main SHA: `85e9512226811dc43eb5a33873fd96e796869860`.

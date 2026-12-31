@@ -102,24 +102,34 @@ async function main() {
     assert.match(await page.locator(".detail-panel").innerText(), /NCERT-PHY-KIT-003/);
     await vernierTask.getByRole("button", {name:/Open candidate workbench with mapped items/}).click();
     assert.equal(await page.locator(".workspace-tabs button.active").innerText(), "Virtual Experiment Lab");
-    assert.equal(await page.locator(".bench-item").count(), 2);
+    assert.equal(await page.locator(".bench-item").count(), 0);
     assert.match(await page.locator(".bench-panel").innerText(), /CANDIDATE PLACEHOLDER/);
-    results.push("Practical-to-workbench direct navigation with mapped candidate setup");
-    // Desktop drag/drop adds source-catalogue candidates; repeated IDs stay unique.
+    const mappedVernier3d = page.locator('[data-testid="vernier-caliper-3d"]');
+    await mappedVernier3d.waitFor();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
+      null, {timeout:10000}
+    );
+    results.push("Practical-to-workbench mapping automatically loads the interactive Vernier WebGL model");
+    // Unmount the canvas before separately testing HTML drag/drop.
+    await page.locator(".bench-panel .clear-bench").click();
+    assert.equal(await page.locator(".bench-item").count(), 0);
+    results.push("Clearing the workbench unmounts the mapped Vernier model cleanly");
+    // Desktop drag/drop now starts from an empty bench; repeated IDs stay unique.
     await page.locator(".content-grid .search").first().fill("Stopwatch with split timeout");
     const stopwatchItem = page.locator(".item").filter({has:page.locator("strong", {hasText:/^Stopwatch with split timeout$/})});
     await stopwatchItem.waitFor();
     assert.equal(await stopwatchItem.getAttribute("draggable"), "true");
     await stopwatchItem.dragTo(page.locator(".bench-panel"));
-    assert.equal(await page.locator(".bench-item").count(), 3);
+    assert.equal(await page.locator(".bench-item").count(), 1);
     assert.match(await page.locator(".bench-panel").innerText(), /Stopwatch with split timeout/);
     await stopwatchItem.dragTo(page.locator(".bench-panel"));
-    assert.equal(await page.locator(".bench-item").count(), 3, "the same catalogue ID must not be duplicated");
+    assert.equal(await page.locator(".bench-item").count(), 1, "the same catalogue ID must not be duplicated");
     results.push("Virtual workbench desktop drag-and-drop and duplicate prevention");
     const stopwatchRows = page.locator('.bench-item[data-source-id="NCERT-PHY-KIT-009"]');
     assert.equal(await stopwatchRows.count(), 1);
     await stopwatchRows.getByRole("button", {name:"Add another instance of Stopwatch with split timeout"}).click();
-    assert.equal(await page.locator(".bench-item").count(), 4);
+    assert.equal(await page.locator(".bench-item").count(), 2);
     assert.equal(await stopwatchRows.count(), 2);
     assert.notEqual(
       await stopwatchRows.nth(0).getAttribute("data-instance-id"),
@@ -127,7 +137,7 @@ async function main() {
     );
     results.push("Virtual workbench explicit copies have unique instance IDs and shared source provenance");
     await stopwatchRows.first().getByRole("button", {name:"Remove Stopwatch with split timeout instance 1 from workbench"}).click();
-    assert.equal(await page.locator(".bench-item").count(), 3);
+    assert.equal(await page.locator(".bench-item").count(), 1);
     assert.equal(await stopwatchRows.count(), 1);
     await stopwatchRows.getByRole("button", {name:"Remove Stopwatch with split timeout instance 1 from workbench"}).click();
     assert.equal(await page.locator(".bench-item").count(), 2);
@@ -139,7 +149,7 @@ async function main() {
     await page.locator(".content-grid .search").first().fill("Vernier caliper");
     const savedVernier = page.locator(".item").filter({has:page.locator("strong", {hasText:/^Vernier caliper$/})});
     await savedVernier.click();
-    await page.locator(".detail-panel").getByRole("button", {name:"Add selected item as candidate placeholder"}).click();
+    await page.locator(".detail-panel").getByRole("button", {name:/Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/}).click();
     await page.getByText("Setup saved on this device").waitFor();
     const savedBenchEnvelope = await page.evaluate(() => JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null"));
     assert.equal(savedBenchEnvelope.schemaVersion, 1);

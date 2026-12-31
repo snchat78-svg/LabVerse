@@ -33,6 +33,9 @@ assert.ok(emulatorStep.includes('ANDROID_I_WANT_MY_TCG: "yes"'),
   "GitHub Linux runners need explicit QEMU TCG software emulation when hardware acceleration is disabled");
 assert.ok(emulatorStep.includes("emulator-boot-timeout: 1200"),
   "Hosted Linux TCG emulator startup needs a 20-minute boot window; keep this timeout explicit and regression-tested");
+assert.ok(emulatorStep.includes("-gpu swangle") && emulatorStep.includes("-feature -Vulkan")
+  && !emulatorStep.includes("swiftshader_indirect"),
+  "API 36 Chromium/WebView smoke must use the supported ANGLE+SwiftShader backend with Vulkan disabled");
 
 const apkUploadStart = androidWorkflow.indexOf("- name: Upload installable debug APK before emulator smoke test");
 const evidenceUploadStart = androidWorkflow.indexOf("- name: Upload emulator smoke evidence");
@@ -49,6 +52,15 @@ const evidenceUploadBlock = androidWorkflow.slice(evidenceUploadStart);
 assert.ok(evidenceUploadBlock.includes("if: always()")
   && evidenceUploadBlock.includes("if-no-files-found: warn"),
   "Emulator diagnostics must be attempted even after a boot/smoke failure");
+for (const diagnostic of [
+  "app/artifacts/android-emulator-webview-status.txt",
+  "app/artifacts/android-emulator-activity-top.txt",
+  "app/artifacts/android-emulator-ui-status.txt",
+  "app/artifacts/android-emulator-ui-dump-command.txt"
+]) {
+  assert.ok(evidenceUploadBlock.includes(diagnostic),
+    `Emulator evidence upload must retain diagnostic file: ${diagnostic}`);
+}
 
 
 const smokeScript = readFileSync(resolve(appRoot, "scripts/android-emulator-smoke.sh"), "utf8");

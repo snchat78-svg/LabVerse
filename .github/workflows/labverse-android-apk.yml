@@ -109,7 +109,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -gpu swiftshader_indirect
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -gpu swangle -feature -Vulkan
+          # Use ANGLE + SwiftShader with Vulkan disabled for the Chromium WebView smoke path.
           # TCG can take >10 minutes on hosted Linux runners; previous run recorded ~772s to boot.
           emulator-boot-timeout: 1200
           disable-animations: true
@@ -128,5 +129,9 @@ jobs:
             app/artifacts/android-emulator-window.xml
             app/artifacts/android-emulator-crash-buffer.txt
             app/artifacts/android-emulator-logcat.txt
+            app/artifacts/android-emulator-webview-status.txt
+            app/artifacts/android-emulator-activity-top.txt
+            app/artifacts/android-emulator-ui-status.txt
+            app/artifacts/android-emulator-ui-dump-command.txt
           if-no-files-found: warn
           retention-days: 30
