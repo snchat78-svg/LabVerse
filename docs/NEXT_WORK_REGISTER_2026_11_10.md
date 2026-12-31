@@ -1,3 +1,17 @@
+## 2026-12-31 — BN-02 to BN-05 Botany minor traceability paths checked and linked
+
+- Source-data run [#52910810673](https://github.com/snchat78-svg/LabVerse/actions/runs/52910810673), exact head `aa9ecc88d902d79333e9a4d4717ed7f31049e994`, cleared the earlier ZM-04, ZM-05, ZM-06, BN-01 candidate and BN-01 method-comparator stages, then failed the BN-02 candidate validator only because its ledger and validator were absent from both Phase State and Roadmap. This checkpoint adds the exact BN-02 links.
+- To avoid repeating the same sequential documentation-only failure at the next Botany-minor tasks, inspected the existing BN-03, BN-04 and BN-05 validators. Each has the same explicit predicate: both docs must include its own existing candidate ledger CSV and validator script. Those six exact paths are linked together below. No CSV rows or candidate status/role were edited.
+- BN-02 source/task gate remains documentary; the validator records ten existing possible-role candidates and two uninspected detail pages. This does not approve a pollen-tube method, sample, reagent or live practical.
+- React run [#52910810675](https://github.com/snchat78-svg/LabVerse/actions/runs/52910810675), exact head `aa9ecc88d902d79333e9a4d4717ed7f31049e994`, was in progress at last inspection; no final smoke/parity/stockroom result is yet claimed.
+- Android APK validation remains PARTIAL. The older exact code/test-head run [#52910303276](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303276) was still on emulator smoke at the last check; the inspected earlier artifact screenshot showed the Android splash/logo rather than LabVerse UI, and logs recorded a native SIGTRAP in the app process with system-service ANRs. Do not claim rendered-app or emulator-smoke success.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED by source/method provenance, rights and hazard/expert review; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; real Phase 5 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED. Real-phone A1–A12 and five manual timing samples remain open.
+
+**Next exact work:** verify source-data and React CI on the newest exact main SHA. Continue from the first remaining source-data validator failure; retain uninspected Botany detail pages and open source, rights and expert-review gates. Complete React browser smoke, parity and full stockroom coverage. For Android, resolve why the API 36 WebView launch remains at splash/ends in SIGTRAP and capture a valid hierarchy or documented platform-supported alternative before advancing Phase 3.
+
+---
+
 ## 2026-12-31 — BN-01 method-comparator handoff links added
 
 - Source-data run [#52910680984](https://github.com/snchat78-svg/LabVerse/actions/runs/52910680984), exact head `0074184aca00f4ac9525b145f2ca68078c663c77`, passed the ZM-04, ZM-05, ZM-06 and BN-01 main candidate-adjudication stages, then reached the separate BN-01 method-comparator validator. That validator passed 29 checks and failed only its traceability predicate requiring three handoff paths in both PHASE_STATE and ROADMAP. This checkpoint links those existing paths; no candidate decisions, reagent records, task IDs, quantities or method approvals are changed.
