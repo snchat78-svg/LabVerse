@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
-import { calculateVernierReading, formatMeasurement } from "./vernierCaliper";
+import { calculateVernierReading, formatMeasurement } from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
 const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-caliper workbench. */

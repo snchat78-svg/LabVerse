@@ -1,3 +1,12 @@
+## 2026-12-31 — Vernier math core moved into task/calculator chunk family
+
+- Parent exact main SHA: `ffdaaada28ae4456c6fa3bc428488ff17c94958b`.
+- React run [#52965195825](https://github.com/snchat78-svg/LabVerse/actions/runs/52965195825) cleared the CSS ceiling (11,221/11,264 gzip) and moved the 3D Activity under the existing task/activity chunk cap (6,653/8,192 gzip). The common task and Analysis/Notebook route ceilings passed. The single remaining budget failure was Research Studio core path at 123,057 / 122,880 gzip bytes because the pre-existing Vernier math module was now a shared chunk (809 gzip bytes).
+- Moved the existing formula module unchanged from `app/src/vernierCaliper.ts` to `app/src/VernierCaliperCoreCalculator.ts`, and updated both the existing manual-input Vernier calculator and the new 3D activity to import that same core. The generated chunk name now belongs to the already-budgeted Calculator family. No formulas were copied, removed, or altered; no bundle ceilings were raised.
+- **Next exact work:** rerun bundle budget and all React smoke tests on the next exact main SHA. Confirm the 3D model's WebGL renderer, jaw movement and explicitly simulated Notebook record; confirm 149 source-data checks. Keep Android/WebView field proof open.
+
+---
+
 ## 2026-12-31 — Vernier 3D activity isolated to a task-scoped bundle
 
 - Parent exact main SHA: 627ebb56146ab02ec2f4605dea2469b00fe9fdd2.

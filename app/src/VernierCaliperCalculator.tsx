@@ -10,7 +10,7 @@ import {
   type VernierConfiguration,
   type VernierReadingResult,
   type ZeroErrorDirection
-} from "./vernierCaliper";
+} from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
 type ReadingDraft = {
