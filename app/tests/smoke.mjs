@@ -2705,7 +2705,7 @@ async function main() {
       name:"legacy-v6.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({schemaVersion:6,savedAt:new Date().toISOString(),draft:legacyV6Draft}))
     });
-    await page.getByText(/Older research draft restored/i).waitFor();
+    await page.getByText(/Older Research Studio draft restored/i).waitFor();
     const migratedV6 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.equal(migratedV6.schemaVersion, 7);
     assert.equal(migratedV6.draft.frozenCandidate, null);
