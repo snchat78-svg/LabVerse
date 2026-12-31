@@ -58,7 +58,7 @@ import type { InstrumentTransfer } from "./instrumentTransfer";
 import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
 import type {FrozenResearchCandidate} from "./researchModelValidation.js";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
-const VernierCaliperWorkbench = lazy(() => import("./VernierCaliperWorkbench"));
+const VernierCaliperWorkbench = lazy(() => import("./VernierCaliperWorkbenchActivity"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
 const SpherometerCalculator = lazy(() => import("./SpherometerCalculator"));
 const BeamBalanceCalculator = lazy(() => import("./BeamBalanceCalculator"));

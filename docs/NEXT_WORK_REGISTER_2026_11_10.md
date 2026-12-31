@@ -1,3 +1,14 @@
+## 2026-12-31 — Vernier 3D activity isolated to a task-scoped bundle
+
+- Parent exact main SHA: 627ebb56146ab02ec2f4605dea2469b00fe9fdd2.
+- React run [#52964718124](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718124) failed at the existing production bundle-budget gate before browser smoke. The new 3D chunk was classified as shared because its generated filename did not match the budget's existing task Activity/Calculator pattern: 5,272 gzip bytes vs the existing 4,096-byte shared cap. The new global CSS also increased aggregate stylesheet gzip to 12,195 bytes vs the unchanged 11 KiB cap. Worst-case route ceilings were exceeded. These were real regressions; do not raise the limits.
+- Moving the model module to \`VernierCaliperWorkbenchActivity.tsx\` makes Vite's lazy chunk match the existing Activity classification and the 8 KiB task/activity ceiling. Its styles are moved into the lazy component's own scoped style element so the main global CSS budget remains unchanged and Physics-only styling is fetched with the component.
+- The existing 4 KiB shared cap, 120 KiB common route cap, and 11 KiB CSS cap remain unchanged.
+- Shader newline correction from the previous checkpoint remains in place. No catalogue evidence, instrument dimensions, source permissions, calibration assumptions or safety gates changed.
+- **Next exact work:** verify the renamed Activity chunk classification, all unchanged bundle ceilings, WebGL shader readiness and jaw-to-reading-to-SIMULATED-notebook browser path. Then verify source-data/Android on exact main SHA and handset WebView performance.
+ 
+---
+
 ## 2026-12-31 — WebGL shader source separators corrected before full smoke completion
 
 - Parent exact main SHA: `98ae11d417a0fc6b259d595acfa832098e08cc6f`; React run [#52964718124](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718124), Source-data run [#52964718058](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718058), and Android run [#52964718098](https://github.com/snchat78-svg/LabVerse/actions/runs/52964718098) were triggered on that exact SHA.
