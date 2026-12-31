@@ -2670,6 +2670,18 @@ async function main() {
       }))
     });
     await page.waitForFunction(() => {
+      const input = document.querySelector("#research-dataset-source-reference");
+      const status = document.querySelector(".research-storage-status")?.textContent || "";
+      return input?.value === "Synthetic schema-v4 migration fixture reference; not verified." ||
+        status.includes("Import rejected.");
+    });
+    const v4ImportDiagnostic = await page.evaluate(() => ({
+      sourceReference: document.querySelector("#research-dataset-source-reference")?.value || "",
+      status: document.querySelector(".research-storage-status")?.textContent || ""
+    }));
+    assert.equal(v4ImportDiagnostic.sourceReference, "Synthetic schema-v4 migration fixture reference; not verified.",
+      `schema-v4 import must update the visible source reference; status: ${v4ImportDiagnostic.status}`);
+    await page.waitForFunction(() => {
       const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
       return stored?.schemaVersion === 7 &&
         stored?.draft?.dataset?.sourceMethodReference === "Synthetic schema-v4 migration fixture reference; not verified.";

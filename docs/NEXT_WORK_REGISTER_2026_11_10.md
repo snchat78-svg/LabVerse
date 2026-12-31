@@ -1,3 +1,16 @@
+## 2026-12-31 — Schema-v4 import smoke failure narrowed to UI restore vs local persistence
+
+- Source-data run [#52911123093](https://github.com/snchat78-svg/LabVerse/actions/runs/52911123093), exact `main` SHA `8fd3052c87349f81829def97ec5a8fec8d00c959`, completed SUCCESS; all **143 Validate/Test steps** passed.
+- React run [#52911123097](https://github.com/snchat78-svg/LabVerse/actions/runs/52911123097), same exact SHA, passed mobile diagnostic/Profiler, service-worker lifecycle and preceding checks, then timed out in the schema-v4 Research Studio migration assertion at `app/tests/smoke.mjs:2672`. The v3 import had passed immediately before it. Added a direct UI-state diagnostic before the persisted-storage wait: the test now distinguishes an import rejection from a state-restoration/persistence delay and asserts the visible imported source reference. No application behavior or migration rules changed in this diagnostic step.
+- Android run [#52910303276](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303276) on code/test SHA `abd69f0048e998540c5b5434ec5e2fce0adad4c7` failed the API 36 emulator boot gate: ADB repeatedly reported `device offline`, then the emulator boot timed out. APK build, package, archive and SHA checks had passed and the emulator evidence artifact uploaded. This is an emulator infrastructure/boot failure; it does not validate an app launch. Keep Phase 3 PARTIAL.
+- No scientific source data, equipment mappings, method records, rights, hazard decisions, 3D assets or simulation code changed.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 real 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED. Preserve existing source/rights/hazard and expert-review gates.
+
+**Next exact work:** run the updated React browser smoke at the new exact main SHA. Use its UI-state diagnostic to determine whether schema-v4 is rejected or merely not persisted, then fix only the demonstrated cause and require all downstream parity/stockroom checks. Source-data remains passing at the prior SHA but must be reverified after any new main update. Android needs a separate emulator boot/runtime investigation before Phase 3 advances.
+
+---
+
 ## 2026-12-31 — Source recovery evidence references
 
 CI run [#52910919905](https://github.com/snchat78-svg/LabVerse/actions/runs/52910919905) passed 28 checks and failed only because the five pre-existing recovery references below were not present in both roadmap documents. No source bytes were recovered and no route or source status was changed. The next valid step remains a materially new authorized source route, not a repeated refused request or a secondary mirror.
