@@ -1,3 +1,18 @@
+## 2026-12-31 — ZM-04 traceability gate cleared; ZM-05 comparator link and new verification evidence
+
+- New exact-main checkpoint [`abd69f0`](https://github.com/snchat78-svg/LabVerse/commit/abd69f0048e998540c5b5434ec5e2fce0adad4c7) includes the corrected schema-v3/v4/v5 smoke-test import sentinels and ZM-04 ledger/validator references.
+- On this SHA, source-data run [#52910303321](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303321) passed the previously missing ZM-04 link check and proceeded to ZM-05. It now fails only the next ZM-05 predicate, which requires the method-comparator CSV to be named in both PHASE_STATE and ROADMAP. The source-backed comparator already exists at [`data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv`](../data/catalogues/rbse_xii_biology_zm05_water_turbidity_method_comparator_2026_12_23.csv); this follow-up adds its explicit traceability links. The comparator distinguishes the two NCERT source editions and each method alternative; it does not establish RBSE approval, NTU instrumentation, a learner procedure or an experimental result.
+- React run [#52910303312](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303312) remained in progress at last inspection, before the browser smoke, parity and complete stockroom steps. Its final result is not yet claimed.
+- Android run [#52910303276](https://github.com/snchat78-svg/LabVerse/actions/runs/52910303276) remained in Gradle APK assembly at last inspection; no APK or emulator pass is claimed for this SHA.
+- Separately inspected the emulator evidence artifact from [Android run #52901802433](https://github.com/snchat78-svg/LabVerse/actions/runs/52901802433), application/test SHA `fdcaa0082849f969f408d8341bd35a7c1c694d9d`: the screenshot shows only the Android splash/logo, although `MainActivity` is top-resumed (PID 3044). Captured crash buffer/logcat record a native `SIGTRAP` in the LabVerse process plus system/keyboard/Google Play Services ANRs; UI hierarchy was not captured. This is evidence of an incomplete app startup on the CI emulator, not proof that the web UI rendered or that the installed APK is healthy. Preserve Phase 3 as PARTIAL; investigate the WebView/main-process crash and instrumentation capture on a later bounded task.
+- No Biology candidate data or method records were edited in this link-only repair.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED pending source/method provenance, resource rights and hazard gates; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; actual Phase 5 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED. Physical-device A1–A12 and five manual timing samples remain open.
+
+**Next exact work:** re-run React and Android verification on the newest main SHA after this documentation-only ZM-05 traceability repair. React must pass the distinct v3/v4/v5 import waits and all downstream browser/parity/stockroom checks. Source-data must progress beyond ZM-05 after this explicit CSV link, with each newly exposed traceability predicate repaired only from files that already exist. Android requires a rendered app screen, stable foreground process, usable UI hierarchy or a justified alternative, and clean crash evidence before Phase 3 can advance. Do not promote ZM-05 candidate roles or start Phase 2/3D execution without the documented source and safety gates.
+
+---
+
 ## 2026-12-31 — Legacy Research Studio import waits and ZM-04 traceability links corrected
 
 **Baseline:** live `main` before this change was `7e2127a828e03446ac68371e388136e7b09e3578`.
