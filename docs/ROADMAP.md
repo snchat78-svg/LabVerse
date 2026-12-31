@@ -1,3 +1,16 @@
+## 2026-12-31 — Schema-v4 test fixture isolation corrected after exact failure diagnosis
+
+- Baseline exact `main` SHA: `3a9f8289150be052a54e85669f173ff4d1d25cb6`.
+- Source-data run [#52958290406](https://github.com/snchat78-svg/LabVerse/actions/runs/52958290406): exact-head SUCCESS, **149/149 steps PASS**.
+- React run [#52958290482](https://github.com/snchat78-svg/LabVerse/actions/runs/52958290482): failed at `app/tests/smoke.mjs:2682`. The import rejection reason was `schema-v4 discovery dataset has invalid fields, provenance, units, or X–Y pairs`.
+- Root cause confirmed in test code: `legacyV3Draft` was a shallow spread of `storedDraft.draft`; deleting the v3-missing X/Y definition fields mutated the shared nested `storedDraft.draft.dataset`. The subsequent v4 fixture therefore lacked definitions that are required by schema v4. The parser correctly permits those missing definition fields only for schema v3.
+- Corrected `app/tests/smoke.mjs`: v3 fixture now clones its nested dataset independently before deleting the v3-only missing fields. Added explicit schema-v4 assertions that both historical X/Y definitions survive import. The schema parser and scientific validation rules were not loosened or changed.
+- Android run [#52958290384](https://github.com/snchat78-svg/LabVerse/actions/runs/52958290384) still requires final exact-head verification; do not infer emulator success from APK build steps.
+- **Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 real 3D scene/assets NOT STARTED; Phase 6 scientific runtime NOT STARTED.
+- **Next exact work:** rerun React browser smoke, dashboard parity and complete stockroom coverage on the corrected fixture. Reverify source-data and Android on the new exact main SHA; Android remains separate until a full emulator evidence pass. Preserve source, rights, hazard and expert-review gates.
+
+---
+
 ## 2026-12-31 — Research Studio schema-v4 import rejection now reports the failing validation stage
 
 - Baseline exact `main` SHA: `93c58af5069a8c144626ec2b08fddbde6aa93c88`.

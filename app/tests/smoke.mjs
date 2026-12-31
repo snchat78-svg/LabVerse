@@ -2632,7 +2632,12 @@ async function main() {
       pairs:[]
     });
     results.push("Research Studio v2 import migrates protocol fields into schema v7 with empty datasets");
-    const legacyV3Draft = {...storedDraft.draft};
+    // Keep the v3 migration fixture independent: deleting legacy fields from a
+    // shallow copy would also mutate storedDraft.draft.dataset used by v4/v5.
+    const legacyV3Draft = {
+      ...storedDraft.draft,
+      dataset: {...storedDraft.draft.dataset}
+    };
     delete legacyV3Draft.dataset.xVariableDefinition;
     delete legacyV3Draft.dataset.yVariableDefinition;
     await importInput.setInputFiles({
@@ -2689,6 +2694,10 @@ async function main() {
     const migratedV4 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
     assert.equal(migratedV4.schemaVersion, 7);
     assert.equal(migratedV4.draft.dataset.sourceMethodReference, "Synthetic schema-v4 migration fixture reference; not verified.");
+    assert.equal(migratedV4.draft.dataset.xVariableDefinition, "Synthetic fixture definition: illuminance incident on the declared sample plane.",
+      "schema-v4 must preserve the definitions present in its historical dataset shape");
+    assert.equal(migratedV4.draft.dataset.yVariableDefinition, "Synthetic fixture definition: oxygen volume recorded per elapsed minute.",
+      "schema-v4 must preserve the definitions present in its historical dataset shape");
     assert.equal(migratedV4.draft.dataset.xInstrumentName, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentUncertainty, "");
     assert.equal(migratedV4.draft.dataset.xInstrumentReference, "");
