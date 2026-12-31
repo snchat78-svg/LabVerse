@@ -110,6 +110,8 @@ jobs:
           arch: x86_64
           profile: pixel_2
           emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -gpu swiftshader_indirect
+          # TCG can take >10 minutes on hosted Linux runners; previous run recorded ~772s to boot.
+          emulator-boot-timeout: 1200
           disable-animations: true
           script: bash app/scripts/android-emulator-smoke.sh
 

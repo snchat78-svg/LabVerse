@@ -31,6 +31,8 @@ const nextStepStart = androidWorkflow.indexOf("\n      - name:", emulatorStepSta
 const emulatorStep = androidWorkflow.slice(emulatorStepStart, nextStepStart < 0 ? undefined : nextStepStart);
 assert.ok(emulatorStep.includes('ANDROID_I_WANT_MY_TCG: "yes"'),
   "GitHub Linux runners need explicit QEMU TCG software emulation when hardware acceleration is disabled");
+assert.ok(emulatorStep.includes("emulator-boot-timeout: 1200"),
+  "Hosted Linux TCG emulator startup needs a 20-minute boot window; keep this timeout explicit and regression-tested");
 
 const apkUploadStart = androidWorkflow.indexOf("- name: Upload installable debug APK before emulator smoke test");
 const evidenceUploadStart = androidWorkflow.indexOf("- name: Upload emulator smoke evidence");

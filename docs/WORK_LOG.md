@@ -1,3 +1,17 @@
+## 2026-12-31 — Android TCG emulator boot window extended with a regression guard
+
+- Baseline exact `main` SHA: `4e51521f747d95bd0c1ecfd042d272d91ec788c8`.
+- Exact-head React run [#52958944374](https://github.com/snchat78-svg/LabVerse/actions/runs/52958944374): **SUCCESS, 32/32 steps**.
+- Exact-head source-data run [#52958944331](https://github.com/snchat78-svg/LabVerse/actions/runs/52958944331): **SUCCESS, 149/149 steps**.
+- Exact-head PWA deployment [#52959610930](https://github.com/snchat78-svg/LabVerse/actions/runs/52959610930): **SUCCESS, 18/18 steps**.
+- Exact-head Android run [#52958944375](https://github.com/snchat78-svg/LabVerse/actions/runs/52958944375): TypeScript, production web assets, Capacitor sync, Gradle APK assembly, identity/archive/SHA verification and pre-emulator artifact upload passed. Artifact `LabVerse-Android-debug-30` (ID `18327082854`) contains package `com.labverse.app`, version `1.0`, target SDK 36; APK SHA-256 `a3f448202f86ba626c231dc03830b12170099b531a2fc82926214b3a4e241ee8`. At last inspection the emulator action had remained in its boot step for approximately 600 seconds; no emulator install/render/screenshot/hierarchy/crash-buffer result is claimed.
+- Official `reactivecircus/android-emulator-runner@v2` declares a default emulator boot timeout of **600 seconds** and supports `emulator-boot-timeout` in seconds. An earlier LabVerse run (#9, recorded in this roadmap) reached emulator boot in approximately **772 seconds**. The current TCG path therefore had a demonstrated risk of timing out before the same runner could become ready.
+- Changed `.github/workflows/labverse-android-apk.yml` to set `emulator-boot-timeout: 1200` (20 minutes), leaving the job timeout at 45 minutes and preserving `ANDROID_I_WANT_MY_TCG: "yes"`. Added an assertion in `app/tests/android-build-config.mjs` so the longer timeout cannot silently disappear. No APK contents, learner app logic, PWA, scientific data, source classifications, methods, hazards, rights, or 3D/runtime behavior changed.
+- **Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 real 3D scene/assets NOT STARTED; Phase 6 scientific simulation runtime NOT STARTED. Keep physical-device A1–A12 and five manual timing samples open.
+- **Next exact work:** run the corrected Android workflow on the new exact SHA; require emulator boot, APK install, foreground activity/PID, screenshot, UI hierarchy and crash-buffer check. Preserve emulator smoke as PARTIAL if any of those fail. Source recovery remains gated on a materially new authorized route delivering complete Biology-with-microscope bytes; do not repeat the refused GeM route or substitute a mirror.
+
+---
+
 ## 2026-12-31 — Schema-v4 test fixture isolation corrected after exact failure diagnosis
 
 - Baseline exact `main` SHA: `3a9f8289150be052a54e85669f173ff4d1d25cb6`.
