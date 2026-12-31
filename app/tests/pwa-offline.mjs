@@ -98,7 +98,7 @@ async function main() {
       has:page.locator("strong", {hasText:/^Vernier caliper$/})
     });
     await vernierItem.click();
-    await page.locator(".detail-panel").getByRole("button", {name:"Add selected item as candidate placeholder"}).click();
+    await page.locator(".detail-panel").getByRole("button", {name:/Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/}).click();
     await page.getByText("Setup saved on this device").waitFor();
     const savedWorkbench = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("labverse.virtual-workbench.v1.physics") || "null")

@@ -1,3 +1,13 @@
+## 2026-12-31 — Offline workbench regression selector updated for the real Vernier launch action
+
+- Parent exact main SHA: `e38d0a0d57cb77fe83428ae098035ecab8959450`.
+- React run [#52965546005](https://github.com/snchat78-svg/LabVerse/actions/runs/52965546005) passed TypeScript, subject data, Research Studio gates, production build and the unchanged bundle budget. Its offline PWA regression check failed because it still required the old generic button text `Add selected item as candidate placeholder`. The test selects the Physics Vernier Caliper stockroom item (NCERT-PHY-KIT-003), whose new correct action is `Add Vernier Caliper 3D model to workbench`.
+- Updated `app/tests/pwa-offline.mjs` to accept either the generic placeholder action or the new Vernier-specific 3D action. All following persistence assertions remain strict: the same subject, source item ID, single entry, stable instance ID and offline restoration must still pass.
+- No application functionality, data, scientific formula, source evidence or bundle limits changed in this test-only correction.
+- **Next exact work:** run PWA offline, then browser smoke, static dashboard parity and complete stockroom coverage on the exact new SHA. Android emulator run remains separate and must finish install/foreground/screenshot/UI hierarchy/crash checks before Phase 3 changes.
+
+---
+
 ## 2026-12-31 — Vernier math core moved into task/calculator chunk family
 
 - Parent exact main SHA: `ffdaaada28ae4456c6fa3bc428488ff17c94958b`.
