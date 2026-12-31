@@ -145,7 +145,8 @@ async function main() {
     results.push("Virtual workbench removes one repeated instance without deleting its sibling");
 
     // Candidate workbench drafts autosave by subject and rebuild items from current catalogue IDs.
-    await page.locator(".bench-panel .clear-bench").click();
+    const clearBenchButton = page.locator(".bench-panel .clear-bench");
+    if (await clearBenchButton.count()) await clearBenchButton.click();
     await page.locator(".content-grid .search").first().fill("Vernier caliper");
     const savedVernier = page.locator(".item").filter({has:page.locator("strong", {hasText:/^Vernier caliper$/})});
     await savedVernier.click();

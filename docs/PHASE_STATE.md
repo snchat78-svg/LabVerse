@@ -1,3 +1,13 @@
+## 2026-12-31 — Browser smoke treats Clear workbench as optional when already empty
+
+- Parent exact main SHA: `fb9e79623f56fde4957d0ddfe817b32d305e031d`.
+- React run [#52969123332](https://github.com/snchat78-svg/LabVerse/actions/runs/52969123332) passed bundle budgets, PWA offline, service-worker lifecycle, mobile cold-start, mobile interactions and render diagnostics. Browser smoke then failed at `app/tests/smoke.mjs:148`: after the now-correct empty-bench drag/copy/remove sequence, the test unconditionally clicked `.clear-bench`, which is not rendered when there are zero items.
+- Updated the local-save smoke path to click Clear only if the control exists. The save action remains the same, and subsequent localStorage assertions still require schema v1, Physics subject, exactly one Vernier source item, the stable source ID, and offline-draft recovery.
+- No app behavior, save semantics, 3D functionality or scientific values changed.
+- **Next exact work:** rerun browser smoke through WebGL renderer readiness, jaw slider calculation, SIMULATED notebook transfer and local reload; then require parity and stockroom coverage. Confirm the new Android swangle/Vulkan-off run before changing Phase 3 status.
+
+---
+
 ## 2026-12-31 — Browser smoke count baselines corrected after separating WebGL and drag tests
 
 - Parent exact main SHA: `8a5969fec0fdf7a2cfd6efa68f78a36d9199d54b`.
