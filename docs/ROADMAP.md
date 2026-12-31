@@ -1,3 +1,13 @@
+## 2026-12-31 — Browser drag regression targets the explicit bench drop strip
+
+- Parent exact main SHA: `3965f353b63f030459c87a869415359f41ef42db`.
+- React run [#52966091511](https://github.com/snchat78-svg/LabVerse/actions/runs/52966091511) passed bundle, PWA offline, service-worker lifecycle and performance diagnostics, then failed the smoke assertion after the stopwatch drag did not add a third bench item. The test dropped at the geometric centre of the entire `.bench-panel`; that panel now contains an interactive WebGL canvas.
+- Updated `app/tests/smoke.mjs` to drop the same inventory item onto the explicit `.bench-drop-hint` strip inside the panel. The application still handles the drop at its existing parent `onDrop`; expected item count, source identity, and duplicate-prevention assertions remain unchanged.
+- This isolates the drag/drop test from pointer interaction with the embedded 3D canvas without disabling canvas rotation or changing the supported 3D scene.
+- **Next exact work:** rerun browser smoke; verify WebGL readiness, jaw live-readout and simulated notebook transfer, then static↔React parity and full stockroom coverage. Confirm source-data and Android exact-head results separately.
+
+---
+
 ## 2026-12-31 — Offline workbench regression selector updated for the real Vernier launch action
 
 - Parent exact main SHA: `e38d0a0d57cb77fe83428ae098035ecab8959450`.
