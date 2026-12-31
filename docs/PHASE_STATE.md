@@ -1,3 +1,13 @@
+## 2026-12-31 — Browser smoke count baselines corrected after separating WebGL and drag tests
+
+- Parent exact main SHA: `8a5969fec0fdf7a2cfd6efa68f78a36d9199d54b`.
+- Final test-file review found two count assertions that were accidentally shifted when the generic drag fixture was changed to start from an empty bench. Corrected the mapped-task initial state back to **2** linked catalogue objects (Vernier + Beam balance), and the final remove assertion to **0** objects after the stopwatch instances are removed.
+- The mapped scene readiness check, explicit clear/unmount, empty-bench drag sequence and standalone jaw/Notebook transfer test remain unchanged. Expected generic drag/copy counts are now **1 → 2 → 1 → 0**.
+- Android workflow on this parent changes the emulator to `-gpu swangle -feature -Vulkan` and uploads the WebView/activity/UI diagnostic files; source-data/React/Android exact-head checks must be read from the next push before marking a gate complete.
+- **Next exact work:** run React browser smoke and all later parity/stockroom steps; verify Android WebView no longer SIGTRAPs and that the screenshot/UI tree actually show LabVerse subject navigation.
+
+---
+
 ## 2026-12-31 — Vernier browser fixture baseline corrected; Android WebView renderer investigated
 
 - Baseline exact `main` SHA: `d3e4d1943df14c20f50fedff33b9f5e4e89485eb`.

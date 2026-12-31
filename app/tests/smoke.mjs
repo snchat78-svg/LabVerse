@@ -102,7 +102,7 @@ async function main() {
     assert.match(await page.locator(".detail-panel").innerText(), /NCERT-PHY-KIT-003/);
     await vernierTask.getByRole("button", {name:/Open candidate workbench with mapped items/}).click();
     assert.equal(await page.locator(".workspace-tabs button.active").innerText(), "Virtual Experiment Lab");
-    assert.equal(await page.locator(".bench-item").count(), 0);
+    assert.equal(await page.locator(".bench-item").count(), 2);
     assert.match(await page.locator(".bench-panel").innerText(), /CANDIDATE PLACEHOLDER/);
     const mappedVernier3d = page.locator('[data-testid="vernier-caliper-3d"]');
     await mappedVernier3d.waitFor();
@@ -140,7 +140,7 @@ async function main() {
     assert.equal(await page.locator(".bench-item").count(), 1);
     assert.equal(await stopwatchRows.count(), 1);
     await stopwatchRows.getByRole("button", {name:"Remove Stopwatch with split timeout instance 1 from workbench"}).click();
-    assert.equal(await page.locator(".bench-item").count(), 2);
+    assert.equal(await page.locator(".bench-item").count(), 0);
     assert.equal(await stopwatchRows.count(), 0);
     results.push("Virtual workbench removes one repeated instance without deleting its sibling");
 
