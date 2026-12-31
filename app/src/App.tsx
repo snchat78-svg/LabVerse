@@ -58,6 +58,7 @@ import type { InstrumentTransfer } from "./instrumentTransfer";
 import type {CandidateEmpiricalModel} from "./researchModelDiscovery.js";
 import type {FrozenResearchCandidate} from "./researchModelValidation.js";
 const VernierCaliperCalculator = lazy(() => import("./VernierCaliperCalculator"));
+const VernierCaliperWorkbench = lazy(() => import("./VernierCaliperWorkbench"));
 const ScrewGaugeCalculator = lazy(() => import("./ScrewGaugeCalculator"));
 const SpherometerCalculator = lazy(() => import("./SpherometerCalculator"));
 const BeamBalanceCalculator = lazy(() => import("./BeamBalanceCalculator"));
@@ -712,6 +713,11 @@ export default function App() {
     setSelectedTaskId(transfer.taskId);
     setPendingInstrumentTransfer(transfer);
   };
+  const handleVirtualVernierTransfer = (transfer: InstrumentTransfer) => {
+    handleInstrumentTransfer(transfer);
+    setRequestedWorkspace(null);
+    setActiveWorkspace("analysis");
+  };
 
   useEffect(() => {
     if (!activeSubject) {
@@ -836,6 +842,9 @@ export default function App() {
         ...(activeData.reagents as unknown as CatalogueItem[])
       ]
     : []);
+  const vernierCaliperItem = activeSubject === "physics"
+    ? subjectItems.find(item => item.id === "NCERT-PHY-KIT-003") ?? null
+    : null;
 
   const stockroomShelves = useMemo(() => measureDerived("Stockroom.CabinetCounts", () => {
     if (!activeData || !activeSubject) return [];
@@ -1234,6 +1243,11 @@ export default function App() {
     // Return focus to the workbench after a tray action so the fixed mobile dock
     // does not obscure the new candidate instance controls.
     setMobileOpenSheet(null);
+  };
+  const addVernierCaliperToWorkbench = () => {
+    if (!vernierCaliperItem) return;
+    addBenchItem(vernierCaliperItem);
+    setSelectedTaskId("RBSE-XI-PHY-EXP-01");
   };
   const addAnotherBenchInstance = (item: CatalogueItem) => {
     const entry = createBenchEntry(item);
@@ -1668,9 +1682,13 @@ export default function App() {
                       <button
                         type="button"
                         className="setup-button"
-                        onClick={() => addBenchItem(selectedItem)}
+                        onClick={() => selectedItem.id === "NCERT-PHY-KIT-003" && activeSubject === "physics"
+                          ? addVernierCaliperToWorkbench()
+                          : addBenchItem(selectedItem)}
                       >
-                        Add selected item as candidate placeholder
+                        {selectedItem.id === "NCERT-PHY-KIT-003" && activeSubject === "physics"
+                          ? "Add Vernier Caliper 3D model to workbench"
+                          : "Add selected item as candidate placeholder"}
                       </button>
                     )}
                   </>
@@ -1783,7 +1801,10 @@ export default function App() {
                 aria-label="Candidate workbench drop area"
               >
                 <div className="panel-head">
-                  <div><div className="eyebrow">PLACEHOLDER WORKSPACE</div><h2>Experiment workbench</h2></div>
+                  <div>
+                    <div className="eyebrow">{benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003") ? "INTERACTIVE 3D MODEL + CANDIDATE OBJECTS" : "EMPTY WORKBENCH · MODEL SELECTION"}</div>
+                    <h2>Experiment workbench</h2>
+                  </div>
                   <div className="bench-header-meta">
                     <strong>{benchItems.length} objects</strong>
                     <small className="bench-save-status" role="status" aria-live="polite">
@@ -1795,7 +1816,18 @@ export default function App() {
                   </div>
                 </div>
                 {benchItems.length === 0 ? (
-                  <p className="bench-empty">Drag a catalogue item here, or select an item and use “Add selected item”. Touch screens can use the selection button.</p>
+                  <div className="bench-empty">
+                    <p>Start with an empty bench. Drag an inventory item here or select it from the tray.</p>
+                    {activeSubject === "physics" && vernierCaliperItem && (
+                      <div className="bench-featured-launch">
+                        <strong>First interactive 3D instrument</strong>
+                        <span>Vernier Caliper · original procedural WebGL model</span>
+                        <button type="button" className="setup-button" onClick={addVernierCaliperToWorkbench}>
+                          Load Vernier Caliper 3D model
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   <>
                     <div className="bench-list">
@@ -1807,21 +1839,34 @@ export default function App() {
                           <div className="bench-item" key={instanceId} data-instance-id={instanceId} data-source-id={item.id}>
                             <div className="bench-item-copy">
                               <strong>{item.name}</strong>
-                              <small>{item.id} · Instance {instanceNumber} of {totalInstances} · CANDIDATE PLACEHOLDER</small>
+                              <small>
+                                {item.id} · Instance {instanceNumber} of {totalInstances} · {item.id === "NCERT-PHY-KIT-003" ? "ORIGINAL PROCEDURAL 3D MODEL · VIRTUAL ONLY" : "CANDIDATE PLACEHOLDER"}
+                              </small>
                             </div>
                             <div className="bench-item-actions">
-                              <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
+                              {item.id !== "NCERT-PHY-KIT-003" && (
+                                <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
+                              )}
                               <button type="button" className="remove-bench-item" aria-label={`Remove ${item.name} instance ${instanceNumber} from workbench`} onClick={() => setBenchItems(current => current.filter(candidate => candidate.instanceId !== instanceId))}>Remove</button>
                             </div>
                           </div>
                         );
                       })}
                     </div>
+                    {activeSubject === "physics" && benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003") && (
+                      <Suspense fallback={<p role="status">Loading interactive 3D Vernier caliper…</p>}>
+                        <VernierCaliperWorkbench onTransfer={handleVirtualVernierTransfer} />
+                      </Suspense>
+                    )}
                     <button type="button" className="clear-bench" onClick={() => { setBenchItems([]); setBenchDraftStatus("empty"); }}>Clear workbench</button>
                   </>
                 )}
-                <p className="bench-drop-hint">Drop target: catalogue candidate items only.</p>
-                <p className="bench-warning">These are catalogue placeholders only—not a verified kit setup, procedure or simulated result.</p>
+                <p className="bench-drop-hint">Drop target: inventory records. The Vernier item opens its supported interactive 3D model; other items remain candidate placeholders.</p>
+                <p className="bench-warning">
+                  {activeSubject === "physics" && benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003")
+                    ? "The Vernier scene is a procedural virtual demonstration only. Other objects remain placeholders; the model does not establish physical stock, calibration or an approved experiment."
+                    : "Catalogue records are not automatically 3D assets, a verified kit setup, an approved procedure or a simulated scientific result."}
+                </p>
               </section>
             )}
 

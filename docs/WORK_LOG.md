@@ -1,3 +1,17 @@
+## 2026-12-31 — First real interactive 3D apparatus slice: Vernier caliper
+
+- Baseline exact main SHA: 38cb5777d6d5dcb40f190615456067b7f9bb6ef0.
+- User screenshots confirmed the current notebook stores calculator-entered Vernier readings while the Virtual Experiment Lab still explicitly labels all bench items as candidate placeholders. The prior calculator was intentionally data-entry/calculation-only; the general 3D workbench had not started.
+- Added app/src/VernierCaliperWorkbench.tsx: an original, dependency-free WebGL model linked to inventory item NCERT-PHY-KIT-003. The scene includes a beam, fixed and sliding jaws, main and vernier marks, carriage/lock, depth-rod representation, a virtual cylindrical sample and workbench surface. Camera drag/zoom/reset and a touch-friendly jaw slider are provided.
+- The live jaw setting is converted to MSR and coincident-division values, then passed through the existing calculateVernierReading() logic (1 mm / 10 divisions / 0.1 mm example). Recording sends an explicitly labelled SIMULATED OBSERVATION to the existing Physics Observation Notebook practical link RBSE-XI-PHY-EXP-01; transfer navigates to Scientific Analysis so the local save can be seen.
+- Integrated the model into the Physics Virtual Experiment Lab. A new Physics workbench can start empty and offers a Vernier 3D launch action; selecting the existing Vernier stockroom item also adds its original 3D model. Other items retain candidate-placeholder status.
+- Added docs/PHASE_5_VERNIER_CALIPER_PROCEDURAL_3D_STARTER_2026_12_31.md to record asset identity, implementation scope and uncompleted acceptance.
+- Evidence boundaries: the model is original procedural geometry and illustrative, not a dimensionally verified drawing or third-party asset. The 0–40 mm control span is a demo interval, not a claimed real-device range; 1 mm/10 divisions is the existing calculation example; zero error is assumed zero. No physical measurement/calibration, current stock, approved method, scientific validation or Physics/Chemistry/Biology full 3D workbench is claimed.
+- Phase state: Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phase 5 STARTED (Vernier single-instrument 3D starter only; general acceptance NOT MET); Phase 6 NOT STARTED.
+- Next exact work: run exact-head React browser smoke, static↔React parity, 515-item stockroom coverage, bundle budget and 149-step source-data gate; fix any reproduced issues. Then verify actual WebGL and jaw interaction on Android Chrome/WebView, test the notebook SIMULATED label, collect A1–A12 and five manual timings, and implement the reusable asset/action contract before adding the next instrument. Keep source, rights, hazard and expert-review gates unchanged.
+
+---
+
 ## 2026-12-31 — Android TCG emulator boot window extended with a regression guard
 
 - Baseline exact `main` SHA: `4e51521f747d95bd0c1ecfd042d272d91ec788c8`.

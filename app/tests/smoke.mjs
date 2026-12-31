@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true,args:["--enable-webgl","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
   const errors = [];
   const results = [];
   try {
@@ -695,6 +695,33 @@ async function main() {
     assert.match(transferredVernier.records[0].notes, /signed zero error -0.02 cm/);
     assert.match(transferredVernier.records[0].notes, /MSR=1.2 cm/);
     results.push("Vernier corrected mean transfers to the XI practical notebook with scale setup, zero correction and individual readings");
+
+    // First supported procedural WebGL apparatus: live jaw movement and simulated notebook transfer.
+    await vernierPage.locator('.workspace-tabs button', {hasText:"Virtual Experiment Lab"}).click();
+    await vernierPage.getByRole("button", {name:"Load Vernier Caliper 3D model"}).click();
+    const vernier3d = vernierPage.locator('[data-testid="vernier-caliper-3d"]');
+    await vernier3d.waitFor();
+    await vernierPage.waitForFunction(() =>
+      document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
+      null, {timeout:10000}
+    );
+    await vernierPage.locator("#vernier-3d-jaw-position").focus();
+    await vernierPage.locator("#vernier-3d-jaw-position").press("ArrowRight");
+    assert.match(await vernierPage.locator('[data-testid="vernier-3d-reading"]').innerText(), /^12\.5 mm$/);
+    await vernierPage.getByRole("button", {name:"Record simulated reading to Observation Notebook"}).click();
+    await vernierPage.getByRole("heading", {name:"Observation notebook"}).waitFor();
+    await vernierPage.getByText(/Result and settings saved locally/i).waitFor();
+    const vernier3dTransfer = await vernierPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("labverse.observation-notebook.v1.physics") || "null"));
+    assert.equal(vernier3dTransfer.records.length, 2);
+    const simulatedVernierRecord = vernier3dTransfer.records.find(record =>
+      record.label === "Simulated sample dimension (Vernier caliper)");
+    assert.ok(simulatedVernierRecord);
+    assert.equal(simulatedVernierRecord.value, "12.5");
+    assert.equal(simulatedVernierRecord.unit, "mm");
+    assert.match(simulatedVernierRecord.notes, /SIMULATED OBSERVATION/);
+    assert.match(simulatedVernierRecord.notes, /not a physical instrument reading/i);
+    results.push("Interactive WebGL Vernier model, jaw-driven live calculation and explicitly simulated local notebook transfer");
     await vernierPage.close();
 
     // Screw Gauge calculator: pitch, least count, signed zero error and all three NCERT measurement uses.

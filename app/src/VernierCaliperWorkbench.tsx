@@ -1,0 +1,458 @@
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
+import { calculateVernierReading, formatMeasurement } from "./vernierCaliper";
+import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
+
+type Vec3 = [number, number, number];
+type Colour = [number, number, number];
+type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number) => void;
+
+const SCALE_PER_MM = 0.05;
+const FIXED_JAW_FACE_X = -2;
+const VERNIER_DIVISIONS = 10;
+const MODEL_ASSET_ID = "labverse.physics.vernier-caliper.procedural-webgl.v1";
+const SOURCE_ITEM_ID = "NCERT-PHY-KIT-003";
+const steel: Colour = [0.63, 0.70, 0.77];
+const brightSteel: Colour = [0.81, 0.86, 0.89];
+const darkSteel: Colour = [0.23, 0.31, 0.40];
+const scaleInk: Colour = [0.035, 0.075, 0.12];
+const gold: Colour = [0.96, 0.68, 0.20];
+const sampleColour: Colour = [0.13, 0.72, 0.66];
+const tableColour: Colour = [0.045, 0.075, 0.11];
+const gridColour: Colour = [0.11, 0.17, 0.23];
+
+function pushTriangle(output: number[], a: Vec3, b: Vec3, c: Vec3, normal: Vec3, colour: Colour) {
+  for (const point of [a, b, c]) output.push(...point, ...normal, ...colour);
+}
+
+function addBox(output: number[], centre: Vec3, size: Vec3, colour: Colour) {
+  const [x, y, z] = centre;
+  const [hx, hy, hz] = size.map(value => value / 2) as Vec3;
+  const faces: Array<{normal: Vec3; points: Vec3[]}> = [
+    {normal: [1, 0, 0], points: [[x + hx, y - hy, z - hz], [x + hx, y + hy, z - hz], [x + hx, y + hy, z + hz], [x + hx, y - hy, z + hz]]},
+    {normal: [-1, 0, 0], points: [[x - hx, y - hy, z + hz], [x - hx, y + hy, z + hz], [x - hx, y + hy, z - hz], [x - hx, y - hy, z - hz]]},
+    {normal: [0, 1, 0], points: [[x - hx, y + hy, z - hz], [x - hx, y + hy, z + hz], [x + hx, y + hy, z + hz], [x + hx, y + hy, z - hz]]},
+    {normal: [0, -1, 0], points: [[x - hx, y - hy, z + hz], [x - hx, y - hy, z - hz], [x + hx, y - hy, z - hz], [x + hx, y - hy, z + hz]]},
+    {normal: [0, 0, 1], points: [[x - hx, y - hy, z + hz], [x + hx, y - hy, z + hz], [x + hx, y + hy, z + hz], [x - hx, y + hy, z + hz]]},
+    {normal: [0, 0, -1], points: [[x + hx, y - hy, z - hz], [x - hx, y - hy, z - hz], [x - hx, y + hy, z - hz], [x + hx, y + hy, z - hz]]}
+  ];
+  for (const face of faces) {
+    const [p0, p1, p2, p3] = face.points;
+    pushTriangle(output, p0, p1, p2, face.normal, colour);
+    pushTriangle(output, p0, p2, p3, face.normal, colour);
+  }
+}
+
+function addCylinderZ(output: number[], centre: Vec3, radius: number, length: number, colour: Colour, segments = 32) {
+  const [cx, cy, cz] = centre;
+  const z0 = cz - length / 2;
+  const z1 = cz + length / 2;
+  for (let index = 0; index < segments; index += 1) {
+    const angle0 = (index / segments) * Math.PI * 2;
+    const angle1 = ((index + 1) / segments) * Math.PI * 2;
+    const middle = (angle0 + angle1) / 2;
+    const normal: Vec3 = [Math.cos(middle), Math.sin(middle), 0];
+    const a: Vec3 = [cx + radius * Math.cos(angle0), cy + radius * Math.sin(angle0), z0];
+    const b: Vec3 = [cx + radius * Math.cos(angle1), cy + radius * Math.sin(angle1), z0];
+    const c: Vec3 = [b[0], b[1], z1];
+    const d: Vec3 = [a[0], a[1], z1];
+    pushTriangle(output, a, b, c, normal, colour);
+    pushTriangle(output, a, c, d, normal, colour);
+    pushTriangle(output, [cx, cy, z0], b, a, [0, 0, -1], colour);
+    pushTriangle(output, [cx, cy, z1], d, c, [0, 0, 1], colour);
+  }
+}
+
+function addCylinderY(output: number[], centre: Vec3, radius: number, height: number, colour: Colour, segments = 24) {
+  const [cx, cy, cz] = centre;
+  const y0 = cy - height / 2;
+  const y1 = cy + height / 2;
+  for (let index = 0; index < segments; index += 1) {
+    const angle0 = (index / segments) * Math.PI * 2;
+    const angle1 = ((index + 1) / segments) * Math.PI * 2;
+    const middle = (angle0 + angle1) / 2;
+    const normal: Vec3 = [Math.cos(middle), 0, Math.sin(middle)];
+    const a: Vec3 = [cx + radius * Math.cos(angle0), y0, cz + radius * Math.sin(angle0)];
+    const b: Vec3 = [cx + radius * Math.cos(angle1), y0, cz + radius * Math.sin(angle1)];
+    const c: Vec3 = [b[0], y1, b[2]];
+    const d: Vec3 = [a[0], y1, a[2]];
+    pushTriangle(output, a, b, c, normal, colour);
+    pushTriangle(output, a, c, d, normal, colour);
+    pushTriangle(output, [cx, y0, cz], a, b, [0, -1, 0], colour);
+    pushTriangle(output, [cx, y1, cz], c, d, [0, 1, 0], colour);
+  }
+}
+
+function buildCaliperScene(dimensionMm: number, coincidence: number): Float32Array {
+  const output: number[] = [];
+  const gap = dimensionMm * SCALE_PER_MM;
+  const movingFaceX = FIXED_JAW_FACE_X + gap;
+  const tableTop = -2.16;
+  addBox(output, [0, tableTop - 0.07, 0], [5.7, 0.14, 1.65], tableColour);
+  for (let index = -10; index <= 10; index += 1) {
+    addBox(output, [index * 0.25, tableTop + 0.006, 0], [0.006, 0.008, 1.54], gridColour);
+  }
+  for (let index = -3; index <= 3; index += 1) {
+    addBox(output, [0, tableTop + 0.007, index * 0.22], [5.5, 0.008, 0.006], gridColour);
+  }
+
+  // Original LabVerse low-poly instrument geometry; no third-party model or texture is used.
+  addBox(output, [-0.76, 0, 0], [2.92, 0.16, 0.38], steel);
+  addBox(output, [-0.76, 0.091, 0], [2.82, 0.025, 0.30], brightSteel);
+  addBox(output, [-2.08, -1.0, 0], [0.16, 2.0, 0.38], steel);
+  addBox(output, [-2.08, 0.38, 0], [0.16, 0.72, 0.34], steel);
+  addBox(output, [-2.0, -1.0, 0.205], [0.018, 1.74, 0.018], darkSteel);
+
+  for (let index = 0; index <= 40; index += 1) {
+    const x = FIXED_JAW_FACE_X + index * SCALE_PER_MM;
+    const height = index % 10 === 0 ? 0.105 : index % 5 === 0 ? 0.078 : 0.045;
+    addBox(output, [x, 0.145, 0.155], [0.012, height, 0.014], scaleInk);
+  }
+
+  addBox(output, [movingFaceX + 0.28, 0.205, 0], [0.60, 0.24, 0.44], darkSteel);
+  addBox(output, [movingFaceX + 0.28, 0.337, 0], [0.57, 0.035, 0.36], brightSteel);
+  addBox(output, [movingFaceX + 0.08, -1.0, 0], [0.16, 2.0, 0.38], steel);
+  addBox(output, [movingFaceX + 0.08, 0.38, 0], [0.16, 0.72, 0.34], steel);
+  addBox(output, [movingFaceX, -1.0, 0.205], [0.018, 1.74, 0.018], darkSteel);
+  addCylinderY(output, [movingFaceX + 0.28, 0.42, 0], 0.075, 0.16, brightSteel);
+  addCylinderY(output, [movingFaceX + 0.28, 0.515, 0], 0.095, 0.055, darkSteel);
+  addBox(output, [movingFaceX + 0.50, 0.20, -0.01], [0.20, 0.10, 0.17], steel);
+
+  // 10 VSD = 9 MSD for the direct-vernier demonstration. Highlight the live coincidence.
+  for (let index = 0; index <= VERNIER_DIVISIONS; index += 1) {
+    const x = movingFaceX + index * (SCALE_PER_MM * 0.9);
+    const tickColour = index === coincidence ? gold : scaleInk;
+    const height = index === 0 || index === VERNIER_DIVISIONS || index % 5 === 0 ? 0.092 : 0.052;
+    addBox(output, [x, 0.36, 0.145], [0.010, height, 0.014], tickColour);
+  }
+
+  addBox(output, [0.69, -0.005, -0.025], [0.64, 0.045, 0.075], brightSteel);
+  addBox(output, [1.02, -0.005, -0.025], [0.06, 0.13, 0.15], darkSteel);
+  if (dimensionMm > 0) {
+    const radius = Math.max(gap / 2, 0.035);
+    addCylinderZ(output, [FIXED_JAW_FACE_X + gap / 2, -1.14, 0.235], radius, 0.34, sampleColour);
+  }
+  return new Float32Array(output);
+}
+
+function normalize(vector: Vec3): Vec3 {
+  const magnitude = Math.hypot(...vector) || 1;
+  return [vector[0] / magnitude, vector[1] / magnitude, vector[2] / magnitude];
+}
+function subtract(a: Vec3, b: Vec3): Vec3 {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+function dot(a: Vec3, b: Vec3): number {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+function cross(a: Vec3, b: Vec3): Vec3 {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+function lookAt(eye: Vec3, centre: Vec3, up: Vec3): Float32Array {
+  const z = normalize(subtract(eye, centre));
+  const x = normalize(cross(up, z));
+  const y = cross(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1
+  ]);
+}
+function perspective(fieldOfView: number, aspect: number, near: number, far: number): Float32Array {
+  const focal = 1 / Math.tan(fieldOfView / 2);
+  const range = 1 / (near - far);
+  return new Float32Array([
+    focal / aspect, 0, 0, 0,
+    0, focal, 0, 0,
+    0, 0, (far + near) * range, -1,
+    0, 0, 2 * far * near * range, 0
+  ]);
+}
+function multiply4(a: Float32Array, b: Float32Array): Float32Array {
+  const result = new Float32Array(16);
+  for (let column = 0; column < 4; column += 1) {
+    for (let row = 0; row < 4; row += 1) {
+      result[column * 4 + row] =
+        a[row] * b[column * 4] +
+        a[4 + row] * b[column * 4 + 1] +
+        a[8 + row] * b[column * 4 + 2] +
+        a[12 + row] * b[column * 4 + 3];
+    }
+  }
+  return result;
+}
+function compileShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
+  const shader = gl.createShader(type);
+  if (!shader) throw new Error("WebGL could not allocate a shader.");
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const message = gl.getShaderInfoLog(shader) || "Unknown shader compilation error.";
+    gl.deleteShader(shader);
+    throw new Error(message);
+  }
+  return shader;
+}
+const vertexShaderSource = [
+  "attribute vec3 aPosition;", "attribute vec3 aNormal;", "attribute vec3 aColour;",
+  "uniform mat4 uMvp;", "uniform mat4 uView;", "varying vec3 vNormal;", "varying vec3 vColour;",
+  "void main() {",
+  "  gl_Position = uMvp * vec4(aPosition, 1.0);",
+  "  vNormal = normalize(mat3(uView) * aNormal);",
+  "  vColour = aColour;",
+  "}"
+].join("\\n");
+const fragmentShaderSource = [
+  "precision mediump float;", "varying vec3 vNormal;", "varying vec3 vColour;",
+  "void main() {",
+  "  vec3 lightDirection = normalize(vec3(-0.35, 0.78, 0.52));",
+  "  float diffuse = max(dot(normalize(vNormal), lightDirection), 0.0);",
+  "  float lighting = 0.34 + diffuse * 0.72;",
+  "  gl_FragColor = vec4(vColour * lighting, 1.0);",
+  "}"
+].join("\\n");
+
+function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): DrawScene {
+  const vertexShader = compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+  const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+  const program = gl.createProgram();
+  if (!program) throw new Error("WebGL could not allocate a rendering program.");
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  gl.deleteShader(vertexShader);
+  gl.deleteShader(fragmentShader);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    const message = gl.getProgramInfoLog(program) || "Unknown WebGL program link error.";
+    gl.deleteProgram(program);
+    throw new Error(message);
+  }
+  const buffer = gl.createBuffer();
+  if (!buffer) throw new Error("WebGL could not allocate a scene buffer.");
+  const positionLocation = gl.getAttribLocation(program, "aPosition");
+  const normalLocation = gl.getAttribLocation(program, "aNormal");
+  const colourLocation = gl.getAttribLocation(program, "aColour");
+  const mvpLocation = gl.getUniformLocation(program, "uMvp");
+  const viewLocation = gl.getUniformLocation(program, "uView");
+
+  const draw: DrawScene = (dimension, yaw, pitch, zoom) => {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+    const width = Math.max(1, Math.round(rect.width * ratio));
+    const height = Math.max(1, Math.round(rect.height * ratio));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    gl.viewport(0, 0, width, height);
+    gl.clearColor(0.035, 0.055, 0.085, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.useProgram(program);
+    const cameraDistance = 8.6 / zoom;
+    const eye: Vec3 = [Math.sin(yaw) * cameraDistance, Math.sin(pitch) * cameraDistance, Math.cos(yaw) * cameraDistance];
+    const view = lookAt(eye, [0, -0.76, 0], [0, 1, 0]);
+    const projection = perspective(43 * Math.PI / 180, width / height, 0.1, 40);
+    const mvp = multiply4(projection, view);
+    gl.uniformMatrix4fv(mvpLocation, false, mvp);
+    gl.uniformMatrix4fv(viewLocation, false, view);
+    const normalized = Math.round(dimension * 10) / 10;
+    const fraction = normalized - Math.floor(normalized + 1e-8);
+    const coincidence = Math.min(VERNIER_DIVISIONS - 1, Math.round(fraction * VERNIER_DIVISIONS));
+    const vertices = buildCaliperScene(dimension, coincidence);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
+    const stride = 9 * Float32Array.BYTES_PER_ELEMENT;
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(normalLocation);
+    gl.vertexAttribPointer(normalLocation, 3, gl.FLOAT, false, stride, 3 * Float32Array.BYTES_PER_ELEMENT);
+    gl.enableVertexAttribArray(colourLocation);
+    gl.vertexAttribPointer(colourLocation, 3, gl.FLOAT, false, stride, 6 * Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 9);
+  };
+  return draw;
+}
+
+function getLiveReading(dimension: number) {
+  const normalized = Math.round(dimension * 10) / 10;
+  let mainScaleReading = Math.floor(normalized + 1e-8);
+  let vernierCoincidence = Math.round((normalized - mainScaleReading) * VERNIER_DIVISIONS);
+  if (vernierCoincidence >= VERNIER_DIVISIONS) {
+    mainScaleReading += 1;
+    vernierCoincidence = 0;
+  }
+  const result = calculateVernierReading({
+    mainScaleDivision: 1,
+    vernierDivisionCount: VERNIER_DIVISIONS,
+    zeroErrorDirection: "none",
+    zeroErrorCoincidence: 0
+  }, {mainScaleReading, vernierCoincidence});
+  return {mainScaleReading, vernierCoincidence, result};
+}
+
+export default function VernierCaliperWorkbench({onTransfer}: {onTransfer: InstrumentTransferHandler}) {
+  const [sampleDimensionMm, setSampleDimensionMm] = useState(12.4);
+  const [yaw, setYaw] = useState(-0.62);
+  const [pitch, setPitch] = useState(0.44);
+  const [zoom, setZoom] = useState(1);
+  const [rendererStatus, setRendererStatus] = useState<"loading" | "ready" | "unavailable" | "error">("loading");
+  const [rendererError, setRendererError] = useState("");
+  const [trialNumber, setTrialNumber] = useState(1);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawRef = useRef<DrawScene | null>(null);
+  const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom});
+  const dragRef = useRef<{pointerId: number; x: number; y: number} | null>(null);
+  const live = getLiveReading(sampleDimensionMm);
+  const validReading = live.result.ok ? live.result : null;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const gl = canvas.getContext("webgl", {antialias: true, alpha: false, powerPreference: "low-power"});
+    if (!gl) {
+      setRendererStatus("unavailable");
+      return;
+    }
+    try {
+      drawRef.current = makeDrawScene(canvas, gl);
+      setRendererStatus("ready");
+    } catch (error) {
+      setRendererStatus("error");
+      setRendererError(error instanceof Error ? error.message : "The 3D renderer could not start.");
+      return;
+    }
+    const redraw = () => {
+      const view = latestViewRef.current;
+      drawRef.current?.(view.dimension, view.yaw, view.pitch, view.zoom);
+    };
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(redraw) : null;
+    observer?.observe(canvas);
+    if (!observer) window.addEventListener("resize", redraw);
+    redraw();
+    return () => {
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("resize", redraw);
+      drawRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    latestViewRef.current = {dimension: sampleDimensionMm, yaw, pitch, zoom};
+    drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom);
+  }, [sampleDimensionMm, yaw, pitch, zoom]);
+
+  const rotateScene = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - dragRef.current.x;
+    const deltaY = event.clientY - dragRef.current.y;
+    dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+    setYaw(current => current + deltaX * 0.009);
+    setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
+  };
+  const handleWheel = (event: ReactWheelEvent<HTMLCanvasElement>) => {
+    event.preventDefault();
+    setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
+  };
+  const resetView = () => {
+    setYaw(-0.62);
+    setPitch(0.44);
+    setZoom(1);
+  };
+  const recordReading = () => {
+    if (!validReading) return;
+    const notes = [
+      "Origin: SIMULATED OBSERVATION from the original LabVerse procedural WebGL Vernier caliper digital twin.",
+      "This is not a physical instrument reading. The sample dimension is learner-controlled in the virtual scene.",
+      "Model asset: " + MODEL_ASSET_ID + "; linked catalogue item: " + SOURCE_ITEM_ID + ".",
+      "Direct Vernier demonstration defaults: 1 mm main-scale division; 10 vernier divisions; least count 0.1 mm; zero error assumed 0 mm.",
+      "Virtual trial: " + trialNumber + "; jaw/sample setting: " + formatMeasurement(sampleDimensionMm) + " mm.",
+      "MSR: " + formatMeasurement(live.mainScaleReading) + " mm; coinciding V.S. division: " + live.vernierCoincidence + "; vernier contribution: " + formatMeasurement(validReading.vernierScaleReading) + " mm.",
+      "Observed virtual reading: " + formatMeasurement(validReading.observedReading) + " mm; zero correction: 0 mm; corrected virtual reading: " + formatMeasurement(validReading.correctedReading) + " mm.",
+      "Geometry is illustrative, not a measured instrument drawing. Actual instrument range, supplied scale, calibration traceability, physical stock, uncertainty budget and experiment approval are not established."
+    ].join("\n");
+    onTransfer(createInstrumentTransfer("vernier-caliper", "RBSE-XI-PHY-EXP-01", [{
+      label: "Simulated sample dimension (Vernier caliper)",
+      value: formatMeasurement(validReading.correctedReading),
+      unit: "mm",
+      notes
+    }]));
+    setTrialNumber(current => current + 1);
+  };
+
+  return (
+    <section className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-renderer-state={rendererStatus}
+      aria-labelledby="vernier-3d-title">
+      <div className="vernier-3d-heading">
+        <div>
+          <div className="eyebrow">PHYSICS · ORIGINAL PROCEDURAL WEBGL MODEL</div>
+          <h3 id="vernier-3d-title">Interactive Vernier Caliper 3D Practical</h3>
+          <p>Move the jaw. Watch the sample, scale position and virtual reading update together.</p>
+        </div>
+        <span className="vernier-3d-status">SIMULATION</span>
+      </div>
+      <div className="vernier-3d-layout">
+        <div className="vernier-3d-viewport">
+          <div className="vernier-3d-canvas-wrap">
+            <canvas ref={canvasRef} className="vernier-3d-canvas"
+              aria-label="Rotatable 3D Vernier caliper with fixed jaw, moving jaw, main scale, vernier scale and sample between the jaws"
+              onPointerDown={(event) => {
+                dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerMove={rotateScene}
+              onPointerUp={() => { dragRef.current = null; }}
+              onPointerCancel={() => { dragRef.current = null; }}
+              onWheel={handleWheel}
+            />
+            {rendererStatus === "loading" && <div className="vernier-3d-renderer-message" role="status">Starting the 3D instrument…</div>}
+            {rendererStatus === "unavailable" && <div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
+            {rendererStatus === "error" && <div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
+          </div>
+          <div className="vernier-3d-viewport-footer">
+            <span>Drag on the model to rotate</span><span>Pinch / scroll to zoom</span>
+            <button type="button" onClick={resetView}>Reset view</button>
+          </div>
+          <div className="vernier-3d-legend">
+            <span><i className="legend-steel" /> Instrument body</span>
+            <span><i className="legend-gold" /> Coincident V.S. mark</span>
+            <span><i className="legend-sample" /> Virtual sample</span>
+          </div>
+        </div>
+        <div className="vernier-3d-controls">
+          <div className="vernier-3d-live-reading" aria-live="polite">
+            <span>LIVE VIRTUAL READING</span>
+            <output className="vernier-3d-reading" data-testid="vernier-3d-reading" aria-label="Simulated Vernier caliper reading">
+              {validReading ? formatMeasurement(validReading.correctedReading) + " mm" : "—"}
+            </output>
+            <small>Calculated from the current jaw position</small>
+          </div>
+          <label className="vernier-3d-jaw-control" htmlFor="vernier-3d-jaw-position">
+            <span>Move the sliding jaw / sample dimension</span>
+            <strong>{formatMeasurement(sampleDimensionMm)} mm</strong>
+            <input id="vernier-3d-jaw-position" data-testid="vernier-3d-jaw-position" type="range"
+              min="0.1" max="40" step="0.1" value={sampleDimensionMm}
+              onChange={event => setSampleDimensionMm(Number(event.target.value))} />
+            <small>Demonstration control: 0.1–40.0 mm. It is not a verified range for a supplied physical caliper.</small>
+          </label>
+          <div className="vernier-3d-scale-readings">
+            <div><span>Main scale (MSR)</span><strong>{formatMeasurement(live.mainScaleReading)} mm</strong></div>
+            <div><span>Coinciding V.S. division</span><strong>{live.vernierCoincidence}</strong></div>
+            <div><span>Least count (example)</span><strong>0.1 mm</strong></div>
+          </div>
+          <div className="vernier-3d-instructions">
+            <strong>What is moving?</strong>
+            <p>The carriage and movable jaw translate along the beam. The virtual cylinder stays between the external measuring faces. The highlighted vernier division updates from the same jaw position.</p>
+          </div>
+          <button type="button" className="setup-button vernier-3d-record"
+            onClick={recordReading} disabled={!validReading || rendererStatus !== "ready"}>
+            Record simulated reading to Observation Notebook
+          </button>
+          <small className="vernier-3d-trial">Next virtual trial: {trialNumber}</small>
+        </div>
+      </div>
+      <p className="vernier-3d-disclosure">
+        Original LabVerse procedural 3D geometry · linked catalogue item {SOURCE_ITEM_ID}. The 1 mm / 10-division scale is the editable calculation example already used by the Vernier calculator. Geometry proportions are illustrative; this is a virtual demonstration, not a calibration-grade copy, physical measurement or approved practical method.
+      </p>
+    </section>
+  );
+}
