@@ -1,3 +1,11 @@
+## 2026-12-31 — Source recovery evidence references
+
+CI run [#52910919905](https://github.com/snchat78-svg/LabVerse/actions/runs/52910919905) passed 28 checks and failed only because the five pre-existing recovery references below were not present in both roadmap documents. No source bytes were recovered and no route or source status was changed. The next valid step remains a materially new authorized source route, not a repeated refused request or a secondary mirror.
+
+**Phase state:** Phase 1.1 IN PROGRESS; Phase 2 BLOCKED; Phase 3 PARTIAL; Phase 4 DONE; Phase 4.1 IN PROGRESS; Phases 5–6 NOT STARTED.
+
+---
+
 ## 2026-12-31 — BN-02 to BN-05 Botany minor traceability paths checked and linked
 
 - Source-data run [#52910810673](https://github.com/snchat78-svg/LabVerse/actions/runs/52910810673), exact head `aa9ecc88d902d79333e9a4d4717ed7f31049e994`, cleared the earlier ZM-04, ZM-05, ZM-06, BN-01 candidate and BN-01 method-comparator stages, then failed the BN-02 candidate validator only because its ledger and validator were absent from both Phase State and Roadmap. This checkpoint adds the exact BN-02 links.
@@ -15,7 +23,9 @@
 ## 2026-12-31 — BN-01 method-comparator handoff links added
 
 - Source-data run [#52910680984](https://github.com/snchat78-svg/LabVerse/actions/runs/52910680984), exact head `0074184aca00f4ac9525b145f2ca68078c663c77`, passed the ZM-04, ZM-05, ZM-06 and BN-01 main candidate-adjudication stages, then reached the separate BN-01 method-comparator validator. That validator passed 29 checks and failed only its traceability predicate requiring three handoff paths in both PHASE_STATE and ROADMAP. This checkpoint links those existing paths; no candidate decisions, reagent records, task IDs, quantities or method approvals are changed.
-- **Botany minor follow-on candidate ledgers (BN-02 to BN-05):** 
+- **Source-recovery references:** `data/catalogues/biology_with_microscope_source_recovery_recheck_2026_12_23.csv`; `scripts/validate-biology-with-microscope-source-recovery-recheck.mjs`; `scripts/recover_official_gem_ssbk_attachment.py`; `scripts/tests/test_recover_official_gem_ssbk_attachment.py`; `.github/workflows/labverse-gem-official-source-recovery.yml`.
+
+**Botany minor follow-on candidate ledgers (BN-02 to BN-05):** 
 - [BN-02 ledger](../data/catalogues/rbse_xii_biology_botany_minor_bn02_candidate_adjudication_2026_12_03.csv) · [validator](../scripts/validate-rbse-xii-biology-botany-minor-bn02-candidate-adjudication.mjs)
 - [BN-03 ledger](../data/catalogues/rbse_xii_biology_botany_minor_bn03_candidate_adjudication_2026_12_03.csv) · [validator](../scripts/validate-rbse-xii-biology-botany-minor-bn03-candidate-adjudication.mjs)
 - [BN-04 ledger](../data/catalogues/rbse_xii_biology_botany_minor_bn04_candidate_adjudication_2026_12_03.csv) · [validator](../scripts/validate-rbse-xii-biology-botany-minor-bn04-candidate-adjudication.mjs)
