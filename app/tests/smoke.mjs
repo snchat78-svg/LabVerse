@@ -716,8 +716,9 @@ async function main() {
       document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
       null, {timeout:10000}
     );
-    await vernierPage.locator("#vernier-3d-jaw-position").focus();
-    await vernierPage.locator("#vernier-3d-jaw-position").press("ArrowRight");
+    const vernierJawControl = vernier3d.getByTestId("vernier-3d-jaw-position");
+    await vernierJawControl.focus();
+    await vernierJawControl.press("ArrowRight");
     assert.match(await vernierPage.locator('[data-testid="vernier-3d-reading"]').innerText(), /^12\.5 mm$/);
     await vernierPage.getByRole("button", {name:"Record simulated reading to Observation Notebook"}).click();
     await vernierPage.getByRole("heading", {name:"Observation notebook"}).waitFor();
