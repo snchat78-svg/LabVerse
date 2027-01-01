@@ -103,6 +103,12 @@ async function main() {
     await vernierTask.getByRole("button", {name:/Open candidate workbench with mapped items/}).click();
     assert.equal(await page.locator(".workspace-tabs button.active").innerText(), "Virtual Experiment Lab");
     assert.equal(await page.locator(".bench-item").count(), 2);
+    const mappedVernierRow = page.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]');
+    const mappedBalanceRow = page.locator('.bench-item[data-source-id="NCERT-PHY-KIT-006"]');
+    assert.equal(await mappedVernierRow.getAttribute("data-workbench-asset-status"), "PROCEDURAL_3D_AVAILABLE");
+    assert.equal(await mappedVernierRow.getAttribute("data-workbench-asset-id"), "labverse.physics.vernier-caliper.procedural-webgl.v1");
+    assert.equal(await mappedBalanceRow.getAttribute("data-workbench-asset-status"), "CANDIDATE_PLACEHOLDER");
+    assert.equal(await mappedBalanceRow.getAttribute("data-workbench-asset-id"), null);
     assert.match(await page.locator(".bench-panel").innerText(), /CANDIDATE PLACEHOLDER/);
     const mappedVernier3d = page.locator('[data-testid="vernier-caliper-3d"]');
     await mappedVernier3d.waitFor();

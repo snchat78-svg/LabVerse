@@ -283,7 +283,7 @@ async function main() {
     assert.equal(reactInspectFocused,true,"React inventory item must be reachable by Tab");
     await keyboardReact.keyboard.press("Enter");
     await keyboardReact.keyboard.press("Tab");
-    assert.match(await keyboardReact.evaluate(()=>document.activeElement?.textContent??""),/Add selected item as candidate placeholder/);
+    assert.match(await keyboardReact.evaluate(()=>document.activeElement?.textContent??""),/Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/);
     await keyboardReact.keyboard.press("Enter");
     await keyboardReact.keyboard.press("Tab");
     assert.match(await keyboardReact.evaluate(()=>document.activeElement?.getAttribute("aria-label")??""),/Add another instance of Vernier caliper/);
