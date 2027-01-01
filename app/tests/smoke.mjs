@@ -2774,12 +2774,30 @@ async function main() {
     delete legacyV6Draft.validationDatasetId;
     delete legacyV6Draft.validationDatasetIndependenceConfirmed;
     delete legacyV6Draft.frozenCandidate;
+    const schemaV6Reference = "Synthetic schema-v6 migration fixture reference; not verified.";
+    legacyV6Draft.dataset.sourceMethodReference = schemaV6Reference;
+    legacyV6Draft.dataset.provenanceStatus = "REFERENCE_RECORDED_NOT_VERIFIED";
     await importInput.setInputFiles({
       name:"legacy-v6.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({schemaVersion:6,savedAt:new Date().toISOString(),draft:legacyV6Draft}))
     });
-    await page.getByText(/Older Research Studio draft restored/i).waitFor();
-    const migratedV6 = await page.evaluate(() => JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"));
+    // Import status is transient: the dirty-draft effect immediately autosaves
+    // the migrated envelope and changes the status to "saved". Assert the
+    // durable schema-v7 envelope instead of waiting for a fleeting UI message.
+    await page.waitForFunction((expectedReference) => {
+      const stored = JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null");
+      const status = document.querySelector(".research-storage-status")?.textContent || "";
+      return (stored?.schemaVersion === 7 &&
+        stored?.draft?.dataset?.sourceMethodReference === expectedReference) ||
+        status.includes("Import rejected.");
+    }, schemaV6Reference);
+    const v6ImportDiagnostic = await page.evaluate(() => ({
+      stored: JSON.parse(localStorage.getItem("labverse.research-studio.draft.v1") || "null"),
+      status: document.querySelector(".research-storage-status")?.textContent || ""
+    }));
+    assert.equal(v6ImportDiagnostic.stored?.schemaVersion, 7,
+      `schema-v6 import must migrate to schema v7; status: ${v6ImportDiagnostic.status}`);
+    const migratedV6 = v6ImportDiagnostic.stored;
     assert.equal(migratedV6.schemaVersion, 7);
     assert.equal(migratedV6.draft.frozenCandidate, null);
     assert.equal(migratedV6.draft.validationDatasetId, "");
