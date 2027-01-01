@@ -113,7 +113,8 @@ jobs:
           # Use ANGLE + SwiftShader with Vulkan disabled for the Chromium WebView smoke path.
           # TCG can take >10 minutes on hosted Linux runners; previous run recorded ~772s to boot.
           emulator-boot-timeout: 1200
-          disable-animations: true
+          # Do not use the runner-managed animation toggle: API 36 TCG returned
+          # a Settings-service Broken pipe after boot. The smoke script allows its own render settle window.
           script: bash app/scripts/android-emulator-smoke.sh
 
       - name: Upload emulator smoke evidence

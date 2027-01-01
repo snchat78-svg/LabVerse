@@ -36,6 +36,8 @@ assert.ok(emulatorStep.includes("emulator-boot-timeout: 1200"),
 assert.ok(emulatorStep.includes("-gpu swangle") && emulatorStep.includes("-feature -Vulkan")
   && !emulatorStep.includes("swiftshader_indirect"),
   "API 36 Chromium/WebView smoke must use the supported ANGLE+SwiftShader backend with Vulkan disabled");
+assert.ok(!/^\\s*disable-animations:\\s*true\\s*$/m.test(emulatorStep),
+  "Keep runner-managed animation toggling disabled until the API 36 TCG Settings-service Broken pipe is resolved");
 
 const apkUploadStart = androidWorkflow.indexOf("- name: Upload installable debug APK before emulator smoke test");
 const evidenceUploadStart = androidWorkflow.indexOf("- name: Upload emulator smoke evidence");
