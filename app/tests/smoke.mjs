@@ -2797,6 +2797,8 @@ async function main() {
     }));
     assert.equal(v6ImportDiagnostic.stored?.schemaVersion, 7,
       `schema-v6 import must migrate to schema v7; status: ${v6ImportDiagnostic.status}`);
+    assert.equal(v6ImportDiagnostic.stored?.draft?.dataset?.sourceMethodReference, schemaV6Reference,
+      `schema-v6 import must persist the unique fixture marker, not retain the prior draft; status: ${v6ImportDiagnostic.status}`);
     const migratedV6 = v6ImportDiagnostic.stored;
     assert.equal(migratedV6.schemaVersion, 7);
     assert.equal(migratedV6.draft.frozenCandidate, null);
