@@ -3,7 +3,6 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
-import { resolveWorkbenchAsset } from "./workbenchAssetContract.js";
 
 // Normal app visits only perform this inexpensive opt-in query-string guard.
 const moduleInitProfileEnabled = typeof window !== "undefined" &&
@@ -1803,7 +1802,7 @@ export default function App() {
               >
                 <div className="panel-head">
                   <div>
-                    <div className="eyebrow">{benchItems.some(entry => resolveWorkbenchAsset(entry.item, activeSubject ?? "physics").visualStatus === "PROCEDURAL_3D_AVAILABLE") ? "INTERACTIVE 3D MODEL + CANDIDATE OBJECTS" : "EMPTY WORKBENCH · MODEL SELECTION"}</div>
+                    <div className="eyebrow">{benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003") ? "INTERACTIVE 3D MODEL + CANDIDATE OBJECTS" : "EMPTY WORKBENCH · MODEL SELECTION"}</div>
                     <h2>Experiment workbench</h2>
                   </div>
                   <div className="bench-header-meta">
@@ -1834,16 +1833,17 @@ export default function App() {
                     <div className="bench-list">
                       {benchItems.map((entry,index) => {
                         const {item,instanceId} = entry;
-                        const asset = resolveWorkbenchAsset(item, activeSubject ?? "physics");
+                        const hasRegistered3dModel = activeSubject === "physics" && item.id === "NCERT-PHY-KIT-003";
                         const instanceNumber = benchItems.slice(0,index+1).filter(candidate => candidate.item.id === item.id).length;
                         const totalInstances = benchItems.filter(candidate => candidate.item.id === item.id).length;
                         return (
                           <div className="bench-item" key={instanceId} data-instance-id={instanceId} data-source-id={item.id}
-                            data-workbench-asset-status={asset.visualStatus} data-workbench-asset-id={asset.assetId ?? undefined}>
+                            data-workbench-asset-status={hasRegistered3dModel ? "PROCEDURAL_3D_AVAILABLE" : "CANDIDATE_PLACEHOLDER"}
+                            data-workbench-asset-id={hasRegistered3dModel ? "labverse.physics.vernier-caliper.procedural-webgl.v1" : undefined}>
                             <div className="bench-item-copy">
                               <strong>{item.name}</strong>
                               <small>
-                                {item.id} · Instance {instanceNumber} of {totalInstances} · {asset.displayLabel}
+                                {item.id} · Instance {instanceNumber} of {totalInstances} · {hasRegistered3dModel ? "ORIGINAL PROCEDURAL 3D MODEL · VIRTUAL ONLY" : "CANDIDATE PLACEHOLDER · 3D MODEL NOT AVAILABLE"}
                               </small>
                             </div>
                             <div className="bench-item-actions">
