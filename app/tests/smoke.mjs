@@ -3005,7 +3005,7 @@ async function main() {
     await keyboardPage.locator(".subject-card.violet").click();
     await keyboardPage.locator('.workspace-tabs button', {hasText:"Virtual Experiment Lab"}).click();
     const keyboardSearch = keyboardPage.locator(".content-grid .search").first();
-    await keyboardSearch.fill("Vernier caliper");
+    await keyboardSearch.fill("Stopwatch with split timeout");
     await keyboardSearch.focus();
 
     await keyboardPage.keyboard.press("Tab");
@@ -3013,26 +3013,33 @@ async function main() {
     await keyboardPage.keyboard.press("Tab");
     assert.equal(await keyboardPage.evaluate(() => document.activeElement?.tagName), "SELECT");
     await keyboardPage.keyboard.press("Tab");
-    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Vernier caliper/);
+    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Stopwatch with split timeout/);
     assert.equal(await keyboardPage.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== "none"), true);
     await keyboardPage.keyboard.press("Enter");
-    assert.match(await keyboardPage.locator(".detail-panel").innerText(), /Vernier caliper/);
+    assert.match(await keyboardPage.locator(".detail-panel").innerText(), /Stopwatch with split timeout/);
 
     await keyboardPage.keyboard.press("Tab");
-    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/);
+    assert.match(await keyboardPage.evaluate(() => document.activeElement?.textContent ?? ""), /Add selected item as candidate placeholder/);
     assert.equal(await keyboardPage.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== "none"), true);
     await keyboardPage.keyboard.press("Enter");
-    assert.equal(await keyboardPage.locator(".bench-item").count(), 1);
+    const keyboardStopwatchRows = keyboardPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-009"]');
+    assert.equal(await keyboardStopwatchRows.count(), 1);
 
     await keyboardPage.keyboard.press("Tab");
-    assert.match(await keyboardPage.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? ""), /Add another instance of Vernier caliper/);
+    assert.match(await keyboardPage.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? ""), /Add another instance of Stopwatch with split timeout/);
     await keyboardPage.keyboard.press("Enter");
-    assert.equal(await keyboardPage.locator(".bench-item").count(), 2);
+    assert.equal(await keyboardStopwatchRows.count(), 2);
+    assert.notEqual(
+      await keyboardStopwatchRows.nth(0).getAttribute("data-instance-id"),
+      await keyboardStopwatchRows.nth(1).getAttribute("data-instance-id")
+    );
     await keyboardPage.keyboard.press("Tab");
-    assert.match(await keyboardPage.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? ""), /Remove Vernier caliper instance 1 from workbench/);
+    assert.match(await keyboardPage.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? ""), /Remove Stopwatch with split timeout instance 1 from workbench/);
     await keyboardPage.keyboard.press("Enter");
-    assert.equal(await keyboardPage.locator(".bench-item").count(), 1);
-    await keyboardPage.locator(".bench-item").getByRole("button",{name:/Remove Vernier caliper instance/}).click();
+    assert.equal(await keyboardStopwatchRows.count(), 1);
+    await keyboardStopwatchRows.getByRole("button",{
+      name:"Remove Stopwatch with split timeout instance 1 from workbench"
+    }).click();
     assert.equal(await keyboardPage.locator(".bench-item").count(), 0);
     results.push("Keyboard-only inventory focus, Enter Add/copy/remove and visible focus indicators");
 
