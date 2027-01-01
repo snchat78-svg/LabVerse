@@ -347,7 +347,10 @@ function getLiveReading(dimension: number) {
   return {mainScaleReading, vernierCoincidence, result};
 }
 
-export default function VernierCaliperWorkbench({onTransfer}: {onTransfer: InstrumentTransferHandler}) {
+export default function VernierCaliperWorkbench({instanceId, onTransfer}: {instanceId: string; onTransfer: InstrumentTransferHandler}) {
+  const instanceLabel = instanceId.slice(instanceId.lastIndexOf("::") + 2);
+  const titleId = "vernier-3d-title-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
+  const jawControlId = "vernier-3d-jaw-position-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
   const [sampleDimensionMm, setSampleDimensionMm] = useState(12.4);
   const [yaw, setYaw] = useState(-0.62);
   const [pitch, setPitch] = useState(0.44);
@@ -421,6 +424,7 @@ export default function VernierCaliperWorkbench({onTransfer}: {onTransfer: Instr
       "Origin: SIMULATED OBSERVATION from the original LabVerse procedural WebGL Vernier caliper digital twin.",
       "This is not a physical instrument reading. The sample dimension is learner-controlled in the virtual scene.",
       "Model asset: " + MODEL_ASSET_ID + "; linked catalogue item: " + SOURCE_ITEM_ID + ".",
+      "Workbench instance: " + instanceId + ".",
       "Direct Vernier demonstration defaults: 1 mm main-scale division; 10 vernier divisions; least count 0.1 mm; zero error assumed 0 mm.",
       "Virtual trial: " + trialNumber + "; jaw/sample setting: " + formatMeasurement(sampleDimensionMm) + " mm.",
       "MSR: " + formatMeasurement(live.mainScaleReading) + " mm; coinciding V.S. division: " + live.vernierCoincidence + "; vernier contribution: " + formatMeasurement(validReading.vernierScaleReading) + " mm.",
@@ -437,13 +441,13 @@ export default function VernierCaliperWorkbench({onTransfer}: {onTransfer: Instr
   };
 
   return (
-    <section className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-renderer-state={rendererStatus}
-      aria-labelledby="vernier-3d-title">
+    <section className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-instance-id={instanceId} data-renderer-state={rendererStatus}
+      aria-labelledby={titleId}>
       <style>{vernierWorkbenchCss}</style>
       <div className="vernier-3d-heading">
         <div>
           <div className="eyebrow">PHYSICS · ORIGINAL PROCEDURAL WEBGL MODEL</div>
-          <h3 id="vernier-3d-title">Interactive Vernier Caliper 3D Practical</h3>
+          <h3 id={titleId}>Interactive Vernier Caliper 3D Practical · Instance {instanceLabel}</h3>
           <p>Move the jaw. Watch the sample, scale position and virtual reading update together.</p>
         </div>
         <span className="vernier-3d-status">SIMULATION</span>
@@ -484,10 +488,10 @@ export default function VernierCaliperWorkbench({onTransfer}: {onTransfer: Instr
             </output>
             <small>Calculated from the current jaw position</small>
           </div>
-          <label className="vernier-3d-jaw-control" htmlFor="vernier-3d-jaw-position">
+          <label className="vernier-3d-jaw-control" htmlFor={jawControlId}>
             <span>Move the sliding jaw / sample dimension</span>
             <strong>{formatMeasurement(sampleDimensionMm)} mm</strong>
-            <input id="vernier-3d-jaw-position" data-testid="vernier-3d-jaw-position" type="range"
+            <input id={jawControlId} data-testid="vernier-3d-jaw-position" type="range"
               min="0.1" max="40" step="0.1" value={sampleDimensionMm}
               onChange={event => setSampleDimensionMm(Number(event.target.value))} />
             <small>Demonstration control: 0.1–40.0 mm. It is not a verified range for a supplied physical caliper.</small>

@@ -2912,24 +2912,31 @@ async function main() {
       assert.match(await touchPage.locator(".bench-panel").innerText(), /Vernier caliper/);
       assert.equal(await touchPage.getByRole("button", {name:"Open analysis panel"}).getAttribute("aria-expanded"), "false",
         "adding a selected item must close the analysis sheet and return control to the workbench");
-      // The first procedural Vernier 3D activity owns one live instrument state.
-      // Duplicating its catalogue row would create a second label, not an independent
-      // 3D instrument state; generic apparatus copies are tested separately above.
       const touchVernierBenchItem = touchPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]');
       assert.equal(await touchVernierBenchItem.count(), 1);
       assert.ok(await touchVernierBenchItem.getAttribute("data-instance-id"));
-      assert.equal(await touchVernierBenchItem.getByRole("button",{name:/Add another instance/}).count(), 0,
-        "single-state Vernier 3D must not offer a duplicate action until per-instance simulation state exists");
-      assert.equal(await touchVernierBenchItem.getByRole("button",{
-        name:"Remove Vernier caliper instance 1 from workbench"
-      }).count(), 1);
-      await touchPage.locator('[data-testid="vernier-caliper-3d"]').waitFor();
+      await touchVernierBenchItem.getByRole("button",{name:"Add another instance of Vernier caliper"}).tap();
+      assert.equal(await touchVernierBenchItem.count(), 2);
+      const touchVernierModels = touchPage.locator('[data-testid="vernier-caliper-3d"]');
+      assert.equal(await touchVernierModels.count(), 2);
       await touchPage.waitForFunction(() =>
-        document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
-        null, {timeout:10000}
+        [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].length === 2 &&
+        [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].every(model => model.getAttribute("data-renderer-state") === "ready"),
+        null, {timeout:15000}
+      );
+      const firstTouchJaw = touchVernierModels.nth(0).getByTestId("vernier-3d-jaw-position");
+      const secondTouchJaw = touchVernierModels.nth(1).getByTestId("vernier-3d-jaw-position");
+      await firstTouchJaw.focus();
+      await firstTouchJaw.press("ArrowRight");
+      assert.equal(await firstTouchJaw.inputValue(), "12.5");
+      assert.equal(await secondTouchJaw.inputValue(), "12.4",
+        "copying a Vernier must create an independent jaw/readout state");
+      assert.notEqual(
+        await touchVernierModels.nth(0).getByTestId("vernier-3d-reading").innerText(),
+        await touchVernierModels.nth(1).getByTestId("vernier-3d-reading").innerText()
       );
       assert.equal(await touchPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
-      results.push("Android-sized touch select-and-add keeps the single-state Vernier 3D model rendered without drag gestures");
+      results.push("Android-sized touch creates independent Vernier 3D instances with separate jaw and live-reading state");
 
       // Switching workspace through the desktop/tablet sidebar and returning to
       // a phone-sized viewport must not resurrect a stale open bottom sheet.

@@ -1844,9 +1844,7 @@ export default function App() {
                               </small>
                             </div>
                             <div className="bench-item-actions">
-                              {item.id !== "NCERT-PHY-KIT-003" && (
-                                <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
-                              )}
+                              <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
                               <button type="button" className="remove-bench-item" aria-label={`Remove ${item.name} instance ${instanceNumber} from workbench`} onClick={() => setBenchItems(current => current.filter(candidate => candidate.instanceId !== instanceId))}>Remove</button>
                             </div>
                           </div>
@@ -1854,9 +1852,13 @@ export default function App() {
                       })}
                     </div>
                     {activeSubject === "physics" && benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003") && (
-                      <Suspense fallback={<p role="status">Loading interactive 3D Vernier caliper…</p>}>
-                        <VernierCaliperWorkbench onTransfer={handleVirtualVernierTransfer} />
-                      </Suspense>
+                      <div className="bench-model-list" aria-label="Interactive 3D instrument instances">
+                        {benchItems.filter(entry => entry.item.id === "NCERT-PHY-KIT-003").map(entry => (
+                          <Suspense key={entry.instanceId} fallback={<p role="status">Loading interactive 3D Vernier caliper…</p>}>
+                            <VernierCaliperWorkbench instanceId={entry.instanceId} onTransfer={handleVirtualVernierTransfer} />
+                          </Suspense>
+                        ))}
+                      </div>
                     )}
                     <button type="button" className="clear-bench" onClick={() => { setBenchItems([]); setBenchDraftStatus("empty"); }}>Clear workbench</button>
                   </>
