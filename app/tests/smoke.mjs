@@ -2912,15 +2912,24 @@ async function main() {
       assert.match(await touchPage.locator(".bench-panel").innerText(), /Vernier caliper/);
       assert.equal(await touchPage.getByRole("button", {name:"Open analysis panel"}).getAttribute("aria-expanded"), "false",
         "adding a selected item must close the analysis sheet and return control to the workbench");
-      await touchPage.locator(".bench-item").getByRole("button",{name:"Add another instance of Vernier caliper"}).tap();
-      assert.equal(await touchPage.locator(".bench-item").count(), 2);
-      assert.equal(await touchPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]').count(), 2);
-      assert.notEqual(
-        await touchPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]').nth(0).getAttribute("data-instance-id"),
-        await touchPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]').nth(1).getAttribute("data-instance-id")
+      // The first procedural Vernier 3D activity owns one live instrument state.
+      // Duplicating its catalogue row would create a second label, not an independent
+      // 3D instrument state; generic apparatus copies are tested separately above.
+      const touchVernierBenchItem = touchPage.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]');
+      assert.equal(await touchVernierBenchItem.count(), 1);
+      assert.ok(await touchVernierBenchItem.getAttribute("data-instance-id"));
+      assert.equal(await touchVernierBenchItem.getByRole("button",{name:/Add another instance/}).count(), 0,
+        "single-state Vernier 3D must not offer a duplicate action until per-instance simulation state exists");
+      assert.equal(await touchVernierBenchItem.getByRole("button",{
+        name:"Remove Vernier caliper instance 1 from workbench"
+      }).count(), 1);
+      await touchPage.locator('[data-testid="vernier-caliper-3d"]').waitFor();
+      await touchPage.waitForFunction(() =>
+        document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
+        null, {timeout:10000}
       );
       assert.equal(await touchPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
-      results.push("Android-sized touch select-and-add fallback without drag gestures");
+      results.push("Android-sized touch select-and-add keeps the single-state Vernier 3D model rendered without drag gestures");
 
       // Switching workspace through the desktop/tablet sidebar and returning to
       // a phone-sized viewport must not resurrect a stale open bottom sheet.
