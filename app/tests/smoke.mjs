@@ -2766,7 +2766,10 @@ async function main() {
     results.push("Research Studio schema-v5 import preserves raw readings but defaults repeatability confirmation to false");
 
     // A schema-v6 discovery draft keeps its raw observations and initializes the v7 validation workspace.
-    const legacyV6Draft = {...exportedEnvelope.draft};
+    const legacyV6Draft = {
+      ...storedDraft.draft,
+      dataset: {...storedDraft.draft.dataset, pairs: storedDraft.draft.dataset.pairs.map(pair => ({...pair}))}
+    };
     delete legacyV6Draft.validationDataset;
     delete legacyV6Draft.validationDatasetId;
     delete legacyV6Draft.validationDatasetIndependenceConfirmed;
