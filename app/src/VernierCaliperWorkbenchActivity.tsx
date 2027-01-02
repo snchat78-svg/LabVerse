@@ -61,7 +61,15 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
   .vernier-3d-heading h3{font-size:15px}
   .vernier-3d-controls{grid-template-columns:minmax(0,1fr)}
   .vernier-3d-reading{font-size:27px}
-}`;
+}
+.vernier-3d-instance-list{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}
+.vernier-3d-instance-list button{border:1px solid #3a5367;border-radius:7px;background:#142536;color:#c7d8e4;padding:7px 10px;font-size:9px;cursor:pointer}
+.vernier-3d-instance-list button[aria-pressed="true"]{border-color:#4caa9b;background:#1d4a4a;color:#a9f0df}
+.vernier-3d-drop-message{position:absolute;inset:12px 12px auto;padding:10px;border:1px dashed #70d3bd;border-radius:8px;background:#163d3de8;color:#baf6e8;text-align:center;font-size:11px;font-weight:800;pointer-events:none}
+.vernier-3d-canvas-wrap.drag-over{outline:2px dashed #70d3bd;outline-offset:-7px;background:#122b36}
+.vernier-3d-empty-state{padding:16px;border:1px dashed #3b6372;border-radius:9px;background:#142536;color:#e0edf3}
+.vernier-3d-empty-state strong{font-size:11px}
+.vernier-3d-empty-state p{font-size:10px;line-height:1.6;color:#a7bac7}`;
 
 
 type Vec3 = [number, number, number];
@@ -154,15 +162,6 @@ function buildCaliperObjectGeometry(dimensionMm:number,coincidence:number,object
   const instrumentVertexStart=output.length;
   const gap = dimensionMm * SCALE_PER_MM;
   const movingFaceX = FIXED_JAW_FACE_X + gap;
-  const tableTop = -2.16;
-  addBox(output, [0, tableTop - 0.07, 0], [6.8, 0.14, 6.8], tableColour);
-  for (let index = -13; index <= 13; index += 1) {
-    addBox(output, [index * 0.25, tableTop + 0.006, 0], [0.006, 0.008, 6.65], gridColour);
-  }
-  for (let index = -13; index <= 13; index += 1) {
-    addBox(output, [0, tableTop + 0.007, index * 0.25], [6.65, 0.008, 0.006], gridColour);
-  }
-
   // Original LabVerse low-poly instrument geometry; no third-party model or texture is used.
   addBox(output, [-0.76, 0, 0], [2.92, 0.16, 0.38], steel);
   addBox(output, [-0.76, 0.091, 0], [2.82, 0.025, 0.30], brightSteel);

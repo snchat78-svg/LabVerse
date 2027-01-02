@@ -3,7 +3,7 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
-import { canPlaceSceneTransform, getDefaultSceneTransform, isSceneTransform } from "./workbenchSceneGeometry.js";
+import { canPlaceSceneTransform, clampSceneTransformToDesk, getDefaultSceneTransform, isSceneTransform } from "./workbenchSceneGeometry.js";
 import type { VernierSceneInstance, VernierSceneTransform } from "./VernierCaliperWorkbenchActivity";
 
 // Normal app visits only perform this inexpensive opt-in query-string guard.
@@ -739,7 +739,7 @@ export default function App() {
     })),
     [benchItems]
   );
-  const mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
+  const [mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
   const toggleMobileSheet = (sheet: "inventory" | "analysis") => {
     setMobileOpenSheet(current => current === sheet ? null : sheet);
   };
@@ -1335,8 +1335,8 @@ export default function App() {
     setBenchDropMessage("");
     if(activeSubject==="physics"&&isRegisteredVernier(item)){
       const siblings=benchItems.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
-      const next={x:point.x,z:point.z,rotationDeg:0};
-      if(!canPlaceSceneTransform(next,siblings,siblings.length+1)){
+      const next=clampSceneTransformToDesk({x:point.x,z:point.z,rotationDeg:0},siblings.length+1);
+      if(!next||!canPlaceSceneTransform(next,siblings,siblings.length+1)){
         setBenchDropMessage("यह स्थान भरा हुआ है। उपकरण को desk के खाली भाग पर रखें।");
         return;
       }
