@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getWorkbenchDeskSize } from "./workbenchSceneGeometry.js";
 import { calculateVernierReading, formatMeasurement } from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
@@ -65,7 +66,8 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
 
 type Vec3 = [number, number, number];
 type Colour = [number, number, number];
-type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number, objectX: number, objectZ: number, objectRotation: number) => void;
+type RenderInstance = {sampleDimensionMm:number;transform:{x:number;z:number;rotationDeg:number}};
+type DrawScene = (instances:RenderInstance[],yaw:number,pitch:number,zoom:number)=>void;
 
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
@@ -147,8 +149,9 @@ function addCylinderY(output: number[], centre: Vec3, radius: number, height: nu
   }
 }
 
-function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: number, objectZ: number, objectRotation: number): Float32Array {
-  const output: number[] = [];
+function buildCaliperObjectGeometry(dimensionMm:number,coincidence:number,objectX:number,objectZ:number,objectRotation:number):number[]{
+  const output:number[]=[];
+  const instrumentVertexStart=output.length;
   const gap = dimensionMm * SCALE_PER_MM;
   const movingFaceX = FIXED_JAW_FACE_X + gap;
   const tableTop = -2.16;
@@ -160,7 +163,6 @@ function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: nu
     addBox(output, [0, tableTop + 0.007, index * 0.25], [6.65, 0.008, 0.006], gridColour);
   }
 
-  const instrumentVertexStart = output.length;
   // Original LabVerse low-poly instrument geometry; no third-party model or texture is used.
   addBox(output, [-0.76, 0, 0], [2.92, 0.16, 0.38], steel);
   addBox(output, [-0.76, 0.091, 0], [2.82, 0.025, 0.30], brightSteel);
@@ -212,9 +214,28 @@ function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: nu
     output[index + 3] = normalX * cosine + normalZ * sine;
     output[index + 5] = -normalX * sine + normalZ * cosine;
   }
+  return output;
+}
+function buildCaliperScene(instances:RenderInstance[]):Float32Array{
+  const output:number[]=[];
+  const desk=getWorkbenchDeskSize(instances.length||1);
+  const tableTop=-2.16;
+  addBox(output,[0,tableTop-0.07,0],[desk.width,0.14,desk.depth],tableColour);
+  const xLines=Math.floor((desk.width/2-0.15)/0.25);
+  const zLines=Math.floor((desk.depth/2-0.15)/0.25);
+  for(let index=-xLines;index<=xLines;index+=1)
+    addBox(output,[index*0.25,tableTop+0.006,0],[0.006,0.008,desk.depth-0.15],gridColour);
+  for(let index=-zLines;index<=zLines;index+=1)
+    addBox(output,[0,tableTop+0.007,index*0.25],[desk.width-0.15,0.008,0.006],gridColour);
+  for(const instance of instances){
+    const normalized=Math.round(instance.sampleDimensionMm*10)/10;
+    const fraction=normalized-Math.floor(normalized+1e-8);
+    const coincidence=Math.min(VERNIER_DIVISIONS-1,Math.round(fraction*VERNIER_DIVISIONS));
+    output.push(...buildCaliperObjectGeometry(instance.sampleDimensionMm,coincidence,
+      instance.transform.x,instance.transform.z,instance.transform.rotationDeg*Math.PI/180));
+  }
   return new Float32Array(output);
 }
-
 function normalize(vector: Vec3): Vec3 {
   const magnitude = Math.hypot(...vector) || 1;
   return [vector[0] / magnitude, vector[1] / magnitude, vector[2] / magnitude];
@@ -316,40 +337,36 @@ function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): Dr
   const mvpLocation = gl.getUniformLocation(program, "uMvp");
   const viewLocation = gl.getUniformLocation(program, "uView");
 
-  const draw: DrawScene = (dimension, yaw, pitch, zoom, objectX, objectZ, objectRotation) => {
-    const rect = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
-    const width = Math.max(1, Math.round(rect.width * ratio));
-    const height = Math.max(1, Math.round(rect.height * ratio));
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    gl.viewport(0, 0, width, height);
-    gl.clearColor(0.035, 0.055, 0.085, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST);
-    gl.disable(gl.CULL_FACE);
-    gl.useProgram(program);
-    const cameraDistance = 8.6 / zoom;
-    const eye: Vec3 = [Math.sin(yaw) * cameraDistance, Math.sin(pitch) * cameraDistance, Math.cos(yaw) * cameraDistance];
-    const view = lookAt(eye, [0, -0.76, 0], [0, 1, 0]);
-    const projection = perspective(43 * Math.PI / 180, width / height, 0.1, 40);
-    const mvp = multiply4(projection, view);
-    gl.uniformMatrix4fv(mvpLocation, false, mvp);
-    gl.uniformMatrix4fv(viewLocation, false, view);
-    const normalized = Math.round(dimension * 10) / 10;
-    const fraction = normalized - Math.floor(normalized + 1e-8);
-    const coincidence = Math.min(VERNIER_DIVISIONS - 1, Math.round(fraction * VERNIER_DIVISIONS));
-    const vertices = buildCaliperScene(dimension, coincidence, objectX, objectZ, objectRotation);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
-    const stride = 9 * Float32Array.BYTES_PER_ELEMENT;
+  const draw:DrawScene=(instances,yaw,pitch,zoom)=>{
+    const rect=canvas.getBoundingClientRect();
+    const ratio=Math.min(window.devicePixelRatio||1,1.75);
+    const width=Math.max(1,Math.round(rect.width*ratio));
+    const height=Math.max(1,Math.round(rect.height*ratio));
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
+    gl.viewport(0,0,width,height);
+    gl.clearColor(0.035,0.055,0.085,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);
+    const desk=getWorkbenchDeskSize(instances.length||1);
+    const distance=(8.6+Math.max(0,desk.width-6.8)*0.55)/zoom;
+    const eye:Vec3=[Math.sin(yaw)*distance,Math.sin(pitch)*distance,Math.cos(yaw)*distance];
+    const view=lookAt(eye,[0,-0.76,0],[0,1,0]);
+    const projection=perspective(43*Math.PI/180,width/height,0.1,80);
+    const mvp=multiply4(projection,view);
+    gl.uniformMatrix4fv(mvpLocation,false,mvp);
+    gl.uniformMatrix4fv(viewLocation,false,view);
+    const vertices=buildCaliperScene(instances);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);
+    const stride=9*Float32Array.BYTES_PER_ELEMENT;
     gl.enableVertexAttribArray(positionLocation);
-    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, stride, 0);
+    gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,stride,0);
     gl.enableVertexAttribArray(normalLocation);
-    gl.vertexAttribPointer(normalLocation, 3, gl.FLOAT, false, stride, 3 * Float32Array.BYTES_PER_ELEMENT);
+    gl.vertexAttribPointer(normalLocation,3,gl.FLOAT,false,stride,3*Float32Array.BYTES_PER_ELEMENT);
     gl.enableVertexAttribArray(colourLocation);
-    gl.vertexAttribPointer(colourLocation, 3, gl.FLOAT, false, stride, 6 * Float32Array.BYTES_PER_ELEMENT);
-    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 9);
+    gl.vertexAttribPointer(colourLocation,3,gl.FLOAT,false,stride,6*Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
   };
   return draw;
 }
