@@ -70,6 +70,10 @@ type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number, o
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
 const VERNIER_DIVISIONS = 10;
+const MAX_OBJECT_OFFSET_X = 0.3;
+const MAX_OBJECT_OFFSET_Z = 0.2;
+const OBJECT_DRAG_SENSITIVITY_X = 0.012;
+const OBJECT_DRAG_SENSITIVITY_Z = 0.008;
 const MODEL_ASSET_ID = "labverse.physics.vernier-caliper.procedural-webgl.v1";
 const SOURCE_ITEM_ID = "NCERT-PHY-KIT-003";
 const steel: Colour = [0.63, 0.70, 0.77];
@@ -148,12 +152,12 @@ function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: nu
   const gap = dimensionMm * SCALE_PER_MM;
   const movingFaceX = FIXED_JAW_FACE_X + gap;
   const tableTop = -2.16;
-  addBox(output, [0, tableTop - 0.07, 0], [5.7, 0.14, 1.65], tableColour);
-  for (let index = -10; index <= 10; index += 1) {
-    addBox(output, [index * 0.25, tableTop + 0.006, 0], [0.006, 0.008, 1.54], gridColour);
+  addBox(output, [0, tableTop - 0.07, 0], [6.8, 0.14, 6.8], tableColour);
+  for (let index = -13; index <= 13; index += 1) {
+    addBox(output, [index * 0.25, tableTop + 0.006, 0], [0.006, 0.008, 6.65], gridColour);
   }
-  for (let index = -3; index <= 3; index += 1) {
-    addBox(output, [0, tableTop + 0.007, index * 0.22], [5.5, 0.008, 0.006], gridColour);
+  for (let index = -13; index <= 13; index += 1) {
+    addBox(output, [0, tableTop + 0.007, index * 0.25], [6.65, 0.008, 0.006], gridColour);
   }
 
   const instrumentVertexStart = output.length;
@@ -432,8 +436,8 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     const deltaY = event.clientY - dragRef.current.y;
     dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
     if (manipulationMode === "object") {
-      setObjectX(current => Math.max(-0.85, Math.min(0.85, current + deltaX * 0.012)));
-      setObjectZ(current => Math.max(-0.28, Math.min(0.28, current + deltaY * 0.008)));
+      setObjectX(current => Math.max(-MAX_OBJECT_OFFSET_X, Math.min(MAX_OBJECT_OFFSET_X, current + deltaX * OBJECT_DRAG_SENSITIVITY_X)));
+      setObjectZ(current => Math.max(-MAX_OBJECT_OFFSET_Z, Math.min(MAX_OBJECT_OFFSET_Z, current + deltaY * OBJECT_DRAG_SENSITIVITY_Z)));
       return;
     }
     setYaw(current => current + deltaX * 0.009);

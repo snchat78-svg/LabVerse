@@ -1,3 +1,11 @@
+## 2027-01-02 — Constrain the rotated model to a larger square workbench
+
+- Parent commit: `e1ee00620ca71559531798d62264bfeacd17a8dc`.
+- Expanded the procedural Vernier scene's tabletop/grid to a square 6.8 × 6.8 illustrative workbench so the complete model can be rotated on its vertical axis without the tabletop ending at the previous narrow depth.
+- Centralised X/Z object movement limits at ±0.30 and ±0.20 illustrative model units. Browser smoke now asserts that pointer movement changes object coordinates and remains inside both bounds. These are scene-placement limits, not calibrated physical dimensions.
+- Kept transform controls limited to the one registered Vernier asset; the other 514 catalogue records remain placeholders and apparatus connectors remain unsupported.
+- **Next exact work:** validate the updated tabletop, object move/rotate controls and bundle budget on the exact new main SHA; then proceed to the reusable multi-asset scene-instance layer.
+
 ## 2027-01-02 — Use native keyboard input for the 3D rotation regression
 
 - Parent commit: `5b428b1e3a74ff50a4d81d02b87e355e37d633f6`.

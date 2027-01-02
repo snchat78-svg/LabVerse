@@ -131,7 +131,10 @@ async function main() {
       null, {timeout:5000}
     );
     const movedObjectX = await mappedVernier3d.getAttribute("data-object-x");
+    const movedObjectZ = await mappedVernier3d.getAttribute("data-object-z");
     assert.notEqual(movedObjectX, "0.00", "move mode must translate the instrument, not just its camera");
+    assert.ok(Math.abs(Number(movedObjectX)) <= 0.3, "object movement must remain inside the bench X bound");
+    assert.ok(Math.abs(Number(movedObjectZ)) <= 0.2, "object movement must remain inside the bench Z bound");
     const rotationControl = mappedVernier3d.locator('[data-testid="vernier-3d-object-rotation"]');
     await rotationControl.focus();
     for (let step = 0; step < 9; step += 1) await rotationControl.press("ArrowRight");
