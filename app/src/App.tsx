@@ -666,7 +666,7 @@ async function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): Pro
     if(isRegisteredVernier(item)&&subject==="physics"){
       sceneTransform=parsed.schemaVersion===1?getDefaultSceneTransform(modelledOrdinal):value.sceneTransform as VernierSceneTransform;
       sampleDimensionMm=parsed.schemaVersion===1?12.4:Number(value.sampleDimensionMm);
-      if(!geometry?.isSceneTransform(sceneTransform)||!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)
+      if(!geometry||!geometry.isSceneTransform(sceneTransform)||!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)
         return {entries:[],status:"invalid"};
       const siblings=restored.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
       if(!geometry.canPlaceSceneTransform(sceneTransform,siblings,Math.max(1,modelledTotal)))
