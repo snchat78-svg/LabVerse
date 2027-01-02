@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { canPlaceSceneTransform, clampSceneTransformToDesk, getDefaultSceneTransform, getWorkbenchDeskSize, screenToWorkbenchPlane } from "./workbenchSceneGeometry.js";
+type SceneGeometryApi = typeof import("./workbenchSceneGeometry.js");
 import { calculateVernierReading, formatMeasurement } from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
@@ -77,6 +77,10 @@ type Colour = [number, number, number];
 type RenderInstance = {sampleDimensionMm:number;transform:{x:number;z:number;rotationDeg:number}};
 type DrawScene = (instances:RenderInstance[],yaw:number,pitch:number,zoom:number)=>void;
 
+const getRenderDeskSize = (instanceCount:number) => {
+  const slots=Math.max(2,Math.max(1,Math.floor(instanceCount))+1);
+  return {width:Math.max(6.8,2*(Math.ceil(Math.max(0,slots-1)/2)*6.2+2.85+0.28)),depth:7.2};
+};
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
 const VERNIER_DIVISIONS = 10;
@@ -215,7 +219,7 @@ function buildCaliperObjectGeometry(dimensionMm:number,coincidence:number,object
 }
 function buildCaliperScene(instances:RenderInstance[]):Float32Array{
   const output:number[]=[];
-  const desk=getWorkbenchDeskSize(instances.length||1);
+  const desk=getRenderDeskSize(instances.length||1);
   const tableTop=-2.16;
   addBox(output,[0,tableTop-0.07,0],[desk.width,0.14,desk.depth],tableColour);
   const xLines=Math.floor((desk.width/2-0.15)/0.25);
@@ -345,7 +349,7 @@ function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): Dr
     gl.clearColor(0.035,0.055,0.085,1);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);
-    const desk=getWorkbenchDeskSize(instances.length||1);
+    const desk=getRenderDeskSize(instances.length||1);
     const distance=(8.6+Math.max(0,desk.width-6.8)*0.55)/zoom;
     const eye:Vec3=[Math.sin(yaw)*distance,Math.sin(pitch)*distance,Math.cos(yaw)*distance];
     const view=lookAt(eye,[0,-0.76,0],[0,1,0]);
@@ -411,6 +415,7 @@ export default function VernierCaliperWorkbench({
   const [rendererError,setRendererError]=useState("");
   const [trialNumbers,setTrialNumbers]=useState<Record<string,number>>({});
   const [dropActive,setDropActive]=useState(false);
+  const geometryRef=useRef<SceneGeometryApi|null>(null);
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const drawRef=useRef<DrawScene|null>(null);
   const pointerInputRef=useRef<HTMLDivElement>(null);
@@ -435,6 +440,14 @@ export default function VernierCaliperWorkbench({
   const live=selectedInstance?getLiveReading(selectedInstance.sampleDimensionMm):null;
   const validReading=live?.result.ok?live.result:null;
   const trialNumber=selectedInstance?(trialNumbers[selectedInstance.instanceId]??1):0;
+
+  useEffect(()=>{
+    let active=true;
+    import("./workbenchSceneGeometry.js").then(api=>{if(active)geometryRef.current=api;}).catch(error=>{
+      if(active)setRendererError(error instanceof Error?error.message:"The scene placement engine could not load.");
+    });
+    return()=>{active=false;geometryRef.current=null;};
+  },[]);
 
   useEffect(()=>{
     const canvas=canvasRef.current;
@@ -477,14 +490,16 @@ export default function VernierCaliperWorkbench({
       if(manipulationModeRef.current==="object"){
         const selected=latestInstancesRef.current.find(item=>item.instanceId===selectedInstanceIdRef.current);
         if(!selected)return;
-        const next=clampSceneTransformToDesk({
+        const geometry=geometryRef.current;
+        if(!geometry)return;
+        const next=geometry.clampSceneTransformToDesk({
           x:selected.transform.x+dx*OBJECT_DRAG_SENSITIVITY_X,
           z:selected.transform.z+dy*OBJECT_DRAG_SENSITIVITY_Z,
           rotationDeg:selected.transform.rotationDeg
         },latestInstancesRef.current.length);
         if(!next)return;
         const siblings=latestInstancesRef.current.filter(item=>item.instanceId!==selected.instanceId).map(item=>item.transform);
-        if(canPlaceSceneTransform(next,siblings,latestInstancesRef.current.length))
+        if(geometry.canPlaceSceneTransform(next,siblings,latestInstancesRef.current.length))
           onTransformChangeRef.current(selected.instanceId,next);
         return;
       }
@@ -509,7 +524,9 @@ export default function VernierCaliperWorkbench({
       const sourceItemId=transfer.getData("text/plain");
       if(!sourceItemId)return;
       const rect=input.getBoundingClientRect(),camera=latestCameraRef.current;
-      const point=screenToWorkbenchPlane(event.clientX,event.clientY,
+      const geometry=geometryRef.current;
+      if(!geometry)return;
+      const point=geometry.screenToWorkbenchPlane(event.clientX,event.clientY,
         {left:rect.left,top:rect.top,width:rect.width,height:rect.height},
         camera,Math.max(1,latestInstancesRef.current.length));
       if(point)onDropItemRef.current(sourceItemId,point);
@@ -538,15 +555,18 @@ export default function VernierCaliperWorkbench({
   const resetView=()=>{setYaw(-0.62);setPitch(0.44);setZoom(1);};
   const resetSelectedObject=()=>{
     if(!selectedInstance||selectedIndex<0)return;
-    const next=getDefaultSceneTransform(selectedIndex);
+    const geometry=geometryRef.current;
+    if(!geometry)return;
+    const next=geometry.getDefaultSceneTransform(selectedIndex);
     const siblings=instances.filter(item=>item.instanceId!==selectedInstance.instanceId).map(item=>item.transform);
-    if(canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
+    if(geometry.canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
   };
   const updateSelectedRotation=(rotationDeg:number)=>{
     if(!selectedInstance)return;
     const next={...selectedInstance.transform,rotationDeg};
     const siblings=instances.filter(item=>item.instanceId!==selectedInstance.instanceId).map(item=>item.transform);
-    if(canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
+    const geometry=geometryRef.current;
+    if(geometry?.canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
   };
   const recordReading=()=>{
     if(!selectedInstance||!validReading||rendererStatus!=="ready")return;

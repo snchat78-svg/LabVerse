@@ -3,7 +3,6 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
-import { canPlaceSceneTransform, clampSceneTransformToDesk, getDefaultSceneTransform, isSceneTransform } from "./workbenchSceneGeometry.js";
 import type { VernierSceneInstance, VernierSceneTransform } from "./VernierCaliperWorkbenchActivity";
 
 // Normal app visits only perform this inexpensive opt-in query-string guard.
@@ -600,6 +599,42 @@ function loadRecentPracticalHistory(): RecentPracticalLoad {
   }
   return {entries, status: entries.length ? "saved" : "empty"};
 }
+
+const isSceneTransform = (value:unknown):value is VernierSceneTransform =>
+  isRecord(value) && Number.isFinite(value.x) && Number.isFinite(value.z) &&
+  Number.isFinite(value.rotationDeg) && Math.abs(Number(value.x))<=100 &&
+  Math.abs(Number(value.z))<=20 && Number(value.rotationDeg)>=-180 && Number(value.rotationDeg)<=180;
+const getDefaultSceneTransform = (index:number):VernierSceneTransform => {
+  const slot=Math.max(0,Math.floor(index));
+  return {x:slot===0?0:Math.ceil(slot/2)*6.2*(slot%2===1?1:-1),z:0,rotationDeg:0};
+};
+const getSceneFootprint = (rotationDeg:number) => {
+  const angle=rotationDeg*Math.PI/180,cosine=Math.abs(Math.cos(angle)),sine=Math.abs(Math.sin(angle));
+  return {halfX:cosine*2.85+sine*0.84,halfZ:sine*2.85+cosine*0.84};
+};
+const getSceneDeskSize = (count:number) => {
+  const slots=Math.max(2,Math.max(1,Math.floor(count))+1);
+  return {width:Math.max(6.8,2*(Math.ceil(Math.max(0,slots-1)/2)*6.2+2.85+0.28)),depth:7.2};
+};
+const clampSceneTransformToDesk = (transform:VernierSceneTransform,count:number):VernierSceneTransform|null => {
+  if(!isSceneTransform(transform))return null;
+  const desk=getSceneDeskSize(count),footprint=getSceneFootprint(transform.rotationDeg);
+  const maxX=Math.max(0,desk.width/2-footprint.halfX-0.28),maxZ=Math.max(0,desk.depth/2-footprint.halfZ-0.28);
+  return {x:Math.max(-maxX,Math.min(maxX,transform.x)),z:Math.max(-maxZ,Math.min(maxZ,transform.z)),rotationDeg:transform.rotationDeg};
+};
+const canPlaceSceneTransform = (transform:VernierSceneTransform,siblings:VernierSceneTransform[],count:number) => {
+  if(!isSceneTransform(transform))return false;
+  const bounded=clampSceneTransformToDesk(transform,count);
+  if(!bounded||Math.abs(bounded.x-transform.x)>1e-6||Math.abs(bounded.z-transform.z)>1e-6)return false;
+  const shape=getSceneFootprint(transform.rotationDeg);
+  return siblings.every(other=>{
+    if(!isSceneTransform(other))return false;
+    const otherShape=getSceneFootprint(other.rotationDeg);
+    const separatedX=Math.abs(transform.x-other.x)>=shape.halfX+otherShape.halfX+0.28;
+    const separatedZ=Math.abs(transform.z-other.z)>=shape.halfZ+otherShape.halfZ+0.28;
+    return separatedX||separatedZ;
+  });
+};
 
 const VERNIER_SOURCE_ITEM_ID = "NCERT-PHY-KIT-003";
 const isRegisteredVernier = (item:CatalogueItem) => item.id === VERNIER_SOURCE_ITEM_ID && item.type === "apparatus";
@@ -1942,7 +1977,7 @@ export default function App() {
                               </small>
                             </div>
                             <div className="bench-item-actions">
-                              {hasRegistered3dModel && <button type="button" className="select-bench-instance" aria-pressed={selectedBenchInstanceId===instanceId} onClick={()=>setSelectedBenchInstanceId(instanceId)}>Select 3D</button>}
+                              {hasRegistered3dModel && <button type="button" className="add-bench-instance" aria-pressed={selectedBenchInstanceId===instanceId} onClick={()=>setSelectedBenchInstanceId(instanceId)}>Select 3D</button>}
                               <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
                               <button type="button" className="remove-bench-item" aria-label={`Remove ${item.name} instance ${instanceNumber} from workbench`} onClick={() => setBenchItems(current => current.filter(candidate => candidate.instanceId !== instanceId))}>Remove</button>
                             </div>
