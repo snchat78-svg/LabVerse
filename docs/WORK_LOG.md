@@ -1,3 +1,9 @@
+## 2027-01-02 — Add shared-scene placement geometry foundation
+
+- Based on exact main checkpoint `0fe5c275931a7b02fef29ec73d32d7ded524c3f2` and the separate Android crash-evidence branch. Work is isolated on `feat/shared-3d-workbench-scene-20270102` while the exact-main Android emulator run completes.
+- Added pure scene geometry for per-instance placement, rotated Vernier footprints, dynamic desk dimensions, overlap rejection and a camera-ray intersection from actual screen drop coordinates onto the illustrative bench plane.
+- Added deterministic geometry tests and made them part of the React CI pipeline. Coordinates are explicitly illustrative scene units, not physical dimensions; this is a foundation, not yet the integrated single-canvas experience.
+- **Next exact work:** connect the geometry contract to versioned per-instance bench save/restore and selection, then refactor the Vernier renderer to draw all registered instances on one desk and accept inventory drops at ray-projected coordinates. Keep all unmodelled catalogue items as placeholders.
 ## 2027-01-02 — Capture Android native crash and tombstone evidence
 
 - Parent main SHA: `a143eabd5d52e55251dd647fc97c667b02db60d2`; diagnostic work is isolated on branch `fix/android-native-crash-evidence-20270102` so the in-flight main React browser-smoke and APK emulator runs are not cancelled.
