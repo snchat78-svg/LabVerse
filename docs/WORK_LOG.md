@@ -1,3 +1,9 @@
+## 2027-01-02 — Keep one scene wrapper as the pointer-capture surface
+
+- Parent commit: `9ca10ea2306dbf9d8e2d700cd2d5202795c379a1`.
+- Final JSX review caught an unintended nested `.vernier-3d-canvas-wrap` left by moving event ownership from the canvas. Consolidated the pointer handlers onto the original scene wrapper so the canvas, loading/error overlay and full rendered viewport share one pointer-capture surface without nested duplicate layout containers.
+- **Next exact work:** verify JSX/typecheck/build and re-run the pointer movement regression; don't advance shared-scene placement until the Vernier move gesture passes.
+
 ## 2027-01-02 — Fix pointer capture for Vernier object dragging
 
 - Parent exact main SHA: `e87da347eb47159760bac7266ac410f67d822c3f`.

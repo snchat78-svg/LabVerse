@@ -495,18 +495,17 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
       </div>
       <div className="vernier-3d-layout">
         <div className="vernier-3d-viewport">
-          <div className="vernier-3d-canvas-wrap">
-            <div className="vernier-3d-canvas-wrap" 
-              onPointerDown={(event) => {
-                if (event.pointerType === "mouse" && event.button !== 0) return;
-                dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
-                event.currentTarget.setPointerCapture(event.pointerId);
-              }}
-              onPointerMove={rotateScene}
-              onPointerUp={() => { dragRef.current = null; }}
-              onPointerCancel={() => { dragRef.current = null; }}
-              onWheel={handleWheel}
-            >
+          <div className="vernier-3d-canvas-wrap"
+            onPointerDown={(event) => {
+              if (event.pointerType === "mouse" && event.button !== 0) return;
+              dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }}
+            onPointerMove={rotateScene}
+            onPointerUp={() => { dragRef.current = null; }}
+            onPointerCancel={() => { dragRef.current = null; }}
+            onWheel={handleWheel}
+          >
               <canvas ref={canvasRef} className="vernier-3d-canvas"
                 aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
               />
