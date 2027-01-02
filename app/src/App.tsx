@@ -3,6 +3,8 @@ import type inventoryData from "../../dashboard/data/inventory.json";
 import inventorySummary from "./generated/inventory-summary.json";
 import stockroomReviewData from "../../dashboard/data/stockroom-review-status.json";
 import { cabinetBySubjectCategory } from "./stockroomTaxonomy";
+import { canPlaceSceneTransform, getDefaultSceneTransform, isSceneTransform } from "./workbenchSceneGeometry.js";
+import type { VernierSceneInstance, VernierSceneTransform } from "./VernierCaliperWorkbenchActivity";
 
 // Normal app visits only perform this inexpensive opt-in query-string guard.
 const moduleInitProfileEnabled = typeof window !== "undefined" &&
@@ -511,13 +513,23 @@ type CatalogueItem = {
   };
 };
 
-type BenchEntry = { instanceId: string; item: CatalogueItem };
+type BenchEntry = {
+  instanceId: string;
+  item: CatalogueItem;
+  sceneTransform: VernierSceneTransform | null;
+  sampleDimensionMm: number | null;
+};
 type BenchDraftStatus = "empty" | "saved" | "invalid" | "unavailable";
 type BenchDraftEnvelope = {
-  schemaVersion: 1;
+  schemaVersion: 2;
   subject: SubjectKey;
   savedAt: string;
-  entries: { instanceId: string; sourceItemId: string }[];
+  entries: {
+    instanceId: string;
+    sourceItemId: string;
+    sceneTransform: VernierSceneTransform | null;
+    sampleDimensionMm: number | null;
+  }[];
 };
 const BENCH_DRAFT_STORAGE_PREFIX = "labverse.virtual-workbench.v1.";
 const BENCH_DRAFT_MAX_ENTRIES = 250;
@@ -589,10 +601,20 @@ function loadRecentPracticalHistory(): RecentPracticalLoad {
   return {entries, status: entries.length ? "saved" : "empty"};
 }
 
+const VERNIER_SOURCE_ITEM_ID = "NCERT-PHY-KIT-003";
+const isRegisteredVernier = (item:CatalogueItem) => item.id === VERNIER_SOURCE_ITEM_ID && item.type === "apparatus";
 let benchInstanceCounter = 0;
-function createBenchEntry(item: CatalogueItem): BenchEntry {
+function createBenchEntry(item: CatalogueItem, vernierIndex = 0, scenePoint?:{x:number;z:number}): BenchEntry {
   benchInstanceCounter += 1;
-  return {instanceId: `${item.id}::${benchInstanceCounter}`, item};
+  const isVernier = isRegisteredVernier(item);
+  return {
+    instanceId: `${item.id}::${benchInstanceCounter}`,
+    item,
+    sceneTransform: isVernier
+      ? (scenePoint ? {x:scenePoint.x,z:scenePoint.z,rotationDeg:0} : getDefaultSceneTransform(vernierIndex))
+      : null,
+    sampleDimensionMm: isVernier ? 12.4 : null
+  };
 }
 
 function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries: BenchEntry[]; status: BenchDraftStatus } {
@@ -603,54 +625,58 @@ function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries
     return {entries: [], status: "unavailable"};
   }
   if (!raw) return {entries: [], status: "empty"};
-
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch {
     return {entries: [], status: "invalid"};
   }
-  if (
-    !isRecord(parsed) ||
-    parsed.schemaVersion !== 1 ||
-    parsed.subject !== subject ||
-    typeof parsed.savedAt !== "string" ||
-    !Number.isFinite(Date.parse(parsed.savedAt)) ||
-    !Array.isArray(parsed.entries) ||
-    parsed.entries.length > BENCH_DRAFT_MAX_ENTRIES
-  ) {
+  if (!isRecord(parsed) || (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2) ||
+      parsed.subject !== subject || typeof parsed.savedAt !== "string" ||
+      !Number.isFinite(Date.parse(parsed.savedAt)) || !Array.isArray(parsed.entries) ||
+      parsed.entries.length > BENCH_DRAFT_MAX_ENTRIES) {
     return {entries: [], status: "invalid"};
   }
-
   const sourceItems = [
     ...(sourceData.inventory as unknown as CatalogueItem[]),
     ...(sourceData.reagents as unknown as CatalogueItem[])
   ];
-  const sourceById = new Map(sourceItems.map(item => [item.id, item]));
+  const sourceById = new Map(sourceItems.map(item => [item.id,item]));
   const seenInstances = new Set<string>();
-  const restored: BenchEntry[] = [];
-  let highestCounter = benchInstanceCounter;
-
-  for (const value of parsed.entries) {
-    if (!isRecord(value) || typeof value.instanceId !== "string" || typeof value.sourceItemId !== "string") {
-      return {entries: [], status: "invalid"};
-    }
-    const item = sourceById.get(value.sourceItemId);
-    const prefix = `${value.sourceItemId}::`;
-    if (!item || !value.instanceId.startsWith(prefix) || seenInstances.has(value.instanceId)) {
-      return {entries: [], status: "invalid"};
-    }
-    const counterText = value.instanceId.slice(prefix.length);
-    if (!/^[1-9]\d*$/.test(counterText) || !Number.isSafeInteger(Number(counterText))) {
-      return {entries: [], status: "invalid"};
+  const restored:BenchEntry[]=[];
+  let highestCounter=benchInstanceCounter;
+  const modelledTotal=parsed.entries.filter(value=>isRecord(value)&&value.sourceItemId===VERNIER_SOURCE_ITEM_ID).length;
+  let modelledOrdinal=0;
+  for(const value of parsed.entries){
+    if(!isRecord(value)||typeof value.instanceId!=="string"||typeof value.sourceItemId!=="string")
+      return {entries:[],status:"invalid"};
+    const item=sourceById.get(value.sourceItemId);
+    const prefix=`${value.sourceItemId}::`;
+    if(!item||!value.instanceId.startsWith(prefix)||seenInstances.has(value.instanceId))
+      return {entries:[],status:"invalid"};
+    const counterText=value.instanceId.slice(prefix.length);
+    if(!/^[1-9]\d*$/.test(counterText)||!Number.isSafeInteger(Number(counterText)))
+      return {entries:[],status:"invalid"};
+    let sceneTransform:VernierSceneTransform|null=null;
+    let sampleDimensionMm:number|null=null;
+    if(isRegisteredVernier(item)&&subject==="physics"){
+      sceneTransform=parsed.schemaVersion===1?getDefaultSceneTransform(modelledOrdinal):value.sceneTransform as VernierSceneTransform;
+      sampleDimensionMm=parsed.schemaVersion===1?12.4:Number(value.sampleDimensionMm);
+      if(!isSceneTransform(sceneTransform)||!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)
+        return {entries:[],status:"invalid"};
+      const siblings=restored.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
+      if(!canPlaceSceneTransform(sceneTransform,siblings,Math.max(1,modelledTotal)))
+        return {entries:[],status:"invalid"};
+      modelledOrdinal+=1;
+    }else if(parsed.schemaVersion===2&&(value.sceneTransform!==null||value.sampleDimensionMm!==null)){
+      return {entries:[],status:"invalid"};
     }
     seenInstances.add(value.instanceId);
-    highestCounter = Math.max(highestCounter, Number(counterText));
-    restored.push({instanceId: value.instanceId, item});
+    highestCounter=Math.max(highestCounter,Number(counterText));
+    restored.push({instanceId:value.instanceId,item,sceneTransform,sampleDimensionMm});
   }
-
-  benchInstanceCounter = highestCounter;
-  return {entries: restored, status: restored.length ? "saved" : "empty"};
+  benchInstanceCounter=highestCounter;
+  return {entries:restored,status:restored.length?"saved":"empty"};
 }
 
 function statusLabel(item: CatalogueItem): string {
@@ -703,6 +729,8 @@ export default function App() {
   const [benchItems, setBenchItems] = useState<BenchEntry[]>([]);
   const [benchDraftStatus, setBenchDraftStatus] = useState<BenchDraftStatus>("empty");
   const [benchDropActive, setBenchDropActive] = useState(false);
+  const [benchDropMessage, setBenchDropMessage] = useState("");
+  const [selectedBenchInstanceId, setSelectedBenchInstanceId] = useState<string | null>(null);
   const [mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
   const toggleMobileSheet = (sheet: "inventory" | "analysis") => {
     setMobileOpenSheet(current => current === sheet ? null : sheet);
@@ -731,11 +759,13 @@ export default function App() {
     setLoadedSubject(null);
     setSubjectLoadStatus("loading");
     setBenchItems([]);
+    setSelectedBenchInstanceId(null);
     loadSubjectData(activeSubject).then(sourceData => {
       if (!current) return;
       const restoredBench = loadBenchDraft(activeSubject, sourceData);
       setActiveData(sourceData);
       setBenchItems(restoredBench.entries);
+      setSelectedBenchInstanceId(restoredBench.entries.find(entry=>entry.sceneTransform!==null)?.instanceId??null);
       setBenchDraftStatus(restoredBench.status);
       setLoadedSubject(activeSubject);
       setSubjectLoadStatus("ready");
@@ -758,10 +788,12 @@ export default function App() {
       return;
     }
     const envelope: BenchDraftEnvelope = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       subject: activeSubject,
       savedAt: new Date().toISOString(),
-      entries: benchItems.map(({instanceId, item}) => ({instanceId, sourceItemId: item.id}))
+      entries: benchItems.map(({instanceId,item,sceneTransform,sampleDimensionMm}) => ({
+        instanceId, sourceItemId:item.id, sceneTransform, sampleDimensionMm
+      }))
     };
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(envelope));
@@ -770,6 +802,12 @@ export default function App() {
       setBenchDraftStatus("unavailable");
     }
   }, [activeSubject, benchItems, benchDraftStatus]);
+
+  useEffect(()=>{
+    const models=benchItems.filter(entry=>entry.sceneTransform!==null);
+    if(!models.some(entry=>entry.instanceId===selectedBenchInstanceId))
+      setSelectedBenchInstanceId(models[0]?.instanceId??null);
+  },[benchItems,selectedBenchInstanceId]);
 
   useEffect(() => {
     if (!researchDraftDirty) return;
@@ -1236,12 +1274,12 @@ export default function App() {
   };
 
   const addBenchItem = (item: CatalogueItem) => {
-    const entry = createBenchEntry(item);
-    setBenchItems((current) =>
-      current.some((existing) => existing.item.id === item.id) ? current : [...current, entry]
-    );
-    // Return focus to the workbench after a tray action so the fixed mobile dock
-    // does not obscure the new candidate instance controls.
+    if(!benchItems.some(entry=>entry.item.id===item.id)){
+      const modelledCount=benchItems.filter(entry=>entry.sceneTransform!==null).length;
+      const entry=createBenchEntry(item,modelledCount);
+      setBenchItems(current=>[...current,entry]);
+      if(entry.sceneTransform)setSelectedBenchInstanceId(entry.instanceId);
+    }
     setMobileOpenSheet(null);
   };
   const addVernierCaliperToWorkbench = () => {
@@ -1250,26 +1288,58 @@ export default function App() {
     setSelectedTaskId("RBSE-XI-PHY-EXP-01");
   };
   const addAnotherBenchInstance = (item: CatalogueItem) => {
-    const entry = createBenchEntry(item);
-    setBenchItems((current) => [...current, entry]);
+    const modelledCount=benchItems.filter(entry=>entry.sceneTransform!==null).length;
+    const entry=createBenchEntry(item,modelledCount);
+    setBenchItems(current=>[...current,entry]);
+    if(entry.sceneTransform)setSelectedBenchInstanceId(entry.instanceId);
   };
   const addSelectedTaskItems = () => {
-    const candidateEntries = selectedTaskItems.map(createBenchEntry);
-    setBenchItems((current) => {
-      const existing = new Set(current.map((entry) => entry.item.id));
-      const additions = candidateEntries.filter((entry) => {
+    let modelledCount=benchItems.filter(entry=>entry.sceneTransform!==null).length;
+    const candidateEntries=selectedTaskItems.map(item=>createBenchEntry(item,modelledCount++));
+    setBenchItems(current => {
+      const existing = new Set(current.map(entry => entry.item.id));
+      const additions = candidateEntries.filter(entry => {
         if (existing.has(entry.item.id)) return false;
         existing.add(entry.item.id);
         return true;
       });
       return [...current, ...additions];
     });
+    const firstModel=candidateEntries.find(entry=>entry.sceneTransform!==null);
+    if(firstModel)setSelectedBenchInstanceId(firstModel.instanceId);
   };
   const openSelectedTaskWorkbench = () => {
     if (selectedTaskItems.length === 0) return;
     addSelectedTaskItems();
     setRequestedWorkspace(null);
     setActiveWorkspace("virtual");
+  };
+  const updateSceneTransform = (instanceId:string, transform:VernierSceneTransform) => {
+    setBenchItems(current=>current.map(entry=>entry.instanceId===instanceId?{...entry,sceneTransform:transform}:entry));
+  };
+  const updateSceneSampleDimension = (instanceId:string, sampleDimensionMm:number) => {
+    if(!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)return;
+    setBenchItems(current=>current.map(entry=>entry.instanceId===instanceId?{...entry,sampleDimensionMm}:entry));
+  };
+  const handleSceneDrop = (sourceItemId:string, point:{x:number;z:number}) => {
+    const item=subjectItems.find(candidate=>candidate.id===sourceItemId);
+    if(!item)return;
+    setBenchDropMessage("");
+    if(activeSubject==="physics"&&isRegisteredVernier(item)){
+      const siblings=benchItems.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
+      const next={x:point.x,z:point.z,rotationDeg:0};
+      if(!canPlaceSceneTransform(next,siblings,siblings.length+1)){
+        setBenchDropMessage("यह स्थान भरा हुआ है। उपकरण को desk के खाली भाग पर रखें।");
+        return;
+      }
+      const entry=createBenchEntry(item,siblings.length,point);
+      setBenchItems(current=>[...current,entry]);
+      setSelectedBenchInstanceId(entry.instanceId);
+      setBenchDropMessage("Vernier Caliper shared 3D desk पर रखा गया।");
+      return;
+    }
+    addBenchItem(item);
+    setBenchDropMessage("इस item का 3D model उपलब्ध नहीं है; इसे candidate placeholder में जोड़ा गया।");
   };
   const handleInventoryDragStart = (event: ReactDragEvent<HTMLButtonElement>, itemId: string) => {
     event.dataTransfer.setData("text/plain", itemId);
