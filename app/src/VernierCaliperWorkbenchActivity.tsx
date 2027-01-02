@@ -1,77 +1,23 @@
 import { useEffect, useRef, useState } from "react";
+type SceneGeometryApi = typeof import("./workbenchSceneGeometry.js");
 import { calculateVernierReading, formatMeasurement } from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
-const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-caliper workbench. */
-.bench-featured-launch{display:grid;gap:7px;margin:13px auto 0;max-width:360px;padding:13px;border:1px solid #d8e9e5;border-radius:10px;background:#f5fbf8;text-align:left}
-.bench-featured-launch strong{font-size:11px;color:#24465b}
-.bench-featured-launch span{font-size:10px;color:#668094}
-.bench-featured-launch button{justify-self:start;font-size:10px}
-.vernier-3d-practical{margin-top:16px;padding:15px;border:1px solid #263849;border-radius:13px;background:#101b29;color:#eaf1f6;min-width:0}
-.vernier-3d-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-.vernier-3d-heading .eyebrow{color:#70c4b2}
-.vernier-3d-heading h3{margin:5px 0;color:#f0f5f8;font-size:17px;line-height:1.3}
-.vernier-3d-heading p{margin:0;color:#aabac7;font-size:11px;line-height:1.55}
-.vernier-3d-status{flex:0 0 auto;border:1px solid #286f69;border-radius:20px;padding:5px 9px;color:#86e0cc;font-size:8px;font-weight:900;letter-spacing:1px}
-.vernier-3d-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(235px,.75fr);gap:12px;align-items:stretch}
-.vernier-3d-viewport{min-width:0;overflow:hidden;border:1px solid #263d50;border-radius:10px;background:#0b1420}
-.vernier-3d-canvas-wrap{position:relative;min-height:260px;touch-action:none;user-select:none}
-.vernier-3d-canvas{display:block;width:100%;height:300px;outline:none;touch-action:none;pointer-events:none;cursor:grab}
-.vernier-3d-canvas:active{cursor:grabbing}
-.vernier-3d-renderer-message{position:absolute;inset:auto 10px 10px;padding:9px 11px;border:1px solid #466073;border-radius:8px;background:#142536;color:#e4edf3;font-size:10px;line-height:1.5}
-.vernier-3d-viewport-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #233748;color:#8fa4b4;font-size:9px}
-.vernier-3d-viewport-footer button{border:1px solid #3a5367;border-radius:6px;background:#1b3043;color:#e7eef4;padding:6px 8px;font-size:9px;cursor:pointer}
-.vernier-3d-mode-controls{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
-.vernier-3d-mode-controls button{border:1px solid #3a5367;border-radius:7px;background:#1b3043;color:#dbe6ee;padding:7px 10px;font-size:9px;cursor:pointer}
-.vernier-3d-mode-controls button[aria-pressed="true"]{border-color:#4caa9b;background:#1d4a4a;color:#a9f0df}
-.vernier-3d-object-reset{font-size:9px;padding:7px 10px}
-.vernier-3d-legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 10px 10px;color:#9fb0be;font-size:9px}
-.vernier-3d-legend span{display:flex;align-items:center;gap:5px}
-.vernier-3d-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
-.vernier-3d-legend .legend-steel{background:#a9bac8}
-.vernier-3d-legend .legend-gold{background:#f5b947}
-.vernier-3d-legend .legend-sample{background:#22b9a8}
-.vernier-3d-controls{display:grid;align-content:start;gap:10px;min-width:0}
-.vernier-3d-live-reading{display:grid;gap:4px;padding:13px;border:1px solid #25584f;border-radius:9px;background:#142c30}
-.vernier-3d-live-reading>span{color:#83cbbb;font-size:8px;font-weight:900;letter-spacing:1.2px}
-.vernier-3d-reading{color:#81e0c9;font-size:29px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
-.vernier-3d-live-reading small{color:#a7bbb9;font-size:9px}
-.vernier-3d-jaw-control{display:grid;gap:8px;padding:12px;border:1px solid #304457;border-radius:9px;background:#152536;color:#d9e4eb;font-size:10px}
-.vernier-3d-jaw-control>span{line-height:1.4}
-.vernier-3d-jaw-control>strong{color:#f5c56c;font-size:16px;font-variant-numeric:tabular-nums}
-.vernier-3d-jaw-control input{width:100%;accent-color:#22b9a8}
-.vernier-3d-jaw-control small{color:#9dafbd;font-size:9px;line-height:1.5}
-.vernier-3d-scale-readings{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.vernier-3d-scale-readings>div{display:grid;gap:4px;padding:9px;border:1px solid #2a3e50;border-radius:8px;background:#142333}
-.vernier-3d-scale-readings>div:last-child{grid-column:1/-1}
-.vernier-3d-scale-readings span{color:#a6b6c2;font-size:9px}
-.vernier-3d-scale-readings strong{color:#edf3f7;font-size:12px;font-variant-numeric:tabular-nums}
-.vernier-3d-instructions{padding:10px;border-left:3px solid #4b988c;border-radius:5px;background:#172b39}
-.vernier-3d-instructions strong{color:#d9eee9;font-size:10px}
-.vernier-3d-instructions p{margin:5px 0 0;color:#aabac5;font-size:9px;line-height:1.5}
-.vernier-3d-record{width:100%;padding:10px;font-size:10px}
-.vernier-3d-record:disabled{opacity:.45;cursor:not-allowed}
-.vernier-3d-trial{color:#9fb1bf;font-size:9px}
-.vernier-3d-disclosure{margin:11px 0 0;padding-top:9px;border-top:1px solid #2b4051;color:#9eafbc;font-size:9px;line-height:1.55}
-@media(max-width:760px){
-  .vernier-3d-practical{padding:11px}
-  .vernier-3d-layout{grid-template-columns:minmax(0,1fr)}
-  .vernier-3d-canvas{height:260px}
-  .vernier-3d-heading h3{font-size:15px}
-  .vernier-3d-controls{grid-template-columns:minmax(0,1fr)}
-  .vernier-3d-reading{font-size:27px}
-}`;
+
 
 
 type Vec3 = [number, number, number];
 type Colour = [number, number, number];
-type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number, objectX: number, objectZ: number, objectRotation: number) => void;
+type RenderInstance = {sampleDimensionMm:number;transform:{x:number;z:number;rotationDeg:number}};
+type DrawScene = (instances:RenderInstance[],yaw:number,pitch:number,zoom:number)=>void;
 
+const getRenderDeskSize = (instanceCount:number) => {
+  const slots=Math.max(2,Math.max(1,Math.floor(instanceCount))+1);
+  return {width:Math.max(6.8,2*(Math.ceil(Math.max(0,slots-1)/2)*6.2+2.85+0.28)),depth:7.2};
+};
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
 const VERNIER_DIVISIONS = 10;
-const MAX_OBJECT_OFFSET_X = 0.3;
-const MAX_OBJECT_OFFSET_Z = 0.2;
 const OBJECT_DRAG_SENSITIVITY_X = 0.012;
 const OBJECT_DRAG_SENSITIVITY_Z = 0.008;
 const MODEL_ASSET_ID = "labverse.physics.vernier-caliper.procedural-webgl.v1";
@@ -147,20 +93,11 @@ function addCylinderY(output: number[], centre: Vec3, radius: number, height: nu
   }
 }
 
-function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: number, objectZ: number, objectRotation: number): Float32Array {
-  const output: number[] = [];
+function buildCaliperObjectGeometry(dimensionMm:number,coincidence:number,objectX:number,objectZ:number,objectRotation:number):number[]{
+  const output:number[]=[];
+  const instrumentVertexStart=output.length;
   const gap = dimensionMm * SCALE_PER_MM;
   const movingFaceX = FIXED_JAW_FACE_X + gap;
-  const tableTop = -2.16;
-  addBox(output, [0, tableTop - 0.07, 0], [6.8, 0.14, 6.8], tableColour);
-  for (let index = -13; index <= 13; index += 1) {
-    addBox(output, [index * 0.25, tableTop + 0.006, 0], [0.006, 0.008, 6.65], gridColour);
-  }
-  for (let index = -13; index <= 13; index += 1) {
-    addBox(output, [0, tableTop + 0.007, index * 0.25], [6.65, 0.008, 0.006], gridColour);
-  }
-
-  const instrumentVertexStart = output.length;
   // Original LabVerse low-poly instrument geometry; no third-party model or texture is used.
   addBox(output, [-0.76, 0, 0], [2.92, 0.16, 0.38], steel);
   addBox(output, [-0.76, 0.091, 0], [2.82, 0.025, 0.30], brightSteel);
@@ -212,9 +149,28 @@ function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: nu
     output[index + 3] = normalX * cosine + normalZ * sine;
     output[index + 5] = -normalX * sine + normalZ * cosine;
   }
+  return output;
+}
+function buildCaliperScene(instances:RenderInstance[]):Float32Array{
+  const output:number[]=[];
+  const desk=getRenderDeskSize(instances.length||1);
+  const tableTop=-2.16;
+  addBox(output,[0,tableTop-0.07,0],[desk.width,0.14,desk.depth],tableColour);
+  const xLines=Math.floor((desk.width/2-0.15)/0.25);
+  const zLines=Math.floor((desk.depth/2-0.15)/0.25);
+  for(let index=-xLines;index<=xLines;index+=1)
+    addBox(output,[index*0.25,tableTop+0.006,0],[0.006,0.008,desk.depth-0.15],gridColour);
+  for(let index=-zLines;index<=zLines;index+=1)
+    addBox(output,[0,tableTop+0.007,index*0.25],[desk.width-0.15,0.008,0.006],gridColour);
+  for(const instance of instances){
+    const normalized=Math.round(instance.sampleDimensionMm*10)/10;
+    const fraction=normalized-Math.floor(normalized+1e-8);
+    const coincidence=Math.min(VERNIER_DIVISIONS-1,Math.round(fraction*VERNIER_DIVISIONS));
+    output.push(...buildCaliperObjectGeometry(instance.sampleDimensionMm,coincidence,
+      instance.transform.x,instance.transform.z,instance.transform.rotationDeg*Math.PI/180));
+  }
   return new Float32Array(output);
 }
-
 function normalize(vector: Vec3): Vec3 {
   const magnitude = Math.hypot(...vector) || 1;
   return [vector[0] / magnitude, vector[1] / magnitude, vector[2] / magnitude];
@@ -316,40 +272,36 @@ function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): Dr
   const mvpLocation = gl.getUniformLocation(program, "uMvp");
   const viewLocation = gl.getUniformLocation(program, "uView");
 
-  const draw: DrawScene = (dimension, yaw, pitch, zoom, objectX, objectZ, objectRotation) => {
-    const rect = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
-    const width = Math.max(1, Math.round(rect.width * ratio));
-    const height = Math.max(1, Math.round(rect.height * ratio));
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    gl.viewport(0, 0, width, height);
-    gl.clearColor(0.035, 0.055, 0.085, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST);
-    gl.disable(gl.CULL_FACE);
-    gl.useProgram(program);
-    const cameraDistance = 8.6 / zoom;
-    const eye: Vec3 = [Math.sin(yaw) * cameraDistance, Math.sin(pitch) * cameraDistance, Math.cos(yaw) * cameraDistance];
-    const view = lookAt(eye, [0, -0.76, 0], [0, 1, 0]);
-    const projection = perspective(43 * Math.PI / 180, width / height, 0.1, 40);
-    const mvp = multiply4(projection, view);
-    gl.uniformMatrix4fv(mvpLocation, false, mvp);
-    gl.uniformMatrix4fv(viewLocation, false, view);
-    const normalized = Math.round(dimension * 10) / 10;
-    const fraction = normalized - Math.floor(normalized + 1e-8);
-    const coincidence = Math.min(VERNIER_DIVISIONS - 1, Math.round(fraction * VERNIER_DIVISIONS));
-    const vertices = buildCaliperScene(dimension, coincidence, objectX, objectZ, objectRotation);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
-    const stride = 9 * Float32Array.BYTES_PER_ELEMENT;
+  const draw:DrawScene=(instances,yaw,pitch,zoom)=>{
+    const rect=canvas.getBoundingClientRect();
+    const ratio=Math.min(window.devicePixelRatio||1,1.75);
+    const width=Math.max(1,Math.round(rect.width*ratio));
+    const height=Math.max(1,Math.round(rect.height*ratio));
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
+    gl.viewport(0,0,width,height);
+    gl.clearColor(0.035,0.055,0.085,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);
+    const desk=getRenderDeskSize(instances.length||1);
+    const distance=(8.6+Math.max(0,desk.width-6.8)*0.55)/zoom;
+    const eye:Vec3=[Math.sin(yaw)*distance,Math.sin(pitch)*distance,Math.cos(yaw)*distance];
+    const view=lookAt(eye,[0,-0.76,0],[0,1,0]);
+    const projection=perspective(43*Math.PI/180,width/height,0.1,80);
+    const mvp=multiply4(projection,view);
+    gl.uniformMatrix4fv(mvpLocation,false,mvp);
+    gl.uniformMatrix4fv(viewLocation,false,view);
+    const vertices=buildCaliperScene(instances);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);
+    const stride=9*Float32Array.BYTES_PER_ELEMENT;
     gl.enableVertexAttribArray(positionLocation);
-    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, stride, 0);
+    gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,stride,0);
     gl.enableVertexAttribArray(normalLocation);
-    gl.vertexAttribPointer(normalLocation, 3, gl.FLOAT, false, stride, 3 * Float32Array.BYTES_PER_ELEMENT);
+    gl.vertexAttribPointer(normalLocation,3,gl.FLOAT,false,stride,3*Float32Array.BYTES_PER_ELEMENT);
     gl.enableVertexAttribArray(colourLocation);
-    gl.vertexAttribPointer(colourLocation, 3, gl.FLOAT, false, stride, 6 * Float32Array.BYTES_PER_ELEMENT);
-    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 9);
+    gl.vertexAttribPointer(colourLocation,3,gl.FLOAT,false,stride,6*Float32Array.BYTES_PER_ELEMENT);
+    gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
   };
   return draw;
 }
@@ -371,246 +323,296 @@ function getLiveReading(dimension: number) {
   return {mainScaleReading, vernierCoincidence, result};
 }
 
-export default function VernierCaliperWorkbench({instanceId, onTransfer}: {instanceId: string; onTransfer: InstrumentTransferHandler}) {
-  const instanceLabel = instanceId.slice(instanceId.lastIndexOf("::") + 2);
-  const titleId = "vernier-3d-title-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
-  const jawControlId = "vernier-3d-jaw-position-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
-  const objectRotationControlId = "vernier-3d-object-rotation-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
-  const [sampleDimensionMm, setSampleDimensionMm] = useState(12.4);
-  const [yaw, setYaw] = useState(-0.62);
-  const [pitch, setPitch] = useState(0.44);
-  const [zoom, setZoom] = useState(1);
-  const [objectX, setObjectX] = useState(0);
-  const [objectZ, setObjectZ] = useState(0);
-  const [objectRotation, setObjectRotation] = useState(0);
-  const [manipulationMode, setManipulationMode] = useState<"camera" | "object">("camera");
-  const [rendererStatus, setRendererStatus] = useState<"loading" | "ready" | "unavailable" | "error">("loading");
-  const [rendererError, setRendererError] = useState("");
-  const [trialNumber, setTrialNumber] = useState(1);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const drawRef = useRef<DrawScene | null>(null);
-  const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation});
-  const dragRef = useRef<{pointerId: number; x: number; y: number} | null>(null);
-  const pointerInputRef = useRef<HTMLDivElement>(null);
-  const interactionRootRef = useRef<HTMLElement>(null);
-  const interactionModeRef = useRef(manipulationMode);
-  interactionModeRef.current = manipulationMode;
-  const live = getLiveReading(sampleDimensionMm);
-  const validReading = live.result.ok ? live.result : null;
+export type VernierSceneTransform = {x:number;z:number;rotationDeg:number};
+export type VernierSceneInstance = {instanceId:string;sampleDimensionMm:number;transform:VernierSceneTransform};
+export type SharedVernierSceneProps = {
+  instances:VernierSceneInstance[];
+  selectedInstanceId:string|null;
+  onSelectInstance:(instanceId:string)=>void;
+  onTransformChange:(instanceId:string,transform:VernierSceneTransform)=>void;
+  onSampleDimensionChange:(instanceId:string,sampleDimensionMm:number)=>void;
+  onDropItem:(sourceItemId:string,point:{x:number;z:number})=>void;
+  onTransfer:InstrumentTransferHandler;
+};
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const gl = canvas.getContext("webgl", {antialias: true, alpha: false, powerPreference: "low-power"});
-    if (!gl) {
-      setRendererStatus("unavailable");
-      return;
-    }
-    try {
-      drawRef.current = makeDrawScene(canvas, gl);
-      setRendererStatus("ready");
-    } catch (error) {
-      setRendererStatus("error");
-      setRendererError(error instanceof Error ? error.message : "The 3D renderer could not start.");
-      return;
-    }
-    const redraw = () => {
-      const view = latestViewRef.current;
-      drawRef.current?.(view.dimension, view.yaw, view.pitch, view.zoom, view.objectX, view.objectZ, view.objectRotation);
-    };
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(redraw) : null;
+export default function VernierCaliperWorkbench({
+  instances,selectedInstanceId,onSelectInstance,onTransformChange,onSampleDimensionChange,onDropItem,onTransfer
+}:SharedVernierSceneProps){
+  const titleId="vernier-shared-3d-title";
+  const jawControlId="vernier-shared-3d-jaw-position";
+  const objectRotationControlId="vernier-shared-3d-object-rotation";
+  const [yaw,setYaw]=useState(-0.62);
+  const [pitch,setPitch]=useState(0.44);
+  const [zoom,setZoom]=useState(1);
+  const [manipulationMode,setManipulationMode]=useState<"camera"|"object">("camera");
+  const [rendererStatus,setRendererStatus]=useState<"loading"|"ready"|"unavailable"|"error">("loading");
+  const [rendererError,setRendererError]=useState("");
+  const [trialNumbers,setTrialNumbers]=useState<Record<string,number>>({});
+  const [dropActive,setDropActive]=useState(false);
+  const [workbenchCss,setWorkbenchCss]=useState("");
+  const geometryRef=useRef<SceneGeometryApi|null>(null);
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  const drawRef=useRef<DrawScene|null>(null);
+  const pointerInputRef=useRef<HTMLDivElement>(null);
+  const interactionRootRef=useRef<HTMLElement>(null);
+  const dragRef=useRef<{pointerId:number;x:number;y:number}|null>(null);
+  const latestInstancesRef=useRef(instances);
+  const selectedInstanceIdRef=useRef(selectedInstanceId);
+  const latestCameraRef=useRef({yaw,pitch,zoom});
+  const onTransformChangeRef=useRef(onTransformChange);
+  const onDropItemRef=useRef(onDropItem);
+  const onTransferRef=useRef(onTransfer);
+  const manipulationModeRef=useRef(manipulationMode);
+  latestInstancesRef.current=instances;
+  selectedInstanceIdRef.current=selectedInstanceId;
+  latestCameraRef.current={yaw,pitch,zoom};
+  onTransformChangeRef.current=onTransformChange;
+  onDropItemRef.current=onDropItem;
+  onTransferRef.current=onTransfer;
+  manipulationModeRef.current=manipulationMode;
+  const selectedInstance=instances.find(item=>item.instanceId===selectedInstanceId)??instances[0]??null;
+  const selectedIndex=selectedInstance?instances.findIndex(item=>item.instanceId===selectedInstance.instanceId):-1;
+  const live=selectedInstance?getLiveReading(selectedInstance.sampleDimensionMm):null;
+  const validReading=live?.result.ok?live.result:null;
+  const trialNumber=selectedInstance?(trialNumbers[selectedInstance.instanceId]??1):0;
+
+  useEffect(()=>{
+    let active=true;
+    Promise.all([import("./workbenchSceneGeometry.js"),import("./vernierWorkbenchStyles.js")]).then(([api,styles])=>{
+      if(!active)return;
+      geometryRef.current=api;
+      setWorkbenchCss(styles.default);
+    }).catch(error=>{
+      if(active)setRendererError(error instanceof Error?error.message:"The scene resources could not load.");
+    });
+    return()=>{active=false;geometryRef.current=null;};
+  },[]);
+
+  useEffect(()=>{
+    const canvas=canvasRef.current;
+    if(!canvas)return;
+    const gl=canvas.getContext("webgl",{antialias:true,alpha:false,powerPreference:"low-power"});
+    if(!gl){setRendererStatus("unavailable");return;}
+    try{drawRef.current=makeDrawScene(canvas,gl);setRendererStatus("ready");}
+    catch(error){setRendererStatus("error");setRendererError(error instanceof Error?error.message:"The 3D renderer could not start.");return;}
+    const redraw=()=>drawRef.current?.(latestInstancesRef.current,latestCameraRef.current.yaw,latestCameraRef.current.pitch,latestCameraRef.current.zoom);
+    const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(redraw):null;
     observer?.observe(canvas);
-    if (!observer) window.addEventListener("resize", redraw);
+    if(!observer)window.addEventListener("resize",redraw);
     redraw();
-    return () => {
-      observer?.disconnect();
-      if (!observer) window.removeEventListener("resize", redraw);
-      drawRef.current = null;
-    };
-  }, []);
+    return()=>{observer?.disconnect();if(!observer)window.removeEventListener("resize",redraw);drawRef.current=null;};
+  },[]);
 
-  useEffect(() => {
-    latestViewRef.current = {dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation};
-    drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation);
-  }, [sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation]);
+  useEffect(()=>{
+    drawRef.current?.(instances,yaw,pitch,zoom);
+  },[instances,yaw,pitch,zoom]);
 
-  useEffect(() => {
-    const inputSurface = pointerInputRef.current;
-    if (!inputSurface) return;
-
-    // Keep WebGL rendering separate from input hit testing. The wrapper receives
-    // pointer-down; window-level movement preserves a real drag beyond the canvas.
-    const handlePointerDown = (event: PointerEvent) => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      const target = event.target;
-      if (!(target instanceof Node) || !inputSurface.contains(target)) return;
-      dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
-      const root = interactionRootRef.current;
-      if (root) {
-        root.dataset.pointerDownCount = String(Number(root.dataset.pointerDownCount ?? "0") + 1);
-        root.dataset.pointerLastTarget = target instanceof Element ? target.className.toString() : "unknown";
-      }
+  useEffect(()=>{
+    const input=pointerInputRef.current;
+    if(!input)return;
+    const handlePointerDown=(event:PointerEvent)=>{
+      if(event.pointerType==="mouse"&&event.button!==0)return;
+      const target=event.target;
+      if(!(target instanceof Node)||!input.contains(target))return;
+      dragRef.current={pointerId:event.pointerId,x:event.clientX,y:event.clientY};
+      const root=interactionRootRef.current;
+      if(root)root.dataset.pointerDownCount=String(Number(root.dataset.pointerDownCount??"0")+1);
       event.preventDefault();
     };
-    const handlePointerMove = (event: PointerEvent) => {
-      const drag = dragRef.current;
-      if (!drag || drag.pointerId !== event.pointerId) return;
-      const deltaX = event.clientX - drag.x;
-      const deltaY = event.clientY - drag.y;
-      dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
-      const root = interactionRootRef.current;
-      if (root) {
-        root.dataset.pointerMoveCount = String(Number(root.dataset.pointerMoveCount ?? "0") + 1);
-        root.dataset.pointerLastMode = interactionModeRef.current;
-      }
-
-      if (interactionModeRef.current === "object") {
-        setObjectX(current => Math.max(-MAX_OBJECT_OFFSET_X, Math.min(MAX_OBJECT_OFFSET_X, current + deltaX * OBJECT_DRAG_SENSITIVITY_X)));
-        setObjectZ(current => Math.max(-MAX_OBJECT_OFFSET_Z, Math.min(MAX_OBJECT_OFFSET_Z, current + deltaY * OBJECT_DRAG_SENSITIVITY_Z)));
+    const handlePointerMove=(event:PointerEvent)=>{
+      const drag=dragRef.current;
+      if(!drag||drag.pointerId!==event.pointerId)return;
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      dragRef.current={pointerId:event.pointerId,x:event.clientX,y:event.clientY};
+      const root=interactionRootRef.current;
+      if(root){root.dataset.pointerMoveCount=String(Number(root.dataset.pointerMoveCount??"0")+1);root.dataset.pointerLastMode=manipulationModeRef.current;}
+      if(manipulationModeRef.current==="object"){
+        const selected=latestInstancesRef.current.find(item=>item.instanceId===selectedInstanceIdRef.current);
+        if(!selected)return;
+        const geometry=geometryRef.current;
+        if(!geometry)return;
+        const next=geometry.clampSceneTransformToDesk({
+          x:selected.transform.x+dx*OBJECT_DRAG_SENSITIVITY_X,
+          z:selected.transform.z+dy*OBJECT_DRAG_SENSITIVITY_Z,
+          rotationDeg:selected.transform.rotationDeg
+        },latestInstancesRef.current.length);
+        if(!next)return;
+        const siblings=latestInstancesRef.current.filter(item=>item.instanceId!==selected.instanceId).map(item=>item.transform);
+        if(geometry.canPlaceSceneTransform(next,siblings,latestInstancesRef.current.length))
+          onTransformChangeRef.current(selected.instanceId,next);
         return;
       }
-      setYaw(current => current + deltaX * 0.009);
-      setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
+      setYaw(value=>value+dx*0.009);
+      setPitch(value=>Math.max(-0.12,Math.min(0.95,value-dy*0.006)));
     };
-    const finishPointer = (event: PointerEvent) => {
-      if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
-    };
-    const handleWheel = (event: WheelEvent) => {
+    const finishPointer=(event:PointerEvent)=>{if(dragRef.current?.pointerId===event.pointerId)dragRef.current=null;};
+    const handleWheel=(event:WheelEvent)=>{event.preventDefault();setZoom(value=>Math.max(0.55,Math.min(1.55,value-event.deltaY*0.001)));};
+    const handleDragOver=(event:DragEvent)=>{
       event.preventDefault();
-      setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
+      if(event.dataTransfer)event.dataTransfer.dropEffect="copy";
+      setDropActive(true);
     };
+    const handleDragLeave=(event:DragEvent)=>{
+      const related=event.relatedTarget;
+      if(!(related instanceof Node)||!input.contains(related))setDropActive(false);
+    };
+    const handleDrop=(event:DragEvent)=>{
+      event.preventDefault();event.stopPropagation();setDropActive(false);
+      const transfer=event.dataTransfer;
+      if(!transfer)return;
+      const sourceItemId=transfer.getData("text/plain");
+      if(!sourceItemId)return;
+      const rect=input.getBoundingClientRect(),camera=latestCameraRef.current;
+      const geometry=geometryRef.current;
+      if(!geometry)return;
+      const point=geometry.screenToWorkbenchPlane(event.clientX,event.clientY,
+        {left:rect.left,top:rect.top,width:rect.width,height:rect.height},
+        camera,Math.max(1,latestInstancesRef.current.length));
+      if(point)onDropItemRef.current(sourceItemId,point);
+    };
+    window.addEventListener("pointerdown",handlePointerDown,true);
+    window.addEventListener("pointermove",handlePointerMove,true);
+    window.addEventListener("pointerup",finishPointer,true);
+    window.addEventListener("pointercancel",finishPointer,true);
+    input.addEventListener("wheel",handleWheel,{passive:false});
+    input.addEventListener("dragover",handleDragOver);
+    input.addEventListener("dragleave",handleDragLeave);
+    input.addEventListener("drop",handleDrop);
+    return()=>{
+      window.removeEventListener("pointerdown",handlePointerDown,true);
+      window.removeEventListener("pointermove",handlePointerMove,true);
+      window.removeEventListener("pointerup",finishPointer,true);
+      window.removeEventListener("pointercancel",finishPointer,true);
+      input.removeEventListener("wheel",handleWheel);
+      input.removeEventListener("dragover",handleDragOver);
+      input.removeEventListener("dragleave",handleDragLeave);
+      input.removeEventListener("drop",handleDrop);
+      dragRef.current=null;
+    };
+  },[]);
 
-    // Capture at window level so a canvas/overlay hit target cannot swallow the
-    // initial event before the scene can claim the gesture.
-    window.addEventListener("pointerdown", handlePointerDown, true);
-    window.addEventListener("pointermove", handlePointerMove, true);
-    window.addEventListener("pointerup", finishPointer, true);
-    window.addEventListener("pointercancel", finishPointer, true);
-    inputSurface.addEventListener("wheel", handleWheel, {passive:false});
-    return () => {
-      window.removeEventListener("pointerdown", handlePointerDown, true);
-      window.removeEventListener("pointermove", handlePointerMove, true);
-      window.removeEventListener("pointerup", finishPointer, true);
-      window.removeEventListener("pointercancel", finishPointer, true);
-      inputSurface.removeEventListener("wheel", handleWheel);
-      dragRef.current = null;
-    };
-  }, []);
-  const resetView = () => {
-    setYaw(-0.62);
-    setPitch(0.44);
-    setZoom(1);
+  const resetView=()=>{setYaw(-0.62);setPitch(0.44);setZoom(1);};
+  const resetSelectedObject=()=>{
+    if(!selectedInstance||selectedIndex<0)return;
+    const geometry=geometryRef.current;
+    if(!geometry)return;
+    const next=geometry.getDefaultSceneTransform(selectedIndex);
+    const siblings=instances.filter(item=>item.instanceId!==selectedInstance.instanceId).map(item=>item.transform);
+    if(geometry.canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
   };
-  const resetObjectTransform = () => {
-    setObjectX(0);
-    setObjectZ(0);
-    setObjectRotation(0);
+  const updateSelectedRotation=(rotationDeg:number)=>{
+    if(!selectedInstance)return;
+    const next={...selectedInstance.transform,rotationDeg};
+    const siblings=instances.filter(item=>item.instanceId!==selectedInstance.instanceId).map(item=>item.transform);
+    const geometry=geometryRef.current;
+    if(geometry?.canPlaceSceneTransform(next,siblings,instances.length))onTransformChange(selectedInstance.instanceId,next);
   };
-  const recordReading = () => {
-    if (!validReading) return;
-    const notes = [
+  const recordReading=()=>{
+    if(!selectedInstance||!validReading||rendererStatus!=="ready")return;
+    const notes=[
       "Origin: SIMULATED OBSERVATION from the original LabVerse procedural WebGL Vernier caliper digital twin.",
-      "This is not a physical instrument reading. The sample dimension is learner-controlled in the virtual scene.",
-      "Model asset: " + MODEL_ASSET_ID + "; linked catalogue item: " + SOURCE_ITEM_ID + ".",
-      "Workbench instance: " + instanceId + ".",
+      "This is not a physical instrument reading. The sample dimension is learner-controlled in the shared virtual scene.",
+      "Model asset: "+MODEL_ASSET_ID+"; linked catalogue item: "+SOURCE_ITEM_ID+".",
+      "Workbench instance: "+selectedInstance.instanceId+".",
       "Direct Vernier demonstration defaults: 1 mm main-scale division; 10 vernier divisions; least count 0.1 mm; zero error assumed 0 mm.",
-      "Virtual trial: " + trialNumber + "; jaw/sample setting: " + formatMeasurement(sampleDimensionMm) + " mm.",
-      "MSR: " + formatMeasurement(live.mainScaleReading) + " mm; coinciding V.S. division: " + live.vernierCoincidence + "; vernier contribution: " + formatMeasurement(validReading.vernierScaleReading) + " mm.",
-      "Observed virtual reading: " + formatMeasurement(validReading.observedReading) + " mm; zero correction: 0 mm; corrected virtual reading: " + formatMeasurement(validReading.correctedReading) + " mm.",
+      "Virtual trial: "+trialNumber+"; jaw/sample setting: "+formatMeasurement(selectedInstance.sampleDimensionMm)+" mm.",
+      "MSR: "+formatMeasurement(live!.mainScaleReading)+" mm; coinciding V.S. division: "+live!.vernierCoincidence+"; vernier contribution: "+formatMeasurement(validReading.vernierScaleReading)+" mm.",
+      "Observed virtual reading: "+formatMeasurement(validReading.observedReading)+" mm; zero correction: 0 mm; corrected virtual reading: "+formatMeasurement(validReading.correctedReading)+" mm.",
       "Geometry is illustrative, not a measured instrument drawing. Actual instrument range, supplied scale, calibration traceability, physical stock, uncertainty budget and experiment approval are not established."
     ].join("\n");
-    onTransfer(createInstrumentTransfer("vernier-caliper", "RBSE-XI-PHY-EXP-01", [{
-      label: "Simulated sample dimension (Vernier caliper)",
-      value: formatMeasurement(validReading.correctedReading),
-      unit: "mm",
-      notes
+    onTransferRef.current(createInstrumentTransfer("vernier-caliper","RBSE-XI-PHY-EXP-01",[{
+      label:"Simulated sample dimension (Vernier caliper)",
+      value:formatMeasurement(validReading.correctedReading),unit:"mm",notes
     }]));
-    setTrialNumber(current => current + 1);
+    setTrialNumbers(current=>({...current,[selectedInstance.instanceId]:(current[selectedInstance.instanceId]??1)+1}));
   };
 
-  return (
-    <section ref={interactionRootRef} className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-instance-id={instanceId} data-renderer-state={rendererStatus}
+  return(
+    <section ref={interactionRootRef} className="vernier-3d-practical vernier-3d-shared-scene"
+      data-testid="vernier-caliper-3d" data-instance-count={instances.length}
+      data-selected-instance-id={selectedInstance?.instanceId??""} data-renderer-state={rendererStatus}
       data-pointer-down-count="0" data-pointer-move-count="0" data-pointer-last-mode="none"
-      data-manipulation-mode={manipulationMode} data-object-x={objectX.toFixed(2)} data-object-z={objectZ.toFixed(2)}
-      data-object-rotation-deg={(objectRotation * 180 / Math.PI).toFixed(0)} data-camera-yaw={yaw.toFixed(3)}
-      aria-labelledby={titleId}>
-      <style>{vernierWorkbenchCss}</style>
+      data-manipulation-mode={manipulationMode} data-object-x={selectedInstance?.transform.x.toFixed(2)??"0.00"}
+      data-object-z={selectedInstance?.transform.z.toFixed(2)??"0.00"}
+      data-object-rotation-deg={selectedInstance?.transform.rotationDeg.toFixed(0)??"0"}
+      data-camera-yaw={yaw.toFixed(3)} aria-labelledby={titleId}>
+      <style>{workbenchCss}</style>
       <div className="vernier-3d-heading">
         <div>
-          <div className="eyebrow">PHYSICS · ORIGINAL PROCEDURAL WEBGL MODEL</div>
-          <h3 id={titleId}>Interactive Vernier Caliper 3D Practical · Instance {instanceLabel}</h3>
-          <p>Move the jaw. Watch the sample, scale position and virtual reading update together.</p>
+          <div className="eyebrow">PHYSICS · SHARED ORIGINAL PROCEDURAL WEBGL SCENE</div>
+          <h3 id={titleId}>Shared 3D Experiment Workbench</h3>
+          <p>{instances.length===0?"Drag the registered Vernier caliper from the stockroom onto this empty desk.":"All registered Vernier instances share one workbench surface. Select an instrument to adjust its jaw, position and rotation."}</p>
         </div>
         <span className="vernier-3d-status">SIMULATION</span>
       </div>
       <div className="vernier-3d-layout">
         <div className="vernier-3d-viewport">
-          <div ref={pointerInputRef} className="vernier-3d-canvas-wrap">
-              <canvas ref={canvasRef} className="vernier-3d-canvas"
-                aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
-              />
-              {rendererStatus === "loading" && <div className="vernier-3d-renderer-message" role="status">Starting the 3D instrument…</div>}
-              {rendererStatus === "unavailable" && <div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
-              {rendererStatus === "error" && <div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
-            </div>
+          <div ref={pointerInputRef} className={dropActive?"vernier-3d-canvas-wrap drag-over":"vernier-3d-canvas-wrap"}>
+            <canvas ref={canvasRef} className="vernier-3d-canvas" aria-label="Shared interactive 3D workbench. Drop a supported instrument from the stockroom onto the desk."/>
+            {rendererStatus==="loading"&&<div className="vernier-3d-renderer-message" role="status">Starting the shared 3D workbench…</div>}
+            {rendererStatus==="unavailable"&&<div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
+            {rendererStatus==="error"&&<div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
+            {dropActive&&<div className="vernier-3d-drop-message" role="status">Drop to place on the bench</div>}
+          </div>
           <div className="vernier-3d-mode-controls" role="group" aria-label="3D interaction mode">
-            <button type="button" aria-pressed={manipulationMode === "camera"} onClick={() => setManipulationMode("camera")}>Rotate view</button>
-            <button type="button" aria-pressed={manipulationMode === "object"} onClick={() => setManipulationMode("object")}>Move object</button>
+            <button type="button" aria-pressed={manipulationMode==="camera"} onClick={()=>setManipulationMode("camera")}>Rotate view</button>
+            <button type="button" aria-pressed={manipulationMode==="object"} onClick={()=>setManipulationMode("object")} disabled={!selectedInstance}>Move object</button>
           </div>
           <div className="vernier-3d-viewport-footer">
-            <span>{manipulationMode === "object" ? "Drag to move the caliper on the bench" : "Drag to orbit the camera"}</span><span>Pinch / scroll to zoom</span>
+            <span>{manipulationMode==="object"?"Drag to move the selected instrument":"Drag to orbit the shared camera"}</span><span>Pinch / scroll to zoom</span>
             <button type="button" onClick={resetView}>Reset view</button>
-            <button type="button" className="vernier-3d-object-reset" onClick={resetObjectTransform}>Reset object</button>
+            <button type="button" className="vernier-3d-object-reset" onClick={resetSelectedObject} disabled={!selectedInstance}>Reset object</button>
           </div>
+          {instances.length>0&&<div className="vernier-3d-instance-list" role="group" aria-label="Select instrument instance">
+            {instances.map((instance,index)=><button key={instance.instanceId} type="button" data-testid="vernier-3d-instance"
+              data-instance-id={instance.instanceId} aria-pressed={selectedInstance?.instanceId===instance.instanceId}
+              onClick={()=>onSelectInstance(instance.instanceId)}>Vernier · Instance {index+1}</button>)}
+          </div>}
           <div className="vernier-3d-legend">
-            <span><i className="legend-steel" /> Instrument body</span>
-            <span><i className="legend-gold" /> Coincident V.S. mark</span>
-            <span><i className="legend-sample" /> Virtual sample</span>
+            <span><i className="legend-steel"/> Instrument body</span>
+            <span><i className="legend-gold"/> Coincident V.S. mark</span>
+            <span><i className="legend-sample"/> Virtual sample</span>
           </div>
         </div>
         <div className="vernier-3d-controls">
-          <div className="vernier-3d-live-reading" aria-live="polite">
-            <span>LIVE VIRTUAL READING</span>
-            <output className="vernier-3d-reading" data-testid="vernier-3d-reading" aria-label="Simulated Vernier caliper reading">
-              {validReading ? formatMeasurement(validReading.correctedReading) + " mm" : "—"}
-            </output>
-            <small>Calculated from the current jaw position</small>
-          </div>
-          <label className="vernier-3d-jaw-control" htmlFor={jawControlId}>
-            <span>Move the sliding jaw / sample dimension</span>
-            <strong>{formatMeasurement(sampleDimensionMm)} mm</strong>
-            <input id={jawControlId} data-testid="vernier-3d-jaw-position" type="range"
-              min="0.1" max="40" step="0.1" value={sampleDimensionMm}
-              onChange={event => setSampleDimensionMm(Number(event.target.value))} />
-            <small>Demonstration control: 0.1–40.0 mm. It is not a verified range for a supplied physical caliper.</small>
-          </label>
-          <label className="vernier-3d-jaw-control" htmlFor={objectRotationControlId}>
-            <span>Rotate the complete caliper object</span>
-            <strong>{Math.round(objectRotation * 180 / Math.PI)}°</strong>
-            <input id={objectRotationControlId} data-testid="vernier-3d-object-rotation" type="range"
-              min="-180" max="180" step="5" value={Math.round(objectRotation * 180 / Math.PI)}
-              onChange={event => setObjectRotation(Number(event.target.value) * Math.PI / 180)} />
-            <small>Object rotation is separate from camera orbit. Scale and apparatus connections are not implemented.</small>
-          </label>
-          <div className="vernier-3d-scale-readings">
-            <div><span>Main scale (MSR)</span><strong>{formatMeasurement(live.mainScaleReading)} mm</strong></div>
-            <div><span>Coinciding V.S. division</span><strong>{live.vernierCoincidence}</strong></div>
-            <div><span>Least count (example)</span><strong>0.1 mm</strong></div>
-          </div>
-          <div className="vernier-3d-instructions">
-            <strong>What is moving?</strong>
-            <p>The carriage and movable jaw translate along the beam. The virtual cylinder stays between the external measuring faces. The highlighted vernier division updates from the same jaw position.</p>
-          </div>
-          <button type="button" className="setup-button vernier-3d-record"
-            onClick={recordReading} disabled={!validReading || rendererStatus !== "ready"}>
-            Record simulated reading to Observation Notebook
-          </button>
-          <small className="vernier-3d-trial">Next virtual trial: {trialNumber}</small>
+          {selectedInstance&&live&&validReading?<>
+            <div className="vernier-3d-live-reading" aria-live="polite">
+              <span>LIVE VIRTUAL READING · INSTANCE {selectedIndex+1}</span>
+              <output className="vernier-3d-reading" data-testid="vernier-3d-reading" aria-label="Simulated Vernier caliper reading">{formatMeasurement(validReading.correctedReading)} mm</output>
+              <small>Calculated from this instance's own sliding-jaw position</small>
+            </div>
+            <label className="vernier-3d-jaw-control" htmlFor={jawControlId}>
+              <span>Move the sliding jaw / sample dimension</span>
+              <strong>{formatMeasurement(selectedInstance.sampleDimensionMm)} mm</strong>
+              <input id={jawControlId} data-testid="vernier-3d-jaw-position" type="range" min="0.1" max="40" step="0.1"
+                value={selectedInstance.sampleDimensionMm} onChange={event=>onSampleDimensionChange(selectedInstance.instanceId,Number(event.target.value))}/>
+              <small>Demonstration control: 0.1–40.0 mm. It is not a verified range for a supplied physical caliper.</small>
+            </label>
+            <label className="vernier-3d-jaw-control" htmlFor={objectRotationControlId}>
+              <span>Rotate the selected instrument</span>
+              <strong>{Math.round(selectedInstance.transform.rotationDeg)}°</strong>
+              <input id={objectRotationControlId} data-testid="vernier-3d-object-rotation" type="range" min="-180" max="180" step="5"
+                value={Math.round(selectedInstance.transform.rotationDeg)} onChange={event=>updateSelectedRotation(Number(event.target.value))}/>
+              <small>Rotation applies only to this instance; camera orbit stays separate. Coordinates are illustrative scene units.</small>
+            </label>
+            <div className="vernier-3d-scale-readings">
+              <div><span>Main scale (MSR)</span><strong>{formatMeasurement(live.mainScaleReading)} mm</strong></div>
+              <div><span>Coinciding V.S. division</span><strong>{live.vernierCoincidence}</strong></div>
+              <div><span>Least count (example)</span><strong>0.1 mm</strong></div>
+            </div>
+            <div className="vernier-3d-instructions">
+              <strong>What is moving?</strong>
+              <p>The selected instrument body moves as one object on the shared bench. Its sliding jaw, sample, scale coincidence and virtual reading remain linked to this instance.</p>
+            </div>
+            <button type="button" className="setup-button vernier-3d-record" onClick={recordReading} disabled={rendererStatus!=="ready"}>Record simulated reading to Observation Notebook</button>
+            <small className="vernier-3d-trial">Next virtual trial for this instance: {trialNumber}</small>
+          </>:<div className="vernier-3d-empty-state" data-testid="vernier-3d-empty-state">
+            <strong>No supported 3D model on the desk yet</strong>
+            <p>Drag the Vernier caliper from the stockroom onto the desk. Other catalogue records remain candidate placeholders until a model is registered.</p>
+          </div>}
         </div>
       </div>
-      <p className="vernier-3d-disclosure">
-        Original LabVerse procedural 3D geometry · linked catalogue item {SOURCE_ITEM_ID}. The 1 mm / 10-division scale is the editable calculation example already used by the Vernier calculator. Geometry proportions are illustrative; this is a virtual demonstration, not a calibration-grade copy, physical measurement or approved practical method.
-      </p>
+      <p className="vernier-3d-disclosure">One shared WebGL desk renders all registered Vernier instances. Geometry and coordinates are illustrative, not a measured instrument drawing or calibration-grade copy. Notebook output is a simulated observation only; no unmodelled item or apparatus connector is inferred.</p>
     </section>
   );
 }

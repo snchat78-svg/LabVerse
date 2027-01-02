@@ -176,6 +176,8 @@ jobs:
 
       - name: Verify reusable 3D workbench asset contract
         run: npm run test:workbench-assets
+      - name: Verify shared 3D scene geometry and drop placement
+        run: npm run test:workbench-scene
       - name: Run React app browser smoke tests
         run: npm run test:smoke
 

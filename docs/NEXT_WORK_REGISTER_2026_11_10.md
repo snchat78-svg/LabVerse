@@ -1,3 +1,46 @@
+## 2027-01-02 — Reduce initial and Research bundle impact of the shared workbench
+
+- Removed the remaining synchronous App-side imports of the full scene geometry module. Physics saved-scene validation and inventory-drop projection now load the placement helper on demand; v1/v2 draft restoration awaits the helper only when the saved draft actually contains a registered Vernier instance.
+- The shared 3D panel now loads its CSS presentation string as an independent lazy support module with the scene geometry rather than embedding that CSS in the task component bundle.
+- Bundle accounting explicitly classifies `workbenchSceneGeometry` and `vernierWorkbenchStyles` as on-demand workbench support. Each support chunk has its own gzip ceiling and their combined size is charged to the one-task 3D route, not to the initial or Research Studio route where the shared scene is not loaded. The one-task path still includes the support total and largest ordinary shared chunk.
+- Fixed two placement edge cases: adding mapped task items advances default positions only for actual registered models, and a dropped Vernier persists its final desk-clamped centre. Schema restore now explicitly rejects a missing geometry module before dereferencing it.
+- **Current status:** the previous exact-head React build passed TypeScript but failed the original bundle ceilings (entry +89 bytes, Vernier task chunk +682 bytes, CSS +63 bytes; Research core path +2,653 bytes). These changes address those measured overages without raising limits. The new exact-head React build, geometry unit tests, 3D browser smoke, schema-v1 migration, mobile selection, parity and 515-row stockroom gate are pending.
+- **Next exact work:** inspect the current PR CI. If any bundle or type gate remains red, fix the actual emitted path/chunk sizes; then require the entire React pipeline to pass before considering merge. Android native SIGTRAP evidence remains a separate gate.
+## 2027-01-02 — Split on-demand 3D support from the app and Research load paths
+
+- Moved App-side geometry validation to a lazy import used only when a saved modelled workbench is restored or an inventory item is dropped. The candidate draft migration now awaits its optional geometry dependency.
+- Split the shared workbench presentation CSS into its own lazy JavaScript module, loaded with the scene-geometry chunk only when the Physics shared 3D scene mounts.
+- Reworked `bundle-budget.mjs` so these explicitly named on-demand workbench support chunks are not charged to the initial or Research Studio route, but their complete combined gzip size is charged to the one-task 3D workbench path and each support chunk has an independent ceiling. No bundle limit was raised and no emitted chunk was omitted from the route that needs it.
+- Corrected two instance-placement edge cases: task setup allocates a new default slot only for modelled objects, and an inventory drop persists the final clamped desk coordinate rather than its unclamped pointer coordinate.
+- **Next exact work:** run the latest PR checks. Require the initial, Research Studio and one-task route budgets all to pass; then verify v1 migration, two-instance selection/jaw independence, drop projection, overlap rejection, real drag/rotation/reset, parity and 515/515 stockroom coverage. Do not merge while any critical gate remains red.
+## 2027-01-02 — Fix first shared-scene TypeScript gate
+
+- Exact PR merge-check run [#53300220283](https://github.com/snchat78-svg/LabVerse/actions/runs/53300220283) checked out the draft PR merge candidate and stopped at TypeScript before build/browser tests. The errors were missing declarations for the pure JavaScript geometry module, two obsolete single-object movement-bound constants, and nullable native DragEvent `dataTransfer` access.
+- Added a same-basename `workbenchSceneGeometry.d.ts` with strict transform, desk, viewport, camera and ray-projection types; removed the unused old X/Z constants; guarded drag/drop transfer access before reading or setting its payload.
+- No test was weakened and no scene behavior was removed. The exact new head must pass TypeScript first; production, geometry, browser, migration, parity and 515-row checks remain pending.
+- **Next exact work:** inspect the new PR CI run. Fix any type/build/geometry issue, then execute one shared-canvas browser regression including two modelled instances, independent jaw/rotation, drop position, save/reload and legacy-v1 migration before marking this phase done.
+## 2027-01-02 — Integrate one shared 3D desk with per-instance state
+
+- Based on exact main checkpoint `a143eabd5d52e55251dd647fc97c667b02db60d2`. Shared scene work is isolated on `feat/shared-3d-workbench-scene-20270102` together with the Android native-crash evidence capture branch.
+- Replaced per-instance Vernier canvases with one WebGL scene: one desk/grid is rendered once, each registered instrument contributes its own transformed geometry, jaw/sample dimension, selector, simulated reading and Notebook transfer.
+- Inventory drops onto the scene use a screen-ray/desk-plane projection. The visible desk reserves an additional complete instrument slot and expands as instance rows grow; drop centres are clamped to the desk and rejected if rotated model footprints overlap.
+- Candidate workbench draft schema is now v2. Each modelled instance stores its source ID, stable instance ID, illustrative X/Z/rotation and independent simulated jaw dimension. Existing v1 drafts are migrated on read to a safe default position and the old storage key remains readable. Unmodelled catalogue records retain null scene transforms and placeholder status.
+- Added single-canvas mobile/desktop selection, independent jaw/readout checks, v1-to-v2 migration checks and a geometry unit-test gate. Geometry coordinates are illustrative and are not physical calibration dimensions; connectors and all 514 unmodelled catalogue items remain unsupported placeholders.
+- **Current validation state:** feature-branch source and browser checks are pending in the pull-request CI. Do not merge to main until TypeScript, production build, scene-geometry test, real drag/rotate/reset smoke, persistence/migration, parity, and complete 515-row stockroom checks pass. Android emulator UI acceptance remains a separate gate.
+- **Next exact work:** fix any exact-head type/build/test failures; inspect the shared canvas at mobile viewport; verify two/three instances fit on the same desk without overlap; then review API 36 tombstone evidence and merge only after all critical gates pass.
+## 2027-01-02 — Add shared-scene placement geometry foundation
+
+- Based on exact main checkpoint `0fe5c275931a7b02fef29ec73d32d7ded524c3f2` and the separate Android crash-evidence branch. Work is isolated on `feat/shared-3d-workbench-scene-20270102` while the exact-main Android emulator run completes.
+- Added pure scene geometry for per-instance placement, rotated Vernier footprints, dynamic desk dimensions, overlap rejection and a camera-ray intersection from actual screen drop coordinates onto the illustrative bench plane.
+- Added deterministic geometry tests and made them part of the React CI pipeline. Coordinates are explicitly illustrative scene units, not physical dimensions; this is a foundation, not yet the integrated single-canvas experience.
+- **Next exact work:** connect the geometry contract to versioned per-instance bench save/restore and selection, then refactor the Vernier renderer to draw all registered instances on one desk and accept inventory drops at ray-projected coordinates. Keep all unmodelled catalogue items as placeholders.
+## 2027-01-02 — Capture Android native crash and tombstone evidence
+
+- Parent main SHA: `a143eabd5d52e55251dd647fc97c667b02db60d2`; diagnostic work is isolated on branch `fix/android-native-crash-evidence-20270102` so the in-flight main React browser-smoke and APK emulator runs are not cancelled.
+- Prior API 36 emulator evidence showed a foreground LabVerse process ending with `Fatal signal 5 (SIGTRAP)`; the line used Android's shortened process name `om.labverse.app`, so the existing literal full-package crash-buffer check could miss it.
+- Added DropBox native-crash and `SYSTEM_TOMBSTONE` capture, Android `ApplicationExitInfo`, a tombstone-directory listing, and a process-name-aware SIGTRAP detector. The Android workflow uploads all new evidence; packaging preflight tests require the paths and detector.
+- This improves evidence collection and crash reporting only; it does not claim to fix the emulator renderer or establish a successful Android UI launch.
+- **Next exact work:** validate shell syntax and Android packaging preflight on the next main integration; inspect the native trace/exit reason from the next API 36 emulator run, then isolate any WebView/graphics/native startup cause with evidence.
 ## 2027-01-02 — Re-measure the scene after browser auto-scroll
 
 - Parent exact main SHA: `b7b817904ad5e8ccb5fd533abfe8beb0eace0aef`.

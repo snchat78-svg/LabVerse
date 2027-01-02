@@ -69,6 +69,10 @@ sleep 30
 # Capture runtime diagnostics before UI automation so a failed dump cannot hide them.
 adb shell dumpsys webviewupdate > "$artifacts/android-emulator-webview-status.txt" 2>&1 || true
 adb shell dumpsys activity top > "$artifacts/android-emulator-activity-top.txt" 2>&1 || true
+adb shell dumpsys activity exit-info "$package_id" > "$artifacts/android-emulator-exit-info.txt" 2>&1 || true
+adb shell dumpsys dropbox --print data_app_native_crash > "$artifacts/android-emulator-native-crash.txt" 2>&1 || true
+adb shell dumpsys dropbox --print SYSTEM_TOMBSTONE >> "$artifacts/android-emulator-native-crash.txt" 2>&1 || true
+adb shell ls -la /data/tombstones > "$artifacts/android-emulator-tombstone-list.txt" 2>&1 || true
 adb logcat -d -v threadtime > "$artifacts/android-emulator-logcat.txt" || true
 adb logcat -d -b crash -v threadtime > "$artifacts/android-emulator-crash-buffer.txt" || true
 
@@ -102,9 +106,12 @@ else
   printf '%s\n' "TREE_CAPTURE_FAILED" > "$artifacts/android-emulator-ui-status.txt"
 fi
 
-if grep -Fq "$package_id" "$artifacts/android-emulator-crash-buffer.txt"; then
-  echo "LabVerse emitted a native crash record during launch." >&2
-  grep -F "$package_id" "$artifacts/android-emulator-crash-buffer.txt" >&2 || true
+if grep -Eiq 'Fatal signal.*\((com\.labverse\.app|om\.labverse\.app)\)' \
+  "$artifacts/android-emulator-logcat.txt" "$artifacts/android-emulator-crash-buffer.txt"; then
+  echo "LabVerse main process emitted a native crash signal during launch." >&2
+  grep -Ei 'Fatal signal.*\((com\.labverse\.app|om\.labverse\.app)\)' \
+    "$artifacts/android-emulator-logcat.txt" "$artifacts/android-emulator-crash-buffer.txt" >&2 || true
+  echo "Native crash and Android exit/tombstone diagnostics were saved with the emulator evidence." >&2
   exit 1
 fi
 

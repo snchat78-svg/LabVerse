@@ -132,6 +132,9 @@ jobs:
             app/artifacts/android-emulator-logcat.txt
             app/artifacts/android-emulator-webview-status.txt
             app/artifacts/android-emulator-activity-top.txt
+            app/artifacts/android-emulator-exit-info.txt
+            app/artifacts/android-emulator-native-crash.txt
+            app/artifacts/android-emulator-tombstone-list.txt
             app/artifacts/android-emulator-ui-status.txt
             app/artifacts/android-emulator-ui-dump-command.txt
           if-no-files-found: warn

@@ -57,6 +57,9 @@ assert.ok(evidenceUploadBlock.includes("if: always()")
 for (const diagnostic of [
   "app/artifacts/android-emulator-webview-status.txt",
   "app/artifacts/android-emulator-activity-top.txt",
+  "app/artifacts/android-emulator-exit-info.txt",
+  "app/artifacts/android-emulator-native-crash.txt",
+  "app/artifacts/android-emulator-tombstone-list.txt",
   "app/artifacts/android-emulator-ui-status.txt",
   "app/artifacts/android-emulator-ui-dump-command.txt"
 ]) {
@@ -83,6 +86,12 @@ assert.ok(smokeScript.includes("timeout 30s adb shell uiautomator dump"),
   "UI hierarchy capture must have a bounded timeout and retained command diagnostics");
 assert.ok(smokeScript.includes("android-emulator-ui-status.txt"),
   "The smoke artifact must explain whether the UI hierarchy was captured");
+assert.ok(smokeScript.includes('dumpsys dropbox --print data_app_native_crash')
+  && smokeScript.includes('dumpsys dropbox --print SYSTEM_TOMBSTONE')
+  && smokeScript.includes('dumpsys activity exit-info "$package_id"'),
+  "Android startup diagnostics must retain native tombstone/DropBox details and process exit reason");
+assert.ok(smokeScript.includes("Fatal signal.*\\((com\\.labverse\\.app|om\\.labverse\\.app)\\)"),
+  "Native crash detection must recognise Android's shortened process name as well as the full package ID");
 
 const html = readFileSync(resolve(dist, "index.html"), "utf8");
 assert.match(html, /manifest\.webmanifest/, "Production app shell must link the PWA manifest");

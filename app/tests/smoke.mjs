@@ -219,27 +219,52 @@ async function main() {
     await savedVernier.click();
     await page.locator(".detail-panel").getByRole("button", {name:/Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)/}).click();
     await page.getByText("Setup saved on this device").waitFor();
+    const persistedScene = page.locator('[data-testid="vernier-caliper-3d"]');
+    await persistedScene.getByTestId("vernier-3d-jaw-position").focus();
+    await persistedScene.getByTestId("vernier-3d-jaw-position").press("ArrowRight");
+    await persistedScene.getByTestId("vernier-3d-object-rotation").focus();
+    await persistedScene.getByTestId("vernier-3d-object-rotation").press("ArrowRight");
+    await page.waitForFunction(() => {
+      const draft = JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null");
+      return draft?.schemaVersion === 2 && draft.entries?.[0]?.sampleDimensionMm === 12.5 &&
+        draft.entries?.[0]?.sceneTransform?.rotationDeg === 5;
+    });
     const savedBenchEnvelope = await page.evaluate(() => JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null"));
-    assert.equal(savedBenchEnvelope.schemaVersion, 1);
+    assert.equal(savedBenchEnvelope.schemaVersion, 2);
     assert.equal(savedBenchEnvelope.subject, "physics");
     assert.equal(savedBenchEnvelope.entries.length, 1);
     assert.equal(savedBenchEnvelope.entries[0].sourceItemId, "NCERT-PHY-KIT-003");
-    assert.deepEqual(Object.keys(savedBenchEnvelope.entries[0]).sort(), ["instanceId", "sourceItemId"]);
+    assert.deepEqual(savedBenchEnvelope.entries[0].sceneTransform,{x:0,z:0,rotationDeg:5});
+    assert.equal(savedBenchEnvelope.entries[0].sampleDimensionMm,12.5);
     await page.reload();
     await page.locator(".subject-card.violet").click();
     await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
     assert.equal(await page.locator(".bench-item").count(), 1, "Physics candidate setup must restore after reload");
     assert.equal(await page.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]').count(), 1);
+    await page.locator('[data-testid="vernier-caliper-3d"]').waitFor();
+    await page.waitForFunction(() => document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready");
+    assert.equal(await page.locator('[data-testid="vernier-caliper-3d"]').getAttribute("data-object-rotation-deg"),"5");
+    assert.equal(await page.locator('[data-testid="vernier-3d-jaw-position"]').inputValue(),"12.5");
     assert.match(await page.locator(".bench-save-status").innerText(), /Setup saved on this device/);
     await page.locator(".back-button").click();
     await page.locator(".subject-card.amber").click();
     await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
     assert.equal(await page.locator(".bench-item").count(), 0, "Chemistry must not inherit the Physics candidate setup");
     assert.match(await page.locator(".bench-save-status").innerText(), /No saved setup for this subject/);
+    // Existing schema-v1 drafts migrate to schema v2 with a safe model position.
+    await page.evaluate(() => window.localStorage.setItem("labverse.virtual-workbench.v1.physics", JSON.stringify({
+      schemaVersion:1,subject:"physics",savedAt:new Date().toISOString(),
+      entries:[{instanceId:"NCERT-PHY-KIT-003::77",sourceItemId:"NCERT-PHY-KIT-003"}]
+    })));
     await page.locator(".back-button").click();
     await page.locator(".subject-card.violet").click();
     await page.locator(".workspace-tabs button", {hasText:"Virtual Experiment Lab"}).click();
-    assert.equal(await page.locator(".bench-item").count(), 1, "Returning to Physics must restore only its own setup");
+    await page.waitForFunction(() => JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null")?.schemaVersion === 2);
+    const migratedBenchEnvelope = await page.evaluate(() => JSON.parse(window.localStorage.getItem("labverse.virtual-workbench.v1.physics") ?? "null"));
+    assert.equal(migratedBenchEnvelope.entries[0].instanceId,"NCERT-PHY-KIT-003::77");
+    assert.deepEqual(migratedBenchEnvelope.entries[0].sceneTransform,{x:0,z:0,rotationDeg:0});
+    assert.equal(migratedBenchEnvelope.entries[0].sampleDimensionMm,12.4);
+    assert.equal(await page.locator(".bench-item").count(),1,"Schema-v1 setup must restore through migration");
     await page.locator(".bench-panel .clear-bench").click();
     await page.getByText("No saved setup for this subject").waitFor();
     assert.equal(await page.evaluate(() => window.localStorage.getItem("labverse.virtual-workbench.v1.physics")), null,
@@ -2986,25 +3011,25 @@ async function main() {
       await touchVernierBenchItem.getByRole("button",{name:"Add another instance of Vernier caliper"}).tap();
       assert.equal(await touchVernierBenchItem.count(), 2);
       const touchVernierModels = touchPage.locator('[data-testid="vernier-caliper-3d"]');
-      assert.equal(await touchVernierModels.count(), 2);
-      await touchPage.waitForFunction(() =>
-        [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].length === 2 &&
-        [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].every(model => model.getAttribute("data-renderer-state") === "ready"),
-        null, {timeout:15000}
-      );
-      const firstTouchJaw = touchVernierModels.nth(0).getByTestId("vernier-3d-jaw-position");
-      const secondTouchJaw = touchVernierModels.nth(1).getByTestId("vernier-3d-jaw-position");
-      await firstTouchJaw.focus();
-      await firstTouchJaw.press("ArrowRight");
-      assert.equal(await firstTouchJaw.inputValue(), "12.5");
-      assert.equal(await secondTouchJaw.inputValue(), "12.4",
-        "copying a Vernier must create an independent jaw/readout state");
-      assert.notEqual(
-        await touchVernierModels.nth(0).getByTestId("vernier-3d-reading").innerText(),
-        await touchVernierModels.nth(1).getByTestId("vernier-3d-reading").innerText()
-      );
+      assert.equal(await touchVernierModels.count(),1,"all supported Vernier instruments must share one WebGL canvas");
+      await touchPage.waitForFunction(()=>{
+        const scene=document.querySelector('[data-testid="vernier-caliper-3d"]');
+        return scene?.getAttribute("data-renderer-state")==="ready"&&scene.getAttribute("data-instance-count")==="2";
+      },null,{timeout:15000});
+      const touchInstances=touchVernierModels.getByTestId("vernier-3d-instance");
+      assert.equal(await touchInstances.count(),2,"shared scene must expose two independently selectable instruments");
+      await touchInstances.nth(0).tap();
+      const sharedJaw=touchVernierModels.getByTestId("vernier-3d-jaw-position");
+      await sharedJaw.focus();
+      await sharedJaw.press("ArrowRight");
+      assert.equal(await sharedJaw.inputValue(),"12.5");
+      const firstTouchReading=await touchVernierModels.getByTestId("vernier-3d-reading").innerText();
+      await touchInstances.nth(1).tap();
+      assert.equal(await sharedJaw.inputValue(),"12.4","second instrument must retain its own jaw setting");
+      const secondTouchReading=await touchVernierModels.getByTestId("vernier-3d-reading").innerText();
+      assert.notEqual(firstTouchReading,secondTouchReading,"shared readout follows the selected instance");
       assert.equal(await touchPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
-      results.push("Android-sized touch creates independent Vernier 3D instances with separate jaw and live-reading state");
+      results.push("Android-sized shared 3D desk selects independent Vernier instances with separate jaw and live-reading state");
 
       // Switching workspace through the desktop/tablet sidebar and returning to
       // a phone-sized viewport must not resurrect a stale open bottom sheet.
