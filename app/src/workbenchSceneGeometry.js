@@ -26,7 +26,10 @@ export function getRotatedSceneFootprint(rotationDeg) {
 }
 export function getWorkbenchDeskSize(instanceCount = 1) {
   const count = Math.max(1, Math.floor(Number(instanceCount) || 1));
-  const maxDefaultX = Math.ceil(Math.max(0, count - 1) / 2) * 6.2;
+  // Keep one future instrument slot available so the learner can drop a second model
+  // onto the visible desk without needing a resize gesture first.
+  const layoutSlots = Math.max(2, count + 1);
+  const maxDefaultX = Math.ceil(Math.max(0, layoutSlots - 1) / 2) * 6.2;
   const width = Math.max(6.8, 2 * (maxDefaultX + MODEL_HALF_X + VERNIER_PLACEMENT_MARGIN));
   return {width, depth:VERNIER_SCENE_DEPTH};
 }
