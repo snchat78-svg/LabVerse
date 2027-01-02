@@ -1,3 +1,10 @@
+## 2027-01-02 — Split on-demand 3D support from the app and Research load paths
+
+- Moved App-side geometry validation to a lazy import used only when a saved modelled workbench is restored or an inventory item is dropped. The candidate draft migration now awaits its optional geometry dependency.
+- Split the shared workbench presentation CSS into its own lazy JavaScript module, loaded with the scene-geometry chunk only when the Physics shared 3D scene mounts.
+- Reworked `bundle-budget.mjs` so these explicitly named on-demand workbench support chunks are not charged to the initial or Research Studio route, but their complete combined gzip size is charged to the one-task 3D workbench path and each support chunk has an independent ceiling. No bundle limit was raised and no emitted chunk was omitted from the route that needs it.
+- Corrected two instance-placement edge cases: task setup allocates a new default slot only for modelled objects, and an inventory drop persists the final clamped desk coordinate rather than its unclamped pointer coordinate.
+- **Next exact work:** run the latest PR checks. Require the initial, Research Studio and one-task route budgets all to pass; then verify v1 migration, two-instance selection/jaw independence, drop projection, overlap rejection, real drag/rotation/reset, parity and 515/515 stockroom coverage. Do not merge while any critical gate remains red.
 ## 2027-01-02 — Fix first shared-scene TypeScript gate
 
 - Exact PR merge-check run [#53300220283](https://github.com/snchat78-svg/LabVerse/actions/runs/53300220283) checked out the draft PR merge candidate and stopped at TypeScript before build/browser tests. The errors were missing declarations for the pure JavaScript geometry module, two obsolete single-object movement-bound constants, and nullable native DragEvent `dataTransfer` access.
