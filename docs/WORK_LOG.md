@@ -1,3 +1,11 @@
+## 2027-01-02 — Route Vernier gestures through a dedicated scene input surface
+
+- Parent exact main SHA: `a9111837ff146082f55247d562f14cbf7850481a`.
+- The previous scene-wrapper handler revision passed TypeScript and the production build, but exact-head browser smoke [#53235844344](https://github.com/snchat78-svg/LabVerse/actions/runs/53235844344) still timed out at `app/tests/smoke.mjs:129`: a real Playwright mouse drag did not change `data-object-x`. The 3D drag interaction therefore remains unaccepted.
+- Replaced React-bubbled wrapper gestures and pointer capture with a dedicated wrapper input surface: the WebGL canvas remains rendered but does not intercept hit testing; pointer-down begins on the wrapper; window-level pointer-move/up/cancel tracking keeps an active drag alive outside the viewport. Wheel zoom remains non-passive and cancellable. Camera orbit and object movement continue to use the same independent modes and existing model bounds.
+- No browser assertion was weakened. Exact-head React smoke must prove the real mouse drag changes object position, rotation remains independent from camera orbit, and reset restores the object.
+- Android run [#53235844321](https://github.com/snchat78-svg/LabVerse/actions/runs/53235844321) built and verified the debug APK identity, archive and SHA-256, but emulator UI hierarchy capture failed despite foreground activity; the installable APK artifact exists, but emulator screen acceptance remains blocked.
+- **Next exact work:** validate this input-surface revision first. If real drag passes, proceed to the roadmap's reusable scene-instance layer with stable source/instance identity, placement coordinates, per-instance transforms, model bounds/pivots and selection. Keep the 514 unmodelled catalogue rows as placeholders; do not infer connectors or physical behaviours.
 ## 2027-01-02 — Type pointer and wheel handlers to the scene wrapper
 
 - Parent commit: `62a7fe4f5e58d002fea97af2eb814bdd9ed04ba3`.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { calculateVernierReading, formatMeasurement } from "./VernierCaliperCoreCalculator";
 import { createInstrumentTransfer, type InstrumentTransferHandler } from "./instrumentTransfer";
 
@@ -16,7 +16,7 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
 .vernier-3d-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(235px,.75fr);gap:12px;align-items:stretch}
 .vernier-3d-viewport{min-width:0;overflow:hidden;border:1px solid #263d50;border-radius:10px;background:#0b1420}
 .vernier-3d-canvas-wrap{position:relative;min-height:260px;touch-action:none;user-select:none}
-.vernier-3d-canvas{display:block;width:100%;height:300px;outline:none;touch-action:pan-y;cursor:grab}
+.vernier-3d-canvas{display:block;width:100%;height:300px;outline:none;touch-action:none;pointer-events:none;cursor:grab}
 .vernier-3d-canvas:active{cursor:grabbing}
 .vernier-3d-renderer-message{position:absolute;inset:auto 10px 10px;padding:9px 11px;border:1px solid #466073;border-radius:8px;background:#142536;color:#e4edf3;font-size:10px;line-height:1.5}
 .vernier-3d-viewport-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #233748;color:#8fa4b4;font-size:9px}
@@ -391,6 +391,9 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
   const drawRef = useRef<DrawScene | null>(null);
   const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation});
   const dragRef = useRef<{pointerId: number; x: number; y: number} | null>(null);
+  const pointerInputRef = useRef<HTMLDivElement>(null);
+  const interactionModeRef = useRef(manipulationMode);
+  interactionModeRef.current = manipulationMode;
   const live = getLiveReading(sampleDimensionMm);
   const validReading = live.result.ok ? live.result : null;
 
@@ -430,23 +433,54 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation);
   }, [sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation]);
 
-  const rotateScene = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return;
-    const deltaX = event.clientX - dragRef.current.x;
-    const deltaY = event.clientY - dragRef.current.y;
-    dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
-    if (manipulationMode === "object") {
-      setObjectX(current => Math.max(-MAX_OBJECT_OFFSET_X, Math.min(MAX_OBJECT_OFFSET_X, current + deltaX * OBJECT_DRAG_SENSITIVITY_X)));
-      setObjectZ(current => Math.max(-MAX_OBJECT_OFFSET_Z, Math.min(MAX_OBJECT_OFFSET_Z, current + deltaY * OBJECT_DRAG_SENSITIVITY_Z)));
-      return;
-    }
-    setYaw(current => current + deltaX * 0.009);
-    setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
-  };
-  const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
-  };
+  useEffect(() => {
+    const inputSurface = pointerInputRef.current;
+    if (!inputSurface) return;
+
+    // Keep WebGL rendering separate from input hit testing. The wrapper receives
+    // pointer-down; window-level movement preserves a real drag beyond the canvas.
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+      event.preventDefault();
+    };
+    const handlePointerMove = (event: PointerEvent) => {
+      const drag = dragRef.current;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      const deltaX = event.clientX - drag.x;
+      const deltaY = event.clientY - drag.y;
+      dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+
+      if (interactionModeRef.current === "object") {
+        setObjectX(current => Math.max(-MAX_OBJECT_OFFSET_X, Math.min(MAX_OBJECT_OFFSET_X, current + deltaX * OBJECT_DRAG_SENSITIVITY_X)));
+        setObjectZ(current => Math.max(-MAX_OBJECT_OFFSET_Z, Math.min(MAX_OBJECT_OFFSET_Z, current + deltaY * OBJECT_DRAG_SENSITIVITY_Z)));
+        return;
+      }
+      setYaw(current => current + deltaX * 0.009);
+      setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
+    };
+    const finishPointer = (event: PointerEvent) => {
+      if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+    };
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
+    };
+
+    inputSurface.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", finishPointer);
+    window.addEventListener("pointercancel", finishPointer);
+    inputSurface.addEventListener("wheel", handleWheel, {passive:false});
+    return () => {
+      inputSurface.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", finishPointer);
+      window.removeEventListener("pointercancel", finishPointer);
+      inputSurface.removeEventListener("wheel", handleWheel);
+      dragRef.current = null;
+    };
+  }, []);
   const resetView = () => {
     setYaw(-0.62);
     setPitch(0.44);
@@ -495,17 +529,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
       </div>
       <div className="vernier-3d-layout">
         <div className="vernier-3d-viewport">
-          <div className="vernier-3d-canvas-wrap"
-            onPointerDown={(event) => {
-              if (event.pointerType === "mouse" && event.button !== 0) return;
-              dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }}
-            onPointerMove={rotateScene}
-            onPointerUp={() => { dragRef.current = null; }}
-            onPointerCancel={() => { dragRef.current = null; }}
-            onWheel={handleWheel}
-          >
+          <div ref={pointerInputRef} className="vernier-3d-canvas-wrap">
               <canvas ref={canvasRef} className="vernier-3d-canvas"
                 aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
               />
