@@ -430,7 +430,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation);
   }, [sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation]);
 
-  const rotateScene = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+  const rotateScene = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return;
     const deltaX = event.clientX - dragRef.current.x;
     const deltaY = event.clientY - dragRef.current.y;
@@ -443,7 +443,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     setYaw(current => current + deltaX * 0.009);
     setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
   };
-  const handleWheel = (event: ReactWheelEvent<HTMLCanvasElement>) => {
+  const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
     event.preventDefault();
     setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
   };

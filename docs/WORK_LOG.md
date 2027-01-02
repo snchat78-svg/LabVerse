@@ -1,3 +1,10 @@
+## 2027-01-02 — Type pointer and wheel handlers to the scene wrapper
+
+- Parent commit: `62a7fe4f5e58d002fea97af2eb814bdd9ed04ba3`.
+- Exact-head TypeScript check for the single-wrapper pointer-capture revision reported two handler target mismatches: the pointer-move and wheel callbacks were still typed for `HTMLCanvasElement` after event ownership moved to `HTMLDivElement`.
+- Updated the two callback generic targets to `HTMLDivElement`. No pointer math, movement bounds, render logic or tests were weakened.
+- **Next exact work:** rerun TypeScript, production build and real browser drag smoke before marking object movement as accepted.
+
 ## 2027-01-02 — Keep one scene wrapper as the pointer-capture surface
 
 - Parent commit: `9ca10ea2306dbf9d8e2d700cd2d5202795c379a1`.
