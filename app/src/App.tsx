@@ -600,42 +600,10 @@ function loadRecentPracticalHistory(): RecentPracticalLoad {
   return {entries, status: entries.length ? "saved" : "empty"};
 }
 
-const isSceneTransform = (value:unknown):value is VernierSceneTransform =>
-  isRecord(value) && Number.isFinite(value.x) && Number.isFinite(value.z) &&
-  Number.isFinite(value.rotationDeg) && Math.abs(Number(value.x))<=100 &&
-  Math.abs(Number(value.z))<=20 && Number(value.rotationDeg)>=-180 && Number(value.rotationDeg)<=180;
 const getDefaultSceneTransform = (index:number):VernierSceneTransform => {
   const slot=Math.max(0,Math.floor(index));
   return {x:slot===0?0:Math.ceil(slot/2)*6.2*(slot%2===1?1:-1),z:0,rotationDeg:0};
 };
-const getSceneFootprint = (rotationDeg:number) => {
-  const angle=rotationDeg*Math.PI/180,cosine=Math.abs(Math.cos(angle)),sine=Math.abs(Math.sin(angle));
-  return {halfX:cosine*2.85+sine*0.84,halfZ:sine*2.85+cosine*0.84};
-};
-const getSceneDeskSize = (count:number) => {
-  const slots=Math.max(2,Math.max(1,Math.floor(count))+1);
-  return {width:Math.max(6.8,2*(Math.ceil(Math.max(0,slots-1)/2)*6.2+2.85+0.28)),depth:7.2};
-};
-const clampSceneTransformToDesk = (transform:VernierSceneTransform,count:number):VernierSceneTransform|null => {
-  if(!isSceneTransform(transform))return null;
-  const desk=getSceneDeskSize(count),footprint=getSceneFootprint(transform.rotationDeg);
-  const maxX=Math.max(0,desk.width/2-footprint.halfX-0.28),maxZ=Math.max(0,desk.depth/2-footprint.halfZ-0.28);
-  return {x:Math.max(-maxX,Math.min(maxX,transform.x)),z:Math.max(-maxZ,Math.min(maxZ,transform.z)),rotationDeg:transform.rotationDeg};
-};
-const canPlaceSceneTransform = (transform:VernierSceneTransform,siblings:VernierSceneTransform[],count:number) => {
-  if(!isSceneTransform(transform))return false;
-  const bounded=clampSceneTransformToDesk(transform,count);
-  if(!bounded||Math.abs(bounded.x-transform.x)>1e-6||Math.abs(bounded.z-transform.z)>1e-6)return false;
-  const shape=getSceneFootprint(transform.rotationDeg);
-  return siblings.every(other=>{
-    if(!isSceneTransform(other))return false;
-    const otherShape=getSceneFootprint(other.rotationDeg);
-    const separatedX=Math.abs(transform.x-other.x)>=shape.halfX+otherShape.halfX+0.28;
-    const separatedZ=Math.abs(transform.z-other.z)>=shape.halfZ+otherShape.halfZ+0.28;
-    return separatedX||separatedZ;
-  });
-};
-
 const VERNIER_SOURCE_ITEM_ID = "NCERT-PHY-KIT-003";
 const isRegisteredVernier = (item:CatalogueItem) => item.id === VERNIER_SOURCE_ITEM_ID && item.type === "apparatus";
 let benchInstanceCounter = 0;
@@ -652,7 +620,7 @@ function createBenchEntry(item: CatalogueItem, vernierIndex = 0, scenePoint?:{x:
   };
 }
 
-function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries: BenchEntry[]; status: BenchDraftStatus } {
+async function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): Promise<{ entries: BenchEntry[]; status: BenchDraftStatus }> {
   let raw: string | null;
   try {
     raw = window.localStorage.getItem(BENCH_DRAFT_STORAGE_PREFIX + subject);
@@ -681,6 +649,7 @@ function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries
   const restored:BenchEntry[]=[];
   let highestCounter=benchInstanceCounter;
   const modelledTotal=parsed.entries.filter(value=>isRecord(value)&&value.sourceItemId===VERNIER_SOURCE_ITEM_ID).length;
+  const geometry=modelledTotal>0&&subject==="physics"?await import("./workbenchSceneGeometry.js"):null;
   let modelledOrdinal=0;
   for(const value of parsed.entries){
     if(!isRecord(value)||typeof value.instanceId!=="string"||typeof value.sourceItemId!=="string")
@@ -697,10 +666,10 @@ function loadBenchDraft(subject: SubjectKey, sourceData: SubjectData): { entries
     if(isRegisteredVernier(item)&&subject==="physics"){
       sceneTransform=parsed.schemaVersion===1?getDefaultSceneTransform(modelledOrdinal):value.sceneTransform as VernierSceneTransform;
       sampleDimensionMm=parsed.schemaVersion===1?12.4:Number(value.sampleDimensionMm);
-      if(!isSceneTransform(sceneTransform)||!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)
+      if(!geometry?.isSceneTransform(sceneTransform)||!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)
         return {entries:[],status:"invalid"};
       const siblings=restored.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
-      if(!canPlaceSceneTransform(sceneTransform,siblings,Math.max(1,modelledTotal)))
+      if(!geometry.canPlaceSceneTransform(sceneTransform,siblings,Math.max(1,modelledTotal)))
         return {entries:[],status:"invalid"};
       modelledOrdinal+=1;
     }else if(parsed.schemaVersion===2&&(value.sceneTransform!==null||value.sampleDimensionMm!==null)){
@@ -805,7 +774,7 @@ export default function App() {
     setSelectedBenchInstanceId(null);
     loadSubjectData(activeSubject).then(sourceData => {
       if (!current) return;
-      const restoredBench = loadBenchDraft(activeSubject, sourceData);
+      const restoredBench = await loadBenchDraft(activeSubject, sourceData);
       setActiveData(sourceData);
       setBenchItems(restoredBench.entries);
       setSelectedBenchInstanceId(restoredBench.entries.find(entry=>entry.sceneTransform!==null)?.instanceId??null);
@@ -1364,14 +1333,15 @@ export default function App() {
     if(!Number.isFinite(sampleDimensionMm)||sampleDimensionMm<0.1||sampleDimensionMm>40)return;
     setBenchItems(current=>current.map(entry=>entry.instanceId===instanceId?{...entry,sampleDimensionMm}:entry));
   };
-  const handleSceneDrop = (sourceItemId:string, point:{x:number;z:number}) => {
+  const handleSceneDrop = async (sourceItemId:string, point:{x:number;z:number}) => {
+    const geometry=await import("./workbenchSceneGeometry.js");
     const item=subjectItems.find(candidate=>candidate.id===sourceItemId);
     if(!item)return;
     setBenchDropMessage("");
     if(activeSubject==="physics"&&isRegisteredVernier(item)){
       const siblings=benchItems.filter(entry=>entry.sceneTransform!==null).map(entry=>entry.sceneTransform as VernierSceneTransform);
-      const next=clampSceneTransformToDesk({x:point.x,z:point.z,rotationDeg:0},siblings.length+1);
-      if(!next||!canPlaceSceneTransform(next,siblings,siblings.length+1)){
+      const next=geometry.clampSceneTransformToDesk({x:point.x,z:point.z,rotationDeg:0},siblings.length+1);
+      if(!next||!geometry.canPlaceSceneTransform(next,siblings,siblings.length+1)){
         setBenchDropMessage("यह स्थान भरा हुआ है। उपकरण को desk के खाली भाग पर रखें।");
         return;
       }
