@@ -119,12 +119,27 @@ async function main() {
     const initialObjectX = await mappedVernier3d.getAttribute("data-object-x");
     assert.equal(initialObjectX, "0.00");
     const canvasBox = await mappedVernier3d.locator("canvas").boundingBox();
-    assert.ok(canvasBox && canvasBox.width > 100 && canvasBox.height > 100, "Vernier model canvas must have a usable hit area");
+    const inputBox = await mappedVernier3d.locator(".vernier-3d-canvas-wrap").boundingBox();
+    assert.ok(canvasBox && canvasBox.width > 100 && canvasBox.height > 100, "Vernier model canvas must have a usable render area");
+    assert.ok(inputBox && inputBox.width > 100 && inputBox.height > 100, "Vernier scene input wrapper must have a usable hit area");
+    const pointerTarget = await page.evaluate(({x,y}) => {
+      const target = document.elementFromPoint(x,y);
+      return target?.closest(".vernier-3d-canvas-wrap") ? "scene-wrapper" : (target?.className?.toString() ?? "none");
+    }, {x:inputBox.x + 90, y:inputBox.y + 110});
+    assert.equal(pointerTarget, "scene-wrapper", "the scene wrapper must own the hit area above the WebGL canvas");
     await mappedVernier3d.getByRole("button", {name:"Move object"}).click();
     assert.equal(await mappedVernier3d.getAttribute("data-manipulation-mode"), "object");
-    await page.mouse.move(canvasBox.x + 90, canvasBox.y + 110);
+    await page.mouse.move(inputBox.x + 90, inputBox.y + 110);
     await page.mouse.down();
-    await page.mouse.move(canvasBox.x + 120, canvasBox.y + 126, {steps:3});
+    await page.waitForFunction(() =>
+      Number(document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-pointer-down-count") ?? 0) > 0,
+      null, {timeout:1500}
+    );
+    await page.mouse.move(inputBox.x + 120, inputBox.y + 126, {steps:3});
+    await page.waitForFunction(() =>
+      Number(document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-pointer-move-count") ?? 0) > 0,
+      null, {timeout:1500}
+    );
     await page.mouse.up();
     await page.waitForFunction(() =>
       document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-object-x") !== "0.00",

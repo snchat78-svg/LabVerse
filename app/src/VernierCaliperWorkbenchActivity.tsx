@@ -392,6 +392,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
   const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation});
   const dragRef = useRef<{pointerId: number; x: number; y: number} | null>(null);
   const pointerInputRef = useRef<HTMLDivElement>(null);
+  const interactionRootRef = useRef<HTMLElement>(null);
   const interactionModeRef = useRef(manipulationMode);
   interactionModeRef.current = manipulationMode;
   const live = getLiveReading(sampleDimensionMm);
@@ -441,7 +442,14 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     // pointer-down; window-level movement preserves a real drag beyond the canvas.
     const handlePointerDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
+      const target = event.target;
+      if (!(target instanceof Node) || !inputSurface.contains(target)) return;
       dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+      const root = interactionRootRef.current;
+      if (root) {
+        root.dataset.pointerDownCount = String(Number(root.dataset.pointerDownCount ?? "0") + 1);
+        root.dataset.pointerLastTarget = target instanceof Element ? target.className.toString() : "unknown";
+      }
       event.preventDefault();
     };
     const handlePointerMove = (event: PointerEvent) => {
@@ -450,6 +458,11 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
       const deltaX = event.clientX - drag.x;
       const deltaY = event.clientY - drag.y;
       dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+      const root = interactionRootRef.current;
+      if (root) {
+        root.dataset.pointerMoveCount = String(Number(root.dataset.pointerMoveCount ?? "0") + 1);
+        root.dataset.pointerLastMode = interactionModeRef.current;
+      }
 
       if (interactionModeRef.current === "object") {
         setObjectX(current => Math.max(-MAX_OBJECT_OFFSET_X, Math.min(MAX_OBJECT_OFFSET_X, current + deltaX * OBJECT_DRAG_SENSITIVITY_X)));
@@ -467,16 +480,18 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
       setZoom(current => Math.max(0.68, Math.min(1.55, current - event.deltaY * 0.001)));
     };
 
-    inputSurface.addEventListener("pointerdown", handlePointerDown);
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerup", finishPointer);
-    window.addEventListener("pointercancel", finishPointer);
+    // Capture at window level so a canvas/overlay hit target cannot swallow the
+    // initial event before the scene can claim the gesture.
+    window.addEventListener("pointerdown", handlePointerDown, true);
+    window.addEventListener("pointermove", handlePointerMove, true);
+    window.addEventListener("pointerup", finishPointer, true);
+    window.addEventListener("pointercancel", finishPointer, true);
     inputSurface.addEventListener("wheel", handleWheel, {passive:false});
     return () => {
-      inputSurface.removeEventListener("pointerdown", handlePointerDown);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerup", finishPointer);
-      window.removeEventListener("pointercancel", finishPointer);
+      window.removeEventListener("pointerdown", handlePointerDown, true);
+      window.removeEventListener("pointermove", handlePointerMove, true);
+      window.removeEventListener("pointerup", finishPointer, true);
+      window.removeEventListener("pointercancel", finishPointer, true);
       inputSurface.removeEventListener("wheel", handleWheel);
       dragRef.current = null;
     };
@@ -514,7 +529,8 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
   };
 
   return (
-    <section className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-instance-id={instanceId} data-renderer-state={rendererStatus}
+    <section ref={interactionRootRef} className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-instance-id={instanceId} data-renderer-state={rendererStatus}
+      data-pointer-down-count="0" data-pointer-move-count="0" data-pointer-last-mode="none"
       data-manipulation-mode={manipulationMode} data-object-x={objectX.toFixed(2)} data-object-z={objectZ.toFixed(2)}
       data-object-rotation-deg={(objectRotation * 180 / Math.PI).toFixed(0)} data-camera-yaw={yaw.toFixed(3)}
       aria-labelledby={titleId}>

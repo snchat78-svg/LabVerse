@@ -1,3 +1,11 @@
+## 2027-01-02 — Diagnose the exact 3D pointer hit path
+
+- Parent exact main SHA: `0be5ee186c8ebbde9121d0d438a4f45f657ab37b`.
+- The previous native window-listener revision still timed out on the object-X browser assertion in React run [#53246693121](https://github.com/snchat78-svg/LabVerse/actions/runs/53246693121), while its TypeScript, production build, bundle and source-data checks passed.
+- Moved initial pointer recognition to the window capture phase and added per-instance pointer-down/move diagnostics to the Vernier scene. The listener first verifies that the event target is inside the intended scene wrapper, then tracks the same pointer through window capture; mode and movement bounds are unchanged.
+- Strengthened the browser smoke to inspect the real DOM hit target at the exact drag coordinate and separately require pointer-down and pointer-move events before requiring the rendered object transform to change. This is diagnostic evidence, not a relaxed assertion.
+- Android run [#53246693113](https://github.com/snchat78-svg/LabVerse/actions/runs/53246693113) still fails the emulator UI smoke after building and uploading the debug APK; fix that separately after the React interaction path is understood.
+- **Next exact work:** inspect the specific failed hit-target/down/move assertion on this revision. Once real drag, rotation, camera independence and reset pass, implement scene v2 per-instance position/rotation persistence and placement selection.
 ## 2027-01-02 — Route Vernier gestures through a dedicated scene input surface
 
 - Parent exact main SHA: `a9111837ff146082f55247d562f14cbf7850481a`.
