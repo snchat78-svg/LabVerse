@@ -1,3 +1,10 @@
+## 2027-01-02 — Use native keyboard input for the 3D rotation regression
+
+- Parent commit: `5b428b1e3a74ff50a4d81d02b87e355e37d633f6`.
+- Corrected the browser smoke test for the 3D object-rotation range control to use nine real `ArrowRight` key presses from its initial zero-degree position, rather than assigning a DOM value and manually dispatching events. This exercises the same accessible keyboard path a learner can use and keeps the `.mjs` test file valid JavaScript.
+- The underlying 3D transform implementation, descriptor permissions, camera/object separation and reset behavior are unchanged.
+- **Next exact work:** run the complete exact-head React pipeline; inspect the WebGL transform smoke, static↔React parity and 515-row stockroom coverage, then separately inspect Android APK/emulator evidence.
+
 ## 2027-01-02 — Phase 5.1: independent Vernier object movement and rotation
 
 - Parent exact main SHA: `b978c0f30f97a4aec0ff776a72e6060efea08293`; the preceding mobile parity selector fix is committed and exact-head verification was triggered.

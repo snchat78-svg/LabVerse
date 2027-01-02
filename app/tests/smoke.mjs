@@ -133,12 +133,8 @@ async function main() {
     const movedObjectX = await mappedVernier3d.getAttribute("data-object-x");
     assert.notEqual(movedObjectX, "0.00", "move mode must translate the instrument, not just its camera");
     const rotationControl = mappedVernier3d.locator('[data-testid="vernier-3d-object-rotation"]');
-    await rotationControl.evaluate(element => {
-      const input = element as HTMLInputElement;
-      input.value = "45";
-      input.dispatchEvent(new Event("input", {bubbles:true}));
-      input.dispatchEvent(new Event("change", {bubbles:true}));
-    });
+    await rotationControl.focus();
+    for (let step = 0; step < 9; step += 1) await rotationControl.press("ArrowRight");
     await page.waitForFunction(() =>
       document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-object-rotation-deg") === "45",
       null, {timeout:5000}
