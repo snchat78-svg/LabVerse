@@ -1,3 +1,9 @@
+## 2027-01-02 — Fix first shared-scene TypeScript gate
+
+- Exact PR merge-check run [#53300220283](https://github.com/snchat78-svg/LabVerse/actions/runs/53300220283) checked out the draft PR merge candidate and stopped at TypeScript before build/browser tests. The errors were missing declarations for the pure JavaScript geometry module, two obsolete single-object movement-bound constants, and nullable native DragEvent `dataTransfer` access.
+- Added a same-basename `workbenchSceneGeometry.d.ts` with strict transform, desk, viewport, camera and ray-projection types; removed the unused old X/Z constants; guarded drag/drop transfer access before reading or setting its payload.
+- No test was weakened and no scene behavior was removed. The exact new head must pass TypeScript first; production, geometry, browser, migration, parity and 515-row checks remain pending.
+- **Next exact work:** inspect the new PR CI run. Fix any type/build/geometry issue, then execute one shared-canvas browser regression including two modelled instances, independent jaw/rotation, drop position, save/reload and legacy-v1 migration before marking this phase done.
 ## 2027-01-02 — Integrate one shared 3D desk with per-instance state
 
 - Based on exact main checkpoint `a143eabd5d52e55251dd647fc97c667b02db60d2`. Shared scene work is isolated on `feat/shared-3d-workbench-scene-20270102` together with the Android native-crash evidence capture branch.
