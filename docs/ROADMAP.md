@@ -1,3 +1,12 @@
+## 2027-01-02 — Integrate one shared 3D desk with per-instance state
+
+- Based on exact main checkpoint `a143eabd5d52e55251dd647fc97c667b02db60d2`. Shared scene work is isolated on `feat/shared-3d-workbench-scene-20270102` together with the Android native-crash evidence capture branch.
+- Replaced per-instance Vernier canvases with one WebGL scene: one desk/grid is rendered once, each registered instrument contributes its own transformed geometry, jaw/sample dimension, selector, simulated reading and Notebook transfer.
+- Inventory drops onto the scene use a screen-ray/desk-plane projection. The visible desk reserves an additional complete instrument slot and expands as instance rows grow; drop centres are clamped to the desk and rejected if rotated model footprints overlap.
+- Candidate workbench draft schema is now v2. Each modelled instance stores its source ID, stable instance ID, illustrative X/Z/rotation and independent simulated jaw dimension. Existing v1 drafts are migrated on read to a safe default position and the old storage key remains readable. Unmodelled catalogue records retain null scene transforms and placeholder status.
+- Added single-canvas mobile/desktop selection, independent jaw/readout checks, v1-to-v2 migration checks and a geometry unit-test gate. Geometry coordinates are illustrative and are not physical calibration dimensions; connectors and all 514 unmodelled catalogue items remain unsupported placeholders.
+- **Current validation state:** feature-branch source and browser checks are pending in the pull-request CI. Do not merge to main until TypeScript, production build, scene-geometry test, real drag/rotate/reset smoke, persistence/migration, parity, and complete 515-row stockroom checks pass. Android emulator UI acceptance remains a separate gate.
+- **Next exact work:** fix any exact-head type/build/test failures; inspect the shared canvas at mobile viewport; verify two/three instances fit on the same desk without overlap; then review API 36 tombstone evidence and merge only after all critical gates pass.
 ## 2027-01-02 — Add shared-scene placement geometry foundation
 
 - Based on exact main checkpoint `0fe5c275931a7b02fef29ec73d32d7ded524c3f2` and the separate Android crash-evidence branch. Work is isolated on `feat/shared-3d-workbench-scene-20270102` while the exact-main Android emulator run completes.

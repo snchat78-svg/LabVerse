@@ -507,7 +507,7 @@ export default function VernierCaliperWorkbench({
       const rect=input.getBoundingClientRect(),camera=latestCameraRef.current;
       const point=screenToWorkbenchPlane(event.clientX,event.clientY,
         {left:rect.left,top:rect.top,width:rect.width,height:rect.height},
-        camera,Math.max(1,latestInstancesRef.current.length+1));
+        camera,Math.max(1,latestInstancesRef.current.length));
       if(point)onDropItemRef.current(sourceItemId,point);
     };
     window.addEventListener("pointerdown",handlePointerDown,true);

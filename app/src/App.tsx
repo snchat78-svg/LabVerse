@@ -1343,6 +1343,7 @@ export default function App() {
       const entry=createBenchEntry(item,siblings.length,point);
       setBenchItems(current=>[...current,entry]);
       setSelectedBenchInstanceId(entry.instanceId);
+      setMobileOpenSheet(null);
       setBenchDropMessage("Vernier Caliper shared 3D desk पर रखा गया।");
       return;
     }
