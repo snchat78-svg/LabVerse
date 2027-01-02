@@ -25,13 +25,13 @@ const vernierAsset = Object.freeze({
       max: [2.85, 0.58, 0.84]
     }
   },
-  allowedObjectTransforms: [],
+  allowedObjectTransforms: ["move", "rotate"],
   cameraControls: ["orbit", "zoom", "reset-view"],
   supportedActions: ["adjust-sample-dimension", "record-simulated-reading"],
   connectors: [],
   limitations: [
     "The geometry is illustrative and is not a measured instrument drawing.",
-    "Object translation, object rotation, object scaling and apparatus connections are not implemented.",
+    "Object translation is limited to the workbench plane and bounded by the interaction controls; object rotation is implemented. Object scaling and apparatus connections are not implemented.",
     "The 0.1–40.0 mm slider is a demonstration control interval, not a verified physical instrument range.",
     "Notebook transfer is labelled as a simulated observation."
   ]

@@ -116,7 +116,50 @@ async function main() {
       document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-renderer-state") === "ready",
       null, {timeout:10000}
     );
-    results.push("Practical-to-workbench mapping automatically loads the interactive Vernier WebGL model");
+    const initialObjectX = await mappedVernier3d.getAttribute("data-object-x");
+    assert.equal(initialObjectX, "0.00");
+    const canvasBox = await mappedVernier3d.locator("canvas").boundingBox();
+    assert.ok(canvasBox && canvasBox.width > 100 && canvasBox.height > 100, "Vernier model canvas must have a usable hit area");
+    await mappedVernier3d.getByRole("button", {name:"Move object"}).click();
+    assert.equal(await mappedVernier3d.getAttribute("data-manipulation-mode"), "object");
+    await page.mouse.move(canvasBox.x + 90, canvasBox.y + 110);
+    await page.mouse.down();
+    await page.mouse.move(canvasBox.x + 120, canvasBox.y + 126, {steps:3});
+    await page.mouse.up();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-object-x") !== "0.00",
+      null, {timeout:5000}
+    );
+    const movedObjectX = await mappedVernier3d.getAttribute("data-object-x");
+    assert.notEqual(movedObjectX, "0.00", "move mode must translate the instrument, not just its camera");
+    const rotationControl = mappedVernier3d.locator('[data-testid="vernier-3d-object-rotation"]');
+    await rotationControl.evaluate(element => {
+      const input = element as HTMLInputElement;
+      input.value = "45";
+      input.dispatchEvent(new Event("input", {bubbles:true}));
+      input.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-object-rotation-deg") === "45",
+      null, {timeout:5000}
+    );
+    assert.equal(await mappedVernier3d.getAttribute("data-object-rotation-deg"), "45");
+    await mappedVernier3d.getByRole("button", {name:"Rotate view"}).click();
+    const cameraYawBefore = await mappedVernier3d.getAttribute("data-camera-yaw");
+    await page.mouse.move(canvasBox.x + 150, canvasBox.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(canvasBox.x + 175, canvasBox.y + 100, {steps:3});
+    await page.mouse.up();
+    await page.waitForFunction(previous =>
+      document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-camera-yaw") !== previous,
+      cameraYawBefore, {timeout:5000}
+    );
+    assert.equal(await mappedVernier3d.getAttribute("data-object-x"), movedObjectX, "camera orbit must not translate the instrument");
+    await mappedVernier3d.getByRole("button", {name:"Reset object"}).click();
+    assert.equal(await mappedVernier3d.getAttribute("data-object-x"), "0.00");
+    assert.equal(await mappedVernier3d.getAttribute("data-object-z"), "0.00");
+    assert.equal(await mappedVernier3d.getAttribute("data-object-rotation-deg"), "0");
+    results.push("Vernier object move/rotate/reset controls are independent from camera orbit");
     // Unmount the canvas before separately testing HTML drag/drop.
     await page.locator(".bench-panel .clear-bench").click();
     assert.equal(await page.locator(".bench-item").count(), 0);

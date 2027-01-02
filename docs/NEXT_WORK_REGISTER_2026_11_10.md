@@ -1,3 +1,13 @@
+## 2027-01-02 — Phase 5.1: independent Vernier object movement and rotation
+
+- Parent exact main SHA: `b978c0f30f97a4aec0ff776a72e6060efea08293`; the preceding mobile parity selector fix is committed and exact-head verification was triggered.
+- Implemented object-space transforms in the original WebGL Vernier scene. The workbench table stays fixed while the instrument and sample vertices translate together on a bounded X/Z plane and rotate around the model pivot. Surface normals rotate with the model; the live jaw/readout calculation remains driven by the existing sample-dimension state.
+- Added separate `Rotate view` and `Move object` pointer modes, an explicit object-rotation slider and a Reset object control. Camera orbit is independent of instrument movement/rotation.
+- Updated the asset descriptor for only `NCERT-PHY-KIT-003`: transforms declare `move` and `rotate`; scale and connectors remain unsupported. Other 514 catalogue entries stay placeholders. No inferred connectors, new apparatus models, scientific actions, calibration claims or physical results were added.
+- Extended asset-contract and browser smoke tests for transform permission, object-plane movement, object rotation, camera/object separation and reset.
+- **Scope boundary:** this is a single-model object-manipulation slice, not yet the shared stockroom-to-scene workspace. Inventory drop still creates bench entries; generic 3D placement and apparatus connectors are not implemented.
+- **Next exact work:** run exact-head TypeScript/build/bundle/3D-contract/browser-smoke/parity/515-row stockroom checks. Then implement a reusable scene-instance layer so supported stockroom assets can be placed at tap/drop coordinates with stable instance IDs and per-asset placement bounds. Add connector snapping only after two independently modelled assets define reciprocal, source-supported ports. Keep the Android emulator UI-render gate separate.
+
 ## 2026-12-31 — Mobile touch and keyboard smoke recognize the Vernier 3D launch action
 
 - Parent exact main SHA: `4ea7f3edce5ae3b852a7e88dd087106ee6bbabf8`.

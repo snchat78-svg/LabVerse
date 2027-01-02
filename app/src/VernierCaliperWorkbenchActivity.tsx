@@ -21,6 +21,10 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
 .vernier-3d-renderer-message{position:absolute;inset:auto 10px 10px;padding:9px 11px;border:1px solid #466073;border-radius:8px;background:#142536;color:#e4edf3;font-size:10px;line-height:1.5}
 .vernier-3d-viewport-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #233748;color:#8fa4b4;font-size:9px}
 .vernier-3d-viewport-footer button{border:1px solid #3a5367;border-radius:6px;background:#1b3043;color:#e7eef4;padding:6px 8px;font-size:9px;cursor:pointer}
+.vernier-3d-mode-controls{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
+.vernier-3d-mode-controls button{border:1px solid #3a5367;border-radius:7px;background:#1b3043;color:#dbe6ee;padding:7px 10px;font-size:9px;cursor:pointer}
+.vernier-3d-mode-controls button[aria-pressed="true"]{border-color:#4caa9b;background:#1d4a4a;color:#a9f0df}
+.vernier-3d-object-reset{font-size:9px;padding:7px 10px}
 .vernier-3d-legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 10px 10px;color:#9fb0be;font-size:9px}
 .vernier-3d-legend span{display:flex;align-items:center;gap:5px}
 .vernier-3d-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
@@ -61,7 +65,7 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
 
 type Vec3 = [number, number, number];
 type Colour = [number, number, number];
-type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number) => void;
+type DrawScene = (dimension: number, yaw: number, pitch: number, zoom: number, objectX: number, objectZ: number, objectRotation: number) => void;
 
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
@@ -139,7 +143,7 @@ function addCylinderY(output: number[], centre: Vec3, radius: number, height: nu
   }
 }
 
-function buildCaliperScene(dimensionMm: number, coincidence: number): Float32Array {
+function buildCaliperScene(dimensionMm: number, coincidence: number, objectX: number, objectZ: number, objectRotation: number): Float32Array {
   const output: number[] = [];
   const gap = dimensionMm * SCALE_PER_MM;
   const movingFaceX = FIXED_JAW_FACE_X + gap;
@@ -152,6 +156,7 @@ function buildCaliperScene(dimensionMm: number, coincidence: number): Float32Arr
     addBox(output, [0, tableTop + 0.007, index * 0.22], [5.5, 0.008, 0.006], gridColour);
   }
 
+  const instrumentVertexStart = output.length;
   // Original LabVerse low-poly instrument geometry; no third-party model or texture is used.
   addBox(output, [-0.76, 0, 0], [2.92, 0.16, 0.38], steel);
   addBox(output, [-0.76, 0.091, 0], [2.82, 0.025, 0.30], brightSteel);
@@ -187,6 +192,21 @@ function buildCaliperScene(dimensionMm: number, coincidence: number): Float32Arr
   if (dimensionMm > 0) {
     const radius = Math.max(gap / 2, 0.035);
     addCylinderZ(output, [FIXED_JAW_FACE_X + gap / 2, -1.14, 0.235], radius, 0.34, sampleColour);
+  }
+  // Transform the instrument and sample together; keep the workbench surface fixed.
+  const cosine = Math.cos(objectRotation);
+  const sine = Math.sin(objectRotation);
+  const pivotX = -0.1;
+  const pivotZ = 0;
+  for (let index = instrumentVertexStart; index < output.length; index += 9) {
+    const relativeX = output[index] - pivotX;
+    const relativeZ = output[index + 2] - pivotZ;
+    output[index] = pivotX + relativeX * cosine + relativeZ * sine + objectX;
+    output[index + 2] = pivotZ - relativeX * sine + relativeZ * cosine + objectZ;
+    const normalX = output[index + 3];
+    const normalZ = output[index + 5];
+    output[index + 3] = normalX * cosine + normalZ * sine;
+    output[index + 5] = -normalX * sine + normalZ * cosine;
   }
   return new Float32Array(output);
 }
@@ -292,7 +312,7 @@ function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): Dr
   const mvpLocation = gl.getUniformLocation(program, "uMvp");
   const viewLocation = gl.getUniformLocation(program, "uView");
 
-  const draw: DrawScene = (dimension, yaw, pitch, zoom) => {
+  const draw: DrawScene = (dimension, yaw, pitch, zoom, objectX, objectZ, objectRotation) => {
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
     const width = Math.max(1, Math.round(rect.width * ratio));
@@ -315,7 +335,7 @@ function makeDrawScene(canvas: HTMLCanvasElement, gl: WebGLRenderingContext): Dr
     const normalized = Math.round(dimension * 10) / 10;
     const fraction = normalized - Math.floor(normalized + 1e-8);
     const coincidence = Math.min(VERNIER_DIVISIONS - 1, Math.round(fraction * VERNIER_DIVISIONS));
-    const vertices = buildCaliperScene(dimension, coincidence);
+    const vertices = buildCaliperScene(dimension, coincidence, objectX, objectZ, objectRotation);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
     const stride = 9 * Float32Array.BYTES_PER_ELEMENT;
@@ -351,16 +371,21 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
   const instanceLabel = instanceId.slice(instanceId.lastIndexOf("::") + 2);
   const titleId = "vernier-3d-title-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
   const jawControlId = "vernier-3d-jaw-position-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
+  const objectRotationControlId = "vernier-3d-object-rotation-" + instanceId.replace(/[^A-Za-z0-9_-]/g, "-");
   const [sampleDimensionMm, setSampleDimensionMm] = useState(12.4);
   const [yaw, setYaw] = useState(-0.62);
   const [pitch, setPitch] = useState(0.44);
   const [zoom, setZoom] = useState(1);
+  const [objectX, setObjectX] = useState(0);
+  const [objectZ, setObjectZ] = useState(0);
+  const [objectRotation, setObjectRotation] = useState(0);
+  const [manipulationMode, setManipulationMode] = useState<"camera" | "object">("camera");
   const [rendererStatus, setRendererStatus] = useState<"loading" | "ready" | "unavailable" | "error">("loading");
   const [rendererError, setRendererError] = useState("");
   const [trialNumber, setTrialNumber] = useState(1);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef<DrawScene | null>(null);
-  const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom});
+  const latestViewRef = useRef({dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation});
   const dragRef = useRef<{pointerId: number; x: number; y: number} | null>(null);
   const live = getLiveReading(sampleDimensionMm);
   const validReading = live.result.ok ? live.result : null;
@@ -383,7 +408,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     }
     const redraw = () => {
       const view = latestViewRef.current;
-      drawRef.current?.(view.dimension, view.yaw, view.pitch, view.zoom);
+      drawRef.current?.(view.dimension, view.yaw, view.pitch, view.zoom, view.objectX, view.objectZ, view.objectRotation);
     };
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(redraw) : null;
     observer?.observe(canvas);
@@ -397,15 +422,20 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
   }, []);
 
   useEffect(() => {
-    latestViewRef.current = {dimension: sampleDimensionMm, yaw, pitch, zoom};
-    drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom);
-  }, [sampleDimensionMm, yaw, pitch, zoom]);
+    latestViewRef.current = {dimension: sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation};
+    drawRef.current?.(sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation);
+  }, [sampleDimensionMm, yaw, pitch, zoom, objectX, objectZ, objectRotation]);
 
   const rotateScene = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return;
     const deltaX = event.clientX - dragRef.current.x;
     const deltaY = event.clientY - dragRef.current.y;
     dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+    if (manipulationMode === "object") {
+      setObjectX(current => Math.max(-0.85, Math.min(0.85, current + deltaX * 0.012)));
+      setObjectZ(current => Math.max(-0.28, Math.min(0.28, current + deltaY * 0.008)));
+      return;
+    }
     setYaw(current => current + deltaX * 0.009);
     setPitch(current => Math.max(-0.12, Math.min(0.95, current - deltaY * 0.006)));
   };
@@ -417,6 +447,11 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
     setYaw(-0.62);
     setPitch(0.44);
     setZoom(1);
+  };
+  const resetObjectTransform = () => {
+    setObjectX(0);
+    setObjectZ(0);
+    setObjectRotation(0);
   };
   const recordReading = () => {
     if (!validReading) return;
@@ -442,6 +477,8 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
 
   return (
     <section className="vernier-3d-practical" data-testid="vernier-caliper-3d" data-instance-id={instanceId} data-renderer-state={rendererStatus}
+      data-manipulation-mode={manipulationMode} data-object-x={objectX.toFixed(2)} data-object-z={objectZ.toFixed(2)}
+      data-object-rotation-deg={(objectRotation * 180 / Math.PI).toFixed(0)} data-camera-yaw={yaw.toFixed(3)}
       aria-labelledby={titleId}>
       <style>{vernierWorkbenchCss}</style>
       <div className="vernier-3d-heading">
@@ -456,7 +493,7 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
         <div className="vernier-3d-viewport">
           <div className="vernier-3d-canvas-wrap">
             <canvas ref={canvasRef} className="vernier-3d-canvas"
-              aria-label="Rotatable 3D Vernier caliper with fixed jaw, moving jaw, main scale, vernier scale and sample between the jaws"
+              aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
               onPointerDown={(event) => {
                 dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
                 event.currentTarget.setPointerCapture(event.pointerId);
@@ -470,9 +507,14 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
             {rendererStatus === "unavailable" && <div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
             {rendererStatus === "error" && <div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
           </div>
+          <div className="vernier-3d-mode-controls" role="group" aria-label="3D interaction mode">
+            <button type="button" aria-pressed={manipulationMode === "camera"} onClick={() => setManipulationMode("camera")}>Rotate view</button>
+            <button type="button" aria-pressed={manipulationMode === "object"} onClick={() => setManipulationMode("object")}>Move object</button>
+          </div>
           <div className="vernier-3d-viewport-footer">
-            <span>Drag on the model to rotate</span><span>Pinch / scroll to zoom</span>
+            <span>{manipulationMode === "object" ? "Drag to move the caliper on the bench" : "Drag to orbit the camera"}</span><span>Pinch / scroll to zoom</span>
             <button type="button" onClick={resetView}>Reset view</button>
+            <button type="button" className="vernier-3d-object-reset" onClick={resetObjectTransform}>Reset object</button>
           </div>
           <div className="vernier-3d-legend">
             <span><i className="legend-steel" /> Instrument body</span>
@@ -495,6 +537,14 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
               min="0.1" max="40" step="0.1" value={sampleDimensionMm}
               onChange={event => setSampleDimensionMm(Number(event.target.value))} />
             <small>Demonstration control: 0.1–40.0 mm. It is not a verified range for a supplied physical caliper.</small>
+          </label>
+          <label className="vernier-3d-jaw-control" htmlFor={objectRotationControlId}>
+            <span>Rotate the complete caliper object</span>
+            <strong>{Math.round(objectRotation * 180 / Math.PI)}°</strong>
+            <input id={objectRotationControlId} data-testid="vernier-3d-object-rotation" type="range"
+              min="-180" max="180" step="5" value={Math.round(objectRotation * 180 / Math.PI)}
+              onChange={event => setObjectRotation(Number(event.target.value) * Math.PI / 180)} />
+            <small>Object rotation is separate from camera orbit. Scale and apparatus connections are not implemented.</small>
           </label>
           <div className="vernier-3d-scale-readings">
             <div><span>Main scale (MSR)</span><strong>{formatMeasurement(live.mainScaleReading)} mm</strong></div>

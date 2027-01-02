@@ -46,13 +46,13 @@ for (const subject of subjects) {
       assert.ok(descriptor.coordinateSystem);
       assert.equal(descriptor.coordinateSystem.scaleStatus, "ILLUSTRATIVE_NOT_CALIBRATED");
       assert.equal(descriptor.connectors.length, 0, "no connector until a model defines compatible ports");
-      assert.equal(allowsObjectTransform(descriptor, "move"), false, "camera orbit is not object movement");
-      assert.equal(allowsObjectTransform(descriptor, "rotate"), false, "camera orbit is not object rotation");
+      assert.equal(allowsObjectTransform(descriptor, "move"), true, "the registered Vernier model can move independently on the bench plane");
+      assert.equal(allowsObjectTransform(descriptor, "rotate"), true, "the registered Vernier model can rotate independently from the camera");
       assert.equal(allowsObjectTransform(descriptor, "scale"), false);
       assert.equal(supportsWorkbenchAction(descriptor, "adjust-sample-dimension"), true);
       assert.equal(supportsWorkbenchAction(descriptor, "record-simulated-reading"), true);
       assert.equal(supportsWorkbenchAction(descriptor, "connect"), false);
-      assert.match(descriptor.limitations.join(" "), /Object translation, object rotation/);
+      assert.match(descriptor.limitations.join(" "), /Object scaling and apparatus connections are not implemented/);
       vernierDescriptor = descriptor;
     } else {
       honestPlaceholders += 1;
