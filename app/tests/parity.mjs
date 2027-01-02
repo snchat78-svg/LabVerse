@@ -194,22 +194,28 @@ async function main() {
     await reactBenchRows.getByRole("button",{name:"Add another instance of Vernier caliper"}).click();
     assert.equal(await reactBenchRows.count(),2,"Explicit Add copy creates a second source-linked instrument instance");
     const reactVernierModels = react.locator('[data-testid="vernier-caliper-3d"]');
-    assert.equal(await reactVernierModels.count(),2,"Every Vernier instance must mount its own 3D model");
-    await react.waitForFunction(() =>
-      [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].length === 2 &&
-      [...document.querySelectorAll('[data-testid="vernier-caliper-3d"]')].every(model => model.getAttribute("data-renderer-state") === "ready"),
-      null, {timeout:15000}
-    );
+    assert.equal(await reactVernierModels.count(),1,"all Vernier instances share one 3D scene and desk");
+    await react.waitForFunction(()=>{
+      const scene=document.querySelector('[data-testid="vernier-caliper-3d"]');
+      return scene?.getAttribute("data-renderer-state")==="ready"&&scene.getAttribute("data-instance-count")==="2";
+    },null,{timeout:15000});
     assert.notEqual(await reactBenchRows.nth(0).getAttribute("data-instance-id"),await reactBenchRows.nth(1).getAttribute("data-instance-id"));
-    const firstReactJaw = reactVernierModels.nth(0).getByTestId("vernier-3d-jaw-position");
-    const secondReactJaw = reactVernierModels.nth(1).getByTestId("vernier-3d-jaw-position");
-    await firstReactJaw.focus();
-    await firstReactJaw.press("ArrowRight");
-    assert.equal(await firstReactJaw.inputValue(),"12.5");
-    assert.equal(await secondReactJaw.inputValue(),"12.4","Vernier copies must not share jaw state");
+    const selectors=reactVernierModels.getByTestId("vernier-3d-instance");
+    assert.equal(await selectors.count(),2);
+    await selectors.nth(0).click();
+    const sharedJaw=reactVernierModels.getByTestId("vernier-3d-jaw-position");
+    await sharedJaw.focus();
+    await sharedJaw.press("ArrowRight");
+    assert.equal(await sharedJaw.inputValue(),"12.5");
+    const firstReading=await reactVernierModels.getByTestId("vernier-3d-reading").innerText();
+    await selectors.nth(1).click();
+    assert.equal(await sharedJaw.inputValue(),"12.4","Vernier copies must preserve separate jaw state");
+    const secondReading=await reactVernierModels.getByTestId("vernier-3d-reading").innerText();
+    assert.notEqual(firstReading,secondReading,"the selected model controls the shared readout");
     await reactBenchRows.getByRole("button",{name:"Remove Vernier caliper instance 1 from workbench"}).click();
     assert.equal(await reactBenchRows.count(),1,"Removing one apparatus instance preserves its sibling");
-    assert.equal(await reactVernierModels.count(),1,"Removing one instance also unmounts only its own 3D scene");
+    assert.equal(await reactVernierModels.count(),1,"shared scene remains mounted after one instance is removed");
+    assert.equal(await reactVernierModels.getAttribute("data-instance-count"),"1");
     await react.locator(".clear-bench").click();
 
     await legacy.locator("#inventory-search").fill("Vernier caliper");
