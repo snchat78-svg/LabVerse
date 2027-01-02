@@ -1,3 +1,11 @@
+## 2027-01-02 — Reduce initial and Research bundle impact of the shared workbench
+
+- Removed the remaining synchronous App-side imports of the full scene geometry module. Physics saved-scene validation and inventory-drop projection now load the placement helper on demand; v1/v2 draft restoration awaits the helper only when the saved draft actually contains a registered Vernier instance.
+- The shared 3D panel now loads its CSS presentation string as an independent lazy support module with the scene geometry rather than embedding that CSS in the task component bundle.
+- Bundle accounting explicitly classifies `workbenchSceneGeometry` and `vernierWorkbenchStyles` as on-demand workbench support. Each support chunk has its own gzip ceiling and their combined size is charged to the one-task 3D route, not to the initial or Research Studio route where the shared scene is not loaded. The one-task path still includes the support total and largest ordinary shared chunk.
+- Fixed two placement edge cases: adding mapped task items advances default positions only for actual registered models, and a dropped Vernier persists its final desk-clamped centre. Schema restore now explicitly rejects a missing geometry module before dereferencing it.
+- **Current status:** the previous exact-head React build passed TypeScript but failed the original bundle ceilings (entry +89 bytes, Vernier task chunk +682 bytes, CSS +63 bytes; Research core path +2,653 bytes). These changes address those measured overages without raising limits. The new exact-head React build, geometry unit tests, 3D browser smoke, schema-v1 migration, mobile selection, parity and 515-row stockroom gate are pending.
+- **Next exact work:** inspect the current PR CI. If any bundle or type gate remains red, fix the actual emitted path/chunk sizes; then require the entire React pipeline to pass before considering merge. Android native SIGTRAP evidence remains a separate gate.
 ## 2027-01-02 — Split on-demand 3D support from the app and Research load paths
 
 - Moved App-side geometry validation to a lazy import used only when a saved modelled workbench is restored or an inventory item is dropped. The candidate draft migration now awaits its optional geometry dependency.
