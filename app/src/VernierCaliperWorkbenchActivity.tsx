@@ -80,8 +80,6 @@ type DrawScene = (instances:RenderInstance[],yaw:number,pitch:number,zoom:number
 const SCALE_PER_MM = 0.05;
 const FIXED_JAW_FACE_X = -2;
 const VERNIER_DIVISIONS = 10;
-const MAX_OBJECT_OFFSET_X = 0.3;
-const MAX_OBJECT_OFFSET_Z = 0.2;
 const OBJECT_DRAG_SENSITIVITY_X = 0.012;
 const OBJECT_DRAG_SENSITIVITY_Z = 0.008;
 const MODEL_ASSET_ID = "labverse.physics.vernier-caliper.procedural-webgl.v1";
@@ -495,14 +493,20 @@ export default function VernierCaliperWorkbench({
     };
     const finishPointer=(event:PointerEvent)=>{if(dragRef.current?.pointerId===event.pointerId)dragRef.current=null;};
     const handleWheel=(event:WheelEvent)=>{event.preventDefault();setZoom(value=>Math.max(0.55,Math.min(1.55,value-event.deltaY*0.001)));};
-    const handleDragOver=(event:DragEvent)=>{event.preventDefault();event.dataTransfer.dropEffect="copy";setDropActive(true);};
+    const handleDragOver=(event:DragEvent)=>{
+      event.preventDefault();
+      if(event.dataTransfer)event.dataTransfer.dropEffect="copy";
+      setDropActive(true);
+    };
     const handleDragLeave=(event:DragEvent)=>{
       const related=event.relatedTarget;
       if(!(related instanceof Node)||!input.contains(related))setDropActive(false);
     };
     const handleDrop=(event:DragEvent)=>{
       event.preventDefault();event.stopPropagation();setDropActive(false);
-      const sourceItemId=event.dataTransfer.getData("text/plain");
+      const transfer=event.dataTransfer;
+      if(!transfer)return;
+      const sourceItemId=transfer.getData("text/plain");
       if(!sourceItemId)return;
       const rect=input.getBoundingClientRect(),camera=latestCameraRef.current;
       const point=screenToWorkbenchPlane(event.clientX,event.clientY,
