@@ -1,3 +1,10 @@
+## 2027-01-02 — Capture Android native crash and tombstone evidence
+
+- Parent main SHA: `a143eabd5d52e55251dd647fc97c667b02db60d2`; diagnostic work is isolated on branch `fix/android-native-crash-evidence-20270102` so the in-flight main React browser-smoke and APK emulator runs are not cancelled.
+- Prior API 36 emulator evidence showed a foreground LabVerse process ending with `Fatal signal 5 (SIGTRAP)`; the line used Android's shortened process name `om.labverse.app`, so the existing literal full-package crash-buffer check could miss it.
+- Added DropBox native-crash and `SYSTEM_TOMBSTONE` capture, Android `ApplicationExitInfo`, a tombstone-directory listing, and a process-name-aware SIGTRAP detector. The Android workflow uploads all new evidence; packaging preflight tests require the paths and detector.
+- This improves evidence collection and crash reporting only; it does not claim to fix the emulator renderer or establish a successful Android UI launch.
+- **Next exact work:** validate shell syntax and Android packaging preflight on the next main integration; inspect the native trace/exit reason from the next API 36 emulator run, then isolate any WebView/graphics/native startup cause with evidence.
 ## 2027-01-02 — Re-measure the scene after browser auto-scroll
 
 - Parent exact main SHA: `b7b817904ad5e8ccb5fd533abfe8beb0eace0aef`.
