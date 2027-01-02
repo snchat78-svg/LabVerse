@@ -119,16 +119,18 @@ async function main() {
     const initialObjectX = await mappedVernier3d.getAttribute("data-object-x");
     assert.equal(initialObjectX, "0.00");
     const canvasBox = await mappedVernier3d.locator("canvas").boundingBox();
-    const inputBox = await mappedVernier3d.locator(".vernier-3d-canvas-wrap").boundingBox();
     assert.ok(canvasBox && canvasBox.width > 100 && canvasBox.height > 100, "Vernier model canvas must have a usable render area");
-    assert.ok(inputBox && inputBox.width > 100 && inputBox.height > 100, "Vernier scene input wrapper must have a usable hit area");
+    await mappedVernier3d.getByRole("button", {name:"Move object"}).click();
+    assert.equal(await mappedVernier3d.getAttribute("data-manipulation-mode"), "object");
+    // Mode controls sit below the canvas and Playwright may scroll them into view.
+    // Measure the input region after that scroll so the real mouse drag uses live viewport coordinates.
+    const inputBox = await mappedVernier3d.locator(".vernier-3d-canvas-wrap").boundingBox();
+    assert.ok(inputBox && inputBox.width > 100 && inputBox.height > 100, "Vernier scene input wrapper must have a usable hit area after mode selection");
     const pointerTarget = await page.evaluate(({x,y}) => {
       const target = document.elementFromPoint(x,y);
       return target?.closest(".vernier-3d-canvas-wrap") ? "scene-wrapper" : (target?.className?.toString() ?? "none");
     }, {x:inputBox.x + 90, y:inputBox.y + 110});
     assert.equal(pointerTarget, "scene-wrapper", "the scene wrapper must own the hit area above the WebGL canvas");
-    await mappedVernier3d.getByRole("button", {name:"Move object"}).click();
-    assert.equal(await mappedVernier3d.getAttribute("data-manipulation-mode"), "object");
     await page.mouse.move(inputBox.x + 90, inputBox.y + 110);
     await page.mouse.down();
     await page.waitForFunction(() =>
@@ -159,10 +161,12 @@ async function main() {
     );
     assert.equal(await mappedVernier3d.getAttribute("data-object-rotation-deg"), "45");
     await mappedVernier3d.getByRole("button", {name:"Rotate view"}).click();
+    const cameraInputBox = await mappedVernier3d.locator(".vernier-3d-canvas-wrap").boundingBox();
+    assert.ok(cameraInputBox && cameraInputBox.width > 100 && cameraInputBox.height > 100, "Camera orbit must use the current scene viewport bounds");
     const cameraYawBefore = await mappedVernier3d.getAttribute("data-camera-yaw");
-    await page.mouse.move(canvasBox.x + 150, canvasBox.y + 100);
+    await page.mouse.move(cameraInputBox.x + 150, cameraInputBox.y + 100);
     await page.mouse.down();
-    await page.mouse.move(canvasBox.x + 175, canvasBox.y + 100, {steps:3});
+    await page.mouse.move(cameraInputBox.x + 175, cameraInputBox.y + 100, {steps:3});
     await page.mouse.up();
     await page.waitForFunction(previous =>
       document.querySelector('[data-testid="vernier-caliper-3d"]')?.getAttribute("data-camera-yaw") !== previous,

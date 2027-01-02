@@ -1,3 +1,9 @@
+## 2027-01-02 — Re-measure the scene after browser auto-scroll
+
+- Parent exact main SHA: `b7b817904ad5e8ccb5fd533abfe8beb0eace0aef`.
+- React run [#53297099392](https://github.com/snchat78-svg/LabVerse/actions/runs/53297099392) passed TypeScript, production build, bundle, mobile diagnostics and the reusable asset contract. Browser smoke confirmed the intended DOM hit target was the Vernier scene wrapper, then timed out waiting for the pointer-down counter at `app/tests/smoke.mjs:134`.
+- The smoke had measured the scene wrapper before clicking the Move object control located below the canvas. Playwright can scroll that control into view, making the saved viewport coordinates stale. Re-measure the wrapper after the mode click and again after the Rotate view click before issuing real mouse events. Keep both pointer-down/move and object/camera transform assertions strict.
+- This is a browser-test coordinate correction; it does not claim that object dragging has passed. The next exact-head smoke must pass drag, bounded movement, rotation, camera independence and reset before the shared scene-instance persistence work is accepted.
 ## 2027-01-02 — Diagnose the exact 3D pointer hit path
 
 - Parent exact main SHA: `0be5ee186c8ebbde9121d0d438a4f45f657ab37b`.
