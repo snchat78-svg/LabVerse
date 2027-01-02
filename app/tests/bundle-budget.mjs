@@ -61,7 +61,7 @@ async function main() {
   // Geometry and presentation chunks are downloaded only after the shared 3D
   // workbench is mounted. Keep them out of the initial/Research paths, but
   // explicitly include their full sum in the one-task route budget below.
-  const workbenchSupport = javascript.filter(item => /^(?:workbenchSceneGeometry|vernierWorkbenchStyles)-[^.]+\\.js$/.test(item.name));
+  const workbenchSupport = javascript.filter(item => item.name.startsWith("workbenchSceneGeometry-") || item.name.startsWith("vernierWorkbenchStyles-"));
   const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item) && !validationExtensions.includes(item) && !workbenchSupport.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
