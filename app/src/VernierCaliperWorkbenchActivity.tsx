@@ -15,7 +15,7 @@ const vernierWorkbenchCss = String.raw`/* Original interactive WebGL Vernier-cal
 .vernier-3d-status{flex:0 0 auto;border:1px solid #286f69;border-radius:20px;padding:5px 9px;color:#86e0cc;font-size:8px;font-weight:900;letter-spacing:1px}
 .vernier-3d-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(235px,.75fr);gap:12px;align-items:stretch}
 .vernier-3d-viewport{min-width:0;overflow:hidden;border:1px solid #263d50;border-radius:10px;background:#0b1420}
-.vernier-3d-canvas-wrap{position:relative;min-height:260px}
+.vernier-3d-canvas-wrap{position:relative;min-height:260px;touch-action:none;user-select:none}
 .vernier-3d-canvas{display:block;width:100%;height:300px;outline:none;touch-action:pan-y;cursor:grab}
 .vernier-3d-canvas:active{cursor:grabbing}
 .vernier-3d-renderer-message{position:absolute;inset:auto 10px 10px;padding:9px 11px;border:1px solid #466073;border-radius:8px;background:#142536;color:#e4edf3;font-size:10px;line-height:1.5}
@@ -496,9 +496,9 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
       <div className="vernier-3d-layout">
         <div className="vernier-3d-viewport">
           <div className="vernier-3d-canvas-wrap">
-            <canvas ref={canvasRef} className="vernier-3d-canvas"
-              aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
+            <div className="vernier-3d-canvas-wrap" 
               onPointerDown={(event) => {
+                if (event.pointerType === "mouse" && event.button !== 0) return;
                 dragRef.current = {pointerId: event.pointerId, x: event.clientX, y: event.clientY};
                 event.currentTarget.setPointerCapture(event.pointerId);
               }}
@@ -506,11 +506,14 @@ export default function VernierCaliperWorkbench({instanceId, onTransfer}: {insta
               onPointerUp={() => { dragRef.current = null; }}
               onPointerCancel={() => { dragRef.current = null; }}
               onWheel={handleWheel}
-            />
-            {rendererStatus === "loading" && <div className="vernier-3d-renderer-message" role="status">Starting the 3D instrument…</div>}
-            {rendererStatus === "unavailable" && <div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
-            {rendererStatus === "error" && <div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
-          </div>
+            >
+              <canvas ref={canvasRef} className="vernier-3d-canvas"
+                aria-label="Interactive 3D Vernier caliper; use Move object mode to drag the instrument or Rotate view mode to orbit the camera"
+              />
+              {rendererStatus === "loading" && <div className="vernier-3d-renderer-message" role="status">Starting the 3D instrument…</div>}
+              {rendererStatus === "unavailable" && <div className="vernier-3d-renderer-message" role="status">WebGL is unavailable on this browser. The 3D scene cannot be displayed here; use a WebGL-enabled browser/device.</div>}
+              {rendererStatus === "error" && <div className="vernier-3d-renderer-message" role="alert">3D renderer error: {rendererError}</div>}
+            </div>
           <div className="vernier-3d-mode-controls" role="group" aria-label="3D interaction mode">
             <button type="button" aria-pressed={manipulationMode === "camera"} onClick={() => setManipulationMode("camera")}>Rotate view</button>
             <button type="button" aria-pressed={manipulationMode === "object"} onClick={() => setManipulationMode("object")}>Move object</button>

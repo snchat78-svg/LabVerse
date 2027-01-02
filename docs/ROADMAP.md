@@ -1,3 +1,11 @@
+## 2027-01-02 — Fix pointer capture for Vernier object dragging
+
+- Parent exact main SHA: `e87da347eb47159760bac7266ac410f67d822c3f`.
+- Exact-head React run [#53234760535](https://github.com/snchat78-svg/LabVerse/actions/runs/53234760535) passed TypeScript, production build and bundle gates, PWA/offline checks, the 515-row asset contract and preceding checks; the newly added object-move browser assertion timed out at `app/tests/smoke.mjs:129`. This is a real unverified interaction; do not mark object dragging as accepted from the prior unit contract alone.
+- Reworked pointer ownership so the full 3D scene wrapper (not the nested WebGL canvas) captures the pointer. The wrapper now owns down/move/up/cancel/wheel events, preserving the existing camera-vs-object mode logic. The interactive region explicitly uses `touch-action:none` so mobile browser panning does not cancel a deliberate apparatus drag; the surrounding page remains scrollable.
+- The same browser smoke still drives a real Playwright mouse drag across the canvas and requires the object position to change inside X/Z bounds before it checks rotation, camera independence and reset. No feature test has been weakened or replaced with a synthetic DOM event.
+- **Next exact work:** rerun React smoke and parity on this fix. If the drag now passes, proceed to the shared scene-instance layer: tap/drop placement coordinates, stable source/instance IDs, per-model bounds/pivots and selection. Keep unsupported catalogue rows as placeholders and do not infer connections. Android emulator UI evidence remains a separate gate.
+
 ## 2027-01-02 — Constrain the rotated model to a larger square workbench
 
 - Parent commit: `e1ee00620ca71559531798d62264bfeacd17a8dc`.
