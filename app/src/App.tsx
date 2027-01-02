@@ -772,7 +772,7 @@ export default function App() {
     setSubjectLoadStatus("loading");
     setBenchItems([]);
     setSelectedBenchInstanceId(null);
-    loadSubjectData(activeSubject).then(sourceData => {
+    loadSubjectData(activeSubject).then(async sourceData => {
       if (!current) return;
       const restoredBench = await loadBenchDraft(activeSubject, sourceData);
       setActiveData(sourceData);
@@ -1307,7 +1307,11 @@ export default function App() {
   };
   const addSelectedTaskItems = () => {
     let modelledCount=benchItems.filter(entry=>entry.sceneTransform!==null).length;
-    const candidateEntries=selectedTaskItems.map(item=>createBenchEntry(item,modelledCount++));
+    const candidateEntries=selectedTaskItems.map(item=>{
+      const entry=createBenchEntry(item,modelledCount);
+      if(entry.sceneTransform!==null)modelledCount+=1;
+      return entry;
+    });
     setBenchItems(current => {
       const existing = new Set(current.map(entry => entry.item.id));
       const additions = candidateEntries.filter(entry => {
@@ -1345,7 +1349,7 @@ export default function App() {
         setBenchDropMessage("यह स्थान भरा हुआ है। उपकरण को desk के खाली भाग पर रखें।");
         return;
       }
-      const entry=createBenchEntry(item,siblings.length,point);
+      const entry=createBenchEntry(item,siblings.length,next);
       setBenchItems(current=>[...current,entry]);
       setSelectedBenchInstanceId(entry.instanceId);
       setMobileOpenSheet(null);

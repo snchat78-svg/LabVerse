@@ -14,6 +14,8 @@ const limits = {
   calculatorGzip: 8 * KiB,
   notebookGzip: 12 * KiB,
   sharedGzip: 4 * KiB,
+  workbenchSupportChunkGzip: 4 * KiB,
+  workbenchSupportTotalGzip: 5 * KiB,
   // Research Studio core remains within the established 120 KiB route budget.
   researchGzip: 8 * KiB,
   // Optional report and candidate-discovery chunks are user-triggered extensions.
@@ -56,7 +58,11 @@ async function main() {
   const research = javascript.filter(item => /^(?:ResearchDatasetQualityPanel|ResearchExploratoryFitPanel|ResearchInstrumentMetadataFields|ResearchMeasurementSummaryPanel|researchDataQuality)-[^.]+\.js$/.test(item.name));
   const researchExtensions = javascript.filter(item => /^(?:researchAnalysisReport|ResearchModelDiscoveryPanel|researchModelDiscovery)-[^.]+\.js$/.test(item.name));
   const validationExtensions = javascript.filter(item => /^(?:ResearchIndependentValidationPanel|researchModelValidation)-[^.]+\.js$/.test(item.name));
-  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item) && !validationExtensions.includes(item));
+  // Geometry and presentation chunks are downloaded only after the shared 3D
+  // workbench is mounted. Keep them out of the initial/Research paths, but
+  // explicitly include their full sum in the one-task route budget below.
+  const workbenchSupport = javascript.filter(item => /^(?:workbenchSceneGeometry|vernierWorkbenchStyles)-[^.]+\\.js$/.test(item.name));
+  const shared = javascript.filter(item => !entry.includes(item) && !subjects.includes(item) && !calculators.includes(item) && !notebooks.includes(item) && !research.includes(item) && !researchExtensions.includes(item) && !validationExtensions.includes(item) && !workbenchSupport.includes(item));
   const largest = items => items.reduce((best, item) => !best || item.gzip > best.gzip ? item : best, null);
   const largestEntry = largest(entry);
   const largestSubject = largest(subjects);
@@ -64,6 +70,7 @@ async function main() {
   const largestNotebook = largest(notebooks);
   const largestResearch = largest(research);
   const largestShared = largest(shared);
+  const workbenchSupportGzip = workbenchSupport.reduce((total,item)=>total+item.gzip,0);
   const researchExtensionsGzip = researchExtensions.reduce((total, item) => total + item.gzip, 0);
   const validationExtensionsGzip = validationExtensions.reduce((total, item) => total + item.gzip, 0);
   const failures = [];
@@ -80,11 +87,13 @@ async function main() {
   for (const item of researchExtensions) if (item.gzip > limits.researchExtensionChunkGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds on-demand research extension cap " + limits.researchExtensionChunkGzip);
   if (researchExtensionsGzip > limits.researchExtensionsTotalGzip) failures.push("on-demand Research Studio extensions gzip " + researchExtensionsGzip + " exceeds " + limits.researchExtensionsTotalGzip);
   for (const item of shared) if (item.gzip > limits.sharedGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds shared-chunk cap " + limits.sharedGzip);
+  for (const item of workbenchSupport) if (item.gzip > limits.workbenchSupportChunkGzip) failures.push(item.name + " gzip " + item.gzip + " exceeds on-demand workbench support cap " + limits.workbenchSupportChunkGzip);
+  if(workbenchSupportGzip>limits.workbenchSupportTotalGzip) failures.push("on-demand workbench support gzip "+workbenchSupportGzip+" exceeds "+limits.workbenchSupportTotalGzip);
 
   // The task worksheet and the Observation Notebook live in separate
   // workspaces. Do not budget them as if both lazy chunks load on one route.
   const warmTaskPath = (largestEntry?.gzip ?? 0) + (largestSubject?.gzip ?? 0) +
-    (largestCalculator?.gzip ?? 0) + (largestShared?.gzip ?? 0);
+    (largestCalculator?.gzip ?? 0) + workbenchSupportGzip + (largestShared?.gzip ?? 0);
   if (warmTaskPath > limits.worstCaseTaskPathGzip) {
     failures.push("worst-case initial + subject + task path gzip " + warmTaskPath + " exceeds " + limits.worstCaseTaskPathGzip);
   }
@@ -123,6 +132,7 @@ async function main() {
   console.log("Analysis-only Observation Notebook: " + (largestNotebook ? largestNotebook.name + " — " + largestNotebook.gzip : "missing") + " gzip bytes.");
   console.log("Lazy Research Studio panel: " + (largestResearch ? largestResearch.name + " — " + largestResearch.gzip : "missing") + " gzip bytes.");
   console.log("Largest shared chunk: " + (largestShared ? largestShared.name + " — " + largestShared.gzip : "missing") + " gzip bytes.");
+  console.log("On-demand workbench support chunks: " + workbenchSupportGzip + " gzip bytes (included only in the 3D task route).");
   console.log("Worst-case one-subject/one-task path: " + warmTaskPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Analysis + Observation Notebook path: " + analysisNotebookPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
   console.log("Research Studio core path: " + researchStudioPath + " / " + limits.worstCaseTaskPathGzip + " gzip bytes.");
