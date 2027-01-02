@@ -731,7 +731,15 @@ export default function App() {
   const [benchDropActive, setBenchDropActive] = useState(false);
   const [benchDropMessage, setBenchDropMessage] = useState("");
   const [selectedBenchInstanceId, setSelectedBenchInstanceId] = useState<string | null>(null);
-  const [mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
+  const vernierSceneInstances:VernierSceneInstance[] = useMemo(() =>
+    benchItems.filter(entry=>entry.sceneTransform!==null).map(entry=>({
+      instanceId:entry.instanceId,
+      sampleDimensionMm:entry.sampleDimensionMm??12.4,
+      transform:entry.sceneTransform as VernierSceneTransform
+    })),
+    [benchItems]
+  );
+  const mobileOpenSheet, setMobileOpenSheet] = useState<"inventory" | "analysis" | null>(null);
   const toggleMobileSheet = (sheet: "inventory" | "analysis") => {
     setMobileOpenSheet(current => current === sheet ? null : sheet);
   };
@@ -1885,6 +1893,22 @@ export default function App() {
                     </small>
                   </div>
                 </div>
+                {activeSubject === "physics" && (
+                  <div className="bench-model-list" aria-label="Shared interactive 3D instrument workbench">
+                    <Suspense fallback={<p role="status">Loading the shared 3D workbench…</p>}>
+                      <VernierCaliperWorkbench
+                        instances={vernierSceneInstances}
+                        selectedInstanceId={selectedBenchInstanceId}
+                        onSelectInstance={setSelectedBenchInstanceId}
+                        onTransformChange={updateSceneTransform}
+                        onSampleDimensionChange={updateSceneSampleDimension}
+                        onDropItem={handleSceneDrop}
+                        onTransfer={handleVirtualVernierTransfer}
+                      />
+                    </Suspense>
+                  </div>
+                )}
+                {benchDropMessage && <p className="bench-drop-hint" role="status">{benchDropMessage}</p>}
                 {benchItems.length === 0 ? (
                   <div className="bench-empty">
                     <p>Start with an empty bench. Drag an inventory item here or select it from the tray.</p>
@@ -1917,6 +1941,7 @@ export default function App() {
                               </small>
                             </div>
                             <div className="bench-item-actions">
+                              {hasRegistered3dModel && <button type="button" className="select-bench-instance" aria-pressed={selectedBenchInstanceId===instanceId} onClick={()=>setSelectedBenchInstanceId(instanceId)}>Select 3D</button>}
                               <button type="button" className="add-bench-instance" aria-label={`Add another instance of ${item.name}`} onClick={() => addAnotherBenchInstance(item)}>Add copy</button>
                               <button type="button" className="remove-bench-item" aria-label={`Remove ${item.name} instance ${instanceNumber} from workbench`} onClick={() => setBenchItems(current => current.filter(candidate => candidate.instanceId !== instanceId))}>Remove</button>
                             </div>
@@ -1924,19 +1949,10 @@ export default function App() {
                         );
                       })}
                     </div>
-                    {activeSubject === "physics" && benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003") && (
-                      <div className="bench-model-list" aria-label="Interactive 3D instrument instances">
-                        {benchItems.filter(entry => entry.item.id === "NCERT-PHY-KIT-003").map(entry => (
-                          <Suspense key={entry.instanceId} fallback={<p role="status">Loading interactive 3D Vernier caliper…</p>}>
-                            <VernierCaliperWorkbench instanceId={entry.instanceId} onTransfer={handleVirtualVernierTransfer} />
-                          </Suspense>
-                        ))}
-                      </div>
-                    )}
                     <button type="button" className="clear-bench" onClick={() => { setBenchItems([]); setBenchDraftStatus("empty"); }}>Clear workbench</button>
                   </>
                 )}
-                <p className="bench-drop-hint">Drop target: inventory records. The Vernier item opens its supported interactive 3D model; other items remain candidate placeholders.</p>
+                <p className="bench-drop-hint">Drop supported Vernier equipment directly onto the shared 3D desk for placement. Other inventory records are added as candidate placeholders until a real model is registered.</p>
                 <p className="bench-warning">
                   {activeSubject === "physics" && benchItems.some(entry => entry.item.id === "NCERT-PHY-KIT-003")
                     ? "The Vernier scene is a procedural virtual demonstration only. Other objects remain placeholders; the model does not establish physical stock, calibration or an approved experiment."
