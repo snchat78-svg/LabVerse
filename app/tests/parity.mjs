@@ -336,7 +336,7 @@ async function main() {
       await touchReact.getByRole("button",{name:"Open inventory tray"}).tap();
       await touchReact.locator(".content-grid .search").first().fill("Vernier caliper");
       await touchReact.locator(".item").filter({has:touchReact.locator("strong",{hasText:/^Vernier caliper$/})}).tap();
-      await touchReact.locator(".detail-panel").getByRole("button",{name:"Add selected item as candidate placeholder"}).tap();
+      await touchReact.locator(".detail-panel").getByRole("button",{name:/^Add (selected item as candidate placeholder|Vernier Caliper 3D model to workbench)$/}).tap();
       const reactTouchRows=touchReact.locator('.bench-item[data-source-id="NCERT-PHY-KIT-003"]');
       await reactTouchRows.getByRole("button",{name:"Add another instance of Vernier caliper"}).tap();
       assert.equal(await reactTouchRows.count(),2);
