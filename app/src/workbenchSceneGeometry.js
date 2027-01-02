@@ -16,7 +16,7 @@ export function getDefaultSceneTransform(index) {
   const safeIndex = Math.max(0, Math.floor(index));
   if (safeIndex === 0) return {x:0, z:0, rotationDeg:0};
   const column = Math.ceil(safeIndex / 2);
-  return {x:column * 3.15 * (safeIndex % 2 === 1 ? 1 : -1), z:0, rotationDeg:0};
+  return {x:column * 6.2 * (safeIndex % 2 === 1 ? 1 : -1), z:0, rotationDeg:0};
 }
 export function getRotatedSceneFootprint(rotationDeg) {
   const angle = Number(rotationDeg) * Math.PI / 180;
@@ -26,7 +26,7 @@ export function getRotatedSceneFootprint(rotationDeg) {
 }
 export function getWorkbenchDeskSize(instanceCount = 1) {
   const count = Math.max(1, Math.floor(Number(instanceCount) || 1));
-  const maxDefaultX = Math.ceil(Math.max(0, count - 1) / 2) * 3.15;
+  const maxDefaultX = Math.ceil(Math.max(0, count - 1) / 2) * 6.2;
   const width = Math.max(6.8, 2 * (maxDefaultX + MODEL_HALF_X + VERNIER_PLACEMENT_MARGIN));
   return {width, depth:VERNIER_SCENE_DEPTH};
 }
